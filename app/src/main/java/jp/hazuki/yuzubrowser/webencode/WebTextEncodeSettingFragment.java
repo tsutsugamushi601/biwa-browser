@@ -1,3 +1,19 @@
+/*
+ * Copyright (C) 2017 Hazuki
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package jp.hazuki.yuzubrowser.webencode;
 
 import android.os.Bundle;
@@ -17,18 +33,14 @@ import android.view.ViewGroup;
 import android.widget.Toast;
 
 import jp.hazuki.yuzubrowser.R;
-import jp.hazuki.yuzubrowser.utils.view.DeleteDialog;
+import jp.hazuki.yuzubrowser.utils.view.DeleteDialogCompat;
 import jp.hazuki.yuzubrowser.utils.view.recycler.DividerItemDecoration;
 import jp.hazuki.yuzubrowser.utils.view.recycler.OnRecyclerListener;
 
 import static jp.hazuki.yuzubrowser.webencode.SelectActionDialog.DELETE;
 import static jp.hazuki.yuzubrowser.webencode.SelectActionDialog.EDIT;
 
-/**
- * Created by hazuki on 17/01/20.
- */
-
-public class WebTextEncodeSettingFragment extends Fragment implements OnRecyclerListener, EditWebTextEncodeDialog.OnEditedWebTextEncode, SelectActionDialog.OnActionSelect, DeleteDialog.OnDelete {
+public class WebTextEncodeSettingFragment extends Fragment implements OnRecyclerListener, EditWebTextEncodeDialog.OnEditedWebTextEncode, SelectActionDialog.OnActionSelect, DeleteDialogCompat.OnDelete {
     private WebTextEncodeList mEncodeList;
     private WebTextEncodeRecyclerAdapter mAdapter;
     private View rootView;
@@ -93,7 +105,7 @@ public class WebTextEncodeSettingFragment extends Fragment implements OnRecycler
                         .show(getChildFragmentManager(), "edit");
                 break;
             case DELETE:
-                DeleteDialog.newInstance(getActivity(), R.string.delete_web_encode, R.string.delete_web_encode_confirm, position)
+                DeleteDialogCompat.newInstance(getActivity(), R.string.delete_web_encode, R.string.delete_web_encode_confirm, position)
                         .show(getChildFragmentManager(), "delete");
                 break;
         }

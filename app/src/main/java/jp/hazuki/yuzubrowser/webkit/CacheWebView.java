@@ -936,10 +936,19 @@ public class CacheWebView extends FrameLayout implements CustomWebView {
     }
 
     @Override
+    public void onPreferenceReset() {
+    }
+
+    @Override
     public void setAcceptThirdPartyCookies(CookieManager manager, boolean accept) {
         acceptThirdPartyCookies = accept;
         for (TabData web : mList) {
             web.mWebView.setAcceptThirdPartyCookies(manager, accept);
         }
+    }
+
+    @Override
+    public void setDoubleTapFling(boolean fling) {
+        mList.get(mCurrent).mWebView.setDoubleTapFling(fling);
     }
 }
