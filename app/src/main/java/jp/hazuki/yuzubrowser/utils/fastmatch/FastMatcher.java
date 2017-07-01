@@ -23,6 +23,7 @@ public interface FastMatcher {
     int TYPE_SIMPLE_URL = 2;
     int TYPE_REGEX_HOST = 3;
     int TYPE_REGEX_URL = 4;
+    int TYPE_CONTAINS_HOST = 5;
 
     int getType();
 
