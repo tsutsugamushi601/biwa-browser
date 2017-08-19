@@ -37,5 +37,13 @@ public class UiSettingFragment extends YuzuPreferenceFragment {
             AppUtils.restartApp(getActivity());
             return true;
         });
+
+        findPreference("reader_settings").setOnPreferenceClickListener(preference -> {
+            getFragmentManager().beginTransaction()
+                    .replace(R.id.container, new ReaderSettingsFragment())
+                    .addToBackStack("reader_settings")
+                    .commit();
+            return true;
+        });
     }
 }
