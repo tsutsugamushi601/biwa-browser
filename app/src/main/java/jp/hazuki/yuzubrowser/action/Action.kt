@@ -82,25 +82,14 @@ class Action : ArrayList<SingleAction>, Parcelable, JsonConvertable {
     }
 
     override fun toJsonString(): String? {
-        var writer: StringWriter? = null
         try {
-            writer = StringWriter()
-            val generator = JsonUtils.getFactory().createGenerator(writer)
-
-            writeAction(generator)
-
-            generator.close()
+            val writer = StringWriter()
+            JsonUtils.getFactory().createGenerator(writer).use {
+                writeAction(it)
+            }
             return writer.toString()
         } catch (e: IOException) {
             ErrorReport.printAndWriteLog(e)
-        } finally {
-            if (writer != null)
-                try {
-                    writer.close()
-                } catch (e: IOException) {
-                    ErrorReport.printAndWriteLog(e)
-                }
-
         }
         return null
     }

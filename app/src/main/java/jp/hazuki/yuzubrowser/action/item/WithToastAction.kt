@@ -81,7 +81,7 @@ class WithToastAction private constructor(id: Int) : SingleAction(id), Parcelabl
         showToast = source.readByte() != 0.toByte()
     }
 
-    override fun showSubPreference(context: ActionActivity?): StartActivityInfo? {
+    override fun showSubPreference(context: ActionActivity): StartActivityInfo? {
         val view = View.inflate(context, R.layout.action_with_toast, null)
         val switch: Switch = view.findViewById(R.id.showToastSwitch)
 
