@@ -16,16 +16,17 @@
 
 package jp.hazuki.yuzubrowser.webkit.handler
 
-import android.content.Context
-import jp.hazuki.yuzubrowser.download.DownloadDialog
+import android.support.v7.app.AppCompatActivity
+import jp.hazuki.yuzubrowser.download2.ui.fragment.DownloadDialog
 import java.lang.ref.WeakReference
 
-class WebImageHandler(context: Context, val userAgent: String) : WebSrcImageHandler() {
-    private val refContext = WeakReference(context)
+class WebImageHandler(activity: AppCompatActivity, val userAgent: String) : WebSrcImageHandler() {
+    private val refActivity = WeakReference(activity)
 
     override fun handleUrl(url: String) {
-        val context = refContext.get()
-        if (context != null)
-            DownloadDialog.showDownloadDialog(context, url, userAgent)//TODO referer
+        val activity = refActivity.get()
+        if (activity != null) {
+            DownloadDialog(url, userAgent).show(activity.supportFragmentManager, "download")//TODO referer
+        }
     }
 }
