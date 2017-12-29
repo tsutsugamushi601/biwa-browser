@@ -17,7 +17,7 @@
 package jp.hazuki.yuzubrowser.webkit.handler
 
 import android.support.v7.app.AppCompatActivity
-import jp.hazuki.yuzubrowser.download2.ui.fragment.DownloadDialog
+import jp.hazuki.yuzubrowser.download.ui.fragment.DownloadDialog
 import java.lang.ref.WeakReference
 
 class WebImageHandler(activity: AppCompatActivity, val userAgent: String) : WebSrcImageHandler() {
