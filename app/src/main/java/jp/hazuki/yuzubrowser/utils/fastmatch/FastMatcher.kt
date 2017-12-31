@@ -17,8 +17,9 @@
 package jp.hazuki.yuzubrowser.utils.fastmatch
 
 import android.net.Uri
+import jp.hazuki.yuzubrowser.adblock.faster.Filter
 
-interface FastMatcher {
+interface FastMatcher : Filter {
 
     val type: Int
 
@@ -26,13 +27,13 @@ interface FastMatcher {
 
     val frequency: Int
 
-    val pattern: String
+    override val pattern: String
 
     val isUpdate: Boolean
 
     val time: Long
 
-    fun match(uri: Uri): Boolean
+    override fun match(uri: Uri): Boolean
 
     fun saved()
 
