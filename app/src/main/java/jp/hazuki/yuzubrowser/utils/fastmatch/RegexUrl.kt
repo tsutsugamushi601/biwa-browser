@@ -20,8 +20,8 @@ import android.net.Uri
 
 import java.util.regex.Pattern
 
-internal class RegexUrl(pattern: String) : SimpleCountMatcher() {
-    private val regex: Pattern = Pattern.compile(pattern)
+internal abstract class RegexUrl : SimpleCountMatcher() {
+    protected abstract val regex: Pattern
 
     override val type: Int
         get() = FastMatcher.TYPE_REGEX_URL
