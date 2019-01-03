@@ -23,16 +23,24 @@ import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.webkit.WebSettings
+import androidx.fragment.app.DialogFragment
+import com.squareup.moshi.Moshi
+import dagger.android.support.AndroidSupportInjection
 import jp.hazuki.yuzubrowser.core.utility.extensions.getFakeChromeUserAgent
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.settings.data.AppData
+import javax.inject.Inject
 
-class UserAgentListDialog : androidx.fragment.app.DialogFragment() {
+class UserAgentListDialog : DialogFragment() {
+
+    @Inject
+    lateinit var moshi: Moshi
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val activity = activity ?: throw IllegalStateException()
+        AndroidSupportInjection.inject(this)
         val mUserAgentList = UserAgentList()
-        mUserAgentList.read(activity)
+        mUserAgentList.read(activity, moshi)
 
         val entries = arrayOfNulls<String>(mUserAgentList.size + 1)
         val entryValues = arrayOfNulls<String>(mUserAgentList.size + 1)

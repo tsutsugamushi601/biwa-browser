@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2017 Hazuki
+ * Copyright (C) 2017-2019 Hazuki
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -16,4 +16,7 @@
 
 package jp.hazuki.yuzubrowser.legacy.readitlater
 
-class ReadItem(var time: Long, var url: String, var title: String)
+import se.ansman.kotshi.JsonSerializable
+
+@JsonSerializable
+data class ReadItem(var time: Long, var url: String, var title: String)
