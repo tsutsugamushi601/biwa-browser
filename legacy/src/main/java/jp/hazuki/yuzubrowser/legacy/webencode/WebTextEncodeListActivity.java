@@ -19,7 +19,7 @@ package jp.hazuki.yuzubrowser.legacy.webencode;
 import android.content.Intent;
 import android.os.Bundle;
 
-import jp.hazuki.yuzubrowser.legacy.utils.app.ThemeActivity;
+import jp.hazuki.yuzubrowser.ui.app.ThemeActivity;
 
 public class WebTextEncodeListActivity extends ThemeActivity {
 
