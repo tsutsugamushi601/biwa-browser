@@ -17,7 +17,7 @@
 package jp.hazuki.yuzubrowser.legacy.licenses
 
 import android.content.Context
-import jp.hazuki.yuzubrowser.legacy.utils.IOUtils
+import jp.hazuki.yuzubrowser.core.utility.utils.IOUtils
 import java.io.BufferedInputStream
 import java.util.zip.GZIPInputStream
 
