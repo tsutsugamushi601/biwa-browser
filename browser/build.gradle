@@ -76,6 +76,7 @@ dependencies {
     implementation project(':core')
     implementation project(':webview')
     implementation project(':languages')
+    implementation project(':favicon')
     implementation ('com.crashlytics.sdk.android:crashlytics:2.9.9@aar') {
         transitive = true
     }
