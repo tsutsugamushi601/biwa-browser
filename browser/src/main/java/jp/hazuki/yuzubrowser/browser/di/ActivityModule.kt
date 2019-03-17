@@ -20,10 +20,11 @@ import dagger.Module
 import dagger.android.ContributesAndroidInjector
 import jp.hazuki.yuzubrowser.browser.BrowserActivity
 import jp.hazuki.yuzubrowser.legacy.di.WebViewModule
+import jp.hazuki.yuzubrowser.legacy.download.DownloadDialogModule
 
 @Module
 abstract class ActivityModule {
 
-    @ContributesAndroidInjector(modules = [WebViewModule::class])
+    @ContributesAndroidInjector(modules = [WebViewModule::class, DownloadDialogModule::class])
     abstract fun contributeBrowserActivity(): BrowserActivity
 }
