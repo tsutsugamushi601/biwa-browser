@@ -19,13 +19,14 @@ package jp.hazuki.yuzubrowser.adblock.filter.abp
 import android.net.Uri
 import jp.hazuki.yuzubrowser.adblock.filter.Filter
 import jp.hazuki.yuzubrowser.adblock.filter.SingleFilter
+import jp.hazuki.yuzubrowser.adblock.filter.unified.DomainMap
 
 abstract class AbpFilter(
-        override val pattern: String,
-        val contentType: Int,
-        val ignoreCase: Boolean,
-        val domains: DomainMap?,
-        val thirdParty: Int
+    override val pattern: String,
+    val contentType: Int,
+    val ignoreCase: Boolean,
+    val domains: DomainMap?,
+    val thirdParty: Int
 ) : SingleFilter() {
     abstract val type: Int
 
