@@ -16,9 +16,12 @@
 
 package jp.hazuki.yuzubrowser.adblock.filter.unified
 
+import jp.hazuki.yuzubrowser.adblock.filter.unified.element.ElementFilter
+
 class UnifiedFilterSet(
     val filterInfo: UnifiedFilterInfo,
     val blackList: List<UnifiedFilter>,
     val whiteList: List<UnifiedFilter>,
-    val whitePageList: List<UnifiedFilter>
+    val whitePageList: List<UnifiedFilter>,
+    val elementList: List<ElementFilter>
 )
