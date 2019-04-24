@@ -19,6 +19,7 @@ package jp.hazuki.yuzubrowser.legacy.action.item
 import android.app.AlertDialog
 import android.os.Parcel
 import android.os.Parcelable
+import android.view.View
 import android.widget.CheckBox
 import com.squareup.moshi.JsonReader
 import com.squareup.moshi.JsonWriter
@@ -77,14 +78,15 @@ class MousePointerSingleAction : SingleAction, Parcelable {
     }
 
     override fun showSubPreference(context: ActionActivity): StartActivityInfo? {
-        val view = CheckBox(context)
-        view.setText(R.string.action_mousepointer_backfinish)
-        view.isChecked = isBackFinish
+        val view = View.inflate(context, R.layout.action_checkbox, null)
+        val checkBox = view.findViewById(R.id.checkBox) as CheckBox
+        checkBox.setText(R.string.action_mousepointer_backfinish)
+        checkBox.isChecked = isBackFinish
 
         AlertDialog.Builder(context)
                 .setTitle(R.string.action_settings)
                 .setView(view)
-                .setPositiveButton(android.R.string.ok) { _, _ -> isBackFinish = view.isChecked }
+            .setPositiveButton(android.R.string.ok) { _, _ -> isBackFinish = checkBox.isChecked }
                 .setNegativeButton(android.R.string.cancel, null)
                 .show()
 
