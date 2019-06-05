@@ -29,6 +29,11 @@ class StartsWithFilter(
         get() = FILTER_TYPE_START
 
     override fun check(url: Uri): Boolean {
-        return url.schemeSpecificPart.regionMatches(2, pattern, 0, pattern.length, ignoreCase)
+        val path = url.schemeSpecificPart
+        val index = path.indexOf(pattern, ignoreCase = ignoreCase)
+        if (index > -1) {
+            return path.checkIsDomainInSsp(index)
+        }
+        return false
     }
 }
