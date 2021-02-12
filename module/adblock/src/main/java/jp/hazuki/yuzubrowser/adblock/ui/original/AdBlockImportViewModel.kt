@@ -17,8 +17,8 @@
 package jp.hazuki.yuzubrowser.adblock.ui.original
 
 import androidx.lifecycle.ViewModel
-import jp.hazuki.yuzubrowser.core.livedata.KotlinLiveData
-import jp.hazuki.yuzubrowser.ui.lifecycle.LiveEvent
+import jp.hazuki.yuzubrowser.core.lifecycle.KotlinLiveData
+import jp.hazuki.yuzubrowser.core.lifecycle.LiveEvent
 
 class AdBlockImportViewModel : ViewModel() {
     val isExclude = KotlinLiveData(true)
