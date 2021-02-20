@@ -19,10 +19,14 @@ package jp.hazuki.yuzubrowser.legacy.di
 import dagger.Module
 import dagger.android.ContributesAndroidInjector
 import jp.hazuki.yuzubrowser.legacy.reader.ReaderFragment
+import jp.hazuki.yuzubrowser.legacy.webrtc.ui.WebPermissionFragment
 
 @Module
 abstract class LegacyUiModule {
 
     @ContributesAndroidInjector
     abstract fun contributeReaderFragment(): ReaderFragment
+
+    @ContributesAndroidInjector
+    abstract fun contributeWebPermissionsFragment(): WebPermissionFragment
 }
