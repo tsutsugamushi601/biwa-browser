@@ -321,7 +321,7 @@
             android:label="@string/agent_title"
             android:theme="@style/BrowserThemeDayNight.Pref"
             android:windowSoftInputMode="adjustResize"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale|density|locale|layoutDirection"
             android:exported="false"/>
 
         <provider

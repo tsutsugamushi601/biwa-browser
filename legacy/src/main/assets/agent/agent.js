@@ -20,12 +20,47 @@
   var doc = document;
   var win = window;
 
+  // ---- ページに差し替えられていない組み込み関数 ----
+  // webmcp_shim.js がページより先に取っておいた物を使う（受け口が無いときは今の物で我慢する）
+  var N = (cmd.webmcp === true && win.__biwaWebMcp && win.__biwaWebMcp.native) || null;
+  var call = N ? N.apply : function (f, t, a) { return Function.prototype.apply.call(f, t, a); };
+  var nStyle = N ? N.computedStyle : win.getComputedStyle;
+  var nProp = N ? N.propertyValue : CSSStyleDeclaration.prototype.getPropertyValue;
+  var nRect = N ? N.rect : Element.prototype.getBoundingClientRect;
+  var nGetAttr = N ? N.getAttr : Element.prototype.getAttribute;
+  var nHasAttr = N ? N.hasAttr : Element.prototype.hasAttribute;
+  var nStringify = N ? N.stringify : JSON.stringify;
+  var NMap = N ? N.Map : Map;
+  var nMapGet = N ? N.mapGet : Map.prototype.get;
+  var nMapSet = N ? N.mapSet : Map.prototype.set;
+  var nMapHas = N ? N.mapHas : Map.prototype.has;
+
+  function attr(el, name) { return call(nGetAttr, el, [name]); }
+  function hasAttr(el, name) { return call(nHasAttr, el, [name]); }
+  function rectOf(el) { return call(nRect, el, []); }
+  function cache() {
+    var m = new NMap();
+    return {
+      get: function (k) { return call(nMapGet, m, [k]); },
+      set: function (k, v) { call(nMapSet, m, [k, v]); },
+      has: function (k) { return call(nMapHas, m, [k]); }
+    };
+  }
+
   // ---- 見えているか ----
-  var styleCache = new Map();
+  var STYLE_PROPS = ['display', 'visibility', 'opacity', 'content-visibility', 'clip-path', 'clip', 'position',
+    'transform', 'overflow', 'font-size', 'color', '-webkit-text-fill-color', 'text-indent', 'background-color', 'cursor'];
+  var styleCache = cache();
+  /** 計算済みのスタイルの、使う所だけを写した物（ページの getter を通らない）。 */
   function style(el) {
     var s = styleCache.get(el);
     if (!s) {
-      s = win.getComputedStyle(el);
+      var cs = call(nStyle, win, [el]);
+      s = {};
+      for (var i = 0; i < STYLE_PROPS.length; i++) {
+        var k = STYLE_PROPS[i];
+        s[k.replace(/^-webkit-/, 'webkit-').replace(/-([a-z])/g, function (_, c) { return c.toUpperCase(); })] = call(nProp, cs, [k]);
+      }
       styleCache.set(el, s);
     }
     return s;
@@ -70,7 +105,7 @@
     return 'rgb(255, 255, 255)';
   }
 
-  var visCache = new Map();
+  var visCache = cache();
   /** 要素とその祖先が、人の目に見える状態か。 */
   function visible(el) {
     if (visCache.has(el)) return visCache.get(el);
@@ -87,7 +122,7 @@
 
   function visibleSelf(el) {
     if (el.hidden) return false;
-    if ((el.getAttribute('aria-hidden') || '').toLowerCase() === 'true') return false;
+    if ((attr(el, 'aria-hidden') || '').toLowerCase() === 'true') return false;
     var tag = el.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEMPLATE') return false;
     var s = style(el);
@@ -100,7 +135,7 @@
     if (/^(circle|ellipse)\(\s*0(px|%)?[\s)]/.test(cp)) return false;
     if (/^rect\(\s*0(px)?[\s,]+0(px)?[\s,]+0(px)?[\s,]+0(px)?\s*\)/.test(s.clip || '') && (s.position === 'absolute' || s.position === 'fixed')) return false;
     if (s.transform && /matrix\(0, 0, 0, 0|scale\(0/.test(s.transform)) return false;
-    var r = el.getBoundingClientRect();
+    var r = rectOf(el);
     if (s.display !== 'contents') {
       if (r.width <= 1 || r.height <= 1) {
         if (s.overflow === 'hidden' || s.overflow === 'clip' || el.childElementCount === 0) return false;
@@ -150,7 +185,7 @@
     var found = null;
     walk(doc, function (el) {
       if (found) return false;
-      if (el.getAttribute && el.getAttribute(ATTR) === String(id)) {
+      if (attr(el, ATTR) === String(id)) {
         found = el;
         return false;
       }
@@ -164,14 +199,14 @@
 
   function interactive(el) {
     var tag = el.tagName;
-    if (tag === 'A') return el.hasAttribute('href');
+    if (tag === 'A') return hasAttr(el, 'href');
     if (tag === 'BUTTON' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'SUMMARY') return true;
     if (tag === 'INPUT') return (el.type || '').toLowerCase() !== 'hidden';
     if (el.isContentEditable && (!el.parentElement || !el.parentElement.isContentEditable)) return true;
-    var role = (el.getAttribute('role') || '').toLowerCase();
+    var role = (attr(el, 'role') || '').toLowerCase();
     if (INTERACTIVE_ROLES.test(role)) return true;
-    if (el.hasAttribute('onclick')) return true;
-    var ti = el.getAttribute('tabindex');
+    if (hasAttr(el, 'onclick')) return true;
+    var ti = attr(el, 'tabindex');
     if (ti !== null && parseInt(ti, 10) >= 0 && style(el).cursor === 'pointer') return true;
     return false;
   }
@@ -206,9 +241,9 @@
   }
 
   function labelOf(el) {
-    var a = el.getAttribute('aria-label');
+    var a = attr(el, 'aria-label');
     if (a) return squash(a, 120);
-    var by = el.getAttribute('aria-labelledby');
+    var by = attr(el, 'aria-labelledby');
     if (by) {
       var root = el.getRootNode ? el.getRootNode() : doc;
       var t = by.split(/\s+/).map(function (i) {
@@ -229,7 +264,7 @@
       if (img && img.alt && visible(img)) return squash(img.alt, 120);
     }
     if (tag === 'INPUT' && /^(submit|button|reset)$/i.test(el.type) && el.value) return squash(el.value, 120);
-    return squash(el.getAttribute('placeholder') || el.getAttribute('title') || el.getAttribute('alt') || el.getAttribute('name') || '', 120);
+    return squash(attr(el, 'placeholder') || attr(el, 'title') || attr(el, 'alt') || attr(el, 'name') || '', 120);
   }
 
   function describe(el, id) {
@@ -237,13 +272,13 @@
     var type = tag === 'input' ? (el.type || 'text').toLowerCase() : (tag === 'textarea' ? 'textarea' : '');
     var form = el.form || (el.closest && el.closest('form'));
     var submits = false;
-    if (tag === 'button') submits = !!form && (el.getAttribute('type') || 'submit').toLowerCase() === 'submit';
+    if (tag === 'button') submits = !!form && (attr(el, 'type') || 'submit').toLowerCase() === 'submit';
     if (tag === 'input') submits = !!form && (type === 'submit' || type === 'image');
     var editable = el.isContentEditable || tag === 'textarea' || (tag === 'input' && TEXT_INPUTS.test(type));
     var d = {
       id: id,
       tag: tag,
-      role: (el.getAttribute('role') || '').toLowerCase(),
+      role: (attr(el, 'role') || '').toLowerCase(),
       type: type,
       label: labelOf(el),
       value: '',
@@ -252,11 +287,11 @@
       formMethod: form ? String(el.formMethod || form.method || 'get').toLowerCase() : '',
       submits: submits,
       editable: !!editable && !el.readOnly,
-      autocomplete: (el.getAttribute('autocomplete') || '').toLowerCase(),
-      name: squash(el.getAttribute('name') || el.id || '', 60),
+      autocomplete: (attr(el, 'autocomplete') || '').toLowerCase(),
+      name: squash(attr(el, 'name') || el.id || '', 60),
       options: [],
       checked: null,
-      disabled: !!el.disabled || (el.getAttribute('aria-disabled') || '') === 'true'
+      disabled: !!el.disabled || (attr(el, 'aria-disabled') || '') === 'true'
     };
     if (tag === 'select') {
       d.options = Array.prototype.slice.call(el.options, 0, 30).map(function (o) { return squash(o.text, 60); });
@@ -289,15 +324,15 @@
       } catch (e) { /* ページが壊した */ }
     }
     walk(doc, function (el) {
-      if (el.tagName === 'FORM' && el.hasAttribute('toolname') && visible(el) && !names[el.getAttribute('toolname')]) {
+      if (el.tagName === 'FORM' && hasAttr(el, 'toolname') && visible(el) && !names[attr(el, 'toolname')]) {
         var props = {};
         Array.prototype.forEach.call(el.elements, function (f) {
           if (!f.name || (f.type || '').toLowerCase() === 'hidden' || f.type === 'submit' || !visible(f)) return;
-          props[f.name] = { type: 'string', description: squash(f.getAttribute('toolparamdescription') || labelOf(f), 120) };
+          props[f.name] = { type: 'string', description: squash(attr(f, 'toolparamdescription') || labelOf(f), 120) };
         });
         out.push({
-          name: squash(el.getAttribute('toolname'), 64),
-          description: squash(el.getAttribute('tooldescription') || '', 300),
+          name: squash(attr(el, 'toolname'), 64),
+          description: squash(attr(el, 'tooldescription') || '', 300),
           inputSchema: { type: 'object', properties: props },
           readOnly: false,
           kind: 'declarative'
@@ -311,7 +346,7 @@
     var f = null;
     walk(doc, function (el) {
       if (f) return false;
-      if (el.tagName === 'FORM' && el.getAttribute('toolname') === name && visible(el)) { f = el; return false; }
+      if (el.tagName === 'FORM' && attr(el, 'toolname') === name && visible(el)) { f = el; return false; }
     });
     return f;
   }
@@ -321,7 +356,7 @@
 
   function snapshot() {
     // 前回の番号を消す
-    walk(doc, function (el) { if (el.hasAttribute && el.hasAttribute(ATTR)) el.removeAttribute(ATTR); });
+    walk(doc, function (el) { if (hasAttr(el, ATTR)) el.removeAttribute(ATTR); });
     var elements = [];
     var parts = [];
     var len = 0;
@@ -452,8 +487,8 @@
   }
 
   try {
-    return JSON.stringify(run(cmd));
+    return call(nStringify, JSON, [run(cmd)]);
   } catch (e) {
-    return JSON.stringify({ ok: false, msg: 'ページで失敗しました: ' + String(e && e.message || e).slice(0, 200) });
+    return call(nStringify, JSON, [{ ok: false, msg: 'ページで失敗しました: ' + String(e && e.message || e).slice(0, 200) }]);
   }
 })(__BIWA_CMD__);

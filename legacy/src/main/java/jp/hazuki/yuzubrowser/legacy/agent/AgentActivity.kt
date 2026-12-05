@@ -41,6 +41,8 @@ import android.webkit.RenderProcessGoneDetail
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Button
@@ -56,6 +58,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.webkit.ProfileStore
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import java.io.ByteArrayInputStream
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.ai.loadSecrets
 import jp.hazuki.yuzubrowser.legacy.ai.markdownToSpanned
@@ -203,6 +206,8 @@ class AgentActivity : ThemeActivity() {
             setSupportMultipleWindows(false)
             setGeolocationEnabled(false)
             mediaPlaybackRequiresUserGesture = true
+            // 前の回のキャッシュ（ETag など）で見分けられないよう、キャッシュを読まない
+            cacheMode = WebSettings.LOAD_NO_CACHE
         }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
             val shim = assets.open("agent/webmcp_shim.js").bufferedReader().use { it.readText() }
@@ -217,6 +222,13 @@ class AgentActivity : ThemeActivity() {
                 // intent: や market: でほかのアプリを開かせない
                 log(getString(R.string.agent_blocked_link, url.take(80)))
                 return true
+            }
+
+            // 画像・スクリプトなどの部品も、http・https（と data・blob）以外は読ませない
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                val scheme = request.url.scheme?.lowercase()
+                if (scheme in ALLOWED_SUBRESOURCE_SCHEMES) return null
+                return WebResourceResponse("text/plain", "utf-8", 403, "Forbidden", emptyMap(), ByteArrayInputStream(ByteArray(0)))
             }
 
             override fun onPageStarted(view: WebView, url: String?, favicon: android.graphics.Bitmap?) {
@@ -600,6 +612,8 @@ class AgentActivity : ThemeActivity() {
         const val EXTRA_URL = "url"
         /** エージェント専用の WebView プロファイル（利用者のタブとは Cookie・保存領域が別）。 */
         const val PROFILE = "biwa-agent"
+        /** ページの部品として読んでよい URL の種類（file・content・intent などは読ませない）。 */
+        private val ALLOWED_SUBRESOURCE_SCHEMES = setOf("http", "https", "data", "blob", "about")
         private const val SETTLE_MS = 700L
         private const val LOAD_TIMEOUT_MS = 15_000L
         private const val TOOL_POLLS = 60

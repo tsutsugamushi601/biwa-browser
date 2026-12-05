@@ -90,6 +90,22 @@
       return r || null;
     }
   };
+  // agent.js（ページの読み取り）が使う組み込み関数の、ページが手を出す前の姿。
+  // ページが getComputedStyle や JSON.stringify を差し替えて「見えない文字を見える」と偽らせないため
+  var elProto = Element.prototype;
+  registry.native = Object.freeze({
+    apply: apply,
+    stringify: jsonStringify,
+    computedStyle: window.getComputedStyle,
+    propertyValue: CSSStyleDeclaration.prototype.getPropertyValue,
+    rect: elProto.getBoundingClientRect,
+    getAttr: elProto.getAttribute,
+    hasAttr: elProto.hasAttribute,
+    Map: MapCls,
+    mapGet: mapGet,
+    mapSet: mapSet,
+    mapHas: Map.prototype.has
+  });
   Object.defineProperty(window, '__biwaWebMcp', { value: Object.freeze(registry), writable: false, configurable: false, enumerable: false });
 
   if (!('modelContext' in navigator)) {
