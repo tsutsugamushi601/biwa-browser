@@ -14,15 +14,15 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.browser.tab;
+package jp.hazuki.yuzubrowser.browser.tab
 
-import jp.hazuki.yuzubrowser.browser.BrowserActivity;
-import jp.hazuki.yuzubrowser.favicon.FaviconManager;
-import jp.hazuki.yuzubrowser.legacy.tab.manager.TabManager;
-import jp.hazuki.yuzubrowser.webview.WebViewFactory;
+import jp.hazuki.yuzubrowser.browser.BrowserActivity
+import jp.hazuki.yuzubrowser.favicon.FaviconManager
+import jp.hazuki.yuzubrowser.legacy.tab.manager.TabManager
+import jp.hazuki.yuzubrowser.webview.WebViewFactory
 
-public class TabManagerFactory {
-    public static TabManager newInstance(BrowserActivity activity, WebViewFactory factory, FaviconManager faviconManager) {
-        return new CacheTabManager(activity, factory, faviconManager);
-    }
+object TabManagerFactory {
+    @JvmStatic
+    fun newInstance(activity: BrowserActivity, factory: WebViewFactory, faviconManager: FaviconManager): TabManager =
+        CacheTabManager(activity, factory, faviconManager)
 }
