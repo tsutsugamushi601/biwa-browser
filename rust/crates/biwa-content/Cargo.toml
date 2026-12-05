@@ -9,5 +9,8 @@ publish.workspace = true
 [dependencies]
 dom_smoothie = "0.20.0"
 lol_html = "3.0.3"
+# ブックマークの HTML を木として読む（dom_smoothie が使っている物と同じ版）
+dom_query = "0.30"
+base64 = "0.23"
 thiserror.workspace = true
 tracing.workspace = true

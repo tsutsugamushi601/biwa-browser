@@ -22,8 +22,7 @@ import android.net.Uri
 import android.util.Log
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
-import jp.hazuki.yuzubrowser.adblock.core.FilterContainer
-import jp.hazuki.yuzubrowser.adblock.core.ContentRequest
+import jp.hazuki.yuzubrowser.adblock.filter.abp.deleteLegacyFilterCaches
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDao
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpEntity
 import jp.hazuki.yuzubrowser.adblock.repository.original.AdBlockManager
@@ -38,6 +37,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.biwa.core.BiwaCore
 import org.biwa.core.ffi.CosmeticInjection
+import org.biwa.core.ffi.LegacyUrlMatcher
 import org.biwa.core.ffi.NetworkCheckDecision
 import org.biwa.core.ffi.NetworkCheckInput
 import java.io.ByteArrayInputStream
@@ -50,16 +50,15 @@ import java.util.concurrent.atomic.AtomicInteger
  *
  * - [update] で、有効な購読一覧と利用者のブロック・許可一覧を Rust へ渡す。入力が前回と同じなら
  *   保存済みのエンジンを読むだけ（2回目以降の起動は速い）。
- * - 「広告ブロックしないページ」（white_page 一覧）はサイト別のシールドとしてここで判定する。
+ * - 「広告ブロックしないページ」（white_page 一覧）はサイト別のシールドとしてここで判定する（照合は Rust の LegacyUrlMatcher）。
  */
 class AdBlockController(context: Context, private val abpDao: AbpDao) {
     private val context = context.applicationContext
     private val dummyImage: ByteArray = IOUtils.readByte(this.context.resources.assets.open("blank.png"))
-    private val manager: AdBlockManager = AdBlockManager(this.context)
     private val core = BiwaCore.get(this.context)
 
     @Volatile
-    private var allowPages: FilterContainer? = null
+    private var allowPages: LegacyUrlMatcher? = null
 
     @Volatile
     private var waitForLoading: CountDownLatch? = null
@@ -73,6 +72,7 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
         private set
 
     init {
+        scope.launch { this@AdBlockController.context.deleteLegacyFilterCaches() }
         update()
     }
 
@@ -85,9 +85,8 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
         scope.launch {
             try {
                 if (gen != generation.get()) return@launch
-                val pages = FilterContainer()
-                manager.getCachedMatcherList(AdBlockManager.ALLOW_PAGE_TABLE_NAME).forEach(pages::plusAssign)
-                allowPages = pages
+                val pages = AdBlockManager.getProvider(context, AdBlockManager.TYPE_ALLOW_PAGE_TABLE).enableItems.map { it.match }
+                allowPages = LegacyUrlMatcher(pages)
 
                 val entities = abpDao.getAll()
                 val keys = entities.filter { it.enabled }.map { it.adblockKey }
@@ -129,7 +128,7 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
     fun isWhitePage(pageUrl: Uri, wait: Boolean = true): Boolean {
         if (wait) awaitReady()
         val pages = allowPages ?: return false
-        return pages[ContentRequest(pageUrl, pageUrl, ContentRequest.TYPE_DOCUMENT, false)] != null
+        return pages.find(pageUrl.toString()) != null
     }
 
     /**

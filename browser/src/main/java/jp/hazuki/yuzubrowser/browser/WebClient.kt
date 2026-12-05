@@ -32,7 +32,6 @@ import android.webkit.*
 import android.widget.TextView
 import android.widget.Toast
 import jp.hazuki.yuzubrowser.adblock.*
-import jp.hazuki.yuzubrowser.adblock.filter.mining.MiningProtector
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDatabase
 import jp.hazuki.yuzubrowser.adblock.ui.abp.AbpFilterSubscribeDialog
 import jp.hazuki.yuzubrowser.adblock.ui.original.AdBlockActivity
@@ -97,6 +96,7 @@ import jp.hazuki.yuzubrowser.webview.utility.getUserAgent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import org.biwa.core.ffi.miningShouldBlock
 import java.net.URISyntaxException
 import java.text.DateFormat
 import java.util.*
@@ -122,7 +122,9 @@ class WebClient(
             field = value
             AdBlockWebBridge.controller = value
         }
-    private var miningProtector: MiningProtector? = null
+    /** マイニング対策（組み込みの一覧と照合は Rust コアの biwa-adblock の mining）。 */
+    @Volatile
+    private var miningProtect = false
     private var userScriptList: ArrayList<UserScript>? = null
     private var webUploadHandler: WebUploadHandler? = null
     private val invertEnableJs by SoftCache {
@@ -204,13 +206,7 @@ class WebClient(
         } else {
             null
         }
-        if (AppPrefs.mining_protect.get()) {
-            if (miningProtector == null) {
-                miningProtector = MiningProtector()
-            }
-        } else {
-            miningProtector = null
-        }
+        miningProtect = AppPrefs.mining_protect.get()
 
         controller.tabManager.loadedData.forEach {
             val webView = it.mWebView
@@ -581,7 +577,6 @@ class WebClient(
             }
 
             val tabIndexData = controller.tabManager.getIndexData(web.identityId) ?: return null
-            val uri = Uri.parse(tabIndexData.url ?: "")
 
             adBlockController?.run {
                 if (request.isForMainFrame) {
@@ -604,10 +599,8 @@ class WebClient(
                 }
             }
 
-            miningProtector?.run {
-                if (isBlock(request.getContentRequest(uri ?: Uri.parse("")))) {
-                    return dummy
-                }
+            if (miningProtect && miningShouldBlock(request.url.toString(), tabIndexData.url ?: "")) {
+                return WebResourceResponse("text/plain", "UTF-8", EmptyInputStream())
             }
 
             resourceCheckerList?.forEach {
@@ -1119,21 +1112,12 @@ class WebClient(
 
     private fun applyUserScript(web: CustomWebView, url: String, runAt: UserScript.RunAt) {
         userScriptList?.let {
-            SCRIPT_LOOP@ for (script in it) {
+            for (script in it) {
                 if (runAt != script.runAt)
                     continue
 
-                for (pattern in script.exclude) {
-                    if (pattern.matcher(url).find())
-                        continue@SCRIPT_LOOP
-                }
-
-                for (pattern in script.include) {
-                    if (pattern.matcher(url).find()) {
-                        web.evaluateJavascript(script.runnable, null)
-
-                        continue@SCRIPT_LOOP
-                    }
+                if (script.matches(url)) {
+                    web.evaluateJavascript(script.runnable, null)
                 }
             }
         }

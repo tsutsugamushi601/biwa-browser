@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.adblock.repository.original
 
+import org.biwa.core.ffi.adblockDecodeLines
 import java.io.Serializable
 
 data class AdBlock(var id: Int, var match: String, var isEnable: Boolean) : Serializable {
@@ -23,4 +24,14 @@ data class AdBlock(var id: Int, var match: String, var isEnable: Boolean) : Seri
     constructor(match: String) : this(-1, match, true)
 
     override fun equals(other: Any?): Boolean = this === other || other is AdBlock && id == other.id
+
+    companion object {
+        /**
+         * 読み込んだ文字を1行1件にする（hosts の `127.0.0.1` / `0.0.0.0` は `h` に。読み方は Rust コア）。
+         * @param skipComments `#` か `//` で始まる行を捨てる
+         */
+        @JvmStatic
+        fun decode(text: String, skipComments: Boolean): List<AdBlock> =
+            adblockDecodeLines(text, skipComments).map(::AdBlock)
+    }
 }

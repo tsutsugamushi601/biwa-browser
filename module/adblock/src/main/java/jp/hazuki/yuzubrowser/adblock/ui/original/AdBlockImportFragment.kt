@@ -26,12 +26,10 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import jp.hazuki.yuzubrowser.adblock.R
 import jp.hazuki.yuzubrowser.adblock.databinding.FragmentAdBlockImportBinding
-import jp.hazuki.yuzubrowser.adblock.filter.fastmatch.AdBlockDecoder
 import jp.hazuki.yuzubrowser.adblock.repository.original.AdBlock
 import jp.hazuki.yuzubrowser.core.utility.utils.ui
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.nio.charset.StandardCharsets
 import java.util.*
@@ -85,7 +83,7 @@ class AdBlockImportFragment : Fragment() {
                     viewModel.text *= getString(R.string.now_loading)
                     viewModel.isButtonEnable *= false
                     val adBlocks = withContext(Dispatchers.Default) {
-                        AdBlockDecoder.decode(Scanner(ByteArrayInputStream(input)), true)
+                        AdBlock.decode(input.toString(StandardCharsets.UTF_8), true)
                     }
                     listener!!.onImport(adBlocks)
                     parentFragmentManager.popBackStack()
@@ -95,7 +93,7 @@ class AdBlockImportFragment : Fragment() {
             viewModel.text *= input?.toString(StandardCharsets.UTF_8) ?: ""
 
             okCallback = {
-                val adBlocks = AdBlockDecoder.decode(viewModel.text.value, viewModel.isExclude.value)
+                val adBlocks = AdBlock.decode(viewModel.text.value, viewModel.isExclude.value)
                 listener!!.onImport(adBlocks)
                 fragmentManager.popBackStack()
             }

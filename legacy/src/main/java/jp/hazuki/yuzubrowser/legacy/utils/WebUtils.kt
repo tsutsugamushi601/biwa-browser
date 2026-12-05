@@ -21,11 +21,15 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.webkit.URLUtil
-import jp.hazuki.yuzubrowser.adblock.filter.fastmatch.FastMatcherFactory
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 import java.util.Locale
 import java.util.regex.Pattern
+import java.util.regex.PatternSyntaxException
+import org.biwa.core.ffi.CoreException
+import org.biwa.core.ffi.UrlPattern
+import org.biwa.core.ffi.urlHasScheme
+import org.biwa.core.ffi.urlPatternCompile
 
 object WebUtils {
     private val URL_EXTRACTION = Pattern.compile("((?:http|https|file|market)://|(?:inline|data|about|content|javascript|mailto|view-source|yuzu|blob):)(\\S*)", Pattern.CASE_INSENSITIVE)
@@ -100,35 +104,24 @@ object WebUtils {
         }
     }
 
+    /**
+     * 利用者の URL パターン（ワイルドカードか `[正規表現]`）を読む。空なら null。
+     * 読み方と照合は Rust コア（biwa-url の pattern）。
+     */
     @JvmStatic
-    fun makeUrlPatternWithThrow(factory: FastMatcherFactory, pattern_url: String?): Pattern? {
-        if (pattern_url == null || pattern_url.isEmpty()) return null
-        if (pattern_url[0] == '[' && pattern_url[pattern_url.length - 1] == ']') {
-            return Pattern.compile(pattern_url.substring(1, pattern_url.length - 1))
-        } else {
-            var patternUrl = factory.fastCompile(pattern_url)
-
-            if (patternUrl.startsWith(".*\\.")) {
-                patternUrl = "((?![./]).)*" + patternUrl.substring(3)
-            } else if (patternUrl.contains("://.*\\.")) {
-                patternUrl = URL_SUB_DOMAIN.matcher(patternUrl).replaceFirst("://((?![\\./]).)*\\.")
-            }
-
-            if (patternUrl.startsWith("http.*://") && patternUrl.length >= 10) {
-                patternUrl = "https?://" + patternUrl.substring(9)
-            }
-
-            return if (maybeContainsUrlScheme(patternUrl))
-                Pattern.compile("^$patternUrl")
-            else
-                Pattern.compile("^\\w+://$patternUrl")
+    @Throws(PatternSyntaxException::class)
+    fun makeUrlPatternWithThrow(pattern_url: String?): UrlPattern? {
+        if (pattern_url.isNullOrEmpty()) return null
+        return try {
+            urlPatternCompile(pattern_url)
+        } catch (e: CoreException) {
+            throw PatternSyntaxException(e.message ?: "", pattern_url, -1)
         }
     }
 
-    private val sSchemeContainsPattern = Pattern.compile("^\\w+:", Pattern.CASE_INSENSITIVE)
-
+    /** 先頭がスキーム（`英数字:`）らしいか。 */
     @JvmStatic
     fun maybeContainsUrlScheme(url: String?): Boolean {
-        return url != null && sSchemeContainsPattern.matcher(url).find()
+        return url != null && urlHasScheme(url)
     }
 }

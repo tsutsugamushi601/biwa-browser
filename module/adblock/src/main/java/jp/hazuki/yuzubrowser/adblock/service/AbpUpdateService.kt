@@ -34,7 +34,7 @@ import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpElementListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpWhiteListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpWhitePageListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.isNeedUpdate
-import jp.hazuki.yuzubrowser.adblock.filter.unified.getFilterDir
+import jp.hazuki.yuzubrowser.adblock.filter.abp.getFilterDir
 import jp.hazuki.yuzubrowser.adblock.repository.AdBlockPref
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDatabase
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpEntity

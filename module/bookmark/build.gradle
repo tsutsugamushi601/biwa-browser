@@ -74,6 +74,7 @@ dependencies {
 
     implementation project(':module:ui')
     implementation project(':module:core')
+    implementation project(':core-rust')
     implementation project(':languages')
     implementation project(':module:favicon')
     implementation project(':module:connecter')
@@ -85,5 +86,4 @@ dependencies {
     implementation Dagger.hilt
     ksp Dagger.hiltCompiler
 
-    implementation Libs.jsoup
 }

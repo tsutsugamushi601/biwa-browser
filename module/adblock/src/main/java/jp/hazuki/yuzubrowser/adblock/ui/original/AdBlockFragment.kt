@@ -319,13 +319,6 @@ class AdBlockFragment : Fragment(), OnRecyclerListener, AdBlockEditDialog.AdBloc
         listener = activity as AdBlockFragmentListener
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        GlobalScope.launch(Dispatchers.IO) {
-            provider.updateCache()
-        }
-    }
-
     override fun onDetach() {
         super.onDetach()
         listener = null

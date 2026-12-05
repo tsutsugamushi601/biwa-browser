@@ -19,28 +19,29 @@ package jp.hazuki.yuzubrowser.legacy.pattern.url
 import android.content.Context
 import com.squareup.moshi.JsonReader
 import com.squareup.moshi.JsonWriter
-import jp.hazuki.yuzubrowser.adblock.filter.fastmatch.FastMatcherFactory
 import jp.hazuki.yuzubrowser.legacy.pattern.PatternAction
 import jp.hazuki.yuzubrowser.legacy.pattern.PatternChecker
 import jp.hazuki.yuzubrowser.legacy.utils.WebUtils
 import java.io.IOException
-import java.util.regex.Matcher
-import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
+import org.biwa.core.ffi.UrlPattern
 
 class PatternUrlChecker : PatternChecker {
     var patternUrl: String? = null
         private set
-    private var mPattern: Pattern? = null
+    /** Rust コアの照合器（保存・受け渡しはしない。無ければ patternUrl から作り直す）。 */
+    @Transient
+    @Volatile
+    private var mPattern: UrlPattern? = null
     private var enable = true
 
     @Throws(PatternSyntaxException::class)
-    constructor(pattern_action: PatternAction, factory: FastMatcherFactory, pattern_url: String) : super(pattern_action) {
-        setPatternUrlWithThrow(factory, pattern_url)
+    constructor(pattern_action: PatternAction, pattern_url: String) : super(pattern_action) {
+        setPatternUrlWithThrow(pattern_url)
     }
 
     @Throws(PatternSyntaxException::class, IOException::class)
-    constructor(reader: JsonReader, factory: FastMatcherFactory) : super(PatternAction.newInstance(reader)) {
+    constructor(reader: JsonReader) : super(PatternAction.newInstance(reader)) {
         //TODO not set mPattern
         if (reader.peek() != JsonReader.Token.BEGIN_OBJECT) return
         reader.beginObject()
@@ -48,7 +49,7 @@ class PatternUrlChecker : PatternChecker {
             when (reader.nextName()) {
                 FIELD_PATTERN_URL -> {
                     if (reader.peek() == JsonReader.Token.STRING) {
-                        setPatternUrlWithThrow(factory, reader.nextString())
+                        setPatternUrlWithThrow(reader.nextString())
                     } else {
                         reader.skipValue()
                     }
@@ -63,17 +64,23 @@ class PatternUrlChecker : PatternChecker {
     }
 
     @Throws(PatternSyntaxException::class)
-    private fun setPatternUrlWithThrow(factory: FastMatcherFactory, pattern_url: String) {
-        mPattern = WebUtils.makeUrlPatternWithThrow(factory, pattern_url)
+    private fun setPatternUrlWithThrow(pattern_url: String) {
+        mPattern = WebUtils.makeUrlPatternWithThrow(pattern_url)
         this.patternUrl = pattern_url
     }
 
     fun isMatchUrl(url: String): Boolean {
-        return enable && mPattern != null && mPattern!!.matcher(url).find()
+        return enable && pattern()?.isMatch(url) == true
     }
 
-    protected fun matcher(url: String): Matcher {
-        return mPattern!!.matcher(url)
+    private fun pattern(): UrlPattern? {
+        mPattern?.let { return it }
+        val source = patternUrl ?: return null
+        return try {
+            WebUtils.makeUrlPatternWithThrow(source).also { mPattern = it }
+        } catch (e: PatternSyntaxException) {
+            null
+        }
     }
 
     override fun getTitle(context: Context): String? {

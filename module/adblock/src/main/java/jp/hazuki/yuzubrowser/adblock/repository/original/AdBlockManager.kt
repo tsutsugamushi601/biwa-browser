@@ -21,27 +21,12 @@ import android.content.Context
 import android.database.sqlite.SQLiteConstraintException
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import jp.hazuki.yuzubrowser.adblock.filter.fastmatch.AdBlockDecoder
-import jp.hazuki.yuzubrowser.adblock.filter.fastmatch.LegacyDecoder
-import jp.hazuki.yuzubrowser.adblock.filter.unified.UnifiedFilter
-import jp.hazuki.yuzubrowser.adblock.filter.unified.getFilterDir
-import jp.hazuki.yuzubrowser.adblock.filter.unified.io.FilterReader
-import jp.hazuki.yuzubrowser.adblock.filter.unified.io.FilterWriter
-import jp.hazuki.yuzubrowser.adblock.filter.unified.writeFilter
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import java.io.BufferedInputStream
-import java.io.File
 import java.io.IOException
-import java.util.*
 
 class AdBlockManager internal constructor(private val context: Context) {
 
     private val mOpenHelper = MyOpenHelper(context)
     private val appContext = context.applicationContext
-
-    private val updating = mutableMapOf<String, Boolean>()
 
     init {
         if (!context.getDatabasePath(DB_NAME).exists()) {
@@ -149,55 +134,6 @@ class AdBlockManager internal constructor(private val context: Context) {
         db.delete(table, null, null)
     }
 
-    fun getCachedMatcherList(table: String): Sequence<UnifiedFilter> {
-        val listTime = getListUpdateTime(table)
-        val cacheTime = getCacheUpdateTime(table)
-        if (listTime <= cacheTime) {
-            try {
-                getFilterFile(table).inputStream().use {
-                    val reader = FilterReader(it)
-                    if (reader.checkHeader()) {
-                        return reader.readAll()
-                    }
-                }
-            } catch (e: IOException) {
-                e.printStackTrace()
-            }
-        }
-        val list = getMatcherList(table)
-        GlobalScope.launch(Dispatchers.IO) {
-            writeFilter(getFilterFile(table), list)
-            updateCacheTime(table)
-        }
-        return list.asSequence()
-    }
-
-    private fun getMatcherList(table: String): List<UnifiedFilter> {
-        val list = arrayListOf<UnifiedFilter>()
-        val decoder = LegacyDecoder()
-        val db = mOpenHelper.readableDatabase
-        db.query(table, null, "$COLUMN_ENABLE = 1", null, null, null, null).use { c ->
-            val match = c.getColumnIndex(COLUMN_MATCH)
-            while (c.moveToNext()) {
-                val matcher = decoder.singleDecode(c.getString(match))
-                if (matcher != null) {
-                    list += matcher
-                }
-            }
-            return list
-        }
-    }
-
-    private fun getListUpdateTime(table: String): Long {
-        val db = mOpenHelper.readableDatabase
-        db.query(INFO_TABLE_NAME, null, "$INFO_COLUMN_NAME = ?", arrayOf(table), null, null, null, "1").use { c ->
-            var time: Long = -1
-            if (c.moveToFirst())
-                time = c.getLong(c.getColumnIndex(INFO_COLUMN_LAST_TIME))
-            return time
-        }
-    }
-
     private fun updateListTime(table: String) {
         val db = mOpenHelper.writableDatabase
         val values = ContentValues()
@@ -205,72 +141,15 @@ class AdBlockManager internal constructor(private val context: Context) {
         db.update(INFO_TABLE_NAME, values, "$INFO_COLUMN_NAME = ?", arrayOf(table))
     }
 
-    private fun getCacheUpdateTime(table: String): Long {
-        val db = mOpenHelper.readableDatabase
-        db.query(INFO_TABLE_NAME, null, "$INFO_COLUMN_NAME = ?", arrayOf("${table}_cache"), null, null, null, "1").use { c ->
-            var time: Long = -1
-            if (c.moveToFirst())
-                time = c.getLong(c.getColumnIndex(INFO_COLUMN_LAST_TIME))
-            return time
-        }
-    }
-
-    private fun updateCacheTime(table: String) {
-        val db = mOpenHelper.writableDatabase
-        val values = ContentValues()
-        values.put(INFO_COLUMN_LAST_TIME, System.currentTimeMillis())
-        db.update(INFO_TABLE_NAME, values, "$INFO_COLUMN_NAME = ?", arrayOf("${table}_cache"))
-    }
-
     private fun initList(context: Context) {
-        try {
-            BufferedInputStream(context.assets.open("adblock/whitelist.txt")).use {
-                val adBlocks = AdBlockDecoder.decode(Scanner(it), false)
-                addAll(ALLOW_TABLE_NAME, adBlocks)
+        for ((asset, table) in listOf("adblock/whitelist.txt" to ALLOW_TABLE_NAME, "adblock/whitepagelist.txt" to ALLOW_PAGE_TABLE_NAME)) {
+            try {
+                val text = context.assets.open(asset).use { it.reader().readText() }
+                addAll(table, AdBlock.decode(text, false))
+            } catch (e: IOException) {
+                e.printStackTrace()
             }
-            GlobalScope.launch(Dispatchers.IO) {
-                createCache(ALLOW_TABLE_NAME)
-            }
-        } catch (e: IOException) {
-            e.printStackTrace()
         }
-
-        try {
-            BufferedInputStream(context.assets.open("adblock/whitepagelist.txt")).use {
-                val adBlocks = AdBlockDecoder.decode(Scanner(it), false)
-                addAll(ALLOW_PAGE_TABLE_NAME, adBlocks)
-            }
-            GlobalScope.launch(Dispatchers.IO) {
-                createCache(ALLOW_PAGE_TABLE_NAME)
-            }
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun createCache(table: String) {
-        if (isUpdating(table)) return
-
-        updating[table] = true
-        try {
-            getFilterFile(table).outputStream().use {
-                val writer = FilterWriter()
-                writer.write(it, getMatcherList(table))
-            }
-            updateCacheTime(table)
-        } catch (e: IOException) {
-            e.printStackTrace()
-        } finally {
-            updating[table] = false
-        }
-    }
-
-    fun isUpdating(table: String): Boolean {
-        return updating[table] ?: false
-    }
-
-    private fun getFilterFile(table: String): File {
-        return File(context.getFilterDir(), "cache_$table")
     }
 
     class AdBlockItemProvider constructor(context: Context, private val table: String) {
@@ -295,10 +174,6 @@ class AdBlockManager internal constructor(private val context: Context) {
 
         fun deleteAll() {
             manager.deleteAll(table)
-        }
-
-        fun updateCache() {
-            manager.createCache(table)
         }
     }
 

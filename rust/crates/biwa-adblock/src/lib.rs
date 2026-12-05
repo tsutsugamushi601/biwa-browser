@@ -11,6 +11,7 @@
 mod cache;
 pub mod legacy;
 mod lists;
+pub mod mining;
 pub mod request_type;
 mod resources;
 

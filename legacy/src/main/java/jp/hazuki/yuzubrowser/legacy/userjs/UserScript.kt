@@ -18,14 +18,14 @@ package jp.hazuki.yuzubrowser.legacy.userjs
 
 import android.os.Parcel
 import android.os.Parcelable
-import jp.hazuki.yuzubrowser.core.utility.extensions.forEachLine
-import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
 import jp.hazuki.yuzubrowser.core.utility.log.Logger
-import java.io.BufferedReader
-import java.io.IOException
-import java.io.StringReader
-import java.util.regex.Pattern
+import org.biwa.core.ffi.UserScriptMeta
+import org.biwa.core.ffi.UserScriptRunAt
 
+/**
+ * ユーザースクリプト1本。見出し（`// ==UserScript==`）の読み取りと、どのページで動かすかの判定は
+ * Rust コア（biwa-url の userscript）。
+ */
 class UserScript : Parcelable {
 
     val info: UserScriptInfo
@@ -34,11 +34,16 @@ class UserScript : Parcelable {
     var version: String? = null
     var author: String? = null
     var description: String? = null
-    val include = ArrayList<Pattern>(0)
-    val exclude = ArrayList<Pattern>(0)
+    /** 読めた `@include` / `@match`（作った正規表現。一覧の表示用）。 */
+    var include: List<String> = emptyList()
+        private set
+    var exclude: List<String> = emptyList()
+        private set
     var isUnwrap: Boolean = false
         private set
     var runAt: RunAt = RunAt.END
+
+    private var meta: UserScriptMeta? = null
 
     var id: Long
         get() = info.id
@@ -101,77 +106,26 @@ class UserScript : Parcelable {
         loadHeaderData()
     }
 
+    /** このページで動かすか（`@exclude` に合えば動かさない。`@include` / `@match` に合えば動かす）。 */
+    fun matches(url: String): Boolean = meta?.matches(url) == true
+
     private fun loadHeaderData() {
-        name = null
-        version = null
-        description = null
-        include.clear()
-        exclude.clear()
-
-        try {
-            val reader = BufferedReader(StringReader(info.data))
-
-            if (reader.readLine()?.let { sHeaderStartPattern.matcher(it).matches() } != true) {
-                Logger.w(TAG, "Header (start) parser error")
-                return
-            }
-
-            reader.forEachLine { line ->
-                val matcher = sHeaderMainPattern.matcher(line)
-                if (!matcher.matches()) {
-                    if (sHeaderEndPattern.matcher(line).matches()) {
-                        return
-                    }
-                    Logger.w(TAG, "Unknown header : $line")
-                } else {
-                    val field = matcher.group(1)
-                    val value = matcher.group(2)
-                    readData(field, value, line)
-                }
-            }
-
-            Logger.w(TAG, "Header (end) parser error")
-        } catch (e: IOException) {
-            ErrorReport.printAndWriteLog(e)
+        meta?.close()
+        val m = UserScriptMeta.parse(info.data)
+        meta = m
+        name = m.name()
+        version = m.version()
+        author = m.author()
+        description = m.description()
+        include = m.include()
+        exclude = m.exclude()
+        isUnwrap = m.unwrap()
+        runAt = when (m.runAt()) {
+            UserScriptRunAt.START -> RunAt.START
+            UserScriptRunAt.IDLE -> RunAt.IDLE
+            UserScriptRunAt.END -> RunAt.END
         }
-
-    }
-
-    private fun readData(field: String?, value: String?, line: String) {
-        if ("name".equals(field, ignoreCase = true)) {
-            name = value
-        } else if ("version".equals(field, ignoreCase = true)) {
-            version = value
-        } else if ("author".equals(field, ignoreCase = true)) {
-            author = value
-        } else if ("description".equals(field, ignoreCase = true)) {
-            description = value
-        } else if ("include".equals(field, ignoreCase = true)) {
-            makeUrlPattern(value)?.let {
-                include.add(it)
-            }
-        } else if ("exclude".equals(field, ignoreCase = true)) {
-            makeUrlPattern(value)?.let {
-                exclude.add(it)
-            }
-        } else if ("unwrap".equals(field, ignoreCase = true)) {
-            isUnwrap = true
-        } else if ("run-at".equals(field, ignoreCase = true)) {
-            runAt = when (value) {
-                "document-start" -> RunAt.START
-                "document-idle" -> RunAt.IDLE
-                else -> RunAt.END
-            }
-        } else if ("match".equals(field, ignoreCase = true) && value != null) {
-            val patternUrl = "^" + value.replace("?", "\\?").replace(".", "\\.")
-                    .replace("*", ".*").replace("+", ".+")
-                    .replace("://.*\\.", "://((?![\\./]).)*\\.").replace("^\\.\\*://".toRegex(), "https?://")
-            makeUrlPatternParsed(patternUrl)?.let {
-                include.add(it)
-            }
-        } else {
-            Logger.w(TAG, "Unknown header : $line")
-        }
+        m.warnings().forEach { Logger.w(TAG, it) }
     }
 
     enum class RunAt {
@@ -189,9 +143,5 @@ class UserScript : Parcelable {
 
             override fun newArray(size: Int): Array<UserScript?> = arrayOfNulls(size)
         }
-
-        private val sHeaderStartPattern = Pattern.compile("\\s*//\\s*==UserScript==\\s*", Pattern.CASE_INSENSITIVE)
-        private val sHeaderEndPattern = Pattern.compile("\\s*//\\s*==/UserScript==\\s*", Pattern.CASE_INSENSITIVE)
-        private val sHeaderMainPattern = Pattern.compile("\\s*//\\s*@(\\S+)(?:\\s+(.*))?", Pattern.CASE_INSENSITIVE)
     }
 }

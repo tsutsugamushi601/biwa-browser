@@ -26,8 +26,16 @@ import kotlinx.coroutines.withTimeout
 import org.biwa.core.ffi.AgentActionRisk
 import org.biwa.core.ffi.AiApprovalRequest
 import org.biwa.core.ffi.CoreException
+import org.biwa.core.ffi.LegacyUrlMatcher
+import org.biwa.core.ffi.NetscapeBookmark
 import org.biwa.core.ffi.StreamEventSink
 import org.biwa.core.ffi.UserFriendlyErrorCode
+import org.biwa.core.ffi.UserScriptMeta
+import org.biwa.core.ffi.bookmarkParseNetscape
+import org.biwa.core.ffi.bookmarkWriteNetscape
+import org.biwa.core.ffi.miningShouldBlock
+import org.biwa.core.ffi.urlHostForDisplay
+import org.biwa.core.ffi.urlPatternCompile
 import java.util.Collections
 
 /**
@@ -123,6 +131,22 @@ object CoreSelfCheck {
             check(k1.size == 32 && k1.contentEquals(k2)) { "db key not stable" }
             vault.remove(KEY_REF)
             "encrypt/decrypt/remove + 32-byte key"
+        }
+        check("browse-helpers") {
+            // 状態を持たない判定（BiwaRustCore を作らずに呼ぶ窓口）が端末の .so で動くか
+            val pages = LegacyUrlMatcher(listOf("h ads.example.com", "/banner/"))
+            check(pages.find("https://ads.example.com/x") == "h ads.example.com") { "legacy host" }
+            check(pages.find("https://example.com/") == null) { "legacy miss" }
+            check(miningShouldBlock("https://coinhive.com/lib.js", "https://news.example/")) { "mining" }
+            val pattern = checkNotNull(urlPatternCompile("*.example.com/*")) { "pattern" }
+            check(pattern.isMatch("https://www.example.com/a")) { "pattern match" }
+            val script = UserScriptMeta.parse("// ==UserScript==\n// @include *://example.com/*\n// ==/UserScript==\n")
+            check(script.matches("https://example.com/top")) { "userscript" }
+            check(urlHostForDisplay("https://xn--wgv71a119e.jp/") == "日本語.jp") { "idn" }
+            check(urlHostForDisplay("https://xn--80ak6aa92e.com/") == "xn--80ak6aa92e.com") { "idn spoof" }
+            val html = bookmarkWriteNetscape(listOf(NetscapeBookmark(null, "A&B", "https://a.test/", 1, null)))
+            check(bookmarkParseNetscape(html).single().title == "A&B") { "bookmark round trip" }
+            "legacy/mining/pattern/userscript/idn/bookmark"
         }
         return results
     }

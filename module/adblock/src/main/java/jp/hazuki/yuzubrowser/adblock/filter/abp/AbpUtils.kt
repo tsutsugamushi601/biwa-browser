@@ -16,8 +16,17 @@
 
 package jp.hazuki.yuzubrowser.adblock.filter.abp
 
+import android.content.Context
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpEntity
 import java.io.File
+
+/** 以前の版（Kotlin の照合）が変換済みの一覧とキャッシュを置いていた場所（今は片付けだけに使う）。 */
+internal fun Context.getFilterDir(): File = getDir("adblock_filter", Context.MODE_PRIVATE)
+
+/** 以前の版の「広告ブロックしないページ」などのキャッシュ（`cache_<表の名前>`）を消す。 */
+internal fun Context.deleteLegacyFilterCaches() {
+    getFilterDir().listFiles { f -> f.name.startsWith("cache_") }?.forEach { it.delete() }
+}
 
 internal const val ABP_PREFIX_DENY = "b_"
 internal const val ABP_PREFIX_ALLOW = "w_"

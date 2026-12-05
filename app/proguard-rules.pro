@@ -31,7 +31,6 @@
 -keep class android.support.v7.widget.SearchView { *; }
 -keep class android.support.v7.widget.** { *; }
 -keepattributes SourceFile,LineNumberTable
--keeppackagenames org.jsoup.nodes
 -keepclassmembernames class kotlinx.** {
     volatile <fields>;
 }

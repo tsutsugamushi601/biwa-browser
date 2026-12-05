@@ -18,27 +18,25 @@ package jp.hazuki.yuzubrowser.ui.extensions
 
 import android.net.Uri
 import android.text.TextPaint
-import androidx.core.net.toUri
-import jp.hazuki.yuzubrowser.core.utility.extensions.decodeUrl
-import jp.hazuki.yuzubrowser.core.utility.extensions.toEncodePunyCodeUri
-import java.net.IDN
+import org.biwa.core.ffi.urlForDisplay
+import org.biwa.core.ffi.urlHostForDisplay
+import org.biwa.core.ffi.urlToAscii
 
-fun String.decodePunyCodeUrlHost(): String? {
-    val host = getHost()
-    return if (!host.isNullOrEmpty()) IDN.toUnicode(host) else null
-}
+// URL の表示用の戻し方・保存用の直し方は Rust コア（biwa-url）。なりすましに使われやすい
+// 国際化ドメインは xn-- のまま出し、%XX を戻すと制御文字・向きを変える文字になる部分は戻さない。
+
+/** 画面に出すホスト名（国際化ドメインは読める字に）。無ければ null。 */
+fun String.decodePunyCodeUrlHost(): String? = urlHostForDisplay(this)
 
 fun String.getHost(): String? {
     return Uri.parse(this).host
 }
 
-fun String?.decodePunyCodeUrl(): String? {
-    return if (this == null) null else Uri.parse(this).decodeUrl()
-}
+/** 画面に出す URL（%XX と国際化ドメインを読める字に）。 */
+fun String?.decodePunyCodeUrl(): String? = this?.let { urlForDisplay(it) }
 
-fun String.toPunyCodeUrl(): String {
-    return toUri().toEncodePunyCodeUri().toString()
-}
+/** 保存用の URL（ホスト名を xn-- の形に）。 */
+fun String.toPunyCodeUrl(): String = urlToAscii(this)
 
 fun CharSequence.ellipsizeUrl(p: TextPaint, avail: Float): CharSequence {
     val len = length

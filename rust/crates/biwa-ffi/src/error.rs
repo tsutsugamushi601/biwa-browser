@@ -20,6 +20,8 @@ pub enum UserFriendlyErrorCode {
     /// ページから本文を取り出せなかった（リーダーモード・保存）。
     ContentNotReadable,
     UnsafeAgentActionBlocked,
+    /// 利用者が書いた URL パターン・正規表現が読めない。
+    InvalidPattern,
     InternalError,
 }
 

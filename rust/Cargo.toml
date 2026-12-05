@@ -8,6 +8,7 @@ members = [
     "crates/biwa-content",
     "crates/biwa-rag",
     "crates/biwa-ai",
+    "crates/biwa-url",
     "tools/uniffi-bindgen",
 ]
 
@@ -23,6 +24,7 @@ biwa-adblock = { path = "crates/biwa-adblock" }
 biwa-content = { path = "crates/biwa-content" }
 biwa-rag = { path = "crates/biwa-rag" }
 biwa-ai = { path = "crates/biwa-ai" }
+biwa-url = { path = "crates/biwa-url" }
 
 uniffi = "0.33"
 tokio = { version = "1.54", features = ["rt-multi-thread", "sync", "time", "macros"] }
@@ -35,6 +37,9 @@ tracing-subscriber = { version = "0.3", default-features = false, features = ["s
 rustls = { version = "0.23", default-features = false, features = ["std"] }
 reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "charset", "gzip", "json"] }
 rustls-platform-verifier = "0.7"
+# 利用者が書く正規表現（Java の書き方に近い。先読み・後方参照も読める。暴走は backtrack_limit で止まる）
+fancy-regex = "0.21"
+url = "2.5"
 
 [profile.release]
 opt-level = "z"

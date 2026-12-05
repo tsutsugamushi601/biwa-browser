@@ -88,6 +88,5 @@ dependencies {
     implementation project(':languages')
     implementation project(':libraries:floatingactionbutton')
 
-    implementation Libs.re2j
     implementation Libs.okhttp
 }

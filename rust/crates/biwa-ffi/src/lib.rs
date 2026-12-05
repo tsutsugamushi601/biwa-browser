@@ -13,6 +13,7 @@ mod adblock;
 mod ai;
 #[cfg(target_os = "android")]
 mod android;
+mod browse;
 mod content;
 mod error;
 mod logging;

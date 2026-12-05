@@ -31,7 +31,6 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.*
 import androidx.fragment.app.DialogFragment
-import jp.hazuki.yuzubrowser.adblock.filter.fastmatch.FastMatcherFactory
 import jp.hazuki.yuzubrowser.core.utility.extensions.hideIme
 import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
 import jp.hazuki.yuzubrowser.legacy.R
@@ -92,7 +91,7 @@ class PatternUrlActivity : PatternActivity<PatternUrlChecker>() {
     override fun makeActionChecker(pattern_action: PatternAction, header_view: View): PatternUrlChecker? {
         val patternUrl = (header_view.findViewById<View>(R.id.urlEditText) as EditText).text.toString()
         try {
-            val checker = PatternUrlChecker(pattern_action, FastMatcherFactory(), patternUrl)
+            val checker = PatternUrlChecker(pattern_action, patternUrl)
             urlEditText.setText("")
             return checker
         } catch (e: PatternSyntaxException) {

@@ -57,8 +57,6 @@ object Versions {
     const val header_decor = "0.2.8"
     const val materialprogressbar = "1.6.1"
     const val mockito = "5.25.0"
-    const val jsoup = "1.24.1"
-    const val re2j = "1.9"
     const val webkit = "1.18.0"
     const val browser = "1.9.0"
     const val jna = "5.19.1"
@@ -120,8 +118,6 @@ object Libs {
     const val okhttp = "com.squareup.okhttp3:okhttp:${Versions.okhttp}"
     const val header_decor = "ca.barrenechea.header-decor:header-decor:${Versions.header_decor}"
     const val materialProgressBar = "me.zhanghai.android.materialprogressbar:library:${Versions.materialprogressbar}"
-    const val jsoup = "org.jsoup:jsoup:${Versions.jsoup}"
-    const val re2j = "com.google.re2j:re2j:${Versions.re2j}"
     // Rust コアの呼び出し（UniFFI が作る Kotlin コードが使う）。Android 用は aar
     const val jna = "net.java.dev.jna:jna:${Versions.jna}@aar"
     const val tink = "com.google.crypto.tink:tink-android:${Versions.tink}"

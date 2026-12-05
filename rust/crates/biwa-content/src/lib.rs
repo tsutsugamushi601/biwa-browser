@@ -10,6 +10,7 @@
 //!    Markdown（AI・端末内検索用）と読みやすい HTML（リーダーモード用）にする。
 //! 3. `text`: 文字単位の区切り（総文字数・続きの位置）と見えない文字の除去。
 
+pub mod bookmark;
 pub mod extract;
 pub mod sanitize;
 pub mod text;

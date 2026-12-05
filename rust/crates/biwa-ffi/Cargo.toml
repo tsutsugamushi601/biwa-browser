@@ -22,6 +22,7 @@ tracing-subscriber.workspace = true
 biwa-content.workspace = true
 biwa-rag.workspace = true
 biwa-ai.workspace = true
+biwa-url.workspace = true
 
 [target.'cfg(target_os = "android")'.dependencies]
 jni = "0.22"

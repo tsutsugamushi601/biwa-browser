@@ -18,27 +18,12 @@ package jp.hazuki.yuzubrowser.legacy.pattern.url
 
 import android.content.Context
 import com.squareup.moshi.JsonReader
-import jp.hazuki.yuzubrowser.adblock.filter.fastmatch.FastMatcherFactory
 import jp.hazuki.yuzubrowser.legacy.pattern.PatternManager
 import java.io.IOException
 
 class PatternUrlManager(context: Context) : PatternManager<PatternUrlChecker>(context, "url_1.dat") {
-    // Written while the base constructor runs load(); a default-valued initializer keeps that value.
-    private var factory: FastMatcherFactory? = null
-
-    init {
-        factory = FastMatcherFactory()
-    }
-
     @Throws(IOException::class)
     override fun newInstance(reader: JsonReader): PatternUrlChecker {
-        val f = factory ?: FastMatcherFactory().also { factory = it }
-        return PatternUrlChecker(reader, f)
-    }
-
-    override fun load(context: Context): Boolean {
-        val result = super.load(context)
-        factory?.release()
-        return result
+        return PatternUrlChecker(reader)
     }
 }
