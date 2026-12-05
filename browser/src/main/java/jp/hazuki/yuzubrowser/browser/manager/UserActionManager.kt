@@ -60,6 +60,10 @@ class UserActionManager(private val context: Context, private val browser: Brows
 
     var isPieEnabled = false
         private set
+
+    /** クイックコントロールが開いているか。 */
+    val isPieOpen: Boolean
+        get() = isPieEnabled && pieManager.isOpen
     private var isShowActionName = false
 
     fun setPieEnable(isEnable: Boolean, root: ViewGroup) {

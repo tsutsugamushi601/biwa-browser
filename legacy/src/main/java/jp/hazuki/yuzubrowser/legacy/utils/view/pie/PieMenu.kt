@@ -263,6 +263,8 @@ class PieMenu @JvmOverloads constructor(
             if (position != 1 && x > width - slop || position != 2 && x < slop) {
                 setCenter(x.toInt(), y.toInt())
                 show(true)
+                // 指を離すまで、外側の部品（スクロールなど）に指の動きを横取りさせない
+                parent?.requestDisallowInterceptTouchEvent(true)
                 return true
             }
         } else if (MotionEvent.ACTION_UP == action) {

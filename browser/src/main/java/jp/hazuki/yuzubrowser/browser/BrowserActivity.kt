@@ -302,6 +302,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
         binding.pullToRefresh.apply {
             setOnChildScrollUpCallback { _, _ ->
+                // クイックコントロールを開いている間は、下向きの指の動きを再読み込みに取られないようにする
+                if (userActionManager.isPieOpen) return@setOnChildScrollUpCallback true
                 val tab = tabManagerIn.currentTabData ?: return@setOnChildScrollUpCallback true
                 !(tab.mWebView?.canPullToRefresh ?: false) || !tab.isFinished
             }
