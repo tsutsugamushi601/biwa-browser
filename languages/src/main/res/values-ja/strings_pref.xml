@@ -453,6 +453,9 @@
     </string-array>
     <string name="pref_privacy_policy">プライバシーポリシー</string>
     <string name="privacy_policy_text">Biwa Browser は、利用状況・クラッシュ報告・広告 ID などの個人のデータを集めたり送ったりしません。履歴・ブックマーク・パスワード・設定はこの端末の中だけに保存され、ご自身で書き出したり共有したりしたときだけ外に出ます。なお、開いたページはそれぞれのサイトのサーバーから読み込まれ、そのサイトのプライバシーポリシーに従います。</string>
+    <string name="pref_google_signin_handoff">Google のログインは別のブラウザで開く</string>
+    <string name="pref_google_signin_handoff_summary">Google はこの種類のブラウザ（アプリ内の WebView）でのログインを禁止しているため、Google のログイン画面は Chrome などの別のブラウザに渡します。</string>
+    <string name="google_signin_handoff_toast">Google のログインを別のブラウザで開きました。Google はこのブラウザでのログインを許していません。</string>
     <string name="mining_protect">No Coin</string>
     <string name="mining_protect_summary">仮想通貨のマイニング保護</string>
     <string name="pref_fake_chrome">Chromeに偽装する</string>

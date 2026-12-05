@@ -454,6 +454,9 @@
     </string-array>
     <string name="pref_privacy_policy">Privacy Policy</string>
     <string name="privacy_policy_text">Biwa Browser does not collect or send usage statistics, crash reports, advertising IDs or any other personal data. History, bookmarks, passwords and settings are stored only on this device, and leave it only when you export or share them yourself. Pages you open are of course fetched from their own servers, under those sites\' own privacy policies.</string>
+    <string name="pref_google_signin_handoff">Open Google sign-in in another browser</string>
+    <string name="pref_google_signin_handoff_summary">Google blocks sign-in inside in-app browsers like this one, so Google sign-in pages are handed to another browser (such as Chrome).</string>
+    <string name="google_signin_handoff_toast">Google sign-in was opened in another browser. Google does not allow signing in here.</string>
     <string name="mining_protect">No Coin</string>
     <string name="mining_protect_summary">Cryptocurrency mining protection</string>
     <string name="pref_fake_chrome">Disguised as Chrome</string>

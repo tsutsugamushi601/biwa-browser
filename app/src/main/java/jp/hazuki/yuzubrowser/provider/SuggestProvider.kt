@@ -112,7 +112,7 @@ class SuggestProvider : ContentProvider() {
 
                 suggestions.addAll(net)
 
-                for (prefix in yuzuPrefix) {
+                for (prefix in internalPrefix) {
                     if (prefix.startsWith(query)) {
                         suggestions.add(SearchSuggestModel.SuggestModel(prefix))
                     }
@@ -135,7 +135,7 @@ class SuggestProvider : ContentProvider() {
         try {
             val list = getSuggests(query)
             if (list != null) {
-                for (prefix in yuzuPrefix) {
+                for (prefix in internalPrefix) {
                     if (prefix.startsWith(query)) {
                         list.add(SearchSuggestModel.SuggestModel(prefix))
                     }
@@ -200,7 +200,7 @@ class SuggestProvider : ContentProvider() {
     private fun addYuzuPrefix(query: String, c: Cursor?): Cursor {
         val suggestions = ArrayList<SearchSuggestModel.SuggestModel>()
         if (!TextUtils.isEmpty(query)) {
-            for (prefix in yuzuPrefix) {
+            for (prefix in internalPrefix) {
                 if (prefix.startsWith(query)) {
                     suggestions.add(SearchSuggestModel.SuggestModel(prefix))
                 }
@@ -366,7 +366,7 @@ class SuggestProvider : ContentProvider() {
             sUriMatcher.addURI(AUTHORITY, "normal/*", TYPE_NORMAL_ALL)
         }
 
-        private val yuzuPrefix = arrayOf("yuzu:bookmarks", "yuzu:debug", "yuzu:downloads", "yuzu:history", "yuzu:home", "yuzu:readItLater", "yuzu:resBlock", "yuzu:settings", "yuzu:speeddial")
+        private val internalPrefix = arrayOf("biwa:bookmarks", "biwa:debug", "biwa:downloads", "biwa:history", "biwa:home", "biwa:readItLater", "biwa:resBlock", "biwa:settings", "biwa:speeddial")
 
         private const val COL_ID = 0
         //private static final int COL_TEXT_1 = 1;

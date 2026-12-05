@@ -24,4 +24,19 @@ const val MIME_TYPE_HTML = "text/html"
 const val READER_FONT_NAME = "reader_font.bin"
 
 const val THEME_DIR = "theme"
-const val USER_AGENT_PC = "yuzu://useragent/type/pc"
+const val USER_AGENT_PC = "biwa://useragent/type/pc"
+
+/** アプリの中だけで使う内部アドレスの頭（例: biwa:speeddial）。元の Yuzu Browser では yuzu: だった。 */
+const val INTERNAL_URL_PREFIX = "biwa:"
+const val LEGACY_INTERNAL_URL_PREFIX = "yuzu:"
+
+/**
+ * 古い yuzu: の内部アドレスを biwa: に直す（それ以外はそのまま返す）。
+ * 古いバックアップや、更新前に作られたリンクから yuzu: が入ってきたときのため。
+ */
+fun String.toCurrentInternalUrl(): String =
+    if (regionMatches(0, LEGACY_INTERNAL_URL_PREFIX, 0, LEGACY_INTERNAL_URL_PREFIX.length, ignoreCase = true)) {
+        INTERNAL_URL_PREFIX + substring(LEGACY_INTERNAL_URL_PREFIX.length)
+    } else {
+        this
+    }

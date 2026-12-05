@@ -69,7 +69,7 @@ public class AppPrefs {
     public static final BooleanContainer javascript = new BooleanContainer("javascript", true);
     public static final BooleanContainer web_db = new BooleanContainer("web_db", true);
     public static final BooleanContainer web_dom_db = new BooleanContainer("web_dom_db", true);
-    public static final StringContainer home_page = new StringContainer("home_page", "yuzu:speeddial");
+    public static final StringContainer home_page = new StringContainer("home_page", "biwa:speeddial");
     public static final BooleanContainer load_overview = new BooleanContainer("load_overview", true);
     public static final BooleanContainer web_wideview = new BooleanContainer("web_wideview", true);
     public static final IntContainer web_customview_oritentation = new IntContainer("web_customview_oritentation", ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
@@ -89,6 +89,7 @@ public class AppPrefs {
     //public static final BooleanContainer pause_web_tab_change = new BooleanContainer("pause_web_tab_change", true);
     public static final BooleanContainer web_app_cache = new BooleanContainer("web_app_cache", true);
     public static final BooleanContainer web_geolocation = new BooleanContainer("web_geolocation", true);
+    public static final BooleanContainer google_signin_handoff = new BooleanContainer("google_signin_handoff", true);
     public static final StringContainer layout_algorithm = new StringContainer("layout_algorithm", "NORMAL");
     public static final BooleanContainer save_history = new BooleanContainer("save_history", true);
     public static final IntContainer newtab_link = new IntContainer("newtab_link", BROWSER_LOAD_URL_TAB_CURRENT);

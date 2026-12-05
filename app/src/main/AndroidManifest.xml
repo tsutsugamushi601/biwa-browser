@@ -24,6 +24,18 @@
         android:largeScreens="true"
         android:xlargeScreens="true" />
 
+    <!-- Android 11 以降、ほかのアプリを探すには宣言が要る。Google ログインを渡す別のブラウザを探すため -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+    </queries>
+
     <application
         android:name=".YuzuBrowserApplication"
         android:allowBackup="true"

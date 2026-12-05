@@ -67,6 +67,12 @@
         android:title="@string/pref_web_geolocation"
         app:iconSpaceReserved="false" />
     <SwitchPreference
+        android:defaultValue="true"
+        android:key="google_signin_handoff"
+        android:summary="@string/pref_google_signin_handoff_summary"
+        android:title="@string/pref_google_signin_handoff"
+        app:iconSpaceReserved="false" />
+    <SwitchPreference
         android:key="web_app_cache"
         android:title="@string/pref_web_app_cache"
         app:iconSpaceReserved="false" />

@@ -25,6 +25,7 @@ import com.squareup.moshi.Moshi
 import dagger.hilt.android.HiltAndroidApp
 import jp.hazuki.yuzubrowser.adblock.registerAdBlockNotification
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDatabase
+import jp.hazuki.yuzubrowser.core.InternalUrlMigration
 import jp.hazuki.yuzubrowser.core.utility.log.Logger
 import jp.hazuki.yuzubrowser.core.utility.utils.createLanguageConfig
 import jp.hazuki.yuzubrowser.download.registerDownloadNotification
@@ -52,6 +53,8 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
     lateinit var abpDatabase: AbpDatabase
 
     override fun onCreate() {
+        // 元の Yuzu の内部アドレス yuzu: を biwa: に移す（Room などがデータベースを開く前に）
+        InternalUrlMigration.runIfNeeded(this)
         super.onCreate()
         EdgeToEdgeSupport.register(this)
         registerDownloadNotification()

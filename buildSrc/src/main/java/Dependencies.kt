@@ -56,6 +56,7 @@ object Versions {
     const val jsoup = "1.24.1"
     const val re2j = "1.9"
     const val webkit = "1.18.0"
+    const val browser = "1.9.0"
 }
 
 object AndroidX {
@@ -76,6 +77,7 @@ object AndroidX {
     const val lifecycle = "androidx.lifecycle:lifecycle-common-java8:${Versions.lifeCycle}"
     const val print = "androidx.print:print:${Versions.print}"
     const val webkit = "androidx.webkit:webkit:${Versions.webkit}"
+    const val browser = "androidx.browser:browser:${Versions.browser}"
 }
 
 object Libs {

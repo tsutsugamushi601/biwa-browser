@@ -25,6 +25,7 @@ import java.io.IOException
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
+import jp.hazuki.yuzubrowser.core.InternalUrlMigration
 
 fun BackupManager.backup(context: Context, uri: Uri): Boolean {
     try {
@@ -83,6 +84,8 @@ fun BackupManager.restore(context: Context, uri: Uri): Boolean {
                 }
             }
         }
+        // 古いバックアップには yuzu: のアドレスが入っているので、次の起動で biwa: に直す
+        InternalUrlMigration.requestRerun(context)
         return true
     } catch (e: IOException) {
         return false

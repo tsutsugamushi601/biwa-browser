@@ -38,6 +38,7 @@ import jp.hazuki.yuzubrowser.adblock.ui.abp.AbpFilterSubscribeDialog
 import jp.hazuki.yuzubrowser.adblock.ui.original.AdBlockActivity
 import jp.hazuki.yuzubrowser.bookmark.view.BookmarkActivity
 import jp.hazuki.yuzubrowser.core.cache.SoftCache
+import jp.hazuki.yuzubrowser.core.toCurrentInternalUrl
 import jp.hazuki.yuzubrowser.core.utility.extensions.*
 import jp.hazuki.yuzubrowser.core.utility.log.Logger
 import jp.hazuki.yuzubrowser.core.utility.utils.ui
@@ -301,7 +302,10 @@ class WebClient(
         //if add to this, should also add to AbstractCacheWebView#settingWebView
     }
 
-    fun loadUrl(tab: MainTabData, url: String, handleOpenInBrowser: Boolean) {
+    fun loadUrl(tab: MainTabData, rawUrl: String, handleOpenInBrowser: Boolean) {
+        val url = rawUrl.toCurrentInternalUrl()
+        // ブックマークやアドレス欄から直接開いたときは shouldOverrideUrlLoading を通らないので、ここでも見る
+        if (handOffGoogleSignIn(tab, Uri.parse(url))) return
         if (tab.isNavLock && !url.shouldLoadSameTabUser()) {
             controller.performNewTabLink(BrowserManager.LOAD_URL_TAB_NEW_RIGHT, tab, url, TabType.WINDOW)
             return
@@ -312,7 +316,23 @@ class WebClient(
         }
     }
 
-    fun loadUrl(tab: MainTabData, url: String, target: Int, type: Int) {
+    /**
+     * Google のログイン画面は WebView では断られるので、設定が有効なら外部ブラウザで開く。
+     * 渡せたら true。ログインのためだけに開いた空のタブは閉じる。
+     */
+    private fun handOffGoogleSignIn(data: MainTabData?, uri: Uri): Boolean {
+        if (!AppPrefs.google_signin_handoff.get() || !ExternalBrowser.isGoogleSignIn(uri)) return false
+        if (!ExternalBrowser.open(activity, uri)) return false
+
+        activity.longToast(R.string.google_signin_handoff_toast)
+        if (data != null && (data.mWebView.url == null || data.mWebView.isBackForwardListEmpty)) {
+            controller.removeTab(controller.indexOf(data.id))
+        }
+        return true
+    }
+
+    fun loadUrl(tab: MainTabData, rawUrl: String, target: Int, type: Int) {
+        val url = rawUrl.toCurrentInternalUrl()
         if (!checkNewTabLinkUser(target, tab, url, type))
             loadUrl(tab, url, target == BrowserManager.LOAD_URL_TAB_CURRENT_FORCE)
     }
@@ -328,6 +348,10 @@ class WebClient(
     }
 
     private val mWebViewClient = object : CustomWebViewClient() {
+        // Google はこの種類のブラウザでのログインを禁止しているので、ログイン画面は別のブラウザへ渡す（仕様 2-5）
+        override fun shouldOpenExternally(web: CustomWebView, uri: Uri): Boolean =
+            handOffGoogleSignIn(controller.getTabOrNull(web), uri)
+
         override fun shouldOverrideUrlLoading(web: CustomWebView, url: String, uri: Uri): Boolean {
             val data = controller.getTabOrNull(web) ?: return true
 
@@ -483,8 +507,11 @@ class WebClient(
         }
 
         override fun onReceivedError(view: CustomWebView, errorCode: Int, description: CharSequence, url: Uri) {
-            if (errorCode == ERROR_UNSUPPORTED_SCHEME && url.toString().equals("yuzu:speeddial", true)) {
+            if (errorCode == ERROR_UNSUPPORTED_SCHEME && url.toString().equals("biwa:speeddial", true)) {
                 view.view.postDelayed({ view.reload() }, 50)
+            } else if (errorCode == ERROR_UNSUPPORTED_SCHEME && "yuzu".equals(url.scheme, true)) {
+                // 更新前に保存したタブの yuzu: のページ。biwa: で読み直す
+                view.loadUrl(url.toString().toCurrentInternalUrl())
             }
         }
 
@@ -516,7 +543,7 @@ class WebClient(
         }
 
         override fun shouldInterceptRequest(web: CustomWebView, request: WebResourceRequest): WebResourceResponse? {
-            if ("yuzu".equals(request.url.scheme, ignoreCase = true)) {
+            if ("biwa".equals(request.url.scheme, ignoreCase = true)) {
                 if (request.url.isHelpUrl()) {
                     return request.url.getHelpResponse(activity)
                 }
@@ -580,7 +607,7 @@ class WebClient(
     fun checkLoadPagePatternMatch(tab: MainTabData, url: String?, handleOpenInBrowser: Boolean): Boolean {
         if (url == null) return false
 
-        if (url.startsWith("yuzu://help")) {
+        if (url.startsWith("biwa://help")) {
             if (!tab.mWebView.webSettings.javaScriptEnabled) {
                 if (tab.resetAction == null) {
                     tab.resetAction = WebSettingResetAction(tab)
@@ -606,7 +633,7 @@ class WebClient(
         var normalSettings = true
         var changeSetting = false
 
-        if (url.startsWith("yuzu://help")) {
+        if (url.startsWith("biwa://help")) {
             normalSettings = false
             changeSetting = true
         }
@@ -918,6 +945,11 @@ class WebClient(
                 }
             }
             "yuzu" -> {
+                // 更新前の yuzu: のリンク。biwa: に直して読み込み直す
+                controller.loadUrl(data, url.toCurrentInternalUrl())
+                return true
+            }
+            "biwa" -> {
                 var action = uri.schemeSpecificPart
 
                 val intent: Intent
@@ -957,7 +989,8 @@ class WebClient(
                     }
                     "speeddial" -> return false
                     "home" -> {
-                        if ("yuzu:home".equals(AppPrefs.home_page.get(), ignoreCase = true) || "yuzu://home".equals(AppPrefs.home_page.get(), ignoreCase = true)) {
+                        val home = AppPrefs.home_page.get().toCurrentInternalUrl()
+                        if ("biwa:home".equals(home, ignoreCase = true) || "biwa://home".equals(home, ignoreCase = true)) {
                             AppPrefs.home_page.set("about:blank")
                             AppPrefs.commit(activity, AppPrefs.home_page)
                         }
@@ -1200,7 +1233,7 @@ class WebClient(
     }
 
     fun String.isSpeedDialUrl(): Boolean {
-        return "yuzu:speeddial".equals(this, ignoreCase = true)
+        return "biwa:speeddial".equals(this, ignoreCase = true)
     }
 
     companion object {

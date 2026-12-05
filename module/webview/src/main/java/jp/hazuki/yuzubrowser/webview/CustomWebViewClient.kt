@@ -152,11 +152,16 @@ open class CustomWebViewClient : WebViewClient() {
     }
 
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-        return if (view is CustomWebView)
-            shouldOverrideUrlLoading(view as CustomWebView, request.url.toString(), request.url)
-        else
-            false
+        if (view !is CustomWebView) return false
+        if (request.isForMainFrame && shouldOpenExternally(view, request.url)) return true
+        return shouldOverrideUrlLoading(view, request.url.toString(), request.url)
     }
+
+    /**
+     * ページ全体の移動（リダイレクトを含む）のうち、この WebView では開かずに外のブラウザへ渡す物なら、
+     * 渡したうえで true を返す。iframe の中の移動では呼ばれない。
+     */
+    open fun shouldOpenExternally(web: CustomWebView, uri: Uri): Boolean = false
 
     open fun onPageCommitVisible(web: CustomWebView, url: String) {}
 

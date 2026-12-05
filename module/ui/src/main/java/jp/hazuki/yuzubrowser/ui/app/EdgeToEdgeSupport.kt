@@ -19,6 +19,7 @@ package jp.hazuki.yuzubrowser.ui.app
 import android.app.Activity
 import android.app.Application
 import android.graphics.Canvas
+import android.graphics.Color
 import android.graphics.ColorFilter
 import android.graphics.Paint
 import android.graphics.PixelFormat
@@ -84,7 +85,7 @@ object EdgeToEdgeSupport {
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
             val padding = Insets.of(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
             view.setPadding(padding.left, padding.top, padding.right, padding.bottom)
-            scrim.setBarInsets(padding.top, if (ime.bottom > bars.bottom) 0 else padding.bottom)
+            scrim.setBarInsets(padding.top, if (ime.bottom > bars.bottom) 0 else padding.bottom, padding.left, padding.right)
             WindowInsetsCompat.CONSUMED
         }
         ViewCompat.requestApplyInsets(content)
@@ -108,11 +109,16 @@ object EdgeToEdgeSupport {
         override fun onActivityDestroyed(activity: Activity) = Unit
     }
 
-    /** 中身の上の余白にステータスバー色、下の余白にナビゲーションバー色を描く（それ以外は透明）。 */
+    /**
+     * 中身の上の余白にステータスバー色、下の余白にナビゲーションバー色を描く。
+     * 左右の余白（横向きのときの切り欠きやナビゲーションバー）は黒にする。動画の全画面でも自然に見えるように。
+     */
     private class BarScrimDrawable(statusBarColor: Int, navigationBarColor: Int) : Drawable() {
         private val paint = Paint()
         private var top = 0
         private var bottom = 0
+        private var left = 0
+        private var right = 0
 
         var statusBarColor = statusBarColor
             set(value) {
@@ -130,10 +136,12 @@ object EdgeToEdgeSupport {
                 }
             }
 
-        fun setBarInsets(top: Int, bottom: Int) {
-            if (this.top != top || this.bottom != bottom) {
+        fun setBarInsets(top: Int, bottom: Int, left: Int, right: Int) {
+            if (this.top != top || this.bottom != bottom || this.left != left || this.right != right) {
                 this.top = top
                 this.bottom = bottom
+                this.left = left
+                this.right = right
                 invalidateSelf()
             }
         }
@@ -147,6 +155,14 @@ object EdgeToEdgeSupport {
             if (bottom > 0) {
                 paint.color = navigationBarColor
                 canvas.drawRect(b.left.toFloat(), (b.bottom - bottom).toFloat(), b.right.toFloat(), b.bottom.toFloat(), paint)
+            }
+            if (left > 0 || right > 0) {
+                // 上下のバーの色の角は残し、その間だけ黒くする
+                paint.color = Color.BLACK
+                val sideTop = (b.top + top).toFloat()
+                val sideBottom = (b.bottom - bottom).toFloat()
+                if (left > 0) canvas.drawRect(b.left.toFloat(), sideTop, (b.left + left).toFloat(), sideBottom, paint)
+                if (right > 0) canvas.drawRect((b.right - right).toFloat(), sideTop, b.right.toFloat(), sideBottom, paint)
             }
         }
 
