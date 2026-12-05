@@ -14,64 +14,41 @@
  * limitations under the License.
  */
 
+
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
-apply plugin: 'com.github.ben-manes.versions'
 
 buildscript {
     repositories {
-        mavenCentral()
-        jcenter()
         google()
+        mavenCentral()
+        gradlePluginPortal()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.1.2'
-        classpath Dependencies.kotlin_plugin
+        classpath 'com.android.tools.build:gradle:9.5.3'
+        // kapt（データバインディングの注釈処理）は AGP 9 では別配布の com.android.legacy-kapt
+        classpath 'com.android.tools.build:gradle-kotlin:9.5.3'
+        // Hilt・Room・Moshi のコード生成は KSP（kapt はデータバインディング専用に残す）
+        classpath 'com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.15'
+        classpath BuildPlugins.kotlin_plugin
         classpath Dagger.hiltPlugin
-        classpath 'com.github.ben-manes:gradle-versions-plugin:0.36.0'
-        classpath 'com.android.tools.build.jetifier:jetifier-processor:1.0.0-beta10'
-        classpath 'com.google.gms:google-services:4.3.5'
-        classpath 'com.google.firebase:firebase-crashlytics-gradle:2.5.0'
 
         // NOTE: Do not place your application dependencies here; they belong
         // in the individual module build.gradle files
     }
 }
 
-configurations {
-    dependencyUpdates.resolutionStrategy {
-        componentSelection { rules ->
-            rules.all { ComponentSelection selection ->
-                boolean rejected = ['alpha', 'beta', 'rc', 'cr', 'm', 'preview'].any { qualifier ->
-                    selection.candidate.version ==~ /(?i).*[.-]${qualifier}[.\d-]*/
-                }
-                if (rejected) {
-                    selection.reject('Release candidate')
-                }
-            }
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        // MaterialScrollBar だけは JitPack にしか無い
+        maven {
+            url = "https://jitpack.io"
+            content { includeGroup "com.github.turing-tech" }
         }
     }
 }
 
-static def isNonStable(v) {
-    ["-alpha", "-beta", "-rc", "-m"].any { v.toLowerCase().contains(it) }
-}
-
-tasks.named("dependencyUpdates").configure {
-
-    // Example 2: disallow release candidates as upgradable versions from stable versions
-    rejectVersionIf {
-        isNonStable(it.candidate.version) && !isNonStable(it.currentVersion)
-    }
-}
-
-allprojects {
-    repositories {
-        mavenCentral()
-        jcenter()
-        google()
-    }
-}
-
-task clean(type: Delete) {
-    delete rootProject.buildDir
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
 }

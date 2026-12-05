@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2017-2021 Hazuki
+ * Copyright (C) 2026 Biwa Browser contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,148 +15,110 @@
  * limitations under the License.
  */
 
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-kapt'
-apply plugin: 'dagger.hilt.android.plugin'
-apply plugin: 'com.cookpad.android.plugin.license-tools'
-apply plugin: 'com.google.gms.google-services'
-apply plugin: 'com.google.firebase.crashlytics'
+import java.text.SimpleDateFormat
+import java.util.Date
 
-def gitHash = 'git rev-parse --short HEAD'.execute([], project.rootDir).text.trim()
-def buildTime = new Date().format("yyyy-MM-dd'T'HH:mm:ssXXX")
+plugins {
+    id("com.android.application")
+    id("com.android.legacy-kapt")
+    id("com.google.devtools.ksp")
+    id("dagger.hilt.android.plugin")
+}
+
+val gitHash: String = runCatching {
+    providers.exec { commandLine("git", "rev-parse", "--short", "HEAD") }
+        .standardOutput.asText.get().trim()
+}.getOrDefault("unknown")
+val buildTime: String = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX").format(Date())
 
 android {
-    compileSdkVersion Build.compile_sdk_version
-    buildToolsVersion Build.build_tools_version
-    defaultConfig {
-        applicationId "jp.hazuki.yuzubrowser"
-        minSdkVersion Build.min_sdk_version
-        targetSdkVersion Build.target_sdk_version
-        versionCode AppVersions.version_code
-        versionName AppVersions.version_name
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    // コード上のパッケージ（R・BuildConfig の置き場所）は元のまま。端末上のアプリ ID だけ独自にする。
+    namespace = "jp.hazuki.yuzubrowser"
+    compileSdk = Build.compile_sdk_version
 
-        buildConfigField "String", "GIT_HASH", "\"${gitHash}\""
-        buildConfigField "String", "BUILD_TIME", "\"${buildTime}\""
-        resValue "string", "package_name", applicationId
-        resValue "string", "package_build", gitHash
-        resValue "string", "package_build_time", buildTime
+    defaultConfig {
+        applicationId = "org.biwa.browser"
+        minSdk = Build.min_sdk_version
+        targetSdk = Build.target_sdk_version
+        versionCode = AppVersions.version_code
+        versionName = AppVersions.version_name
+
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
+        buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
+        resValue("string", "package_name", "org.biwa.browser")
+        resValue("string", "package_build", gitHash)
+        resValue("string", "package_build_time", buildTime)
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-    kotlinOptions {
-        jvmTarget = "1.8"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 
     buildTypes {
         release {
-            minifyEnabled true
-            shrinkResources true
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
-            manifestPlaceholders = [crashlyticsCollectionEnabled:"true"]
-            lintOptions {
-                disable 'MissingTranslation', 'GoogleAppIndexingWarning', 'ClickableViewAccessibility'
-            }
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
         debug {
-            ext.enableCrashlytics = false
-            ext.alwaysUpdateBuildId = false
-            applicationIdSuffix ".debug"
-            resValue "string", "package_name", "${defaultConfig.applicationId}.debug"
-            manifestPlaceholders = [crashlyticsCollectionEnabled:"false"]
+            applicationIdSuffix = ".debug"
+            resValue("string", "package_name", "org.biwa.browser.debug")
         }
-    }
-    packagingOptions {
-        exclude 'META-INF/LICENSE'
-        exclude 'META-INF/CHANGES'
-        exclude 'META-INF/README.md'
     }
 
-    applicationVariants.all { variant ->
-        if (variant.buildType.name == "release") {
-            variant.outputs.each { output ->
-                if (output.outputFileName.endsWith('.apk')) {
-                    // Rename APK
-                    def applicationId = defaultConfig.applicationId
-                    def versionCode = defaultConfig.versionCode
-                    def versionName = defaultConfig.versionName
-                    output.outputFileName = "${applicationId}_v${versionName}_${versionCode}.apk"
-                }
-            }
+    lint {
+        disable += setOf("MissingTranslation", "GoogleAppIndexingWarning", "ClickableViewAccessibility")
+    }
+
+    packaging {
+        resources {
+            excludes += setOf("META-INF/LICENSE", "META-INF/CHANGES", "META-INF/README.md")
         }
+    }
+
+    // Google 向けの暗号化された依存情報ブロックを APK / AAB に入れない（F-Droid 等の要件）
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 
     buildFeatures {
-        dataBinding true
+        buildConfig = true
+        resValues = true
+        dataBinding = true
     }
-}
-
-// must be after the plugin is applied otherwise no tasks will be found
-android.applicationVariants.all { variant ->
-    def googleTask = tasks.findByName("process${variant.name.capitalize()}GoogleServices")
-    googleTask.enabled = "debug" != variant.name
-}
-
-buildscript {
-    repositories {
-        maven { url 'https://maven.fabric.io/public' }
-        maven { url "https://plugins.gradle.org/m2/" }
-        jcenter()
-    }
-
-    dependencies {
-        classpath 'io.fabric.tools:gradle:1.31.2'
-        classpath 'gradle.plugin.com.cookpad.android.plugin:plugin:1.2.6'
-    }
-}
-
-repositories {
-    maven { url 'https://jitpack.io' }
-    mavenCentral()
 }
 
 dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
-    testImplementation Libs.junit
-    androidTestImplementation Libs.espressoCore
+    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
+    testImplementation(Libs.junit)
+    androidTestImplementation(Libs.espressoCore)
 
-    implementation Libs.moshi
-    kapt Libs.moshiCodeGen
-    implementation Libs.okhttp
+    implementation(Libs.moshi)
+    ksp(Libs.moshiCodeGen)
+    implementation(Libs.okhttp)
+    implementation(AndroidX.appcompat)
+    implementation(AndroidX.fix_preference)
+    implementation(AndroidX.room)
+    implementation(AndroidX.documentFile)
+    implementation(AndroidX.design)
+    implementation(project(":libraries:asyncpermissions"))
+    implementation(project(":browser"))
+    implementation(project(":module:ui"))
+    implementation(project(":legacy"))
+    implementation(project(":module:core"))
+    implementation(project(":module:webview"))
+    implementation(project(":languages"))
+    implementation(project(":module:favicon"))
+    implementation(project(":module:download"))
+    implementation(project(":module:adblock"))
+    implementation(project(":module:bookmark"))
+    implementation(project(":module:history"))
+    implementation(project(":module:search"))
+    implementation(Libs.kotlin_stdlib)
 
-    implementation AndroidX.appcompat
-    implementation AndroidX.fix_preference
-    implementation AndroidX.room
-    implementation AndroidX.documentFile
-    implementation AndroidX.design
-    implementation project(':libraries:asyncpermissions')
-    implementation project(':browser')
-    implementation project(':module:ui')
-    implementation project(':legacy')
-    implementation project(':module:core')
-    implementation project(':module:webview')
-    implementation project(':languages')
-    implementation project(':module:favicon')
-    implementation project(':module:download')
-    implementation project(':module:adblock')
-    implementation project(':module:bookmark')
-    implementation project(':module:history')
-    implementation project(':module:search')
-
-    implementation Libs.kotlin_stdlib
-
-    implementation Dagger.hilt
-    kapt Dagger.hiltCompiler
-
-    // Import the BoM for the Firebase platform
-    implementation platform('com.google.firebase:firebase-bom:26.5.0')
-
-    // Declare the dependencies for the Crashlytics and Analytics libraries
-    // When using the BoM, you don't specify versions in Firebase library dependencies
-    implementation 'com.google.firebase:firebase-crashlytics-ktx'
-    implementation 'com.google.firebase:firebase-analytics-ktx'
+    implementation(Dagger.hilt)
+    ksp(Dagger.hiltCompiler)
 }

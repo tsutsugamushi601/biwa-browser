@@ -28,7 +28,6 @@ class YuzuWebSettings(private val origin: WebSettings) {
 
     var appCacheEnabled = false
         set(flag) {
-            origin.setAppCacheEnabled(flag)
             field = flag
         }
     var geolocationEnabled = false
@@ -322,13 +321,13 @@ class YuzuWebSettings(private val origin: WebSettings) {
     }
 
     fun setAppCachePath(appCachePath: String) {
-        origin.setAppCachePath(appCachePath)
+        // AppCache は WebView から削除済み（API 33 で API 自体も削除）。呼び出し側を残すため何もしない。
     }
 
     @Suppress("DEPRECATION")
     @Deprecated("")
     fun setAppCacheMaxSize(appCacheMaxSize: Long) {
-        origin.setAppCacheMaxSize(appCacheMaxSize)
+        // AppCache は削除済み。何もしない。
     }
 
     fun setNeedInitialFocus(flag: Boolean) {
