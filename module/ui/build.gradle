@@ -33,15 +33,6 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
-
-
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
-
     buildFeatures {
         dataBinding true
     }
@@ -59,7 +50,6 @@ dependencies {
     implementation AndroidX.constraintLayout
     implementation AndroidX.fragmentKtx
     implementation AndroidX.fix_preference
-    implementation AndroidX.constraintLayout
     implementation AndroidX.activty
     implementation AndroidX.KTX
     implementation AndroidX.lifecycle

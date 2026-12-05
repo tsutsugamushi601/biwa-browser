@@ -18,21 +18,6 @@ package jp.hazuki.yuzubrowser.adblock.filter
 
 import java.io.IOException
 
-internal fun StringBuilder.escapeRegexSymbols(): StringBuilder {
-    val newBuilder = StringBuilder()
-    var start = 0
-    forEachIndexed { index, c ->
-        when (c) {
-            '\\', '+', '.', '?', '{', '}', '(', ')', '[', ']', '$', '-', '|' -> {
-                newBuilder.append(this, start, index).append('\\').append(c)
-                start = index + 1
-            }
-        }
-    }
-    newBuilder.append(this, start, length)
-    return newBuilder
-}
-
 internal fun Long.toByteArray(): ByteArray {
     val bytes = ByteArray(8)
     bytes[0] = and(0xff).toByte()

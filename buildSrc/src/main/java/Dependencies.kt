@@ -30,7 +30,6 @@ object AppVersions {
 }
 
 object Versions {
-    const val androidX = "1.11.0"
     const val appCompat = "1.8.0"
     const val activityX = "1.13.0"
     const val androidKTX = "1.18.0"
@@ -55,7 +54,6 @@ object Versions {
     const val testCore = "1.3.0"
     const val runner = "1.1.2"
     const val header_decor = "0.2.8"
-    const val materialprogressbar = "1.6.1"
     const val mockito = "5.25.0"
     const val jsoup = "1.24.1"
     const val re2j = "1.9"
@@ -67,7 +65,6 @@ object Versions {
 }
 
 object AndroidX {
-    const val annotations = "androidx.annotation:annotation:${Versions.androidX}"
     const val appcompat = "androidx.appcompat:appcompat:${Versions.appCompat}"
     const val design = "com.google.android.material:material:${Versions.material}"
     const val recyclerView = "androidx.recyclerview:recyclerview:${Versions.recyclerView}"
@@ -89,13 +86,8 @@ object AndroidX {
 
 object Libs {
     //androidx libraries
-    const val support_annotations = AndroidX.annotations
     const val support_appcompat_v7 = AndroidX.appcompat
     const val support_design = AndroidX.design
-    const val support_recyclerview = AndroidX.recyclerView
-    const val support_constraint_layout = AndroidX.constraintLayout
-    const val support_fix_preference = AndroidX.fix_preference
-    const val androidKTX = AndroidX.KTX
 
     //JSON
     const val moshi = "com.squareup.moshi:moshi:${Versions.moshi}"
@@ -119,7 +111,6 @@ object Libs {
     //Other
     const val okhttp = "com.squareup.okhttp3:okhttp:${Versions.okhttp}"
     const val header_decor = "ca.barrenechea.header-decor:header-decor:${Versions.header_decor}"
-    const val materialProgressBar = "me.zhanghai.android.materialprogressbar:library:${Versions.materialprogressbar}"
     const val jsoup = "org.jsoup:jsoup:${Versions.jsoup}"
     const val re2j = "com.google.re2j:re2j:${Versions.re2j}"
     // Rust コアの呼び出し（UniFFI が作る Kotlin コードが使う）。Android 用は aar
