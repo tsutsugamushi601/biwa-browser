@@ -44,6 +44,9 @@ pub enum AiError {
     /// エージェントを始められない・続けられない（文はそのまま画面に出す）。
     #[error("agent: {0}")]
     Agent(String),
+    /// AI のカスタマイズ案を受け付けない（文はそのまま画面に出す）。
+    #[error("customize: {0}")]
+    Customize(String),
     #[error("io: {0}")]
     Io(String),
 }

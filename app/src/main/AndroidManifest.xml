@@ -317,6 +317,12 @@
             android:theme="@style/BrowserThemeDayNight.Pref"
             android:exported="false"/>
         <activity
+            android:name="jp.hazuki.yuzubrowser.legacy.ai.AiCustomizeActivity"
+            android:label="@string/customize_title"
+            android:theme="@style/BrowserThemeDayNight.Pref"
+            android:windowSoftInputMode="adjustResize"
+            android:exported="false"/>
+        <activity
             android:name="jp.hazuki.yuzubrowser.legacy.agent.AgentActivity"
             android:label="@string/agent_title"
             android:theme="@style/BrowserThemeDayNight.Pref"

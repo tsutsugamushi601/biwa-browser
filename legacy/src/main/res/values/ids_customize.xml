@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Biwa Browser contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- 画面を回しても入力を残すための ID -->
+    <item name="customize_input" type="id"/>
+</resources>

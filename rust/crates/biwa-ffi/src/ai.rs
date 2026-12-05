@@ -546,14 +546,126 @@ impl From<AiError> for CoreError {
                     "question" => "質問を入れてください",
                     "conversation" => "前のやりとりが見つかりません。もう一度ボタンから始めてください",
                     "goal" => "エージェントにしてほしいことを入れてください",
+                    "instruction" => "どう変えたいかを入れてください",
                     "agent" => "エージェントが見つかりません。もう一度始めてください",
                     _ => "このページから本文を取り出せませんでした",
                 },
                 "閉じる",
             ),
             AiError::Agent(msg) => Self::user(C::UnsafeAgentActionBlocked, msg, "閉じる"),
+            AiError::Customize(msg) => Self::user(C::InvalidConfigJson, msg, "閉じる"),
             AiError::Cancelled => Self::Cancelled,
             AiError::Io(d) => Self::internal(d),
         }
     }
+}
+
+// ---- AI によるカスタマイズ ----
+
+/// 承認画面に見せる中身（CSS・スクリプト・AI への指示文）。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct CustomizeCode {
+    pub title: String,
+    /// "json" / "css" / "javascript"
+    pub language: String,
+    pub code: String,
+}
+
+/// カスタマイズ案の承認画面。`changes`・`reasons` はブラウザが調べて書いた物、`summary_ja` は AI の説明。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct CustomizePreview {
+    pub proposal_id: String,
+    pub summary_ja: String,
+    /// "low" / "medium" / "high"
+    pub risk: String,
+    /// "低" / "中" / "高"
+    pub risk_label: String,
+    /// 高リスク: 「中身を確かめました」の確認を求める。
+    pub needs_double_check: bool,
+    pub reasons: Vec<String>,
+    pub changes: Vec<String>,
+    pub warnings: Vec<String>,
+    pub code: Vec<CustomizeCode>,
+}
+
+impl From<biwa_ai::customize::Preview> for CustomizePreview {
+    fn from(p: biwa_ai::customize::Preview) -> Self {
+        Self {
+            proposal_id: p.proposal_id,
+            summary_ja: p.summary_ja,
+            risk: p.risk.as_str().to_owned(),
+            risk_label: p.risk.label_ja().to_owned(),
+            needs_double_check: p.risk == biwa_ai::customize::RiskLevel::High,
+            reasons: p.reasons,
+            changes: p.changes,
+            warnings: p.warnings,
+            code: p
+                .code
+                .into_iter()
+                .map(|c| CustomizeCode { title: c.title, language: c.language, code: c.code })
+                .collect(),
+        }
+    }
+}
+
+/// AI への指示文（ほかの AI のチャットへ貼るとき用）。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct CustomizePromptText {
+    pub system: String,
+    pub user: String,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct CustomizeHistoryItem {
+    pub id: String,
+    pub summary_ja: String,
+    /// UNIX 秒。
+    pub applied_at: u64,
+    pub risk: String,
+}
+
+/// サイト別の見た目・スクリプト（一覧画面用）。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct SiteRuleInfo {
+    pub id: String,
+    pub label: String,
+    /// "style" / "script"
+    pub kind: String,
+    pub matches: Vec<String>,
+    /// スクリプトだけ: "document_start" / "document_end"
+    pub run_at: String,
+    pub enabled: bool,
+    pub code: String,
+    pub added_at: u64,
+}
+
+pub fn site_rule_infos(r: &biwa_ai::customize::SiteRules) -> Vec<SiteRuleInfo> {
+    let styles = r.styles.iter().map(|s| SiteRuleInfo {
+        id: s.id.clone(),
+        label: s.label.clone(),
+        kind: "style".into(),
+        matches: s.matches.clone(),
+        run_at: String::new(),
+        enabled: s.enabled,
+        code: s.css.clone(),
+        added_at: s.added_at,
+    });
+    let scripts = r.scripts.iter().map(|s| SiteRuleInfo {
+        id: s.id.clone(),
+        label: s.label.clone(),
+        kind: "script".into(),
+        matches: s.matches.clone(),
+        run_at: s.run_at.as_str().to_owned(),
+        enabled: s.enabled,
+        code: s.js.clone(),
+        added_at: s.added_at,
+    });
+    styles.chain(scripts).collect()
+}
+
+/// ページへ差し込む JS。`start_js` は読み込みの始め、`end_js` は終わりに evaluateJavascript で動かす。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct SiteInjectionJs {
+    pub start_js: Vec<String>,
+    pub end_js: Vec<String>,
 }

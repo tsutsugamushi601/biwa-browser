@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Biwa Browser contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="customize_title">AI でカスタマイズ</string>
+    <string name="customize_settings_summary">言葉で頼むと、ボタンの追加・割り当て・サイトの見た目を AI が提案します</string>
+    <string name="customize_intro">どう変えたいかを書くと、AI が案を作ります。ブラウザが中身を調べて危なさ（低・中・高）を出すので、確かめてから「反映する」を押してください。反映した後も、いつでも元に戻せます。</string>
+    <string name="customize_page">今のページ：%1$s</string>
+    <string name="customize_hint">例：右へはらうと箇条書きで要約してほしい／このサイトの文字を大きく</string>
+    <string name="customize_propose">案を作る</string>
+    <string name="customize_stop">止める</string>
+    <string name="customize_working">AI に案を作ってもらっています…</string>
+    <string name="customize_need_instruction">どう変えたいかを入れてください。</string>
+    <string name="customize_other_ai">ほかの AI で作る</string>
+    <string name="customize_other_ai_note">API キーが無くても使えます。指示文をコピーして、ふだん使っている AI のチャットに貼り、返ってきた答えをまるごとコピーしてから「返事を貼り付けて調べる」を押してください。</string>
+    <string name="customize_copy_prompt">1. 指示文をコピー</string>
+    <string name="customize_paste_reply">2. 返事を貼り付けて調べる</string>
+    <string name="customize_copied">指示文をコピーしました</string>
+    <string name="customize_copied_note">AI のチャットに貼って送り、返事をまるごとコピーしてから、ここで「ほかの AI で作る」→「返事を貼り付けて調べる」を押してください。</string>
+    <string name="customize_preview_title">AI の案（まだ反映していません）</string>
+    <string name="customize_risk">危なさ：%1$s</string>
+    <string name="customize_risk_low">ボタンの割り当てや、ページを読むだけの AI ボタンなど、影響の小さい変更です。</string>
+    <string name="customize_risk_medium">外へ送るボタンや、特定のサイトの見た目・動きを変える物を含みます。下の中身を確かめてください。</string>
+    <string name="customize_risk_high">多くのサイトに効く物や、取り消しにくい操作を含みます。中身をよく確かめてください。</string>
+    <string name="customize_ai_summary">AI の説明（参考。AI が書いた文です）</string>
+    <string name="customize_changes">実際に変わること（ブラウザが調べた内容）</string>
+    <string name="customize_reasons">気をつける点</string>
+    <string name="customize_warnings">安全のために直した点</string>
+    <string name="customize_double_check">中身を確かめました（広く効く変更です）</string>
+    <string name="customize_apply">反映する</string>
+    <string name="customize_discard">やめる</string>
+    <string name="customize_applied">反映しました</string>
+    <string name="customize_applied_note">%1$s\n\n見た目やスクリプトは、ページを読み直すと効きます。戻したいときは「直前の変更を元に戻す」を押してください。</string>
+    <string name="customize_failed">案を使えませんでした</string>
+    <string name="customize_undo_title">元に戻す</string>
+    <string name="customize_undo">直前の変更を元に戻す</string>
+    <string name="customize_undo_ok">元に戻す</string>
+    <string name="customize_undo_confirm">「%1$s」の前の状態に戻します。AI の接続先の設定はそのままです。</string>
+    <string name="customize_undone">戻しました：%1$s</string>
+    <string name="customize_no_history">まだ変更はありません。</string>
+    <string name="customize_rules_title">サイト別の見た目・スクリプト</string>
+    <string name="customize_no_rules">まだありません。</string>
+    <string name="customize_kind_style">見た目</string>
+    <string name="customize_kind_script">スクリプト</string>
+    <string name="customize_rule_enabled">「%1$s」を使う</string>
+    <string name="customize_rule_sites">対象：%1$s</string>
+    <string name="customize_rule_show">中身</string>
+    <string name="customize_rule_remove">消す</string>
+    <string name="customize_rule_remove_confirm">「%1$s」を消します。消した後も「直前の変更を元に戻す」で戻せます。</string>
+</resources>

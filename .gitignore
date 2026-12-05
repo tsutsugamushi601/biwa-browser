@@ -70,3 +70,7 @@ app/fabric.properties
 keystore.properties
 *.jks
 *.keystore
+
+# 手元の作業用の置き場（git に入れない）
+_review/
+_staging/

@@ -77,6 +77,12 @@ class AiSettingsActivity : ThemeActivity() {
         render()
     }
 
+    override fun onRestart() {
+        super.onRestart()
+        // AI でカスタマイズから戻ったとき、ボタン・プリセットの表示を新しくする
+        render()
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) {
             finish()
@@ -94,6 +100,9 @@ class AiSettingsActivity : ThemeActivity() {
             AiSetup.choosePreset(this) { render(it) }
         }
         item(getString(R.string.ai_preset_actions), getString(R.string.ai_preset_actions_summary)) { chooseActions() }
+        item(getString(R.string.customize_title), getString(R.string.customize_settings_summary)) {
+            startActivity(AiCustomizeActivity.intent(this, null, null))
+        }
 
         header(R.string.ai_section_llm)
         for (p in s.llmProfiles) {

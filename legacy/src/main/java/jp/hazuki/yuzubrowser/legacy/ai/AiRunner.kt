@@ -277,6 +277,7 @@ class AiRunner private constructor(private val controller: BrowserController) {
         val actions = summary.actions.filter { it.enabled }
         val labels = actions.map { if (it.ready) it.label else activity.getString(R.string.ai_menu_not_ready, it.label) } +
             activity.getString(R.string.agent_title) +
+            activity.getString(R.string.customize_title) +
             activity.getString(R.string.ai_settings_title)
         AlertDialog.Builder(activity)
             .setTitle(R.string.action_ai_menu)
@@ -284,10 +285,18 @@ class AiRunner private constructor(private val controller: BrowserController) {
                 when {
                     which < actions.size -> run(actions[which].id, target)
                     which == actions.size -> openAgent(target)
+                    which == actions.size + 1 -> openCustomize(target)
                     else -> openSettings()
                 }
             }
             .show()
+    }
+
+    /** AI でカスタマイズ（今のページの情報を添える）。戻ったら設定を読み直す。 */
+    fun openCustomize(target: Int) {
+        val tab = controller.getTabOrNull(target)
+        val intent = AiCustomizeActivity.intent(activity, tab?.url, tab?.title)
+        controller.startActivity(intent, BrowserController.REQUEST_SETTING)
     }
 
     /** 今のタブのページから Web エージェントを始める（別の隔離した画面で動く）。 */

@@ -10,6 +10,7 @@
 pub mod agent;
 pub mod approval;
 pub mod config;
+pub mod customize;
 pub mod error;
 pub mod llm;
 pub mod mcp;
@@ -66,6 +67,8 @@ pub struct AiEngine {
     pub(crate) approvals: approval::Approvals,
     pub(crate) conversations: Mutex<VecDeque<(String, run::Conversation)>>,
     pub(crate) agents: agent::AgentSessions,
+    /// AI によるカスタマイズ（サイト別の見た目・スクリプトと、元に戻す履歴）。
+    pub(crate) customize: customize::CustomizeState,
     /// 設定を書き換える処理を1つずつにする。
     write_lock: Mutex<()>,
 }
@@ -93,12 +96,15 @@ impl AiEngine {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => BiwaConfig::builtin_default(),
             Err(e) => return Err(AiError::Io(format!("read {}: {e}", path.display()))),
         };
+        let (customize, more) = customize::CustomizeState::open(&dir);
+        notes.extend(more);
         let engine = Self {
             path,
             config: RwLock::new(Arc::new(cfg)),
             approvals: approval::Approvals::open(dir.join("grants.json")),
             conversations: Mutex::new(VecDeque::new()),
             agents: agent::AgentSessions::default(),
+            customize,
             write_lock: Mutex::new(()),
         };
         Ok((engine, notes))

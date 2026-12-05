@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Biwa Browser contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="customize_title">Customize with AI</string>
+    <string name="customize_settings_summary">Describe what you want; AI suggests buttons, gestures and per-site styles</string>
+    <string name="customize_intro">Describe the change you want and AI will draft a proposal. The browser checks it and rates the risk (low, medium, high). Review it, then tap Apply. You can undo at any time.</string>
+    <string name="customize_page">Current page: %1$s</string>
+    <string name="customize_hint">e.g. Swipe right to get a bullet summary / Make the text bigger on this site</string>
+    <string name="customize_propose">Draft</string>
+    <string name="customize_stop">Stop</string>
+    <string name="customize_working">Asking AI for a proposal…</string>
+    <string name="customize_need_instruction">Describe the change you want.</string>
+    <string name="customize_other_ai">Use another AI</string>
+    <string name="customize_other_ai_note">Works without an API key. Copy the prompt, paste it into the AI chat you use, copy the whole reply, then tap “Paste the reply and check”.</string>
+    <string name="customize_copy_prompt">1. Copy the prompt</string>
+    <string name="customize_paste_reply">2. Paste the reply and check</string>
+    <string name="customize_copied">Prompt copied</string>
+    <string name="customize_copied_note">Send it in your AI chat, copy the whole reply, then come back and tap “Use another AI” → “Paste the reply and check”.</string>
+    <string name="customize_preview_title">AI proposal (not applied yet)</string>
+    <string name="customize_risk">Risk: %1$s</string>
+    <string name="customize_risk_low">Small changes such as button assignments or AI buttons that only read the page.</string>
+    <string name="customize_risk_medium">Includes sending data to outside tools, or changing how specific sites look or behave. Review the contents below.</string>
+    <string name="customize_risk_high">Affects many sites or includes hard-to-undo actions. Review the contents carefully.</string>
+    <string name="customize_ai_summary">AI\'s explanation (for reference; written by the AI)</string>
+    <string name="customize_changes">What will change (checked by the browser)</string>
+    <string name="customize_reasons">Things to note</string>
+    <string name="customize_warnings">Adjusted for safety</string>
+    <string name="customize_double_check">I have reviewed the contents (this change applies broadly)</string>
+    <string name="customize_apply">Apply</string>
+    <string name="customize_discard">Discard</string>
+    <string name="customize_applied">Applied</string>
+    <string name="customize_applied_note">%1$s\n\nStyles and scripts take effect when the page reloads. To revert, tap “Undo the last change”.</string>
+    <string name="customize_failed">Could not use the proposal</string>
+    <string name="customize_undo_title">Undo</string>
+    <string name="customize_undo">Undo the last change</string>
+    <string name="customize_undo_ok">Undo</string>
+    <string name="customize_undo_confirm">Restore the state before “%1$s”. AI connection settings are kept.</string>
+    <string name="customize_undone">Undone: %1$s</string>
+    <string name="customize_no_history">No changes yet.</string>
+    <string name="customize_rules_title">Per-site styles and scripts</string>
+    <string name="customize_no_rules">None yet.</string>
+    <string name="customize_kind_style">Style</string>
+    <string name="customize_kind_script">Script</string>
+    <string name="customize_rule_enabled">Use “%1$s”</string>
+    <string name="customize_rule_sites">Sites: %1$s</string>
+    <string name="customize_rule_show">View</string>
+    <string name="customize_rule_remove">Delete</string>
+    <string name="customize_rule_remove_confirm">Delete “%1$s”? You can still restore it with “Undo the last change”.</string>
+</resources>

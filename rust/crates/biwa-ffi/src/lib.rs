@@ -750,6 +750,98 @@ impl BiwaRustCore {
         self.ai.agent_end(&session_id)
     }
 
+    // ---- AI によるカスタマイズ ----
+
+    /// カスタマイズ案づくりに使う接続先の鍵の参照名（SecretVault から出して customize_propose に渡す）。
+    pub fn customize_secret_refs(&self) -> Vec<String> {
+        self.ai.customize_secret_refs()
+    }
+
+    /// 利用者の言葉から AI にカスタマイズ案を作ってもらい、検査して承認画面の中身を返す（まだ何も変えない）。
+    /// 進み具合は `sink.on_status`。`cancel_task(task_id)` で止められる。
+    pub async fn customize_propose(
+        &self,
+        task_id: String,
+        instruction: String,
+        page_url: String,
+        page_title: String,
+        secrets: std::collections::HashMap<String, String>,
+        sink: Box<dyn StreamEventSink>,
+    ) -> Result<ai::CustomizePreview, CoreError> {
+        let guard = self.tasks.register(&task_id);
+        let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
+        run_on_runtime(async move {
+            let token = guard.token();
+            let events = ai::SinkEvents { task_id: task_id.clone(), sink };
+            let r = engine
+                .customize_propose(http.reqwest(), &instruction, &page_url, &page_title, &secrets, &events, &token)
+                .await;
+            drop(guard);
+            r.map(Into::into).map_err(CoreError::from)
+        })
+        .await
+    }
+
+    /// 別の AI の返事（提案の JSON）を貼ったとき。検査して承認画面の中身を返す。
+    pub fn customize_preview_text(&self, raw: String) -> Result<ai::CustomizePreview, CoreError> {
+        Ok(self.ai.customize_preview_text(&raw)?.into())
+    }
+
+    /// AI への指示文（ほかの AI のチャットへ貼るとき用）。
+    pub fn customize_prompt(&self, instruction: String, page_url: String, page_title: String) -> ai::CustomizePromptText {
+        let (system, user) = self.ai.customize_prompt(&instruction, &page_url, &page_title);
+        ai::CustomizePromptText { system, user }
+    }
+
+    /// 承認した案を反映する（今の設定でもう一度調べてから）。反映した物の説明を返す。
+    pub fn customize_apply(&self, proposal_id: String) -> Result<String, CoreError> {
+        Ok(self.ai.customize_apply(&proposal_id)?)
+    }
+
+    /// 承認しなかった案を捨てる。
+    pub fn customize_discard(&self, proposal_id: String) -> bool {
+        self.ai.customize_discard(&proposal_id)
+    }
+
+    /// 直前のカスタマイズを取り消す。戻した物の説明（履歴が無ければ null）。
+    pub fn customize_undo(&self) -> Result<Option<String>, CoreError> {
+        Ok(self.ai.customize_undo()?)
+    }
+
+    /// 元に戻せる変更（新しい順）。
+    pub fn customize_history(&self) -> Vec<ai::CustomizeHistoryItem> {
+        self.ai
+            .customize_history()
+            .into_iter()
+            .map(|h| ai::CustomizeHistoryItem {
+                id: h.id,
+                summary_ja: h.summary_ja,
+                applied_at: h.applied_at,
+                risk: h.risk.as_str().to_owned(),
+            })
+            .collect()
+    }
+
+    /// サイト別の見た目・スクリプトの一覧。
+    pub fn site_rules(&self) -> Vec<ai::SiteRuleInfo> {
+        ai::site_rule_infos(&self.ai.site_rules())
+    }
+
+    pub fn site_rule_set_enabled(&self, id: String, enabled: bool) -> Result<bool, CoreError> {
+        Ok(self.ai.site_rule_set_enabled(&id, enabled)?)
+    }
+
+    /// 消す（履歴に残るので customize_undo で戻せる）。
+    pub fn site_rule_remove(&self, id: String) -> Result<bool, CoreError> {
+        Ok(self.ai.site_rule_remove(&id)?)
+    }
+
+    /// `url` のページへ差し込む JS。ページの読み込みごとに呼ぶ（速い）。
+    pub fn site_injection(&self, url: String) -> ai::SiteInjectionJs {
+        let i = self.ai.site_injection(&url);
+        ai::SiteInjectionJs { start_js: i.start_js, end_js: i.end_js }
+    }
+
     /// AI の答えの画像を、読み込まれない文字に置き換える（コピー・共有の前に）。
     pub fn ai_neutralize_images(&self, text: String) -> String {
         biwa_ai::text::neutralize_md_images(&text)

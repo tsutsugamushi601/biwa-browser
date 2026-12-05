@@ -392,6 +392,7 @@ class WebClient(
             checkSettingsPatternMatch(data, url)
 
             applyUserScript(web, url, UserScript.RunAt.START)
+            applySiteRules(web, url, atStart = true)
 
             data.onPageStarted(url, favicon)
 
@@ -479,6 +480,7 @@ class WebClient(
                 web.evaluateJavascript(invertEnableJs, null)
             }
             applyUserScript(web, url, UserScript.RunAt.END)
+            applySiteRules(web, url, atStart = false)
         }
 
         override fun onPageChanged(web: CustomWebView, url: String, originalUrl: String, progress: Int, isLoading: Boolean) {
@@ -1132,6 +1134,20 @@ class WebClient(
                     }
                 }
             }
+        }
+    }
+
+    /** AI のカスタマイズで足したサイト別の見た目・スクリプト（検査と JS の組み立ては Rust）。 */
+    private fun applySiteRules(web: CustomWebView, url: String, atStart: Boolean) {
+        if (!url.startsWith("http://") && !url.startsWith("https://")) return
+        val injection = try {
+            org.biwa.core.BiwaCore.get(activity).siteInjection(url)
+        } catch (e: Exception) {
+            android.util.Log.w("WebClient", "site rules", e)
+            return
+        }
+        for (js in if (atStart) injection.startJs else injection.endJs) {
+            web.evaluateJavascript(js, null)
         }
     }
 
