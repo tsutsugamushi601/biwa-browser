@@ -186,6 +186,8 @@ open class SingleAction : Parcelable {
         const val READ_IT_LATER = 101050
         const val READ_IT_LATER_LIST = 101051
         const val WEB_THEME = 101060
+        const val AI_ACTION = 101070
+        const val AI_MENU = 101071
         const val LPRESS_OPEN = -10
         const val LPRESS_OPEN_NEW = -11
         const val LPRESS_OPEN_BG = -12
@@ -265,6 +267,7 @@ open class SingleAction : Parcelable {
                 VIBRATION -> VibrationSingleAction(id, parser)
                 TOAST -> ToastAction(id, parser)
                 CLOSE_AUTO_SELECT -> CloseAutoSelectAction(id, parser)
+                AI_ACTION -> AiSingleAction(id, parser)
                 else -> SingleAction(id, parser)
             }
         }
@@ -295,7 +298,8 @@ open class SingleAction : Parcelable {
                 VIBRATION,
                 TOAST,
                 PRIVATE,
-                CLOSE_AUTO_SELECT -> true
+                CLOSE_AUTO_SELECT,
+                AI_ACTION -> true
                 else -> false
             }
         }

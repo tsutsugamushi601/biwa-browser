@@ -54,7 +54,20 @@ impl HttpClient {
             .tls_backend_rustls()
             .user_agent(USER_AGENT)
             .connect_timeout(Duration::from_secs(15))
-            .timeout(Duration::from_secs(60))
+            // 全体の制限にすると長い AI の返事（流し読み）が途中で切れるので、「60 秒なにも届かない」で止める
+            .read_timeout(Duration::from_secs(60))
+            // https から http への転送は追わない（鍵や本文が平文で流れないように）
+            .redirect(reqwest::redirect::Policy::custom(|attempt| {
+                let downgrade = attempt.previous().last().is_some_and(|u| u.scheme() == "https")
+                    && attempt.url().scheme() != "https";
+                if downgrade {
+                    attempt.error("https から http への転送は止めました")
+                } else if attempt.previous().len() >= 10 {
+                    attempt.error("転送が多すぎます")
+                } else {
+                    attempt.follow()
+                }
+            }))
             .build()
             .map_err(|e| NetError::Build(e.to_string()))?;
         Ok(Self { inner })

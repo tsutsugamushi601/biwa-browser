@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 Biwa Browser contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<resources>
+    <!-- 操作 -->
+    <string name="action_ai_action">AI アクション</string>
+    <string name="action_ai_menu">AI メニュー</string>
+
+    <!-- 結果パネル -->
+    <string name="ai_error_generic">AI の処理でうまくいきませんでした。もう一度お試しください。</string>
+    <string name="ai_choose_action">AI アクションを選ぶ</string>
+    <string name="ai_close">閉じる</string>
+    <string name="ai_followup_hint">続けて質問する</string>
+    <string name="ai_followup_send">送る</string>
+    <string name="ai_stop">止める</string>
+    <string name="ai_copy">コピー</string>
+    <string name="ai_copied">コピーしました</string>
+    <string name="ai_fix_settings">設定を開く</string>
+    <string name="ai_fix_retry">もう一度</string>
+    <string name="ai_fix_external">外部ブラウザで開く</string>
+    <string name="ai_action_missing">この AI アクションはもうありません。設定で選び直してください。</string>
+    <string name="ai_running_toast">「%1$s」を実行中…</string>
+    <string name="ai_status_reading">ページを読んでいます…</string>
+    <string name="ai_status_asking">AI に聞いています…</string>
+    <string name="ai_status_tool">ツール「%1$s」を使っています…</string>
+    <string name="ai_status_waiting_approval">確認を待っています…</string>
+    <string name="ai_menu_not_ready">%1$s（設定が必要）</string>
+
+    <!-- 送る前の確認 -->
+    <string name="ai_approval_title">「%1$s」で送りますか？</string>
+    <string name="ai_approval_target">送り先: %1$s</string>
+    <string name="ai_allow_once">今回だけ許可</string>
+    <string name="ai_allow_always">許可</string>
+    <string name="ai_cancel">キャンセル</string>
+
+    <!-- 設定 -->
+    <string name="ai_settings_title">AI とツール</string>
+    <string name="ai_settings_summary">使い方のプリセット・AI の接続先・外部ツール・読み込みと書き出し</string>
+    <string name="ai_section_preset">使い方</string>
+    <string name="ai_section_llm">AI の接続先</string>
+    <string name="ai_section_mcp">外部ツール（MCP）</string>
+    <string name="ai_section_file">読み込み・書き出し</string>
+    <string name="ai_section_other">その他</string>
+    <string name="ai_preset_current">プリセット</string>
+    <string name="ai_preset_actions">使うアクション</string>
+    <string name="ai_preset_actions_summary">メニューやボタンに出す AI アクションを選びます</string>
+    <string name="ai_preset_choose">使い方を選ぶ</string>
+    <string name="ai_preset_apply">これにする</string>
+    <string name="ai_preset_applied">「%1$s」に切り替えました</string>
+    <string name="ai_preset_preview_full">フルカスタマイズ: ボタン・フリック・クイックコントロールのどれからでも AI アクションを動かせます。</string>
+    <string name="ai_preset_preview_simple">シンプル: AI ボタン1つでメニューが開きます。長押しでいちばん使うアクションが動きます。</string>
+    <string name="ai_preset_preview_qc">クイックコントロール（画面の端から指を滑らせる操作）を使います。</string>
+    <string name="ai_preset_preview_bottom">ツールバーを下に移し、親指で届くようにします。</string>
+    <string name="ai_preset_preview_actions">アクション: %1$s</string>
+    <string name="ai_back">戻る</string>
+    <string name="ai_skip">あとで</string>
+    <string name="ai_default_mark">（既定）</string>
+    <string name="ai_not_configured">まだ設定されていません</string>
+    <string name="ai_llm_add">接続先を足す</string>
+    <string name="ai_llm_edit_title">AI の接続先</string>
+    <string name="ai_edit">編集</string>
+    <string name="ai_test">接続テスト</string>
+    <string name="ai_make_default">既定にする</string>
+    <string name="ai_save">保存</string>
+    <string name="ai_save_and_test">保存してテスト</string>
+    <string name="ai_field_provider">種類</string>
+    <string name="ai_field_name">名前（なくても可）</string>
+    <string name="ai_field_endpoint">アドレス</string>
+    <string name="ai_field_model">モデル名</string>
+    <string name="ai_field_api_key">API キー</string>
+    <string name="ai_field_token">トークン</string>
+    <string name="ai_field_api_key_hint">空なら保存済みの物をそのまま使います</string>
+    <string name="ai_field_fallback">失敗したら切り替える先</string>
+    <string name="ai_fallback_none">切り替えない</string>
+    <string name="ai_key_note">鍵はこの端末の中に暗号化して保存します。書き出したファイルには入りません。</string>
+    <string-array name="ai_provider_labels">
+        <item>OpenAI 互換（LM Studio・vLLM など）</item>
+        <item>OpenAI</item>
+        <item>Anthropic（Claude）</item>
+        <item>Ollama</item>
+        <item>Google Gemini</item>
+        <item>見本（通信しない）</item>
+    </string-array>
+    <string name="ai_testing">テスト中…</string>
+    <string name="ai_testing_message">短い質問を送っています。</string>
+    <string name="ai_test_ok_title">つながりました</string>
+    <string name="ai_test_ok">返事: %1$s</string>
+    <string name="ai_test_ng_title">つながりませんでした</string>
+    <string name="ai_mcp_add">ツールのサーバーを足す</string>
+    <string name="ai_mcp_edit_title">外部ツールのサーバー</string>
+    <string name="ai_mcp_note">許可したツールだけが使えます。送る前に必ず確認します。</string>
+    <string name="ai_mcp_choose_tools">使ってよいツールを選ぶ</string>
+    <string name="ai_mcp_connecting">つないでいます…</string>
+    <string name="ai_mcp_no_tools">このサーバーにはツールがありません。</string>
+    <string name="ai_mcp_read_only">（読むだけ）</string>
+    <string name="ai_mcp_allowed_count">許可したツール: %1$d 個</string>
+    <string name="ai_export_file">ファイルに書き出す</string>
+    <string name="ai_export_clipboard">文字としてコピー</string>
+    <string name="ai_export_summary">鍵は入りません</string>
+    <string name="ai_export_what">何を入れますか</string>
+    <string name="ai_export_actions_only">アクションとプリセットだけ</string>
+    <string name="ai_export_with_profiles">接続先のアドレス・モデル名も（鍵は入りません）</string>
+    <string name="ai_exported">書き出しました</string>
+    <string name="ai_file_error">ファイルを読み書きできませんでした。</string>
+    <string name="ai_import_file">ファイルから読み込む</string>
+    <string name="ai_import_summary">使う前に中身を確かめます。鍵が入ったファイルは断ります。</string>
+    <string name="ai_import_clipboard">コピーした文字から読み込む</string>
+    <string name="ai_clipboard_empty">何もコピーされていません。</string>
+    <string name="ai_import_failed">読み込めませんでした</string>
+    <string name="ai_import_too_large">大きすぎて読み込めません（1MB まで）。</string>
+    <string name="ai_import_done">読み込みました</string>
+    <string name="ai_import_counts">追加 %1$d・置き換え %2$d・飛ばした物 %3$d</string>
+    <string name="ai_import_warnings">注意:</string>
+    <string name="ai_import_need_keys">次の鍵が必要です（「AI の接続先」で入れてください）:</string>
+    <string name="ai_clear_grants">「許可」の記録を消す</string>
+    <string name="ai_clear_grants_summary">覚えている許可: %1$d 件</string>
+    <string name="ai_redo_onboarding">初回セットアップをやり直す</string>
+    <string name="ai_reset">AI の設定を初めに戻す</string>
+    <string name="ai_reset_summary">最初から入っているアクションとプリセットに戻します。保存した鍵は残ります。</string>
+    <string name="ai_confirm_message">よろしいですか？</string>
+
+    <!-- 初回セットアップ -->
+    <string name="ai_onboarding_title">AI の機能を設定しますか？</string>
+    <string name="ai_onboarding_message">ブラウザの使い方と、つなぐ AI を選びます（1分ほど）。あとで「設定 → AI とツール」からでもできます。</string>
+    <string name="ai_onboarding_start">設定する</string>
+    <string name="ai_conn_title">どの AI を使いますか？</string>
+    <string name="ai_conn_later">あとで設定する</string>
+    <string name="ai_conn_sample">見本で試す（通信しない）</string>
+    <string name="ai_conn_lan">家の LAN のサーバー</string>
+    <string name="ai_conn_cloud">クラウドのサービス（API キー）</string>
+    <string name="ai_notice_title">AI の設定について</string>
+</resources>

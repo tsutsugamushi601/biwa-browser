@@ -311,6 +311,11 @@
             android:name="jp.hazuki.yuzubrowser.legacy.localsearch.LocalSearchActivity"
             android:label="@string/local_search"
             android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name="jp.hazuki.yuzubrowser.legacy.ai.AiSettingsActivity"
+            android:label="@string/ai_settings_title"
+            android:theme="@style/BrowserThemeDayNight.Pref"
+            android:exported="false"/>
 
         <provider
             android:authorities="${applicationId}.readItLaterProvider"

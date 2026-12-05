@@ -1,0 +1,203 @@
+// Copyright (C) 2026 Biwa Browser contributors
+// SPDX-License-Identifier: Apache-2.0
+
+//! 指示文の差し込み・文字数の切り詰め・個人情報の伏せ字。
+
+use std::collections::HashMap;
+use std::sync::OnceLock;
+
+use regex::Regex;
+
+/// `{{name}}` を埋める。知らない名前は空。1回だけ置き換える（埋めた値の中の `{{...}}` は埋めない）。
+pub fn render(template: &str, vars: &HashMap<String, String>) -> String {
+    let mut out = String::with_capacity(template.len());
+    let mut rest = template;
+    while let Some(start) = rest.find("{{") {
+        out.push_str(&rest[..start]);
+        let after = &rest[start + 2..];
+        match after.find("}}") {
+            Some(end) => {
+                let key = after[..end].trim();
+                if is_var_name(key) {
+                    if let Some(v) = vars.get(key) {
+                        out.push_str(v);
+                    }
+                } else {
+                    // 変数の形でなければそのまま残す（例: 本文に出てくる {{ }}）
+                    out.push_str(&rest[start..start + 2 + end + 2]);
+                }
+                rest = &after[end + 2..];
+            }
+            None => {
+                out.push_str(&rest[start..]);
+                rest = "";
+            }
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+fn is_var_name(s: &str) -> bool {
+    !s.is_empty() && s.len() <= 80 && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'.')
+}
+
+/// 文字列の中の `{{...}}` の名前（必要な材料を調べる用）。
+pub fn var_names(template: &str) -> Vec<String> {
+    let mut out = Vec::new();
+    let mut rest = template;
+    while let Some(start) = rest.find("{{") {
+        let after = &rest[start + 2..];
+        let Some(end) = after.find("}}") else { break };
+        let key = after[..end].trim();
+        if is_var_name(key) {
+            out.push(key.to_owned());
+        }
+        rest = &after[end + 2..];
+    }
+    out
+}
+
+pub fn char_count(s: &str) -> usize {
+    s.chars().count()
+}
+
+/// 先頭から `max` 文字。
+pub fn head(s: &str, max: usize) -> String {
+    match s.char_indices().nth(max) {
+        Some((i, _)) => format!("{}\n…（以下略）", &s[..i]),
+        None => s.to_owned(),
+    }
+}
+
+/// 先頭 7 割と末尾 3 割を残し、間を省く。
+pub fn head_tail(s: &str, max: usize) -> String {
+    let n = char_count(s);
+    if n <= max {
+        return s.to_owned();
+    }
+    let head_n = max * 7 / 10;
+    let tail_n = max - head_n;
+    let head_end = s.char_indices().nth(head_n).map_or(s.len(), |(i, _)| i);
+    let tail_start = s.char_indices().nth(n - tail_n).map_or(s.len(), |(i, _)| i);
+    format!("{}\n…（中略）…\n{}", &s[..head_end], &s[tail_start..])
+}
+
+/// 複数の材料に文字数を割り振る（使い切らない分は他へ回す）。
+pub fn balance(lengths: &[usize], total: usize) -> Vec<usize> {
+    let mut alloc = vec![0usize; lengths.len()];
+    let mut remaining = total;
+    let mut open: Vec<usize> = (0..lengths.len()).filter(|&i| lengths[i] > 0).collect();
+    while remaining > 0 && !open.is_empty() {
+        let share = (remaining / open.len()).max(1);
+        let mut next = Vec::new();
+        for &i in &open {
+            if remaining == 0 {
+                break;
+            }
+            let want = lengths[i] - alloc[i];
+            let give = want.min(share).min(remaining);
+            alloc[i] += give;
+            remaining -= give;
+            if alloc[i] < lengths[i] {
+                next.push(i);
+            }
+        }
+        open = next;
+    }
+    alloc
+}
+
+fn email_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}").expect("email regex"))
+}
+
+fn phone_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    // 日本の電話（0X-XXXX-XXXX、+81）と、ハイフン無しの 10〜11 桁の 0 始まり
+    RE.get_or_init(|| {
+        Regex::new(r"(?:\+81[\- ]?\d{1,4}[\- ]?\d{1,4}[\- ]?\d{3,4})|(?:\b0\d{1,4}-\d{1,4}-\d{3,4}\b)|(?:\b0[5789]0\d{8}\b)")
+            .expect("phone regex")
+    })
+}
+
+fn card_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| Regex::new(r"\b(?:\d[ \-]?){12,18}\d\b").expect("card regex"))
+}
+
+fn luhn_ok(digits: &[u8]) -> bool {
+    let mut sum = 0u32;
+    for (i, d) in digits.iter().rev().enumerate() {
+        let mut v = u32::from(*d);
+        if i % 2 == 1 {
+            v *= 2;
+            if v > 9 {
+                v -= 9;
+            }
+        }
+        sum += v;
+    }
+    sum.is_multiple_of(10)
+}
+
+/// メールアドレス・電話番号・カード番号らしいものを伏せる。
+pub fn redact_pii(s: &str) -> String {
+    let s = email_re().replace_all(s, "[メールアドレス]");
+    let s = card_re().replace_all(&s, |c: &regex::Captures| {
+        let m = &c[0];
+        let digits: Vec<u8> = m.bytes().filter(u8::is_ascii_digit).map(|b| b - b'0').collect();
+        if (13..=19).contains(&digits.len()) && luhn_ok(&digits) {
+            "[カード番号]".to_owned()
+        } else {
+            m.to_owned()
+        }
+    });
+    phone_re().replace_all(&s, "[電話番号]").into_owned()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn vars(pairs: &[(&str, &str)]) -> HashMap<String, String> {
+        pairs.iter().map(|(k, v)| ((*k).to_owned(), (*v).to_owned())).collect()
+    }
+
+    #[test]
+    fn render_is_single_pass() {
+        let v = vars(&[("page.title", "T {{page.url}}"), ("page.url", "U")]);
+        assert_eq!(render("a {{page.title}} b {{ page.url }} {{nope}}", &v), "a T {{page.url}} b U ");
+        assert_eq!(render("x {{ not a var! }} {{", &v), "x {{ not a var! }} {{");
+    }
+
+    #[test]
+    fn var_names_lists() {
+        assert_eq!(var_names("{{a.b}} {{ c }} {{bad key}}"), vec!["a.b", "c"]);
+    }
+
+    #[test]
+    fn truncates() {
+        let s = "あいうえおかきくけこ";
+        assert_eq!(head(s, 3), "あいう\n…（以下略）");
+        let ht = head_tail(s, 5);
+        assert!(ht.starts_with("あいう") && ht.ends_with("けこ"), "{ht}");
+        assert_eq!(head_tail(s, 20), s);
+    }
+
+    #[test]
+    fn balances() {
+        assert_eq!(balance(&[100, 10, 0], 60), vec![50, 10, 0]);
+        assert_eq!(balance(&[5, 5], 100), vec![5, 5]);
+        let b = balance(&[1000, 1000, 1000], 90);
+        assert_eq!(b.iter().sum::<usize>(), 90);
+    }
+
+    #[test]
+    fn redacts() {
+        let r = redact_pii("連絡は taro@example.com か 090-1234-5678、カード 4111 1111 1111 1111。番号 1234567890123 は別。");
+        assert!(r.contains("[メールアドレス]") && r.contains("[電話番号]") && r.contains("[カード番号]"), "{r}");
+        assert!(r.contains("1234567890123"), "{r}");
+    }
+}

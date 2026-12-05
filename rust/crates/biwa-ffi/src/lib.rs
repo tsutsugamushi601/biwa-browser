@@ -10,6 +10,7 @@
 uniffi::setup_scaffolding!("biwa_core");
 
 mod adblock;
+mod ai;
 #[cfg(target_os = "android")]
 mod android;
 mod content;
@@ -29,6 +30,10 @@ pub use adblock::{
 pub use content::{
     EmbeddingSettings, ExtractedArticle, RagIndexReport, RagSearchResult, RagStats, ReaderView,
     SearchHit,
+};
+pub use ai::{
+    AiActionInfo, AiApprovalDecision, AiApprovalRequest, AiConfigSummary, AiImportReport, AiLlmProfile, AiMcpServer,
+    AiMcpTool, AiPresetInfo, AiRunInput, AiRunResult, AiTabInput, AiTriggerLayout,
 };
 pub use error::{CallbackError, CoreError, UserFriendlyErrorCode};
 pub use logging::NativeLogSink;
@@ -102,6 +107,10 @@ pub trait StreamEventSink: Send + Sync {
         risk: AgentActionRisk,
     ) -> Result<(), CallbackError>;
     fn on_complete(&self, task_id: String, final_text: String) -> Result<(), CallbackError>;
+    /// 進み具合（「1/2：要点まとめ」「予備の接続先に切り替えます」など）。
+    fn on_status(&self, task_id: String, text: String) -> Result<(), CallbackError>;
+    /// 送る前の確認。画面で聞いて `resolve_approval(request.request_id, 答え)` を呼ぶこと。
+    fn on_approval_request(&self, task_id: String, request: AiApprovalRequest) -> Result<(), CallbackError>;
     fn on_error(
         &self,
         task_id: String,
@@ -128,6 +137,9 @@ pub struct BiwaRustCore {
     tasks: Arc<TaskRegistry>,
     adblock: Arc<biwa_adblock::Adblock>,
     rag: Arc<biwa_rag::RagStore>,
+    ai: Arc<biwa_ai::AiEngine>,
+    /// 起動時の知らせ（設定を初期状態に戻した等）。1回だけ渡す。
+    ai_notices: std::sync::Mutex<Vec<String>>,
 }
 
 #[uniffi::export]
@@ -153,6 +165,7 @@ impl BiwaRustCore {
         };
         let adblock = Arc::new(biwa_adblock::Adblock::open(&data_dir)?);
         let rag = Arc::new(open_rag(&data_dir)?);
+        let (ai, ai_notices) = biwa_ai::AiEngine::open(&data_dir)?;
         tracing::info!("BiwaRustCore {} ready", env!("CARGO_PKG_VERSION"));
         Ok(Arc::new(Self {
             data_dir,
@@ -161,6 +174,8 @@ impl BiwaRustCore {
             tasks: Arc::new(TaskRegistry::default()),
             adblock,
             rag,
+            ai: Arc::new(ai),
+            ai_notices: std::sync::Mutex::new(ai_notices),
         }))
     }
 
@@ -502,6 +517,225 @@ impl BiwaRustCore {
     pub async fn rag_synonyms(&self) -> Result<Vec<Vec<String>>, CoreError> {
         let rag = Arc::clone(&self.rag);
         run_on_runtime(blocking(move || Ok(rag.synonym_groups()?))).await
+    }
+
+    // ---- AI・外部ツール・プリセット ----
+
+    /// 今の設定のまとめ（プリセット・アクション・接続先・ボタンの割り当て）。
+    pub fn ai_summary(&self) -> AiConfigSummary {
+        ai::summary(&self.ai)
+    }
+
+    /// 起動時の知らせ（設定が壊れていて初期状態に戻した等）。1回だけ返す。
+    pub fn ai_take_notices(&self) -> Vec<String> {
+        std::mem::take(&mut *self.ai_notices.lock().unwrap_or_else(|p| p.into_inner()))
+    }
+
+    /// 設定の JSON 全体（鍵は入っていない。参照名だけ）。
+    pub fn ai_config_json(&self) -> String {
+        self.ai.config_json()
+    }
+
+    pub fn ai_apply_preset(&self, preset_id: String) -> Result<AiConfigSummary, CoreError> {
+        self.ai.apply_preset(&preset_id)?;
+        Ok(self.ai_summary())
+    }
+
+    /// JSON を取り込む（同じ ID は置き換え）。検査に通らなければ何も変えずにエラー。
+    pub fn ai_import_config(&self, json: String) -> Result<AiImportReport, CoreError> {
+        let r = self.ai.import_json(&json)?;
+        Ok(AiImportReport {
+            added: r.added,
+            replaced: r.replaced,
+            skipped: r.skipped,
+            warnings: r.warnings,
+            secret_refs: r.secret_refs,
+            summary: self.ai_summary(),
+        })
+    }
+
+    /// 書き出す JSON。鍵は入らない。`include_profiles` が false なら接続先も省く。
+    pub fn ai_export_config(&self, include_profiles: bool) -> String {
+        self.ai.export_json(include_profiles)
+    }
+
+    pub fn ai_reset_config(&self) -> Result<AiConfigSummary, CoreError> {
+        self.ai.reset()?;
+        Ok(self.ai_summary())
+    }
+
+    /// AI の接続先を足す・置き換える。
+    pub fn ai_set_llm_profile(&self, profile: AiLlmProfile) -> Result<AiConfigSummary, CoreError> {
+        let p = ai::to_llm_profile(&profile)?;
+        self.ai.set_llm_profile(&profile.id, p)?;
+        Ok(self.ai_summary())
+    }
+
+    /// アクションが接続先を書かないときに使う AI の接続先。
+    pub fn ai_set_default_llm_profile(&self, profile_id: String) -> Result<AiConfigSummary, CoreError> {
+        self.ai.set_default_llm_profile(&profile_id)?;
+        Ok(self.ai_summary())
+    }
+
+    pub fn ai_set_mcp_server(&self, server: AiMcpServer) -> Result<AiConfigSummary, CoreError> {
+        self.ai.set_mcp_server(&server.id, ai::to_mcp_server(&server))?;
+        Ok(self.ai_summary())
+    }
+
+    pub fn ai_set_preset_actions(&self, preset_id: String, action_ids: Vec<String>) -> Result<AiConfigSummary, CoreError> {
+        self.ai.set_preset_actions(&preset_id, action_ids)?;
+        Ok(self.ai_summary())
+    }
+
+    /// アドレスの検査（設定画面で入力中に使う）。問題が無ければ null。
+    pub fn ai_endpoint_problem(&self, endpoint: String) -> Option<String> {
+        biwa_ai::config::endpoint_problem(&endpoint)
+    }
+
+    /// アクションが使う鍵の参照名（予備の接続先・パイプラインの手順の分も）。
+    pub fn ai_required_secret_refs(&self, action_id: String) -> Result<Vec<String>, CoreError> {
+        Ok(self.ai.required_secret_refs(&action_id)?)
+    }
+
+    pub fn ai_action_info(&self, action_id: String) -> Option<AiActionInfo> {
+        self.ai.action_info(&action_id).map(Into::into)
+    }
+
+    /// 「許可」の記録を全部消す（次からまた確認する）。
+    pub fn ai_clear_grants(&self) {
+        self.ai.clear_grants();
+    }
+
+    /// 送る前の確認への答え。待っている確認があれば true。
+    pub fn resolve_approval(&self, request_id: String, decision: AiApprovalDecision) -> bool {
+        self.ai.resolve_approval(&request_id, decision.into())
+    }
+
+    /// アクションを動かす。文字は `sink.on_token`、確認は `sink.on_approval_request` へ届く。
+    /// `cancel_task(task_id)` で止められる（そのときは Cancelled）。
+    pub async fn run_action_stream(
+        &self,
+        task_id: String,
+        input: AiRunInput,
+        sink: Box<dyn StreamEventSink>,
+    ) -> Result<AiRunResult, CoreError> {
+        let guard = self.tasks.register(&task_id);
+        let (engine, http, rag) = (Arc::clone(&self.ai), self.http.clone(), Arc::clone(&self.rag));
+        run_on_runtime(async move {
+            let token = guard.token();
+            let run = biwa_ai::RunInput {
+                task_id: task_id.clone(),
+                action_id: input.action_id,
+                page_url: input.page_url,
+                page_title: input.page_title,
+                selection: input.selection,
+                page_markdown: input.page_markdown,
+                tabs: input
+                    .tabs
+                    .into_iter()
+                    .map(|t| biwa_ai::TabInput { title: t.title, url: t.url, markdown: t.markdown })
+                    .collect(),
+                secrets: input.secrets,
+                rag: Some(ai::rag_fn(rag, http.clone(), input.embedding)),
+            };
+            let events = ai::SinkEvents { task_id: task_id.clone(), sink };
+            let r = engine.run_action(http.reqwest(), run, &events, &token).await;
+            drop(guard);
+            finish(&events, r.map_err(CoreError::from)).map(|o| AiRunResult {
+                text: o.text,
+                output_mode: o.output_mode.as_str().to_owned(),
+                success_text: o.success_text,
+                followup_ready: o.followup_ready,
+            })
+        })
+        .await
+    }
+
+    /// 前の結果（`parent_task_id`）に続けて質問する。
+    pub async fn run_followup_stream(
+        &self,
+        task_id: String,
+        parent_task_id: String,
+        question: String,
+        secrets: std::collections::HashMap<String, String>,
+        sink: Box<dyn StreamEventSink>,
+    ) -> Result<String, CoreError> {
+        let guard = self.tasks.register(&task_id);
+        let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
+        run_on_runtime(async move {
+            let token = guard.token();
+            let events = ai::SinkEvents { task_id: task_id.clone(), sink };
+            let r = engine
+                .run_followup(http.reqwest(), &task_id, &parent_task_id, &question, &secrets, &events, &token)
+                .await;
+            drop(guard);
+            finish(&events, r.map_err(CoreError::from))
+        })
+        .await
+    }
+
+    /// 接続テスト。返ってきた短い文を返す。
+    pub async fn ai_test_llm_profile(
+        &self,
+        profile_id: String,
+        secrets: std::collections::HashMap<String, String>,
+    ) -> Result<String, CoreError> {
+        let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
+        run_on_runtime(async move {
+            let token = tokio_util::sync::CancellationToken::new();
+            Ok(engine.test_llm_profile(http.reqwest(), &profile_id, &secrets, &token).await?)
+        })
+        .await
+    }
+
+    /// 接続テストで使う鍵の参照名。
+    pub fn ai_llm_secret_refs(&self, profile_id: String) -> Vec<String> {
+        self.ai.llm_secret_refs(&profile_id)
+    }
+
+    /// 外部ツールの一覧（「使ってよいツール」を選ぶ画面用）。
+    pub async fn list_mcp_tools(
+        &self,
+        server_id: String,
+        secrets: std::collections::HashMap<String, String>,
+    ) -> Result<Vec<AiMcpTool>, CoreError> {
+        let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
+        run_on_runtime(async move {
+            let token = tokio_util::sync::CancellationToken::new();
+            let tools = engine.list_mcp_tools(http.reqwest(), &server_id, &secrets, &token).await?;
+            Ok(tools.into_iter().map(Into::into).collect())
+        })
+        .await
+    }
+}
+
+/// 終わりを受け口にも知らせる（取り消しは知らせない）。
+fn finish<T: Clone + AiFinalText>(events: &ai::SinkEvents, r: Result<T, CoreError>) -> Result<T, CoreError> {
+    match &r {
+        Ok(v) => {
+            let _ = events.sink.on_complete(events.task_id.clone(), v.final_text());
+        }
+        Err(CoreError::UserFacing { code, user_message, suggested_action }) => {
+            let _ = events.sink.on_error(events.task_id.clone(), *code, user_message.clone(), suggested_action.clone());
+        }
+        Err(CoreError::Cancelled) => {}
+    }
+    r
+}
+
+trait AiFinalText {
+    fn final_text(&self) -> String;
+}
+
+impl AiFinalText for String {
+    fn final_text(&self) -> String {
+        self.clone()
+    }
+}
+
+impl AiFinalText for biwa_ai::RunOutcome {
+    fn final_text(&self) -> String {
+        self.text.clone()
     }
 }
 

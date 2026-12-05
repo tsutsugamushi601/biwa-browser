@@ -74,6 +74,7 @@ import jp.hazuki.yuzubrowser.favicon.FaviconManager
 import jp.hazuki.yuzubrowser.history.repository.BrowserHistoryManager
 import jp.hazuki.yuzubrowser.legacy.Constants
 import jp.hazuki.yuzubrowser.legacy.action.Action
+import jp.hazuki.yuzubrowser.legacy.ai.AiOnboarding
 import jp.hazuki.yuzubrowser.legacy.action.ActionNameMap
 import jp.hazuki.yuzubrowser.legacy.action.item.AutoPageScrollAction
 import jp.hazuki.yuzubrowser.legacy.action.item.OpenOptionsMenuAction
@@ -351,6 +352,14 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             userActionManager.onTouchEvent(event)
         }
         scrollSlop = ViewConfiguration.get(this).scaledPagingTouchSlop
+
+        // 初回の軽いセットアップ（飛ばせる）。プリセットを写したらブラウザの設定を読み直す
+        if (savedInstanceState == null) {
+            AiOnboarding.startIfNeeded(this) {
+                AppData.init(applicationContext, moshi, abpDatabase)
+                onPreferenceReset()
+            }
+        }
     }
 
     override fun onStart() {

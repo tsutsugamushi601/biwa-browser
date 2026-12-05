@@ -24,6 +24,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import org.biwa.core.ffi.AgentActionRisk
+import org.biwa.core.ffi.AiApprovalRequest
 import org.biwa.core.ffi.CoreException
 import org.biwa.core.ffi.StreamEventSink
 import org.biwa.core.ffi.UserFriendlyErrorCode
@@ -142,5 +143,9 @@ object CoreSelfCheck {
         }
 
         override fun onError(taskId: String, code: UserFriendlyErrorCode, message: String, suggestedAction: String) {}
+
+        override fun onStatus(taskId: String, text: String) {}
+
+        override fun onApprovalRequest(taskId: String, request: AiApprovalRequest) {}
     }
 }

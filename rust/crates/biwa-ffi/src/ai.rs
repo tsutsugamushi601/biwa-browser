@@ -1,0 +1,464 @@
+// Copyright (C) 2026 Biwa Browser contributors
+// SPDX-License-Identifier: Apache-2.0
+
+//! AI・外部ツール・プリセットの FFI の型と変換。
+
+use std::collections::HashMap;
+use std::sync::Arc;
+
+use biwa_ai::config::{LlmProfile, McpServer, McpTransport, Provider, UiMode};
+use biwa_ai::{AiEngine, AiError, ApprovalRequest, RunEvents};
+
+use crate::content::EmbeddingSettings;
+use crate::error::{CoreError, UserFriendlyErrorCode as C};
+use crate::{StreamEventSink, AgentActionRisk};
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiActionInfo {
+    pub id: String,
+    pub label: String,
+    pub icon: String,
+    /// "ai_prompt" / "mcp_tool" / "pipeline"
+    pub kind: String,
+    /// "floating_card" / "bottom_sheet" / "toast"
+    pub output_mode: String,
+    pub initial_state: Option<String>,
+    pub allow_followup: bool,
+    pub success_text: Option<String>,
+    pub requires_selection: bool,
+    pub uses_selection: bool,
+    pub uses_page: bool,
+    pub tabs_max: u32,
+    pub uses_local_rag: bool,
+    pub confirms: bool,
+    pub enabled: bool,
+    pub ready: bool,
+}
+
+impl From<biwa_ai::ActionInfo> for AiActionInfo {
+    fn from(a: biwa_ai::ActionInfo) -> Self {
+        Self {
+            id: a.id,
+            label: a.label,
+            icon: a.icon,
+            kind: a.kind,
+            output_mode: a.output_mode,
+            initial_state: a.initial_state,
+            allow_followup: a.allow_followup,
+            success_text: a.success_text,
+            requires_selection: a.requires_selection,
+            uses_selection: a.uses_selection,
+            uses_page: a.uses_page,
+            tabs_max: a.tabs_max,
+            uses_local_rag: a.uses_local_rag,
+            confirms: a.confirms,
+            enabled: a.enabled,
+            ready: a.ready,
+        }
+    }
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiPresetInfo {
+    pub id: String,
+    pub name: String,
+    pub description: String,
+    /// "simple" / "full_custom"
+    pub ui_mode: String,
+    pub enabled_action_ids: Vec<String>,
+    pub gesture_sensitivity: f32,
+    /// 書かれていなければ null（ui_mode から決める）。
+    pub quick_control: Option<bool>,
+    pub flick: Option<bool>,
+    pub multi_finger_gesture: Option<bool>,
+    pub toolbar_bottom: Option<bool>,
+}
+
+/// AI の接続先（鍵は持たず参照名だけ）。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiLlmProfile {
+    pub id: String,
+    pub name: Option<String>,
+    /// "openai_compatible" / "openai" / "anthropic" / "ollama" / "gemini" / "sample"
+    pub provider: String,
+    pub endpoint: String,
+    pub model: String,
+    pub secret_ref: Option<String>,
+    pub fallback_profile_id: Option<String>,
+    pub timeout_ms: u32,
+    /// 読むときだけ意味がある（書くときは無視）。
+    pub configured: bool,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiMcpServer {
+    pub id: String,
+    pub name: Option<String>,
+    pub endpoint: String,
+    pub secret_ref: Option<String>,
+    pub allowed_tools: Vec<String>,
+    pub timeout_ms: u32,
+    pub configured: bool,
+}
+
+/// ボタン・ジェスチャーへの割り当て（Kotlin が Yuzu の設定へ写す）。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiTriggerLayout {
+    /// クイックコントロールの1〜3段目。
+    pub qc_columns: Vec<Vec<String>>,
+    pub button_tap: Option<String>,
+    pub button_long_press: Option<String>,
+    /// 方向（"up" / "up_right" / "right" ...）→ アクション ID。
+    pub button_swipes: HashMap<String, String>,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiConfigSummary {
+    pub active_preset_id: String,
+    pub default_llm_profile_id: Option<String>,
+    pub presets: Vec<AiPresetInfo>,
+    pub actions: Vec<AiActionInfo>,
+    pub llm_profiles: Vec<AiLlmProfile>,
+    pub mcp_servers: Vec<AiMcpServer>,
+    pub triggers: AiTriggerLayout,
+    /// 「許可」を覚えている操作の数。
+    pub grant_count: u32,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiImportReport {
+    pub added: u32,
+    pub replaced: u32,
+    pub skipped: u32,
+    pub warnings: Vec<String>,
+    /// 鍵を入れる必要のある参照名。
+    pub secret_refs: Vec<String>,
+    pub summary: AiConfigSummary,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiTabInput {
+    pub title: String,
+    pub url: String,
+    pub markdown: String,
+}
+
+#[derive(Clone, uniffi::Record)]
+pub struct AiRunInput {
+    pub action_id: String,
+    pub page_url: String,
+    pub page_title: String,
+    pub selection: Option<String>,
+    pub page_markdown: String,
+    pub tabs: Vec<AiTabInput>,
+    /// 鍵の参照名 → 鍵（`ai_required_secret_refs` の分だけ SecretVault から出して渡す）。
+    pub secrets: HashMap<String, String>,
+    /// 端末内メモ検索で「意味でも探す」を使うときの設定。
+    pub embedding: Option<EmbeddingSettings>,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiRunResult {
+    pub text: String,
+    pub output_mode: String,
+    pub success_text: Option<String>,
+    pub followup_ready: bool,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiApprovalRequest {
+    pub request_id: String,
+    pub action_id: String,
+    pub title: String,
+    pub message: String,
+    pub target: String,
+    pub details: String,
+    /// "read_only" / "external_write" / "destructive"
+    pub risk: String,
+}
+
+impl From<&ApprovalRequest> for AiApprovalRequest {
+    fn from(r: &ApprovalRequest) -> Self {
+        Self {
+            request_id: r.request_id.clone(),
+            action_id: r.action_id.clone(),
+            title: r.title.clone(),
+            message: r.message.clone(),
+            target: r.target.clone(),
+            details: r.details.clone(),
+            risk: r.risk.as_str().to_owned(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+pub enum AiApprovalDecision {
+    /// 許可（次から聞かない）。
+    Allow,
+    AllowOnce,
+    Cancel,
+}
+
+impl From<AiApprovalDecision> for biwa_ai::Decision {
+    fn from(d: AiApprovalDecision) -> Self {
+        match d {
+            AiApprovalDecision::Allow => Self::Allow,
+            AiApprovalDecision::AllowOnce => Self::AllowOnce,
+            AiApprovalDecision::Cancel => Self::Cancel,
+        }
+    }
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AiMcpTool {
+    pub name: String,
+    pub title: String,
+    pub description: String,
+    pub read_only: bool,
+    pub allowed: bool,
+}
+
+impl From<biwa_ai::mcp::ToolInfo> for AiMcpTool {
+    fn from(t: biwa_ai::mcp::ToolInfo) -> Self {
+        Self {
+            name: t.name,
+            title: t.title,
+            description: t.description,
+            read_only: t.read_only,
+            allowed: t.allowed,
+        }
+    }
+}
+
+pub fn summary(engine: &AiEngine) -> AiConfigSummary {
+    let c = engine.config();
+    let presets = c
+        .presets
+        .iter()
+        .map(|(id, p)| AiPresetInfo {
+            id: id.clone(),
+            name: p.name.clone(),
+            description: p.description.clone(),
+            ui_mode: match p.ui_mode {
+                UiMode::Simple => "simple",
+                UiMode::FullCustom => "full_custom",
+            }
+            .into(),
+            enabled_action_ids: p.enabled_action_ids.clone(),
+            gesture_sensitivity: p.gesture_sensitivity,
+            quick_control: p.features.quick_control,
+            flick: p.features.flick,
+            multi_finger_gesture: p.features.multi_finger_gesture,
+            toolbar_bottom: p.features.toolbar_bottom,
+        })
+        .collect();
+    let llm_profiles = c
+        .profiles
+        .llm
+        .iter()
+        .map(|(id, p)| AiLlmProfile {
+            id: id.clone(),
+            name: p.name.clone(),
+            provider: p.provider.as_str().into(),
+            endpoint: p.endpoint.clone(),
+            model: p.model.clone(),
+            secret_ref: p.secret_ref.clone(),
+            fallback_profile_id: p.fallback_profile_id.clone(),
+            timeout_ms: p.timeout_ms,
+            configured: p.configured(),
+        })
+        .collect();
+    let mcp_servers = c
+        .profiles
+        .mcp_servers
+        .iter()
+        .map(|(id, s)| AiMcpServer {
+            id: id.clone(),
+            name: s.name.clone(),
+            endpoint: s.endpoint.clone(),
+            secret_ref: s.secret_ref.clone(),
+            allowed_tools: s.allowed_tools.clone(),
+            timeout_ms: s.timeout_ms,
+            configured: s.configured(),
+        })
+        .collect();
+    let qc_columns = c
+        .triggers
+        .quick_controls
+        .as_ref()
+        .and_then(|q| q.right_edge.as_ref())
+        .map(|l| l.columns.clone())
+        .unwrap_or_default();
+    let fb = c.triggers.floating_button.clone().unwrap_or_default();
+    AiConfigSummary {
+        active_preset_id: c.active_preset_id.clone(),
+        default_llm_profile_id: c.default_llm_profile_id.clone(),
+        presets,
+        actions: engine.actions().into_iter().map(Into::into).collect(),
+        llm_profiles,
+        mcp_servers,
+        triggers: AiTriggerLayout {
+            qc_columns,
+            button_tap: fb.tap,
+            button_long_press: fb.long_press,
+            button_swipes: fb.swipes_6way.into_iter().map(|(d, a)| (d.as_str().to_owned(), a)).collect(),
+        },
+        grant_count: engine.grant_count() as u32,
+    }
+}
+
+pub fn to_llm_profile(p: &AiLlmProfile) -> Result<LlmProfile, CoreError> {
+    let provider = Provider::parse(&p.provider).ok_or_else(|| {
+        CoreError::user(C::InvalidConfigJson, format!("「{}」という種類の接続先は使えません", p.provider), "設定を開く")
+    })?;
+    Ok(LlmProfile {
+        name: p.name.clone().filter(|n| !n.trim().is_empty()),
+        provider,
+        endpoint: p.endpoint.trim().to_owned(),
+        model: p.model.trim().to_owned(),
+        secret_ref: p.secret_ref.clone().filter(|r| !r.is_empty()),
+        fallback_profile_id: p.fallback_profile_id.clone().filter(|r| !r.is_empty()),
+        timeout_ms: p.timeout_ms,
+        max_output_tokens: None,
+    })
+}
+
+pub fn to_mcp_server(s: &AiMcpServer) -> McpServer {
+    McpServer {
+        name: s.name.clone().filter(|n| !n.trim().is_empty()),
+        transport: McpTransport::StreamableHttp,
+        endpoint: s.endpoint.trim().to_owned(),
+        secret_ref: s.secret_ref.clone().filter(|r| !r.is_empty()),
+        allowed_tools: s.allowed_tools.iter().map(|t| t.trim().to_owned()).filter(|t| !t.is_empty()).collect(),
+        timeout_ms: s.timeout_ms,
+    }
+}
+
+/// 端末内メモ検索を AI の材料に使う。
+pub fn rag_fn(
+    rag: Arc<biwa_rag::RagStore>,
+    http: biwa_net::HttpClient,
+    embedding: Option<EmbeddingSettings>,
+) -> biwa_ai::RagFn {
+    let cfg = embedding.map(biwa_rag::EmbeddingConfig::from);
+    Arc::new(move |query: String, top_k: u32| {
+        let (rag, http, cfg) = (Arc::clone(&rag), http.clone(), cfg.clone());
+        Box::pin(async move {
+            let opts = biwa_rag::SearchOptions { top_k, ..Default::default() };
+            let out = biwa_rag::search(rag, &http, query, None, cfg.as_ref(), opts)
+                .await
+                .map_err(|e| e.to_string())?;
+            Ok(out
+                .hits
+                .into_iter()
+                .map(|h| biwa_ai::RagSnippet {
+                    title: h.title,
+                    url: h.url,
+                    snippet: h.chunk_text.chars().take(600).collect(),
+                })
+                .collect())
+        })
+    })
+}
+
+/// 動いている間の知らせを StreamEventSink へ渡す。
+pub struct SinkEvents {
+    pub task_id: String,
+    pub sink: Box<dyn StreamEventSink>,
+}
+
+impl RunEvents for SinkEvents {
+    fn delta(&self, text: &str) -> bool {
+        self.sink.on_token(self.task_id.clone(), text.to_owned()).is_ok()
+    }
+
+    fn status(&self, text: &str) {
+        let _ = self.sink.on_status(self.task_id.clone(), text.to_owned());
+    }
+
+    fn tool_call(&self, tool: &str, risk: biwa_ai::config::Risk, target: &str) {
+        let risk = match risk {
+            biwa_ai::config::Risk::ReadOnly => AgentActionRisk::SafeAuto,
+            _ => AgentActionRisk::RequiresHumanApproval {
+                reason: risk.as_str().to_owned(),
+                target_origin: target.to_owned(),
+            },
+        };
+        let _ = self.sink.on_tool_call(self.task_id.clone(), tool.to_owned(), risk);
+    }
+
+    fn approval(&self, req: &ApprovalRequest) -> bool {
+        // 受け口が壊れていたら答えが来ないので、その場で断る（作業は Cancelled で終わる）
+        let ok = self.sink.on_approval_request(self.task_id.clone(), req.into()).is_ok();
+        if !ok {
+            tracing::warn!("approval sink failed; cancelling");
+        }
+        ok
+    }
+}
+
+impl From<AiError> for CoreError {
+    fn from(e: AiError) -> Self {
+        tracing::info!("ai error: {e}");
+        match e {
+            AiError::NotConfigured(l) => Self::user(C::MissingApiKey, format!("「{l}」がまだ設定されていません"), "設定を開く"),
+            AiError::MissingKey(l) => Self::user(C::MissingApiKey, format!("「{l}」の APIキーが入っていません"), "設定を開く"),
+            AiError::AuthFailed(l) => Self::user(
+                C::MissingApiKey,
+                format!("「{l}」の APIキーが正しくないか、期限が切れています"),
+                "設定を開く",
+            ),
+            AiError::RateLimited => Self::user(
+                C::RateLimitedOrQuota,
+                "使える回数・量の上限に達しました。少し待つか、予備の接続先を設定してください",
+                "再試行",
+            ),
+            AiError::Timeout => Self::user(C::ModelTimeoutOrError, "AIの応答が時間内にありませんでした", "再試行"),
+            AiError::Network(_) => Self::user(
+                C::NetworkOffline,
+                "接続先につながりませんでした。通信の状態とアドレスを確かめてください",
+                "再試行",
+            ),
+            AiError::Model(_) => Self::user(
+                C::ModelTimeoutOrError,
+                "AIがエラーを返しました。モデル名が正しいか確かめてください",
+                "設定を開く",
+            ),
+            AiError::Tool(d) => Self::user(
+                C::ModelTimeoutOrError,
+                if d.trim().is_empty() { "外部ツールが失敗を返しました".to_owned() } else { format!("外部ツールが失敗を返しました：{d}") },
+                "再試行",
+            ),
+            AiError::Blocked(_) => Self::user(
+                C::UnsafeAgentActionBlocked,
+                "このツールは「使ってよいツール」に入っていないため止めました",
+                "設定を開く",
+            ),
+            AiError::InvalidConfig(issues) => {
+                let mut msg: Vec<String> = issues.0.iter().take(5).cloned().collect();
+                if issues.0.len() > 5 {
+                    msg.push(format!("ほか {} 件", issues.0.len() - 5));
+                }
+                Self::user(C::InvalidConfigJson, msg.join("\n"), "閉じる")
+            }
+            AiError::UnknownAction(_) => Self::user(
+                C::InvalidConfigJson,
+                "このボタンの AI アクションが見つかりません（設定を読み込み直したかもしれません）",
+                "設定を開く",
+            ),
+            AiError::NothingToSend(what) => Self::user(
+                C::ContentNotReadable,
+                match what.as_str() {
+                    "selection" => "文字を選んでから使ってください",
+                    "local_rag" => "保存したページに関係しそうなものが見つかりませんでした",
+                    "question" => "質問を入れてください",
+                    "conversation" => "前のやりとりが見つかりません。もう一度ボタンから始めてください",
+                    _ => "このページから本文を取り出せませんでした",
+                },
+                "閉じる",
+            ),
+            AiError::Cancelled => Self::Cancelled,
+            AiError::Io(d) => Self::internal(d),
+        }
+    }
+}

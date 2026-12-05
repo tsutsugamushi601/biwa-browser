@@ -1,0 +1,300 @@
+// Copyright (C) 2026 Biwa Browser contributors
+// SPDX-License-Identifier: Apache-2.0
+
+//! 設定の保存・読み込み・取り込み・書き出し。
+
+use std::collections::HashSet;
+use std::path::Path;
+use std::sync::OnceLock;
+
+use indexmap::IndexMap;
+use regex::Regex;
+use serde::Deserialize;
+
+use crate::config::{
+    ActionDef, ActionSpec, BUILTIN_ACTION_IDS, BiwaConfig, ConfigIssues, Preset, Profiles, SCHEMA_VERSION, Triggers,
+    explain_json_error,
+};
+
+/// 取り込める JSON の大きさの上限。
+pub const MAX_IMPORT_BYTES: usize = 1024 * 1024;
+
+/// 一時ファイルに書いてから置き換える（途中で落ちても壊れたファイルを残さない）。
+pub fn write_atomic(path: &Path, data: &[u8]) -> std::io::Result<()> {
+    if let Some(dir) = path.parent() {
+        std::fs::create_dir_all(dir)?;
+    }
+    let tmp = path.with_extension("tmp");
+    std::fs::write(&tmp, data)?;
+    std::fs::rename(&tmp, path)
+}
+
+/// 取り込みの結果。
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ImportReport {
+    pub added: u32,
+    pub replaced: u32,
+    pub skipped: u32,
+    pub warnings: Vec<String>,
+    /// 取り込んだ接続先が使う鍵の参照名（鍵は入っていないので、設定画面で入れてもらう）。
+    pub secret_refs: Vec<String>,
+}
+
+/// 取り込み用（全部の項目を省略できる。知らない項目は弾く）。
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct ConfigPatch {
+    #[serde(default)]
+    schema_version: Option<u32>,
+    #[serde(default)]
+    active_preset_id: Option<String>,
+    #[serde(default)]
+    default_llm_profile_id: Option<String>,
+    #[serde(default)]
+    presets: IndexMap<String, Preset>,
+    #[serde(default)]
+    profiles: Option<Profiles>,
+    #[serde(default)]
+    actions: Vec<ActionDef>,
+    #[serde(default)]
+    triggers: Option<Triggers>,
+}
+
+fn secret_like_re() -> &'static Regex {
+    static RE: OnceLock<Regex> = OnceLock::new();
+    RE.get_or_init(|| {
+        Regex::new(
+            r"(?i)\b(?:sk-(?:ant-|proj-)?[a-z0-9_\-]{16,}|AIza[0-9a-z_\-]{30,}|gh[pousr]_[a-z0-9]{30,}|xox[abprs]-[a-z0-9\-]{10,}|bearer\s+[a-z0-9._~+/\-]{16,}=*)",
+        )
+        .expect("secret regex")
+    })
+}
+
+/// APIキーらしい文字列が入っていれば、その説明。
+pub fn find_secret_like(json: &str) -> Option<String> {
+    secret_like_re().find(json).map(|m| {
+        let head: String = m.as_str().chars().take(6).collect();
+        format!("APIキーのような文字列（{head}…）が入っています。鍵は設定ファイルに入れられません。消してから取り込んでください")
+    })
+}
+
+/// JSON の中の文字（項目名も）を改行でつないで集める。
+fn collect_strings(v: &serde_json::Value, out: &mut String) {
+    match v {
+        serde_json::Value::String(s) => {
+            out.push_str(s);
+            out.push('\n');
+        }
+        serde_json::Value::Array(a) => a.iter().for_each(|x| collect_strings(x, out)),
+        serde_json::Value::Object(o) => {
+            for (k, x) in o {
+                out.push_str(k);
+                out.push('\n');
+                collect_strings(x, out);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// `json` を今の設定へ足す（同じ ID は置き換え）。検査に通らなければ今の設定はそのまま。
+pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, ImportReport), ConfigIssues> {
+    if json.len() > MAX_IMPORT_BYTES {
+        return Err(ConfigIssues(vec!["ファイルが大きすぎます（1MBまで）".into()]));
+    }
+    if json.trim().is_empty() {
+        return Err(ConfigIssues(vec!["中身が空です".into()]));
+    }
+    if let Some(m) = find_secret_like(json) {
+        return Err(ConfigIssues(vec![m]));
+    }
+    // "sk-..." のような書き方ですり抜けないよう、読み解いた後の文字でも調べる
+    if let Ok(v) = serde_json::from_str::<serde_json::Value>(json) {
+        let mut all = String::new();
+        collect_strings(&v, &mut all);
+        if let Some(m) = find_secret_like(&all) {
+            return Err(ConfigIssues(vec![m]));
+        }
+    }
+    let patch: ConfigPatch = serde_json::from_str(json).map_err(|e| ConfigIssues(vec![explain_json_error(&e)]))?;
+    if let Some(v) = patch.schema_version
+        && v != SCHEMA_VERSION
+    {
+        return Err(ConfigIssues(vec![format!("schema_version は {SCHEMA_VERSION} だけ読めます（{v} でした）")]));
+    }
+    if patch.presets.is_empty() && patch.profiles.is_none() && patch.actions.is_empty() && patch.triggers.is_none() {
+        return Err(ConfigIssues(vec![
+            "取り込めるもの（presets・profiles・actions・triggers）が入っていません".into(),
+        ]));
+    }
+
+    let mut cfg = current.clone();
+    let mut rep = ImportReport::default();
+
+    for (id, p) in patch.presets {
+        if cfg.presets.insert(id, p).is_some() {
+            rep.replaced += 1;
+        } else {
+            rep.added += 1;
+        }
+    }
+    if let Some(profiles) = patch.profiles {
+        for (id, p) in profiles.llm {
+            if let Some(r) = &p.secret_ref {
+                rep.secret_refs.push(r.clone());
+            }
+            if cfg.profiles.llm.insert(id, p).is_some() {
+                rep.replaced += 1;
+            } else {
+                rep.added += 1;
+            }
+        }
+        for (id, s) in profiles.mcp_servers {
+            if let Some(r) = &s.secret_ref {
+                rep.secret_refs.push(r.clone());
+            }
+            if cfg.profiles.mcp_servers.insert(id, s).is_some() {
+                rep.replaced += 1;
+            } else {
+                rep.added += 1;
+            }
+        }
+    }
+    for mut a in patch.actions {
+        // 書き出し時に接続先を省いたファイル: 無い接続先は既定へ
+        if let ActionSpec::AiPrompt { profile_id, .. } = &mut a.spec
+            && let Some(p) = profile_id.as_deref()
+            && !cfg.profiles.llm.contains_key(p)
+        {
+            rep.warnings.push(format!("「{}」の AI の接続先「{p}」が無いので、既定の接続先を使います", a.label));
+            *profile_id = None;
+        }
+        if let ActionSpec::McpTool { server_id, .. } = &a.spec
+            && !cfg.profiles.mcp_servers.contains_key(server_id)
+        {
+            rep.warnings.push(format!("「{}」は外部ツールの接続先「{server_id}」が無いので取り込みませんでした", a.label));
+            rep.skipped += 1;
+            continue;
+        }
+        if let ActionSpec::McpTool { server_id, tool_name, .. } = &a.spec
+            && cfg.profiles.mcp_servers.get(server_id).is_some_and(|s| !s.tool_allowed(tool_name))
+        {
+            rep.warnings.push(format!(
+                "「{}」のツール「{tool_name}」は「使ってよいツール」に入っていないため、設定で許可するまで動きません",
+                a.label
+            ));
+        }
+        match cfg.actions.iter_mut().find(|x| x.id == a.id) {
+            Some(slot) => {
+                *slot = a;
+                rep.replaced += 1;
+            }
+            None => {
+                cfg.actions.push(a);
+                rep.added += 1;
+            }
+        }
+    }
+    if let Some(t) = patch.triggers {
+        cfg.triggers = t;
+        rep.replaced += 1;
+    }
+    if let Some(d) = patch.default_llm_profile_id {
+        cfg.default_llm_profile_id = Some(d);
+    }
+    if let Some(a) = patch.active_preset_id {
+        cfg.active_preset_id = a;
+    }
+
+    rep.skipped += prune_dangling(&mut cfg, &mut rep.warnings);
+    rep.warnings.extend(cfg.normalize());
+    cfg.validate()?;
+    rep.secret_refs.sort();
+    rep.secret_refs.dedup();
+    Ok((cfg, rep))
+}
+
+/// 無いアクションを指す参照を外す（パイプラインの手順が欠けたら、そのパイプラインごと外す）。外した数。
+fn prune_dangling(cfg: &mut BiwaConfig, warnings: &mut Vec<String>) -> u32 {
+    let mut removed = 0;
+    loop {
+        let known: HashSet<String> = cfg
+            .actions
+            .iter()
+            .map(|a| a.id.clone())
+            .chain(BUILTIN_ACTION_IDS.iter().map(|s| (*s).to_owned()))
+            .collect();
+        let before = cfg.actions.len();
+        cfg.actions.retain(|a| match &a.spec {
+            ActionSpec::Pipeline { steps } => {
+                let ok = steps.iter().all(|s| known.contains(&s.action_id));
+                if !ok {
+                    warnings.push(format!("「{}」は手順のアクションが無いので外しました", a.label));
+                }
+                ok
+            }
+            _ => true,
+        });
+        removed += (before - cfg.actions.len()) as u32;
+        if before == cfg.actions.len() {
+            break;
+        }
+    }
+    let known: HashSet<String> = cfg
+        .actions
+        .iter()
+        .map(|a| a.id.clone())
+        .chain(BUILTIN_ACTION_IDS.iter().map(|s| (*s).to_owned()))
+        .collect();
+    let mut dropped = Vec::new();
+    for p in cfg.presets.values_mut() {
+        p.enabled_action_ids.retain(|e| {
+            let ok = e == "*" || known.contains(e);
+            if !ok {
+                dropped.push(e.clone());
+            }
+            ok
+        });
+    }
+    if let Some(qc) = cfg.triggers.quick_controls.as_mut().and_then(|q| q.right_edge.as_mut()) {
+        for col in &mut qc.columns {
+            col.retain(|e| {
+                let ok = known.contains(e);
+                if !ok {
+                    dropped.push(e.clone());
+                }
+                ok
+            });
+        }
+    }
+    if let Some(fb) = cfg.triggers.floating_button.as_mut() {
+        for slot in [&mut fb.tap, &mut fb.long_press] {
+            if slot.as_ref().is_some_and(|e| !known.contains(e)) {
+                dropped.extend(slot.take());
+            }
+        }
+        fb.swipes_6way.retain(|_, e| {
+            let ok = known.contains(e);
+            if !ok {
+                dropped.push(e.clone());
+            }
+            ok
+        });
+    }
+    dropped.sort();
+    dropped.dedup();
+    if !dropped.is_empty() {
+        warnings.push(format!("無いアクションをボタン・プリセットから外しました: {}", dropped.join("、")));
+    }
+    removed
+}
+
+/// 書き出し用の JSON。`include_profiles` が false なら接続先（アドレス・参照名）を省く。鍵は元から持たない。
+pub fn export_json(cfg: &BiwaConfig, include_profiles: bool) -> String {
+    let mut c = cfg.clone();
+    if !include_profiles {
+        c.profiles = Profiles::default();
+        c.default_llm_profile_id = None;
+    }
+    c.to_json()
+}

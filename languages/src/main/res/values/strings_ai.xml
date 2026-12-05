@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 Biwa Browser contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<resources>
+    <!-- actions -->
+    <string name="action_ai_action">AI action</string>
+    <string name="action_ai_menu">AI menu</string>
+
+    <!-- result panel -->
+    <string name="ai_error_generic">Something went wrong with AI. Please try again.</string>
+    <string name="ai_choose_action">Choose an AI action</string>
+    <string name="ai_close">Close</string>
+    <string name="ai_followup_hint">Ask a follow-up question</string>
+    <string name="ai_followup_send">Send</string>
+    <string name="ai_stop">Stop</string>
+    <string name="ai_copy">Copy</string>
+    <string name="ai_copied">Copied</string>
+    <string name="ai_fix_settings">Open settings</string>
+    <string name="ai_fix_retry">Retry</string>
+    <string name="ai_fix_external">Open in another browser</string>
+    <string name="ai_action_missing">This AI action no longer exists. Choose another one in settings.</string>
+    <string name="ai_running_toast">Running \"%1$s\"…</string>
+    <string name="ai_status_reading">Reading the page…</string>
+    <string name="ai_status_asking">Asking AI…</string>
+    <string name="ai_status_tool">Using tool \"%1$s\"…</string>
+    <string name="ai_status_waiting_approval">Waiting for your OK…</string>
+    <string name="ai_menu_not_ready">%1$s (needs setup)</string>
+
+    <!-- approval -->
+    <string name="ai_approval_title">Send for \"%1$s\"?</string>
+    <string name="ai_approval_target">Sent to: %1$s</string>
+    <string name="ai_allow_once">Allow once</string>
+    <string name="ai_allow_always">Always allow</string>
+    <string name="ai_cancel">Cancel</string>
+
+    <!-- settings -->
+    <string name="ai_settings_title">AI and tools</string>
+    <string name="ai_settings_summary">Presets, AI connection, external tools, import and export</string>
+    <string name="ai_section_preset">How you use it</string>
+    <string name="ai_section_llm">AI connection</string>
+    <string name="ai_section_mcp">External tools (MCP)</string>
+    <string name="ai_section_file">Import and export</string>
+    <string name="ai_section_other">Other</string>
+    <string name="ai_preset_current">Preset</string>
+    <string name="ai_preset_actions">Actions to use</string>
+    <string name="ai_preset_actions_summary">Choose the AI actions shown in the menu and buttons</string>
+    <string name="ai_preset_choose">Choose how to use it</string>
+    <string name="ai_preset_apply">Use this</string>
+    <string name="ai_preset_applied">Switched to \"%1$s\"</string>
+    <string name="ai_preset_preview_full">Full customization: buttons, flicks and quick control can all run AI actions.</string>
+    <string name="ai_preset_preview_simple">Simple: one AI button opens a menu. Long-press it to run the main action.</string>
+    <string name="ai_preset_preview_qc">Quick control (slide from the screen edge) is turned on.</string>
+    <string name="ai_preset_preview_bottom">The toolbar moves to the bottom, within thumb reach.</string>
+    <string name="ai_preset_preview_actions">Actions: %1$s</string>
+    <string name="ai_back">Back</string>
+    <string name="ai_skip">Skip</string>
+    <string name="ai_default_mark">" (default)"</string>
+    <string name="ai_not_configured">Not set up yet</string>
+    <string name="ai_llm_add">Add a connection</string>
+    <string name="ai_llm_edit_title">AI connection</string>
+    <string name="ai_edit">Edit</string>
+    <string name="ai_test">Test connection</string>
+    <string name="ai_make_default">Use by default</string>
+    <string name="ai_save">Save</string>
+    <string name="ai_save_and_test">Save and test</string>
+    <string name="ai_field_provider">Type</string>
+    <string name="ai_field_name">Name (optional)</string>
+    <string name="ai_field_endpoint">Address</string>
+    <string name="ai_field_model">Model name</string>
+    <string name="ai_field_api_key">API key</string>
+    <string name="ai_field_token">Token</string>
+    <string name="ai_field_api_key_hint">Leave empty to keep the saved one</string>
+    <string name="ai_field_fallback">If it fails, switch to</string>
+    <string name="ai_fallback_none">Do not switch</string>
+    <string name="ai_key_note">Keys are stored encrypted on this device only. They are never written to exported files.</string>
+    <string-array name="ai_provider_labels">
+        <item>OpenAI compatible (LM Studio, vLLM…)</item>
+        <item>OpenAI</item>
+        <item>Anthropic (Claude)</item>
+        <item>Ollama</item>
+        <item>Google Gemini</item>
+        <item>Sample (no network)</item>
+    </string-array>
+    <string name="ai_testing">Testing…</string>
+    <string name="ai_testing_message">Sending a short question.</string>
+    <string name="ai_test_ok_title">Connected</string>
+    <string name="ai_test_ok">Reply: %1$s</string>
+    <string name="ai_test_ng_title">Could not connect</string>
+    <string name="ai_mcp_add">Add a tool server</string>
+    <string name="ai_mcp_edit_title">External tool server</string>
+    <string name="ai_mcp_note">Only tools you allow can be used, and you are always asked before anything is sent.</string>
+    <string name="ai_mcp_choose_tools">Choose allowed tools</string>
+    <string name="ai_mcp_connecting">Connecting…</string>
+    <string name="ai_mcp_no_tools">This server has no tools.</string>
+    <string name="ai_mcp_read_only">" (read only)"</string>
+    <string name="ai_mcp_allowed_count">Allowed tools: %1$d</string>
+    <string name="ai_export_file">Export to a file</string>
+    <string name="ai_export_clipboard">Copy as text</string>
+    <string name="ai_export_summary">Keys are never included</string>
+    <string name="ai_export_what">What to include</string>
+    <string name="ai_export_actions_only">Actions and presets only</string>
+    <string name="ai_export_with_profiles">Also connection addresses and model names (no keys)</string>
+    <string name="ai_exported">Exported</string>
+    <string name="ai_file_error">Could not read or write the file.</string>
+    <string name="ai_import_file">Import from a file</string>
+    <string name="ai_import_summary">Checked before use. Files containing keys are refused.</string>
+    <string name="ai_import_clipboard">Import from copied text</string>
+    <string name="ai_clipboard_empty">Nothing is copied.</string>
+    <string name="ai_import_failed">Could not import</string>
+    <string name="ai_import_too_large">The file is too large (up to 1 MB).</string>
+    <string name="ai_import_done">Imported</string>
+    <string name="ai_import_counts">Added %1$d, replaced %2$d, skipped %3$d.</string>
+    <string name="ai_import_warnings">Notes:</string>
+    <string name="ai_import_need_keys">These need a key (set them in AI connection):</string>
+    <string name="ai_clear_grants">Forget \"Always allow\"</string>
+    <string name="ai_clear_grants_summary">Remembered: %1$d</string>
+    <string name="ai_redo_onboarding">Run the first-time setup again</string>
+    <string name="ai_reset">Reset AI settings</string>
+    <string name="ai_reset_summary">Back to the built-in actions and presets. Saved keys are kept.</string>
+    <string name="ai_confirm_message">Are you sure?</string>
+
+    <!-- first-time setup -->
+    <string name="ai_onboarding_title">Set up AI features?</string>
+    <string name="ai_onboarding_message">Choose how to use the browser and which AI to connect. It takes about a minute. You can skip it and do it later in Settings → AI and tools.</string>
+    <string name="ai_onboarding_start">Set up</string>
+    <string name="ai_conn_title">Which AI do you use?</string>
+    <string name="ai_conn_later">Set up later</string>
+    <string name="ai_conn_sample">Try with the sample (no network)</string>
+    <string name="ai_conn_lan">A server at home (LAN)</string>
+    <string name="ai_conn_cloud">A cloud service (API key)</string>
+    <string name="ai_notice_title">About AI settings</string>
+</resources>

@@ -32,6 +32,10 @@ import java.io.File
 object BiwaCore {
     private const val TAG = "BiwaCore"
 
+    /** 作り済みならそれを、まだなら null（ここでは作らない）。 */
+    @JvmStatic
+    fun peek(): BiwaRustCore? = core
+
     @Volatile
     private var core: BiwaRustCore? = null
 

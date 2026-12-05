@@ -22,6 +22,7 @@ biwa-net = { path = "crates/biwa-net" }
 biwa-adblock = { path = "crates/biwa-adblock" }
 biwa-content = { path = "crates/biwa-content" }
 biwa-rag = { path = "crates/biwa-rag" }
+biwa-ai = { path = "crates/biwa-ai" }
 
 uniffi = "0.33"
 tokio = { version = "1.54", features = ["rt-multi-thread", "sync", "time", "macros"] }

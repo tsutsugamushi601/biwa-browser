@@ -44,6 +44,12 @@
         app:iconSpaceReserved="false" />
 
     <Preference
+        android:key="activity_ai"
+        android:title="@string/ai_settings_title"
+        android:summary="@string/ai_settings_summary"
+        app:iconSpaceReserved="false" />
+
+    <Preference
         android:key="fragment_speseddial"
         android:title="@string/pref_speed_dial_setting"
         app:iconSpaceReserved="false" />

@@ -49,6 +49,11 @@ class MainSettingsFragment : YuzuPreferenceFragment() {
             openFragment(ActionSettingsFragment())
             true
         }
+        findPreference<Preference>("activity_ai")!!.setOnPreferenceClickListener {
+            val activity = activity ?: return@setOnPreferenceClickListener true
+            startActivity(Intent(activity, jp.hazuki.yuzubrowser.legacy.ai.AiSettingsActivity::class.java))
+            true
+        }
         findPreference<Preference>("fragment_speseddial")!!.setOnPreferenceClickListener {
             openFragment(SpeeddialFragment())
             true
