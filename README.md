@@ -1,89 +1,51 @@
-# Yuzu browser
-[![license](https://img.shields.io/github/license/hazuki0x0/YuzuBrowser.svg)](http://www.apache.org/licenses/LICENSE-2.0)
-&nbsp;Stable: [![GitHub release](https://img.shields.io/github/release/hazuki0x0/YuzuBrowser.svg)](https://play.google.com/store/apps/details?id=jp.hazuki.yuzubrowser)
-&nbsp;Latest: [![GitHub release](https://img.shields.io/github/v/release/hazuki0x0/YuzuBrowser?include_prereleases)](https://github.com/hazuki0x0/YuzuBrowser/releases)
+# Biwa Browser
 
-<img src="app/src/main/ic_launcher-web.png" width="192" height="192">
+[Yuzu Browser](https://github.com/hazuki0x0/YuzuBrowser)（Apache-2.0）をフォークして近代化した Android ブラウザ。
+Yuzu の自由なカスタマイズ（ツールバー・ジェスチャー・クイックコントロール・アクション）をそのまま受け継ぎ、
+広告ブロック・本文抽出・端末内検索・AI/MCP 連携・Web エージェントを Rust 製の共有ライブラリ `libbiwa_core.so` 1つにまとめている。
 
-Yuzu browser is an open source power full web browser.
+- 対応: Android 8.0（API 26）以上。`compileSdk`・`targetSdk` は 36。
+- アプリ ID: `org.biwa.browser`（コードのパッケージ名 `jp.hazuki.yuzubrowser.*` は元のまま）。
+- Firebase・Google Play 開発者サービスなどの非フリー部品は入れない（CI で毎回検査）。
+- 仕様は [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md)、Rust コアは [rust/README.md](rust/README.md)。
 
-You can create your own browser using custom UI and custom buttons.
+## 言語
 
-This browser based on Mikan Browser.
+アプリは Kotlin、共有ライブラリと検査の道具は Rust。ビルド設定も Kotlin（`*.gradle.kts`・`buildSrc`）。
+ほかの言語は、WebView の中で動く物（ページに入れる JavaScript・ヘルプやスピードダイヤルの HTML/CSS）と、
+設定・データのファイル（XML・JSON・TOML・YAML）だけ。
 
-## Download and install
-**Android 6.0 or higher is required.**
+## ビルド
 
-<a href="https://play.google.com/store/apps/details?id=jp.hazuki.yuzubrowser">
-<img src="https://cloud.githubusercontent.com/assets/15681348/25552469/9d87214c-2cd5-11e7-8ada-6cf0c69df419.png" width="200px"></a>
+必要な道具（JDK・NDK・Rust・cargo-ndk）は [rust/README.md](rust/README.md) の「必要な道具」を参照。
 
-Or prebuilt apk file is here
+```powershell
+.\gradlew.bat :app:assembleDebug        # Rust コアごと APK を作る
+.\gradlew.bat testDebugUnitTest         # Kotlin の単体テスト
+cd rust; cargo test --workspace         # Rust の単体テスト
+```
 
-https://github.com/Hazuki0x0/YuzuBrowser/releases
+リリース版の署名は `keystore.properties`（git に入れない）に書く。書き方は `app/build.gradle.kts` の注釈を参照。
 
-## Theme
-Yuzu Browser supports custom theme.
+## テーマ
 
-You can create custom theme with [theme creator app](https://play.google.com/store/apps/details?id=jp.hazuki.yuzubrowser.themecreator).
+Yuzu Browser のテーマパック（`.yuzutheme`）をそのまま読み込める。
 
-You can use it if you have the theme of Mikan Browser.
+## ライセンス
 
-However, as the theme has been expanded, not all displays change.
-
-#### New theme pack sample
-for version 2.3 or later
-
-Just download the theme pack and tap it to import!
-
-You can unzip and edit this theme.
-
-[Theme material dark](https://github.com/hazuki0x0/YuzuBrowser/releases/download/v3.1.1/theme_material_dark.yuzutheme)
-(default theme)
-
-[Theme material light](https://github.com/hazuki0x0/YuzuBrowser/releases/download/v3.1.1/theme_material_light.yuzutheme)
-
-> Aug. 14, 2017 update for 3.1.1
-
-
-##### Classic theme sample
-For versions prior to version 2.3
-
-For installation method and specifications, please check the Readme.txt in the archive.
-
-You should use new theme pack if you are using version 2.3 or later
-
-[Theme material dark](https://github.com/Hazuki0x0/YuzuBrowser/releases/download/v1.1.0/yuzu_theme_material_dark.zip)
-
-[Theme material light](https://github.com/Hazuki0x0/YuzuBrowser/releases/download/v1.1.0/yuzu_theme_material_light.zip)
-
-## Contributing
-Contributions are always welcome
-
-TL;DR
-- Create an issue (except for minor fixes and additional translations/translation fixes).
-- Create a branch for your patch.
-- Create a pull request on the dev branch.
-
-Details are in [Contributing.md](https://github.com/hazuki0x0/YuzuBrowser/blob/dev/Contributing.md)
-
-## Build
-
-    $ git clone https://github.com/Hazuki0x0/YuzuBrowser.git
-    $ cd YuzuBrowser
-    $ ./gradlew build
-
-
-## License
     Copyright (C) 2017-2021 Hazuki
+    Copyright (C) 2026 Biwa Browser contributors
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
     You may obtain a copy of the License at
 
-        http://www.apache.org/licenses/LICENSE-2.0
+        https://www.apache.org/licenses/LICENSE-2.0
 
     Unless required by applicable law or agreed to in writing, software
     distributed under the License is distributed on an "AS IS" BASIS,
     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
     See the License for the specific language governing permissions and
     limitations under the License.
+
+Rust の部品のライセンス一覧は `cargo about`（[rust/README.md](rust/README.md)）で作る。
