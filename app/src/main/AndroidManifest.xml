@@ -189,9 +189,7 @@
             android:name="jp.hazuki.yuzubrowser.provider.SuggestProvider"
             android:authorities="${applicationId}.search.SuggestProvider"
             android:exported="false"
-            android:permission="${applicationId}.permission.myapp.signature"
-            android:readPermission="jp.hazuki.yuzubrowser.permission.myapp.signature"
-            android:writePermission="jp.hazuki.yuzubrowser.permission.myapp.signature" />
+            android:permission="${applicationId}.permission.myapp.signature" />
 
         <service
             android:name="jp.hazuki.yuzubrowser.download.service.DownloadService"
