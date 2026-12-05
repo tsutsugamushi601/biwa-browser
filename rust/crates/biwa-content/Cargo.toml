@@ -1,0 +1,9 @@
+[package]
+name = "biwa-content"
+description = "HTML 浄化・本文抽出（Phase 3）"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

@@ -1,0 +1,171 @@
+// Copyright (C) 2026 Biwa Browser contributors
+// SPDX-License-Identifier: Apache-2.0
+
+//! 共通 HTTP クライアント。
+//!
+//! TLS は rustls（暗号は aws-lc-rs）で、証明書は OS の検証器（rustls-platform-verifier）で確かめる。
+//! Android では先に JNI から `rustls_platform_verifier::android::init_with_env` を呼んでおくこと
+//! （biwa-ffi の `initPlatformVerifier` が行う）。
+
+use std::time::{Duration, Instant};
+
+/// アプリ全体で使う User-Agent（Rust 側から出す通信だけに付く。WebView の UA とは別）。
+pub const USER_AGENT: &str = concat!("BiwaCore/", env!("CARGO_PKG_VERSION"));
+
+#[derive(Debug, thiserror::Error)]
+pub enum NetError {
+    #[error("HTTP クライアントを作れませんでした: {0}")]
+    Build(String),
+    #[error("アドレスが正しくありません: {0}")]
+    InvalidUrl(String),
+    #[error("つながりませんでした: {0}")]
+    Connect(String),
+    #[error("安全な接続を確認できませんでした: {0}")]
+    Tls(String),
+    #[error("時間内に応答がありませんでした")]
+    Timeout,
+    #[error("通信に失敗しました: {0}")]
+    Other(String),
+}
+
+/// 接続確認の結果。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ProbeResult {
+    pub status: u16,
+    pub http_version: String,
+    pub body_bytes: u64,
+    pub elapsed_ms: u64,
+}
+
+/// 共通 HTTP クライアント。中身は `reqwest::Client`（内部で Arc 共有されるので clone は安い）。
+#[derive(Clone)]
+pub struct HttpClient {
+    inner: reqwest::Client,
+}
+
+impl HttpClient {
+    pub fn new() -> Result<Self, NetError> {
+        // tls_backend_rustls(): aws-lc-rs の暗号 + OS の証明書検証 + ALPN(h2, http/1.1) を reqwest が組む。
+        let inner = reqwest::Client::builder()
+            .tls_backend_rustls()
+            .user_agent(USER_AGENT)
+            .connect_timeout(Duration::from_secs(15))
+            .timeout(Duration::from_secs(60))
+            .build()
+            .map_err(|e| NetError::Build(e.to_string()))?;
+        Ok(Self { inner })
+    }
+
+    pub fn reqwest(&self) -> &reqwest::Client {
+        &self.inner
+    }
+
+    /// `url` に GET を送り、状態・HTTP 版・本文の長さ・かかった時間を返す（本文は捨てる）。
+    pub async fn probe(&self, url: &str) -> Result<ProbeResult, NetError> {
+        let parsed = reqwest::Url::parse(url).map_err(|e| NetError::InvalidUrl(e.to_string()))?;
+        if !matches!(parsed.scheme(), "http" | "https") {
+            return Err(NetError::InvalidUrl(format!(
+                "{} は使えません",
+                parsed.scheme()
+            )));
+        }
+        let started = Instant::now();
+        let resp = self.inner.get(parsed).send().await.map_err(classify)?;
+        let status = resp.status().as_u16();
+        let http_version = format!("{:?}", resp.version());
+        let body = resp.bytes().await.map_err(classify)?;
+        Ok(ProbeResult {
+            status,
+            http_version,
+            body_bytes: body.len() as u64,
+            elapsed_ms: started.elapsed().as_millis() as u64,
+        })
+    }
+}
+
+/// reqwest のエラーを、利用者向けに分けやすい種類へ振り分ける。
+fn classify(err: reqwest::Error) -> NetError {
+    if err.is_timeout() {
+        return NetError::Timeout;
+    }
+    let chain = error_chain(&err);
+    if is_tls_error(&err) {
+        return NetError::Tls(chain);
+    }
+    if err.is_connect() {
+        return NetError::Connect(chain);
+    }
+    NetError::Other(chain)
+}
+
+fn is_tls_error(err: &(dyn std::error::Error + 'static)) -> bool {
+    // reqwest → hyper-util → io::Error → io::Error → rustls::Error のように包まれる。
+    // io::Error の source() は中身を飛ばすので、get_ref() でも潜る。
+    let mut cur: Option<&(dyn std::error::Error + 'static)> = Some(err);
+    while let Some(e) = cur {
+        if e.is::<rustls::Error>() {
+            return true;
+        }
+        cur = match e.downcast_ref::<std::io::Error>() {
+            Some(io) => io
+                .get_ref()
+                .map(|inner| inner as &(dyn std::error::Error + 'static)),
+            None => e.source(),
+        };
+    }
+    false
+}
+
+fn error_chain(err: &(dyn std::error::Error + 'static)) -> String {
+    let mut parts = vec![err.to_string()];
+    let mut cur = err.source();
+    while let Some(e) = cur {
+        let s = e.to_string();
+        if parts.last() != Some(&s) {
+            parts.push(s);
+        }
+        cur = e.source();
+    }
+    parts.join(": ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn builds_client() {
+        HttpClient::new().expect("client");
+    }
+
+    #[tokio::test]
+    async fn rejects_non_http_scheme() {
+        let c = HttpClient::new().unwrap();
+        assert!(matches!(
+            c.probe("file:///etc/passwd").await,
+            Err(NetError::InvalidUrl(_))
+        ));
+        assert!(matches!(
+            c.probe("not a url").await,
+            Err(NetError::InvalidUrl(_))
+        ));
+    }
+
+    /// 実際に外へつなぐ確認。`cargo test -- --ignored` のときだけ動く。
+    #[tokio::test]
+    #[ignore]
+    async fn probes_https() {
+        let c = HttpClient::new().unwrap();
+        let r = c.probe("https://www.rust-lang.org/").await.expect("probe");
+        assert_eq!(r.status, 200);
+        assert!(r.body_bytes > 0);
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn rejects_bad_certificate() {
+        let c = HttpClient::new().unwrap();
+        let r = c.probe("https://expired.badssl.com/").await;
+        assert!(matches!(r, Err(NetError::Tls(_))), "{r:?}");
+    }
+}

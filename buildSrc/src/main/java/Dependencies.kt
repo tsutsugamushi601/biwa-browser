@@ -18,6 +18,10 @@ object Build {
     const val compile_sdk_version = 36
     const val min_sdk_version = 26
     const val target_sdk_version = 36
+    // Rust コア（core-rust）を組む NDK。r28 以上で .so が 16 KB ページに揃う
+    const val ndk_version = "29.0.14206865"
+    // Rust コアを組む CPU。app の abiFilters もこれを使う（片方だけ変えると .so が見つからず落ちる）
+    val rust_abis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
 }
 
 object AppVersions {
@@ -57,6 +61,9 @@ object Versions {
     const val re2j = "1.9"
     const val webkit = "1.18.0"
     const val browser = "1.9.0"
+    const val jna = "5.19.1"
+    const val tink = "1.24.0"
+    const val datastore = "1.3.0"
 }
 
 object AndroidX {
@@ -115,6 +122,10 @@ object Libs {
     const val materialProgressBar = "me.zhanghai.android.materialprogressbar:library:${Versions.materialprogressbar}"
     const val jsoup = "org.jsoup:jsoup:${Versions.jsoup}"
     const val re2j = "com.google.re2j:re2j:${Versions.re2j}"
+    // Rust コアの呼び出し（UniFFI が作る Kotlin コードが使う）。Android 用は aar
+    const val jna = "net.java.dev.jna:jna:${Versions.jna}@aar"
+    const val tink = "com.google.crypto.tink:tink-android:${Versions.tink}"
+    const val datastorePreferences = "androidx.datastore:datastore-preferences:${Versions.datastore}"
 }
 
 object BuildPlugins {

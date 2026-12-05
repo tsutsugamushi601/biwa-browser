@@ -99,6 +99,7 @@ dependencies {
     implementation project(':module:connecter')
     implementation project(':module:history')
     implementation project(':module:search')
+    implementation project(':core-rust')
 
     implementation Libs.kotlin_stdlib
     implementation Libs.kotlin_coroutines

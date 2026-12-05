@@ -40,6 +40,7 @@
         android:name=".YuzuBrowserApplication"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_settings"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:hardwareAccelerated="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/browser_app_name"
@@ -175,7 +176,7 @@
         <activity
             android:name="jp.hazuki.yuzubrowser.legacy.debug.DebugActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
-            android:exported="true" />
+            android:exported="false" />
         <activity android:name="jp.hazuki.yuzubrowser.legacy.debug.DebugFileListActivity" />
         <activity
             android:name="jp.hazuki.yuzubrowser.legacy.debug.ActivityListActivity"

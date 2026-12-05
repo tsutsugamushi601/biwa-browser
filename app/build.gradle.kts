@@ -52,6 +52,9 @@ android {
         versionName = AppVersions.version_name
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Rust コア（core-rust）を組む CPU だけ入れる。JNA などが持ち込む x86・mips 等の .so は外す
+        // （外さないと、その CPU の端末で libbiwa_core.so が見つからず落ちる）
+        ndk { abiFilters += Build.rust_abis }
         buildConfigField("String", "GIT_HASH", "\"$gitHash\"")
         buildConfigField("String", "BUILD_TIME", "\"$buildTime\"")
         resValue("string", "package_name", "org.biwa.browser")

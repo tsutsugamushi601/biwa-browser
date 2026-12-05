@@ -1,0 +1,9 @@
+[package]
+name = "biwa-adblock"
+description = "広告ブロック（Phase 2 で adblock-rust を入れる）"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

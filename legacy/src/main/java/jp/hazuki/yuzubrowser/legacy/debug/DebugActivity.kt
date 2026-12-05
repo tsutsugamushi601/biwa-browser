@@ -23,6 +23,7 @@ import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.widget.Toast
 import androidx.fragment.app.DialogFragment
+import androidx.lifecycle.lifecycleScope
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import jp.hazuki.yuzubrowser.core.utility.extensions.getResColor
@@ -31,6 +32,8 @@ import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.action.view.ActionStringActivity
 import jp.hazuki.yuzubrowser.ui.app.ThemeActivity
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
+import kotlinx.coroutines.launch
+import org.biwa.core.CoreSelfCheck
 import java.io.File
 
 class DebugActivity : ThemeActivity() {
@@ -77,6 +80,11 @@ class DebugActivity : ThemeActivity() {
                 true
             }
 
+            findPreference<Preference>("core_self_check")!!.setOnPreferenceClickListener {
+                runCoreSelfCheck()
+                true
+            }
+
             findPreference<Preference>("language")!!.setOnPreferenceClickListener {
                 LanguageFragment().show(childFragmentManager, "language")
                 true
@@ -92,6 +100,24 @@ class DebugActivity : ThemeActivity() {
             findPreference<Preference>("delete_log")!!.setOnPreferenceClickListener {
                 DeleteLogDialog().show(childFragmentManager, "delete")
                 true
+            }
+        }
+
+        private fun runCoreSelfCheck() {
+            val dialog = AlertDialog.Builder(requireContext())
+                .setTitle("Core self-check")
+                .setMessage("Running…")
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+            val appContext = requireContext().applicationContext
+            viewLifecycleOwner.lifecycleScope.launch {
+                val results = CoreSelfCheck.run(appContext)
+                val failed = results.count { !it.ok }
+                val text = buildString {
+                    append(if (failed == 0) "All ${results.size} checks passed\n\n" else "$failed check(s) failed\n\n")
+                    results.forEach { append(if (it.ok) "OK " else "NG ").append(it.name).append("\n  ").append(it.detail).append('\n') }
+                }
+                if (dialog.isShowing) dialog.setMessage(text)
             }
         }
     }

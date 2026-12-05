@@ -20,4 +20,13 @@
         domain="root"
         path="app_favicon" />
 
+    <!-- 秘密の保管庫（SecretVault）: 鍵は Android Keystore にあり端末の外へ出ないので、
+         鍵束・暗号文・Rust コアのデータはバックアップしない（data_extraction_rules.xml と同じ） -->
+    <exclude
+        domain="sharedpref"
+        path="biwa_vault_keyset.xml" />
+    <exclude
+        domain="file"
+        path="datastore/biwa_secrets.preferences_pb" />
+
 </full-backup-content>

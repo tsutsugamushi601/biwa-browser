@@ -38,6 +38,12 @@
         app:iconSpaceReserved="false" />
 
     <Preference
+        android:key="core_self_check"
+        android:summary="Rust core: HTTPS, stream callback, cancel, secret vault"
+        android:title="Core self-check"
+        app:iconSpaceReserved="false" />
+
+    <Preference
         android:key="language"
         android:title="Language"
         app:iconSpaceReserved="false" />

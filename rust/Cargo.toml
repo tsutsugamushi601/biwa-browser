@@ -1,0 +1,40 @@
+# Biwa Browser の Rust コア（1つの共有ライブラリ libbiwa_core.so にまとめる）
+[workspace]
+resolver = "3"
+members = [
+    "crates/biwa-ffi",
+    "crates/biwa-net",
+    "crates/biwa-adblock",
+    "crates/biwa-content",
+    "crates/biwa-rag",
+    "crates/biwa-ai",
+    "tools/uniffi-bindgen",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+biwa-net = { path = "crates/biwa-net" }
+
+uniffi = "0.33"
+tokio = { version = "1.54", features = ["rt-multi-thread", "sync", "time", "macros"] }
+tokio-util = "0.7"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", default-features = false, features = ["std", "registry"] }
+# TLS は rustls + aws-lc-rs（耐量子の鍵交換 X25519MLKEM768 に対応。ring 版は rustls 0.23.48 で非推奨）。
+# 証明書は OS の検証器（rustls-platform-verifier）で確かめる。reqwest の "rustls" 機能がこの組み合わせ。
+rustls = { version = "0.23", default-features = false, features = ["std"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "http2", "charset", "gzip", "json"] }
+rustls-platform-verifier = "0.7"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
