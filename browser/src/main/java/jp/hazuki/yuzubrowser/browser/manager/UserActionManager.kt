@@ -221,7 +221,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
 
     private inner class MyOnCreateContextMenuListener : CustomOnCreateContextMenuListener() {
         override fun onCreateContextMenu(menu: ContextMenu, webView: CustomWebView, menuInfo: ContextMenu.ContextMenuInfo?) {
-            val result = webView.hitTestResult ?: return
+            val result = webView.getHitTestResult() ?: return
 
             val manager = LongPressActionManager.getInstance(browser.applicationContextInfo)
 

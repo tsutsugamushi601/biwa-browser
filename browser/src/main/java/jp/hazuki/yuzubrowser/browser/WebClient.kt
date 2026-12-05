@@ -335,7 +335,7 @@ class WebClient(
         if (!ExternalBrowser.open(activity, uri)) return false
 
         activity.longToast(R.string.google_signin_handoff_toast)
-        if (data != null && (data.mWebView.url == null || data.mWebView.isBackForwardListEmpty)) {
+        if (data != null && (data.mWebView.getUrl() == null || data.mWebView.isBackForwardListEmpty)) {
             controller.removeTab(controller.indexOf(data.id))
         }
         return true
@@ -368,7 +368,7 @@ class WebClient(
             val patternResult = checkLoadPagePatternMatch(data, url, false)
 
             if (patternResult || checkNewTabLinkAuto(getNewTabPerformType(data), data, url)) {
-                if (web.url == null || data.mWebView.isBackForwardListEmpty) {
+                if (web.getUrl() == null || data.mWebView.isBackForwardListEmpty) {
                     controller.removeTab(controller.indexOf(data.id))
                 }
                 return true
@@ -416,7 +416,7 @@ class WebClient(
 
         override fun onDomContentLoaded(web: CustomWebView) {
             val data = controller.getTabOrNull(web) ?: return
-            applyJavascriptInjection(data, web, data.url ?: web.url ?: "")
+            applyJavascriptInjection(data, web, data.url ?: web.getUrl() ?: "")
         }
 
         override fun onPageFinished(web: CustomWebView, url: String) {
@@ -446,16 +446,17 @@ class WebClient(
             if (AppPrefs.save_tabs_for_crash.get())
                 controller.tabManager.saveData()
 
-            if (speedDialManager.isNeedUpdate(data.originalUrl)) {
+            val originalUrl = data.originalUrl
+            if (originalUrl != null && speedDialManager.isNeedUpdate(originalUrl)) {
                 web.evaluateJavascript(Scripts.GET_ICON_URL) {
                     val iconUrl = if (it.startsWith('"') && it.endsWith('"')) it.substring(1, it.length - 1) else it
 
                     if (iconUrl.isEmpty() || iconUrl == "null") {
-                        speedDialManager.updateAsync(data.originalUrl, faviconManager[data.originalUrl])
+                        speedDialManager.updateAsync(originalUrl, faviconManager[originalUrl])
                     } else {
                         if (iconUrl.startsWith("data", ignoreCase = true)) {
                             EncodedImage(iconUrl)?.let { image ->
-                                speedDialManager.updateAsync(data.originalUrl, image.image)
+                                speedDialManager.updateAsync(originalUrl, image.image)
                             }
                         } else {
                             val userAgent = data.mWebView.getUserAgent()
@@ -463,7 +464,7 @@ class WebClient(
                                 val cookie = CookieManager.getInstance().getCookie(url)
                                 val icon = controller.okHttpClient
                                     .getImage(iconUrl, userAgent, url, cookie)
-                                speedDialManager.updateAsync(data.originalUrl, icon)
+                                speedDialManager.updateAsync(originalUrl, icon)
                             }
                         }
                     }
@@ -485,7 +486,7 @@ class WebClient(
 
         override fun onPageChanged(web: CustomWebView, url: String, originalUrl: String, progress: Int, isLoading: Boolean) {
             controller.getTabOrNull(web)?.let { tab ->
-                tab.onStateChanged(web.title, url, originalUrl, progress, isLoading, faviconManager)
+                tab.onStateChanged(web.getTitle(), url, originalUrl, progress, isLoading, faviconManager)
                 if (tab == controller.currentTabData) {
                     controller.notifyChangeWebState(tab)
                 }
@@ -498,7 +499,7 @@ class WebClient(
 
         override fun onFormResubmission(web: CustomWebView, dontResend: Message, resend: Message) {
             AlertDialog.Builder(activity)
-                .setTitle(web.url)
+                .setTitle(web.getUrl())
                 .setMessage(R.string.form_resubmit)
                 .setPositiveButton(android.R.string.ok) { _, _ -> resend.sendToTarget() }
                 .setNegativeButton(android.R.string.cancel) { _, _ -> dontResend.sendToTarget() }
@@ -659,15 +660,15 @@ class WebClient(
             if (item.action !is WebSettingPatternAction) continue
             if (!item.isMatchUrl(url)) continue
 
-            if (tab.resetAction != null && tab.resetAction.patternAction == item.action) {
+            val current = tab.resetAction
+            if (current != null && current.patternAction == item.action) {
                 normalSettings = false
                 continue
             }
 
             /* save normal settings */
-            if (tab.resetAction == null)
-                tab.resetAction = WebSettingResetAction(tab)
-            tab.resetAction.patternAction = item.action as WebSettingPatternAction
+            val resetAction = current ?: WebSettingResetAction(tab).also { tab.resetAction = it }
+            resetAction.patternAction = item.action as WebSettingPatternAction
 
             /* change web settings */
             item.action.run(activity, tab, url)
@@ -677,15 +678,16 @@ class WebClient(
         if (changeSetting) return
 
         /* reset to normal */
-        if (normalSettings && tab.resetAction != null) {
-            tab.resetAction.reset(tab)
+        val resetAction = tab.resetAction
+        if (normalSettings && resetAction != null) {
+            resetAction.reset(tab)
             tab.resetAction = null
             controller.notifyChangeWebState()
         }
     }
 
     private fun onDownloadStart(web: CustomWebView, url: String, userAgent: String, contentDisposition: String, mimetype: String, contentLength: Long) {
-        val referrer = web.url
+        val referrer = web.getUrl()
         if (url.startsWith("blob")) {
             if (controller.applicationContextInfo.checkStoragePermission()) {
                 web.evaluateJavascript(activity.getBlobDownloadJavaScript(url, controller.secretKey), null)
@@ -1034,7 +1036,7 @@ class WebClient(
                                     val downloader = FastDownloadActivity
                                         .intent(controller.activity,
                                             items[2],
-                                            data.mWebView.url,
+                                            data.mWebView.getUrl(),
                                             data.mWebView.getUserAgent(),
                                             ".jpg")
                                     controller.startActivity(downloader, BrowserController.REQUEST_SHARE_IMAGE)

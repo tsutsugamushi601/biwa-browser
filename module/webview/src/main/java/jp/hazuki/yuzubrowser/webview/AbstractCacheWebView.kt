@@ -224,30 +224,24 @@ internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(con
         currentPage.webView.flingScroll(vx, vy)
     }
 
-    override val favicon: Bitmap?
-        get() = currentPage.webView.favicon
+    override fun getFavicon(): Bitmap? = currentPage.webView.getFavicon()
 
-    override val hitTestResult: WebView.HitTestResult?
-        get() = currentPage.webView.hitTestResult
+    override fun getHitTestResult(): WebView.HitTestResult? = currentPage.webView.getHitTestResult()
 
     @Suppress("OverridingDeprecatedMember", "DEPRECATION")
     override fun getHttpAuthUsernamePassword(host: String, realm: String): Array<String>? =
             currentPage.webView.getHttpAuthUsernamePassword(host, realm)
 
-    override val originalUrl: String?
-        get() = currentPage.webView.originalUrl
+    override fun getOriginalUrl(): String? = currentPage.webView.getOriginalUrl()
 
-    override val progress: Int
-        get() = currentPage.webView.progress
+    override fun getProgress(): Int = currentPage.webView.getProgress()
 
     override val webSettings: YuzuWebSettings
         get() = currentPage.webView.webSettings
 
-    override val title: String?
-        get() = currentPage.webView.title
+    override fun getTitle(): String? = currentPage.webView.getTitle()
 
-    override val url: String?
-        get() = currentPage.webView.url
+    override fun getUrl(): String? = currentPage.webView.getUrl()
 
     override val canPullToRefresh: Boolean
         get() = currentPage.webView.canPullToRefresh
@@ -471,7 +465,7 @@ internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(con
         from.setMyOnScrollChangedListener(null)
         to.setMyOnScrollChangedListener(onScrollChangedListener)
 
-        val progress = to.progress
+        val progress = to.getProgress()
         webViewClientWrapper.onPageChanged(this, toData.url ?: "", toData.originalUrl
                 ?: "", progress, progress != 100)
         to.requestWebFocus()

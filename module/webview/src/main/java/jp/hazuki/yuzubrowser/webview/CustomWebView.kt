@@ -31,19 +31,22 @@ import jp.hazuki.yuzubrowser.webview.listener.OnScrollableChangeListener
 
 interface CustomWebView {
 
-    val favicon: Bitmap?
+    // These six are functions, not properties, so that a WebView subclass gets them from
+    // WebView itself: a Kotlin property here would clash with WebView's own getters.
 
-    val hitTestResult: WebView.HitTestResult?
+    fun getFavicon(): Bitmap?
 
-    val originalUrl: String?
+    fun getHitTestResult(): WebView.HitTestResult?
 
-    val progress: Int
+    fun getOriginalUrl(): String?
+
+    fun getProgress(): Int
+
+    fun getTitle(): String?
+
+    fun getUrl(): String?
 
     val webSettings: YuzuWebSettings
-
-    val title: String?
-
-    val url: String?
 
     val webScrollX: Int
 
@@ -77,7 +80,7 @@ interface CustomWebView {
 
     val isRedirect: Boolean
         get() {
-            val hitTestResult = hitTestResult
+            val hitTestResult = getHitTestResult()
             return if (hitTestResult != null) {
                 hitTestResult.type <= 0
             } else {

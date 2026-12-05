@@ -27,7 +27,7 @@ import jp.hazuki.yuzubrowser.ui.provider.IReadItLaterProvider
 import jp.hazuki.yuzubrowser.webview.CustomWebView
 
 fun readItLater(context: Context, resolver: ContentResolver, url: String?, webView: CustomWebView) {
-    val page = url ?: webView.url
+    val page = url ?: webView.getUrl()
     if (page.isNullOrEmpty()) {
         Toast.makeText(context, R.string.failed, Toast.LENGTH_SHORT).show()
         return
@@ -35,7 +35,7 @@ fun readItLater(context: Context, resolver: ContentResolver, url: String?, webVi
     val provider = context.browserApplicationContext.providerManager.readItLaterProvider
     val uri = resolver.insert(provider.editUri, ContentValues().apply {
         put(IReadItLaterProvider.URL, page)
-        put(IReadItLaterProvider.TITLE, webView.title ?: page)
+        put(IReadItLaterProvider.TITLE, webView.getTitle() ?: page)
     })
     if (uri == null) {
         Toast.makeText(context, R.string.failed, Toast.LENGTH_SHORT).show()
@@ -47,10 +47,10 @@ fun readItLater(context: Context, resolver: ContentResolver, url: String?, webVi
         val path = cursor.getString(0)
         cursor.close()
         if (webView.saveWebArchiveMethod(path)) {
-            Toast.makeText(context, context.getString(R.string.saved_file) + webView.title, Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(R.string.saved_file) + webView.getTitle(), Toast.LENGTH_SHORT).show()
             // 端末内メモ検索にも入れる（本文を取り出して索引にする）
             uri.lastPathSegment?.toLongOrNull()?.let { time ->
-                LocalSearchIndex.indexReadItLater(context, time, page, webView.title ?: page, webView)
+                LocalSearchIndex.indexReadItLater(context, time, page, webView.getTitle() ?: page, webView)
             }
             return
         }

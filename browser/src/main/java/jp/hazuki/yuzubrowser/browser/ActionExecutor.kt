@@ -108,7 +108,7 @@ class ActionExecutor(
     private val faviconManager: FaviconManager
 ) : ActionController {
     override fun run(action: SingleAction, target: ActionController.HitTestResultTargetInfo): Boolean {
-        val result = target.webView.hitTestResult ?: return false
+        val result = target.webView.getHitTestResult() ?: return false
         val url = result.extra ?: return false
 
         when (result.type) {
@@ -225,7 +225,7 @@ class ActionExecutor(
                         if (url.startsWith("blob:")) {
                             target.webView.saveBlob(url, 1)
                         } else {
-                            DownloadDialog(url, target.webView.webSettings.userAgentString, target.webView.url, ".jpg")
+                            DownloadDialog(url, target.webView.webSettings.userAgentString, target.webView.getUrl(), ".jpg")
                                 .show()
                         }
                         return true
@@ -253,7 +253,7 @@ class ActionExecutor(
                         } else {
                             val intent = FastDownloadActivity.intent(
                                 controller.activity,
-                                url, target.webView.url,
+                                url, target.webView.getUrl(),
                                 target.webView.getUserAgent(),
                                 ".jpg")
                             controller.startActivity(intent, BrowserController.REQUEST_SHARE_IMAGE)
@@ -265,7 +265,7 @@ class ActionExecutor(
                             target.webView.saveBlob(url, 2)
                         } else {
                             val file = DownloadFile(url, null,
-                                DownloadRequest(target.webView.url, target.webView.webView.settings.userAgentString, ".jpg"))
+                                DownloadRequest(target.webView.getUrl(), target.webView.webView.settings.userAgentString, ".jpg"))
                             file.download()
                         }
                         return true
@@ -359,7 +359,7 @@ class ActionExecutor(
                         if (url.startsWith("blob:")) {
                             target.webView.saveBlob(url, 1)
                         } else {
-                            DownloadDialog(url, target.webView.webSettings.userAgentString, target.webView.url, ".jpg")
+                            DownloadDialog(url, target.webView.webSettings.userAgentString, target.webView.getUrl(), ".jpg")
                                 .show()
                         }
                         return true
@@ -389,7 +389,7 @@ class ActionExecutor(
                             val intent = FastDownloadActivity.intent(
                                 controller.activity,
                                 url,
-                                webView.url,
+                                webView.getUrl(),
                                 webView.getUserAgent(),
                                 ".jpg")
                             controller.startActivity(intent, BrowserController.REQUEST_SHARE_IMAGE)
@@ -401,7 +401,7 @@ class ActionExecutor(
                             target.webView.saveBlob(url, 2)
                         } else {
                             val file = DownloadFile(url, null,
-                                DownloadRequest(target.webView.url, target.webView.webView.settings.userAgentString, ".jpg"))
+                                DownloadRequest(target.webView.getUrl(), target.webView.webView.settings.userAgentString, ".jpg"))
                             file.download()
                         }
                         return true
@@ -665,8 +665,10 @@ class ActionExecutor(
             }
             SingleAction.SAVE_PAGE -> {
                 val tab = controller.getTab(actionTarget)
-                SaveWebArchiveDialog(controller.activity, tab.url, tab.mWebView, actionTarget)
+                tab.url?.let { url ->
+                    SaveWebArchiveDialog(controller.activity, url, tab.mWebView, actionTarget)
                         .show(controller.activity.supportFragmentManager, "saveArchive")
+                }
             }
             SingleAction.OPEN_URL -> {
                 val openUrlAction = action as OpenUrlSingleAction
@@ -801,7 +803,7 @@ class ActionExecutor(
                     it.action = SpeedDialSettingActivity.ACTION_ADD_SPEED_DIAL
                     it.putExtra(Intent.EXTRA_TITLE, tab.title)
                     it.putExtra(Intent.EXTRA_TEXT, tab.url)
-                    it.putExtra(SpeedDialSettingActivity.EXTRA_ICON, ImageUtils.trimSquare(tab.mWebView.favicon, 200))
+                    it.putExtra(SpeedDialSettingActivity.EXTRA_ICON, ImageUtils.trimSquare(tab.mWebView.getFavicon(), 200))
                 })
             }
             SingleAction.ADD_PATTERN -> {
@@ -996,18 +998,14 @@ class ActionExecutor(
             }
             SingleAction.VIEW_SOURCE -> {
                 val webView = controller.getTab(actionTarget).mWebView
-                controller.openInCurrentTab("view-source:" + webView.url)
+                controller.openInCurrentTab("view-source:" + webView.getUrl())
             }
             SingleAction.PRINT -> if (PrintHelper.systemSupportsPrint()) {
                 val tab = controller.getTab(actionTarget)
-                var title = tab.title
-                if (TextUtils.isEmpty(title))
-                    title = tab.mWebView.title
-                if (TextUtils.isEmpty(title))
-                    title = "document"
-                var jobName = tab.url
-                if (TextUtils.isEmpty(jobName))
-                    jobName = "about:blank"
+                val title = tab.title.takeUnless { it.isNullOrEmpty() }
+                    ?: tab.mWebView.getTitle().takeUnless { it.isNullOrEmpty() }
+                    ?: "document"
+                val jobName = tab.url.takeUnless { it.isNullOrEmpty() } ?: "about:blank"
                 val adapter = tab.mWebView.createPrintDocumentAdapter(title)
                 controller.printManager.print(jobName, adapter, null)
             } else {
@@ -1133,15 +1131,16 @@ class ActionExecutor(
     private fun startActivity(intent: Intent) = controller.activity.startActivity(intent)
 
     private fun createShortCut(tab: MainTabData, iconUrl: String) = ui {
+        val originalUrl = tab.originalUrl
         val bitmap = if (iconUrl.isEmpty() || iconUrl == "null") {
-            faviconManager[tab.originalUrl]
+            originalUrl?.let { faviconManager[it] }
         } else {
             val userAgent = tab.mWebView.getUserAgent()
             withContext(Dispatchers.Default) {
                 controller.okHttpClient
                     .getImage(iconUrl, userAgent, tab.url, CookieManager.getInstance().getCookie(tab.url))
             }
-                ?: faviconManager[tab.originalUrl]
+                ?: originalUrl?.let { faviconManager[it] }
         }
 
         PackageUtils.createShortcut(controller.activity, tab.title, tab.url, bitmap)

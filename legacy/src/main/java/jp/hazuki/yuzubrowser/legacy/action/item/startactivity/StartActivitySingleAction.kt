@@ -214,10 +214,8 @@ class StartActivitySingleAction : SingleAction, Parcelable {
 
     private fun replaceString(tab: MainTabData, data: String): String {
         var result = data
-        if (tab.url != null)
-            result = result.replace(REPLACE_URI, tab.url)
-        if (tab.title != null)
-            result = result.replace(REPLACE_TITLE, tab.title)
+        tab.url?.let { result = result.replace(REPLACE_URI, it) }
+        tab.title?.let { result = result.replace(REPLACE_TITLE, it) }
         return result
     }
 

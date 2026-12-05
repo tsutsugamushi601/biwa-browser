@@ -102,7 +102,7 @@ internal class LimitCacheWebView(context: Context, private val moshi: Moshi) : A
                 return true
             } else {
                 if (web.isRedirect) return false
-                if (web.url == null) return false
+                if (web.getUrl() == null) return false
                 newTab(url)
                 return true
             }
@@ -190,7 +190,7 @@ internal class LimitCacheWebView(context: Context, private val moshi: Moshi) : A
                 CustomWebHistoryItem(it.url ?: "", it.url, it.title, null)
             } else {
                 CustomWebHistoryItem(data.url
-                        ?: "", data.originalUrl, data.title, data.webView.favicon)
+                        ?: "", data.originalUrl, data.title, data.webView.getFavicon())
             }
             list.add(item)
         }

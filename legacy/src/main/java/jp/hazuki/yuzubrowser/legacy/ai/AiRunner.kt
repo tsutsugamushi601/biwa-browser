@@ -147,7 +147,7 @@ class AiRunner private constructor(private val controller: BrowserController) {
             val input = AiRunInput(
                 actionId = info.id,
                 pageUrl = tab.url ?: "",
-                pageTitle = tab.title ?: web.title ?: "",
+                pageTitle = tab.title ?: web.getTitle() ?: "",
                 selection = selection,
                 pageMarkdown = page,
                 tabs = tabs,

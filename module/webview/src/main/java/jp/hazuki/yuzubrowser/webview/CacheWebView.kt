@@ -98,7 +98,7 @@ internal class CacheWebView(context: Context) : AbstractCacheWebView(context), W
                 return true
             } else {
                 if (web.isRedirect) return false
-                if (web.url == null) return false
+                if (web.getUrl() == null) return false
                 newTab(url)
                 return true
             }
@@ -155,8 +155,8 @@ internal class CacheWebView(context: Context) : AbstractCacheWebView(context), W
         mList.asSequence()
                 .map { it.webView }
                 .mapTo(list) {
-                    CustomWebHistoryItem(it.url
-                            ?: "", it.originalUrl, it.title, it.favicon)
+                    CustomWebHistoryItem(it.getUrl()
+                            ?: "", it.getOriginalUrl(), it.getTitle(), it.getFavicon())
                 }
         return list
     }
@@ -199,7 +199,7 @@ internal class CacheWebView(context: Context) : AbstractCacheWebView(context), W
     }
 
     override val isBackForwardListEmpty: Boolean
-        get() = isFirst || current == 0 && mList.size == 1 && mList[0].webView.url == null
+        get() = isFirst || current == 0 && mList.size == 1 && mList[0].webView.getUrl() == null
 
     companion object {
         @JvmStatic

@@ -31,8 +31,8 @@ internal class WebViewPage(val webView: CustomWebView, val page: Page) : PageInf
     }
 
     fun onPageFinished() {
-        url = webView.url
-        originalUrl = webView.originalUrl
-        title = webView.title
+        url = webView.getUrl()
+        originalUrl = webView.getOriginalUrl()
+        title = webView.getTitle()
     }
 }

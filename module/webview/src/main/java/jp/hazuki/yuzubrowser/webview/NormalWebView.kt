@@ -24,6 +24,8 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
+import android.webkit.CookieManager
+import android.webkit.WebView
 import androidx.core.view.NestedScrollingChildHelper
 import androidx.core.view.ViewCompat
 import androidx.webkit.WebViewCompat
@@ -37,7 +39,7 @@ internal class NormalWebView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
     defStyle: Int = android.R.attr.webViewStyle, id: Long = -1
-) : JvmWebViewBridge(context, attrs, defStyle), WebViewCallback.OnWebViewListener {
+) : WebView(context, attrs, defStyle), CustomWebView, WebViewCallback.OnWebViewListener {
 
     private var titleBar: View? = null
     private var nestedOffsetY = 0
@@ -67,6 +69,54 @@ internal class NormalWebView @JvmOverloads constructor(
 
     /** 文書の始めに入れる機能がない古い WebView のときだけ true（ページごとに手で入れる）。 */
     private val bridgesNeedManualInject: Boolean
+
+    // Members that used to live in the Java bridge. getTitle(), getUrl() and the other
+    // CustomWebView functions of the same name come from WebView itself.
+    override val webScrollX: Int
+        get() = scrollX
+
+    override val webScrollY: Int
+        get() = scrollY
+
+    override val webView: WebView
+        get() = this
+
+    override val view: View
+        get() = this
+
+    override fun requestWebFocus(): Boolean = requestFocus()
+
+    override fun saveWebArchiveMethod(filename: String): Boolean {
+        saveWebArchive(filename)
+        return true
+    }
+
+    override fun setOverScrollModeMethod(arg: Int): Boolean {
+        overScrollMode = arg
+        return true
+    }
+
+    override fun setAcceptThirdPartyCookies(manager: CookieManager, accept: Boolean) {
+        manager.setAcceptThirdPartyCookies(this, accept)
+    }
+
+    override var isNestedScrollingEnabledMethod: Boolean
+        get() = isNestedScrollingEnabled
+        set(value) {
+            isNestedScrollingEnabled = value
+        }
+
+    override fun computeVerticalScrollRangeMethod(): Int = computeVerticalScrollRange()
+
+    override fun computeVerticalScrollOffsetMethod(): Int = computeVerticalScrollOffset()
+
+    override fun computeVerticalScrollExtentMethod(): Int = computeVerticalScrollExtent()
+
+    override fun computeHorizontalScrollRangeMethod(): Int = computeHorizontalScrollRange()
+
+    override fun computeHorizontalScrollOffsetMethod(): Int = computeHorizontalScrollOffset()
+
+    override fun computeHorizontalScrollExtentMethod(): Int = computeHorizontalScrollExtent()
 
     init {
         isNestedScrollingEnabled = true

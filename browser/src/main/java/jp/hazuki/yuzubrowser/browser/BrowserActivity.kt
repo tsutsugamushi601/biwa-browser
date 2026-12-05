@@ -1493,7 +1493,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     override fun addBookmark(tab: MainTabData) {
         showAddBookmarkDialog(this, supportFragmentManager, tab.title,
-            tab.url ?: tab.mWebView.url ?: "")
+            tab.url ?: tab.mWebView.getUrl() ?: "")
     }
 
     override fun savePage(tab: MainTabData) {
