@@ -14,17 +14,14 @@
  * limitations under the License.
  */
 
-package com.github.clans.fab;
+package com.github.clans.fab
 
-import android.content.Context;
+import android.content.Context
+import kotlin.math.roundToInt
 
-final class Util {
-
-    private Util() {
-    }
-
-    static int dpToPx(Context context, float dp) {
-        final float scale = context.getResources().getDisplayMetrics().density;
-        return Math.round(dp * scale);
+internal object Util {
+    fun dpToPx(context: Context, dp: Float): Int {
+        val scale = context.resources.displayMetrics.density
+        return (dp * scale).roundToInt()
     }
 }
