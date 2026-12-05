@@ -303,8 +303,8 @@ class UserActionManager(private val context: Context, private val browser: Brows
 
         override fun onShowPress(e: MotionEvent) {}
 
-        override fun onScroll(e1: MotionEvent?, e2: MotionEvent?, distanceX: Float, distanceY: Float): Boolean {
-            if (e1 == null || e2 == null)
+        override fun onScroll(e1: MotionEvent?, e2: MotionEvent, distanceX: Float, distanceY: Float): Boolean {
+            if (e1 == null)
                 return false
 
             val tab = browser.currentTabData
@@ -316,8 +316,8 @@ class UserActionManager(private val context: Context, private val browser: Brows
 
         override fun onLongPress(e: MotionEvent) {}
 
-        override fun onFling(e1: MotionEvent?, e2: MotionEvent?, velocityX: Float, velocityY: Float): Boolean {
-            if (e1 == null || e2 == null)
+        override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
+            if (e1 == null)
                 return false
 
             val tab = browser.currentTabData ?: return false
@@ -421,22 +421,20 @@ class UserActionManager(private val context: Context, private val browser: Brows
 
         override fun onDoubleTap(e: MotionEvent) = false
 
-        override fun onDoubleTapEvent(e: MotionEvent?): Boolean {
-            if (e == null)
-                return false
+        override fun onDoubleTapEvent(e: MotionEvent): Boolean {
             val tab = browser.currentTabData ?: return false
 
             tab.mWebView.setDoubleTapFling(e.pointerCount == 1)
             return false
         }
 
-        override fun onDoubleTapScroll(e1: MotionEvent, e2: MotionEvent, distanceX: Float, distanceY: Float) = false
+        override fun onDoubleTapScroll(e1: MotionEvent?, e2: MotionEvent, distanceX: Float, distanceY: Float) = false
 
-        override fun onDoubleTapFling(e1: MotionEvent?, e2: MotionEvent?, velocityX: Float, velocityY: Float): Boolean {
+        override fun onDoubleTapFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float): Boolean {
             if (!AppPrefs.double_tap_flick_enable.get())
                 return false
 
-            if (e1 == null || e2 == null)
+            if (e1 == null)
                 return false
 
             if (e2.eventTime - e1.eventTime > 300L)

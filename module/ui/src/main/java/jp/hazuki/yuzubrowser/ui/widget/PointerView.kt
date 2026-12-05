@@ -51,7 +51,7 @@ class PointerView(context: Context) : RelativeLayout(context) {
 
         override fun onShowPress(e: MotionEvent) {}
 
-        override fun onScroll(e1: MotionEvent, e2: MotionEvent, distanceX: Float, distanceY: Float): Boolean {
+        override fun onScroll(e1: MotionEvent?, e2: MotionEvent, distanceX: Float, distanceY: Float): Boolean {
             if (e2.pointerCount <= 1) {
                 px -= distanceX
                 py -= distanceY
@@ -97,7 +97,7 @@ class PointerView(context: Context) : RelativeLayout(context) {
             }
         }
 
-        override fun onFling(e1: MotionEvent, e2: MotionEvent, velocityX: Float, velocityY: Float) = false
+        override fun onFling(e1: MotionEvent?, e2: MotionEvent, velocityX: Float, velocityY: Float) = false
 
         override fun onUp(e: MotionEvent) {}
 

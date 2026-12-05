@@ -144,8 +144,8 @@ class SpeedDialSettingActivity : ThemeActivity(), SpeedDialEditCallBack, android
     override fun onAppSelected(type: Int, appInfo: AppInfo) {
         goBack()
         val intent = Intent()
-        intent.setClassName(appInfo.packageName, appInfo.className)
-        val webIcon = WebIcon.createIcon(appInfo.icon.getBitmap())
+        intent.setClassName(appInfo.packageName!!, appInfo.className!!)
+        val webIcon = WebIcon.createIcon(appInfo.icon!!.getBitmap())
         val speedDial = SpeedDial(intent.toUri(Intent.URI_INTENT_SCHEME), appInfo.appName, webIcon, false)
         speedDialStack.addItem(speedDial)
     }

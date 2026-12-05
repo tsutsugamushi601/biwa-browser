@@ -574,7 +574,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             webViewAutoScrollManager?.stop()
             val no = tabManagerIn.currentTabNo
             val newTab = tabManagerIn[no]
-            attachWebView(newTab)
+            attachWebView(newTab!!)
             toolbar.changeCurrentTab(no, null, newTab)
             adjustBrowserPadding(newTab)
             Toast.makeText(applicationContext, R.string.tab_renderer_gone_reloaded, Toast.LENGTH_SHORT).show()
@@ -593,7 +593,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
                 val url = when (data.getIntExtra(SearchActivity.EXTRA_SEARCH_MODE, SearchActivity.SEARCH_MODE_AUTO)) {
                     SearchActivity.SEARCH_MODE_URL -> query.makeUrl()
-                    SearchActivity.SEARCH_MODE_WORD -> WebUtils.makeSearchUrlFromQuery(query, searchUrl, "%s")
+                    SearchActivity.SEARCH_MODE_WORD -> WebUtils.makeSearchUrlFromQuery(query, searchUrl, "%s")!!
                     else -> query.makeUrlFromQuery(searchUrl, "%s")
                 }
                 val appdata = data.getBundleExtra(SearchActivity.EXTRA_APP_DATA)!!
@@ -623,13 +623,13 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 if (resultCode != RESULT_OK || data == null) return
                 val ua = data.getStringExtra(Intent.EXTRA_TEXT)
                 val tab = tabManagerIn.currentTabData
-                tab.mWebView.webSettings.userAgentString = getRealUserAgent(ua, AppPrefs.fake_chrome.get())
+                tab!!.mWebView.webSettings.userAgentString = getRealUserAgent(ua, AppPrefs.fake_chrome.get())
                 tab.mWebView.reload()
             }
             BrowserController.REQUEST_DEFAULT_USERAGENT -> {
                 if (resultCode != RESULT_OK || data == null) return
                 val ua = data.getStringExtra(Intent.EXTRA_TEXT)
-                AppPrefs.user_agent.set(ua)
+                AppPrefs.user_agent.set(ua ?: "")
                 val browserUA = getRealUserAgent(ua, AppPrefs.fake_chrome.get())
                 AppPrefs.commit(this, AppPrefs.user_agent)
                 for (tabData in tabManagerIn.loadedData) {
@@ -642,7 +642,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 if (resultCode != RESULT_OK || data == null) return
                 val encoding = data.getStringExtra(Intent.EXTRA_TEXT) ?: return
                 val tab = tabManagerIn.currentTabData
-                tab.mWebView.webSettings.defaultTextEncodingName = encoding
+                tab!!.mWebView.webSettings.defaultTextEncodingName = encoding
                 tab.mWebView.reload()
             }
             BrowserController.REQUEST_SHARE_IMAGE -> {
@@ -749,7 +749,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         } else if (webViewAutoScrollManager != null) {
             webViewAutoScrollManager!!.stop()
         } else if (tabManagerIn.currentTabData?.mWebView?.canGoBack() == true) {
-            tabManagerIn.currentTabData.mWebView.goBack()
+            tabManagerIn.currentTabData!!.mWebView.goBack()
             handler.postDelayed(takeCurrentTabScreen, 500)
             handler.postDelayed(paddingReset, 50)
         } else {
@@ -926,7 +926,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         val oldTab = tabManagerIn.currentTabData
         val newTab = tabManagerIn[target]
 
-        tabManagerIn.setCurrentTab(target, oldTab, newTab)
+        tabManagerIn.setCurrentTab(target, oldTab, newTab!!)
         tabManagerIn.saveData()
 
         webViewFindDialog?.run {
@@ -990,7 +990,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
         val oldData = tabManagerIn[target]
 
-        if (oldData.isPinning) {
+        if (oldData!!.isPinning) {
             if (error) Toast.makeText(applicationContext, R.string.pinned_tab_warning, Toast.LENGTH_SHORT).show()
             return true
         }
@@ -1041,7 +1041,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun loadUrl(url: String, target: Int) {
-        loadUrl(tabManagerIn.currentTabData, url, target, TabType.WINDOW)
+        loadUrl(tabManagerIn.currentTabData!!, url, target, TabType.WINDOW)
     }
 
     override fun loadUrl(tab: MainTabData, url: String, shouldOpenInNewTab: Boolean) {
@@ -1113,7 +1113,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     override fun showTabHistory(target: Int) {
         val tab = tabManagerIn[target]
-        val historyList = tab.mWebView.copyMyBackForwardList()
+        val historyList = tab!!.mWebView.copyMyBackForwardList()
 
         val adapter = object : ArrayAdapter<CustomWebHistoryItem>(applicationContext, 0, historyList) {
             override fun getView(position: Int, view: View?, parent: ViewGroup): View {
@@ -1357,7 +1357,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun openInCurrentTab(url: String) {
-        loadUrl(tabManagerIn.currentTabData, url, BrowserManager.LOAD_URL_TAB_CURRENT_FORCE)
+        loadUrl(tabManagerIn.currentTabData!!, url, BrowserManager.LOAD_URL_TAB_CURRENT_FORCE)
     }
 
     private fun openInNewTab(webTransport: WebView.WebViewTransport) {
@@ -1501,7 +1501,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun onSaveWebViewToFile(root: DocumentFile, file: DownloadFile, webViewNo: Int) {
-        tabManagerIn[webViewNo].mWebView.saveArchive(downloadsDao, root, file)
+        tabManagerIn[webViewNo]!!.mWebView.saveArchive(downloadsDao, root, file)
     }
 
     override fun startActivity(intent: Intent, @RequestCause cause: Int) {
@@ -1628,7 +1628,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (webViewPageFastScroller == null) {
             webViewPageFastScroller = WebViewPageFastScroller(this).apply {
                 toolbar.bottomToolbarAlwaysLayout.addView(this)
-                show(tabManagerIn.currentTabData.mWebView)
+                show(tabManagerIn.currentTabData!!.mWebView)
                 setOnEndListener {
                     toolbar.bottomToolbarAlwaysLayout.removeView(webViewPageFastScroller)
                     webViewPageFastScroller = null
@@ -1649,7 +1649,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (webViewAutoScrollManager == null) {
             webViewAutoScrollManager = WebViewAutoScrollManager().apply {
                 setOnStopListener { webViewAutoScrollManager = null }
-                start(tabManagerIn.currentTabData.mWebView, action.scrollSpeed)
+                start(tabManagerIn.currentTabData!!.mWebView, action.scrollSpeed)
             }
         }
     }
@@ -1665,7 +1665,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (mouseCursorView == null) {
             mouseCursorView = PointerView(this).apply {
                 backFinish = isBackFinish
-                setView(tabManagerIn.currentTabData.mWebView.view)
+                setView(tabManagerIn.currentTabData!!.mWebView.view)
                 binding.webFrameLayout.addView(this, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
             }
         }
@@ -1726,7 +1726,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         }
 
         if (enable) {
-            findOnPage!!.show(tabManagerIn.currentTabData.mWebView, autoClose)
+            findOnPage!!.show(tabManagerIn.currentTabData!!.mWebView, autoClose)
         } else {
             findOnPage!!.hide()
         }

@@ -64,7 +64,7 @@ class HandleIntentActivity : FragmentActivity() {
         } else if (Intent.ACTION_WEB_SEARCH == action) {
             val query = intent.getStringExtra(SearchManager.QUERY)
             if (query != null) {
-                val url = WebUtils.makeSearchUrlFromQuery(query, AppPrefs.search_url.get(), "%s")
+                val url = WebUtils.makeSearchUrlFromQuery(query, AppPrefs.search_url.get(), "%s")!!
                 if (url.isNotEmpty()) {
                     startBrowser(url, packageName == intent.getStringExtra(Browser.EXTRA_APPLICATION_ID), false)
                     return
@@ -76,7 +76,7 @@ class HandleIntentActivity : FragmentActivity() {
                 if (query.isUrl()) {
                     startBrowser(query, window = false, openInNewTab = false)
                 } else {
-                    var text = WebUtils.extractionUrl(query)
+                    var text = WebUtils.extractionUrl(query)!!
                     if (query == text) {
                         text = query.makeUrlFromQuery(AppPrefs.search_url.get(), "%s")
                     }

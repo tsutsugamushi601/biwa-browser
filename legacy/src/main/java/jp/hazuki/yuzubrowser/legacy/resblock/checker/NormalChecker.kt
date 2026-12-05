@@ -31,7 +31,7 @@ class NormalChecker : ResourceChecker {
     var isWhite: Boolean = false
         private set
 
-    constructor(data: ResourceData, url: String, isWhite: Boolean) : super(data) {
+    constructor(data: ResourceData, url: String?, isWhite: Boolean) : super(data) {
         this.url = url
         this.isWhite = isWhite
     }

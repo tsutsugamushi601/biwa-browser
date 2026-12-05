@@ -30,7 +30,7 @@ class WebIcon(val iconBytes: ByteArray) : Serializable {
     val bitmap: Bitmap
         get() = BitmapFactory.decodeByteArray(iconBytes, 0, iconBytes.size)
 
-    private constructor(bitmap: Bitmap) : this(ImageUtils.bmp2byteArray(bitmap, Bitmap.CompressFormat.PNG, 100))
+    private constructor(bitmap: Bitmap) : this(ImageUtils.bmp2byteArray(bitmap, Bitmap.CompressFormat.PNG, 100)!!)
 
     companion object {
 

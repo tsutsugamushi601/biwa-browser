@@ -136,7 +136,7 @@ class SpeedDialHtml(context: Context) {
 
         if (cacheIndex.exists() && cache.exists()) {
             try {
-                val time = IOUtils.readFile(cacheIndex, "UTF-8").toLong()
+                val time = IOUtils.readFile(cacheIndex, "UTF-8")!!.toLong()
                 if (manager.listUpdateTime < time) {
                     return getNoCacheResponse("text/html", FileInputStream(cache))
                 }

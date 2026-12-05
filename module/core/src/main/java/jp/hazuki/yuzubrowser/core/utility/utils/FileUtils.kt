@@ -16,12 +16,22 @@
 
 package jp.hazuki.yuzubrowser.core.utility.utils
 
+import android.annotation.SuppressLint
 import android.os.Build
+import android.util.Log
 import android.webkit.MimeTypeMap
 import androidx.documentfile.provider.DocumentFile
 import jp.hazuki.yuzubrowser.core.MIME_TYPE_UNKNOWN
 import jp.hazuki.yuzubrowser.core.utility.extensions.binarySearch
 import jp.hazuki.yuzubrowser.core.utility.extensions.toSortedList
+import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
+import jp.hazuki.yuzubrowser.core.utility.log.Logger
+import java.io.File
+import java.io.FileInputStream
+import java.io.FileOutputStream
+import java.io.IOException
+import java.text.SimpleDateFormat
+import java.util.Calendar
 
 fun createUniqueFileName(root: DocumentFile, fileName: String, suffix: String): String {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && root.uri.scheme == "file") {
@@ -110,5 +120,126 @@ fun getExtensionFromMimeType(mimeType: String): String? {
         "application/javascript", "application/x-javascript", "text/javascript" -> ".js"
         "application/json" -> ".json"
         else -> MimeTypeMap.getSingleton().getExtensionFromMimeType(mimeType)
+    }
+}
+
+object FileUtils {
+    private const val TAG = "FileUtils"
+
+    @JvmStatic
+    @SuppressLint("SimpleDateFormat")
+    fun getTimeFileName(): String {
+        val c = Calendar.getInstance()
+        val sdf = SimpleDateFormat("yyyyMMddHHmm")
+        return sdf.format(c.time)
+    }
+
+    @JvmStatic
+    fun deleteDirectoryContents(folder: File): Boolean {
+        if (!folder.isDirectory) return false
+        val list = folder.listFiles()
+        if (list == null) {
+            Logger.e(TAG, "File#listFiles returns null")
+            return false
+        }
+        for (file in folder.listFiles()!!) {
+            if (!deleteFile(file)) return false
+        }
+        return true
+    }
+
+    @JvmStatic
+    fun deleteFile(file: File): Boolean {
+        return if (file.isFile) {
+            file.delete()
+        } else if (file.isDirectory) {
+            val list = file.listFiles()
+            if (list == null) {
+                Log.e(TAG, "File#listFiles returns null")
+                return false
+            }
+            for (f in list) {
+                if (!deleteFile(f)) return false
+            }
+            file.delete()
+        } else {
+            true
+        }
+    }
+
+    @JvmStatic
+    fun copyFile(srcFile: File, folder: File): Boolean {
+        folder.mkdirs()
+
+        return if (srcFile.isFile) {
+            copySingleFile(srcFile, File(folder, srcFile.name))
+        } else {
+            for (f in srcFile.listFiles()!!) {
+                if (!copyFile(f, File(folder, srcFile.name))) return false
+            }
+            true
+        }
+    }
+
+    @JvmStatic
+    fun copySingleFile(srcFile: File, destFile: File): Boolean {
+        var input: FileInputStream? = null
+        var output: FileOutputStream? = null
+
+        try {
+            input = FileInputStream(srcFile)
+            output = FileOutputStream(destFile)
+
+            val buf = ByteArray(1024)
+            while (true) {
+                val n = input.read(buf)
+                if (n < 0) break
+                output.write(buf, 0, n)
+            }
+            return true
+        } catch (e: IOException) {
+            ErrorReport.printAndWriteLog(e)
+        } finally {
+            try {
+                output?.close()
+            } catch (e: IOException) {
+                ErrorReport.printAndWriteLog(e)
+            }
+            try {
+                input?.close()
+            } catch (e: IOException) {
+                ErrorReport.printAndWriteLog(e)
+            }
+        }
+
+        return false
+    }
+
+    @JvmStatic
+    fun replaceProhibitionWord(name: String): String {
+        return name
+            .replace('<', '_')
+            .replace('>', '_')
+            .replace(':', '_')
+            .replace('*', '_')
+            .replace('?', '_')
+            .replace('"', '_')
+            .replace('\\', '_')
+            .replace('/', '_')
+            .replace('|', '_')
+    }
+
+    @JvmStatic
+    fun getMineType(file: File): String = getMimeType(file.name)
+
+    @JvmField
+    val FILE_COMPARATOR = FileComparator()
+
+    class FileComparator : Comparator<File> {
+        override fun compare(lhs: File, rhs: File): Int {
+            if (lhs.isDirectory && !rhs.isDirectory) return -1
+            if (!lhs.isDirectory && rhs.isDirectory) return 1
+            return lhs.name.compareTo(rhs.name, ignoreCase = true)
+        }
     }
 }

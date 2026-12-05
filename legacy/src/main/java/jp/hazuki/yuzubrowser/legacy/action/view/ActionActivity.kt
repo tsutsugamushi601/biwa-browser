@@ -262,7 +262,7 @@ class ActionActivity : ThemeActivity(), OnRecyclerListener {
             return this
         }
 
-        fun setTitle(title: CharSequence): Builder {
+        fun setTitle(title: CharSequence?): Builder {
             intent.putExtra(Intent.EXTRA_TITLE, title)
             return this
         }
