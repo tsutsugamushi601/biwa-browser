@@ -1,21 +1,39 @@
+// ヘルプの各ページに訳を当てる。jQuery は使わない（biwa:// のページなので fetch でなく XMLHttpRequest で読む）。
+
+function getJson(url, callback) {
+  var xhr = new XMLHttpRequest();
+  xhr.open("GET", url);
+  xhr.onload = function() {
+    var data = null;
+    if (xhr.status === 0 || (xhr.status >= 200 && xhr.status < 300)) {
+      try {
+        data = JSON.parse(xhr.responseText);
+      } catch (e) {
+        data = null;
+      }
+    }
+    callback(data);
+  };
+  xhr.onerror = function() {
+    callback(null);
+  };
+  xhr.send();
+}
+
 function getTranslation(page, callback) {
-  $.when(
-      function() {
-        var d = $.Deferred();
-        var json = $.getJSON("raw/" + page + ".json");
-        json.done(function(result) {
-          d.resolve(result);
-        })
-        json.fail(function() {
-          d.resolve({});
-        })
-        return d.promise();
-      }(),
-      $.getJSON("locale/en/" + page + ".json")
-    )
-    .done(function(translation, fallback) {
-      callback(translation, fallback[0]);
-    });
+  // 端末の言語の訳（無ければ空）と、英語の訳（足りない項目の代わり）を両方読んでから当てる
+  var translation, fallback, left = 2;
+  function done() {
+    if (--left === 0) callback(translation || {}, fallback || {});
+  }
+  getJson("raw/" + page + ".json", function(result) {
+    translation = result;
+    done();
+  });
+  getJson("locale/en/" + page + ".json", function(result) {
+    fallback = result;
+    done();
+  });
 }
 
 function getParam(name, url) {
@@ -30,8 +48,8 @@ function getParam(name, url) {
 
 function applyTranslation(page) {
   getTranslation(page, function(translation, fallback) {
-    $('[data-i18n]').each(function(index, element) {
-      var key = $(element).data('i18n');
+    document.querySelectorAll('[data-i18n]').forEach(function(element) {
+      var key = element.getAttribute('data-i18n');
       var item = translation[key];
       if (item !== null && !item) item = fallback[key];
       if (item && item.length != 0) element.innerHTML = item;
@@ -39,20 +57,25 @@ function applyTranslation(page) {
   });
 }
 
-$(function(){
+document.addEventListener("DOMContentLoaded", function() {
   var page = window.location.pathname.split('/');
-  page = page[page.length-1].split('.')[0];
+  page = page[page.length - 1].split('.')[0];
   applyTranslation(page);
 
-  var b=window.location.hash;
-  if(b){
-    if(b.startsWith("#")){
-      b=b.substr(1)
+  // JS が動くときだけ出す部品（index.html の「よくある質問」など）
+  document.querySelectorAll('.needJs').forEach(function(element) {
+    element.style.display = element.tagName === 'A' ? 'inline' : 'block';
+  });
+
+  var b = window.location.hash;
+  if (b) {
+    if (b.startsWith("#")) {
+      b = b.substr(1);
     }
-    var a=document.getElementById(b);
-    if(a){
-      a.open=true
+    var a = document.getElementById(b);
+    if (a) {
+      a.open = true;
       a.scrollIntoView(true);
     }
-   }
-})
+  }
+});
