@@ -308,10 +308,6 @@ impl BiwaRustCore {
         Ok(self.adblock.remove_list(&key)?)
     }
 
-    pub fn adblock_list_info(&self, key: String) -> Result<Option<FilterListInfo>, CoreError> {
-        Ok(self.adblock.list_info(&key)?.map(Into::into))
-    }
-
     /// Yuzu の書式の利用者リスト（ブロック・許可）を ABP の書式へ直す。
     pub fn adblock_legacy_rules(&self, deny: Vec<String>, allow: Vec<String>) -> String {
         biwa_adblock::legacy::rules_text(
@@ -530,11 +526,6 @@ impl BiwaRustCore {
     /// 起動時の知らせ（設定が壊れていて初期状態に戻した等）。1回だけ返す。
     pub fn ai_take_notices(&self) -> Vec<String> {
         std::mem::take(&mut *self.ai_notices.lock().unwrap_or_else(|p| p.into_inner()))
-    }
-
-    /// 設定の JSON 全体（鍵は入っていない。参照名だけ）。
-    pub fn ai_config_json(&self) -> String {
-        self.ai.config_json()
     }
 
     pub fn ai_apply_preset(&self, preset_id: String) -> Result<AiConfigSummary, CoreError> {
@@ -840,11 +831,6 @@ impl BiwaRustCore {
     pub fn site_injection(&self, url: String) -> ai::SiteInjectionJs {
         let i = self.ai.site_injection(&url);
         ai::SiteInjectionJs { start_js: i.start_js, end_js: i.end_js }
-    }
-
-    /// AI の答えの画像を、読み込まれない文字に置き換える（コピー・共有の前に）。
-    pub fn ai_neutralize_images(&self, text: String) -> String {
-        biwa_ai::text::neutralize_md_images(&text)
     }
 
     /// 外部ツールの一覧（「使ってよいツール」を選ぶ画面用）。

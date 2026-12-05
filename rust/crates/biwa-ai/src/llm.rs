@@ -155,7 +155,7 @@ fn ollama_base(endpoint: &str) -> String {
 
 fn classify(label: &str, e: &genai::Error) -> AiError {
     let detail = e.to_string();
-    tracing::warn!(label, "llm error: {}", short(&detail, 600));
+    tracing::warn!(label, "llm error: {}", crate::text::short(&detail, 600));
     // ストリームの途中のエラーは status() に出ず、文の中に "Status: 401" とだけ書かれる
     let status = e.status().map(|s| s.as_u16()).or_else(|| status_in_text(&detail));
     if let Some(s) = status {
@@ -164,7 +164,7 @@ fn classify(label: &str, e: &genai::Error) -> AiError {
             429 => AiError::RateLimited,
             408 | 504 => AiError::Timeout,
             404 => AiError::Model(format!("{label}: モデル名かアドレスが見つかりません")),
-            _ => AiError::Model(format!("{label}: {}", short(&detail, 200))),
+            _ => AiError::Model(format!("{label}: {}", crate::text::short(&detail, 200))),
         };
     }
     let lower = detail.to_ascii_lowercase();
@@ -176,9 +176,9 @@ fn classify(label: &str, e: &genai::Error) -> AiError {
         || lower.contains("certificate")
         || lower.contains("reqwest error")
     {
-        AiError::Network(short(&detail, 200))
+        AiError::Network(crate::text::short(&detail, 200))
     } else {
-        AiError::Model(format!("{label}: {}", short(&detail, 200)))
+        AiError::Model(format!("{label}: {}", crate::text::short(&detail, 200)))
     }
 }
 
@@ -198,11 +198,6 @@ fn status_in_text(detail: &str) -> Option<u16> {
 
 /// AI の返事の上限（バイト）。日本語でおよそ 8 万字。
 const MAX_REPLY_BYTES: usize = 256 * 1024;
-
-fn short(s: &str, max: usize) -> String {
-    let t: String = s.chars().take(max).collect();
-    if t.len() < s.len() { format!("{t}…") } else { t }
-}
 
 /// 見本の応答（通信しない）。最後の問いの中身の先頭の数行を箇条書きにして、少しずつ返す。
 async fn sample_reply(
