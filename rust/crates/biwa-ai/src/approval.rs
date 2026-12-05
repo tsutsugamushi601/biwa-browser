@@ -94,13 +94,33 @@ impl Approvals {
     pub async fn ask(
         &self,
         grant_key: &str,
-        mut req: ApprovalRequest,
+        req: ApprovalRequest,
         cancel: &CancellationToken,
         show: impl FnOnce(&ApprovalRequest) -> bool,
     ) -> Result<(), AiError> {
         if self.granted(grant_key) {
             return Ok(());
         }
+        self.ask_inner(Some(grant_key), req, cancel, show).await
+    }
+
+    /// 毎回聞く確認（エージェントの危ない操作用）。「許可」も今回だけとして扱い、記録しない。
+    pub async fn ask_once(
+        &self,
+        req: ApprovalRequest,
+        cancel: &CancellationToken,
+        show: impl FnOnce(&ApprovalRequest) -> bool,
+    ) -> Result<(), AiError> {
+        self.ask_inner(None, req, cancel, show).await
+    }
+
+    async fn ask_inner(
+        &self,
+        grant_key: Option<&str>,
+        mut req: ApprovalRequest,
+        cancel: &CancellationToken,
+        show: impl FnOnce(&ApprovalRequest) -> bool,
+    ) -> Result<(), AiError> {
         let id = format!("approval-{}", self.next.fetch_add(1, Ordering::Relaxed));
         req.request_id = id.clone();
         let (tx, rx) = oneshot::channel();
@@ -118,7 +138,9 @@ impl Approvals {
         };
         match decision {
             Some(Decision::Allow) => {
-                self.grant(grant_key);
+                if let Some(k) = grant_key {
+                    self.grant(k);
+                }
                 Ok(())
             }
             Some(Decision::AllowOnce) => Ok(()),

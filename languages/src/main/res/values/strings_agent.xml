@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Biwa Browser contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="agent_title">Web agent (beta)</string>
+    <string name="agent_goal_hint">What should the agent do on this site?</string>
+    <string name="agent_start">Start</string>
+    <string name="agent_stop">Stop</string>
+    <string name="agent_isolated_note">Runs in a separate, empty browser profile (no logins or cookies from your tabs). Sending, buying, posting, deleting and leaving this site always ask you first.</string>
+    <string name="agent_pinned">Site: %1$s</string>
+    <string name="agent_step_status">Step %1$d/%2$d</string>
+    <string name="agent_sample_note">Sample mode (nothing is sent to an AI): runs the steps you write, one per line: click 3 / type 5 text / enter 5 text / select 7 item / scroll down / open URL / back / tool name {json} / done answer.</string>
+    <string name="agent_no_profile">This device\'s WebView cannot isolate the agent in its own profile, so the agent is disabled. Please update Android System WebView.</string>
+    <string name="agent_only_web">The agent works only on http/https pages.</string>
+    <string name="agent_need_goal">Enter what the agent should do.</string>
+    <string name="agent_unreadable_page">Could not read the page.</string>
+    <string name="agent_approval_title">Confirm the agent\'s action</string>
+    <string name="agent_allow_once">Allow this time</string>
+    <string name="agent_deny">Stop</string>
+    <string name="agent_target">Target: %1$s</string>
+    <string name="agent_answer_title">Agent result</string>
+    <string name="agent_copy">Copy</string>
+    <string name="agent_close">Close</string>
+    <string name="agent_copied">Copied</string>
+    <string name="agent_download_blocked">Download blocked</string>
+    <string name="agent_page_dialog">Ignored a dialog from the page: %1$s</string>
+    <string name="agent_renderer_gone">The page crashed, so the agent stopped.</string>
+    <string name="agent_blocked_link">Blocked opening a non-web link: %1$s</string>
+    <string name="agent_waiting_approval">Waiting for your confirmation…</string>
+</resources>

@@ -10,6 +10,7 @@ publish.workspace = true
 # genai の TLS は自前の reqwest（biwa-net が作る、rustls + OS の証明書検証）を渡して使う。
 genai = { version = "0.7.7", default-features = false }
 rmcp = { version = "3.12.1", default-features = false, features = ["client", "transport-streamable-http-client-reqwest"] }
+biwa-content.workspace = true
 reqwest.workspace = true
 tokio.workspace = true
 tokio-util.workspace = true

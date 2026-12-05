@@ -316,6 +316,13 @@
             android:label="@string/ai_settings_title"
             android:theme="@style/BrowserThemeDayNight.Pref"
             android:exported="false"/>
+        <activity
+            android:name="jp.hazuki.yuzubrowser.legacy.agent.AgentActivity"
+            android:label="@string/agent_title"
+            android:theme="@style/BrowserThemeDayNight.Pref"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:exported="false"/>
 
         <provider
             android:authorities="${applicationId}.readItLaterProvider"

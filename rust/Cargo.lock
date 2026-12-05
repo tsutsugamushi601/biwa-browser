@@ -262,6 +262,7 @@ dependencies = [
 name = "biwa-ai"
 version = "0.1.0"
 dependencies = [
+ "biwa-content",
  "futures-util",
  "genai",
  "indexmap 2.14.2",

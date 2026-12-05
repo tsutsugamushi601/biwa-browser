@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Biwa Browser contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="agent_title">エージェント（試験）</string>
+    <string name="agent_goal_hint">このサイトでしてほしいこと（例：送料無料になる条件を調べる）</string>
+    <string name="agent_start">開始</string>
+    <string name="agent_stop">停止</string>
+    <string name="agent_isolated_note">あなたのタブとは別の空のプロファイルで動きます（ログインや Cookie は共有しません）。送信・購入・投稿・削除・別のサイトへの移動は、毎回あなたに確認します。</string>
+    <string name="agent_pinned">このサイトだけで動きます：%1$s</string>
+    <string name="agent_step_status">手順 %1$d/%2$d</string>
+    <string name="agent_sample_note">見本モード（AI には送りません）：目的の欄に書いた手順を1行ずつ動かします。click 3 / type 5 文字 / enter 5 文字 / select 7 項目 / scroll down / open アドレス / back / tool 名前 {json} / done 答え</string>
+    <string name="agent_no_profile">この端末の WebView はエージェントを別のプロファイルに隔離できないため、使えません。Android System WebView を更新してください。</string>
+    <string name="agent_only_web">エージェントは http・https のページでだけ使えます。</string>
+    <string name="agent_need_goal">してほしいことを入れてください。</string>
+    <string name="agent_unreadable_page">ページを読めませんでした。</string>
+    <string name="agent_approval_title">エージェントの操作の確認</string>
+    <string name="agent_allow_once">今回だけ許可</string>
+    <string name="agent_deny">止める</string>
+    <string name="agent_target">対象：%1$s</string>
+    <string name="agent_answer_title">エージェントの結果</string>
+    <string name="agent_copy">コピー</string>
+    <string name="agent_close">閉じる</string>
+    <string name="agent_copied">コピーしました</string>
+    <string name="agent_download_blocked">ダウンロードは止めました</string>
+    <string name="agent_page_dialog">ページのダイアログを無視しました：%1$s</string>
+    <string name="agent_renderer_gone">ページの表示が落ちたため止めました。</string>
+    <string name="agent_blocked_link">Web 以外のリンクは開きませんでした：%1$s</string>
+    <string name="agent_waiting_approval">確認を待っています…</string>
+</resources>

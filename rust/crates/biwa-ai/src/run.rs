@@ -63,6 +63,8 @@ pub trait RunEvents: Send + Sync {
     /// 送る前の確認。答えは `AiEngine::resolve_approval` で。
     /// 画面へ渡せなかったら false（答えが来ないので、その場で取り消しにする）。
     fn approval(&self, req: &ApprovalRequest) -> bool;
+    /// エージェントの操作と安全ゲートの判定。
+    fn agent_action(&self, _action: &str, _risk: &crate::agent::AgentRisk) {}
 }
 
 #[derive(Debug, Clone)]
@@ -212,7 +214,8 @@ impl AiEngine {
                     turns.push(Turn { role: Role::Assistant, text: reply.clone() });
                     self.remember(&input.task_id, Conversation { profile_id: used, system, turns });
                 }
-                Ok((reply, followup))
+                // 答えの画像は読み込まれない文字にする（外へ取りに行かせて中身を送らせる手口を防ぐ）
+                Ok((text::neutralize_md_images(&reply), followup))
             }
             ActionSpec::McpTool { server_id, tool_name, arguments } => {
                 let server = cfg
@@ -256,7 +259,7 @@ impl AiEngine {
                 events.tool_call(tool_name, action.guardrail.risk, &host);
                 let token = server.secret_ref.as_ref().and_then(|r| input.secrets.get(r)).map(String::as_str);
                 let out = mcp::call_tool(http, &label, server, token, tool_name, args, cancel).await?;
-                let text = if out.text.trim().is_empty() { "完了しました".to_owned() } else { out.text };
+                let text = if out.text.trim().is_empty() { "完了しました".to_owned() } else { text::neutralize_md_images(&out.text) };
                 Ok((text, false))
             }
             ActionSpec::Pipeline { .. } => Err(AiError::UnknownAction(format!("{} (nested pipeline)", action.id))),
@@ -350,7 +353,7 @@ impl AiEngine {
             turns.drain(1..3);
         }
         self.remember(task_id, Conversation { profile_id: used, system: convo.system, turns });
-        Ok(reply)
+        Ok(text::neutralize_md_images(&reply))
     }
 
     /// 接続テスト（短い問いを1つ送る）。
@@ -622,7 +625,7 @@ fn chain_targets(chain: &[(String, LlmProfile)]) -> String {
 }
 
 /// パイプラインの途中（画面に出さない手順）用: 文字は捨て、確認と状態は通す。
-struct QuietWith<'a>(&'a dyn RunEvents);
+pub(crate) struct QuietWith<'a>(pub(crate) &'a dyn RunEvents);
 
 impl RunEvents for QuietWith<'_> {
     fn delta(&self, _text: &str) -> bool {
@@ -636,5 +639,8 @@ impl RunEvents for QuietWith<'_> {
     }
     fn approval(&self, req: &ApprovalRequest) -> bool {
         self.0.approval(req)
+    }
+    fn agent_action(&self, action: &str, risk: &crate::agent::AgentRisk) {
+        self.0.agent_action(action, risk);
     }
 }

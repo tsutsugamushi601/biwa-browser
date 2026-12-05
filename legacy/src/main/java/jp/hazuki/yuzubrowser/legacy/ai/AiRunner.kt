@@ -30,6 +30,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import jp.hazuki.yuzubrowser.legacy.R
+import jp.hazuki.yuzubrowser.legacy.agent.AgentActivity
 import jp.hazuki.yuzubrowser.legacy.browser.BrowserController
 import jp.hazuki.yuzubrowser.legacy.localsearch.LocalSearchPrefs
 import jp.hazuki.yuzubrowser.legacy.localsearch.awaitOuterHtml
@@ -275,13 +276,28 @@ class AiRunner private constructor(private val controller: BrowserController) {
         }
         val actions = summary.actions.filter { it.enabled }
         val labels = actions.map { if (it.ready) it.label else activity.getString(R.string.ai_menu_not_ready, it.label) } +
+            activity.getString(R.string.agent_title) +
             activity.getString(R.string.ai_settings_title)
         AlertDialog.Builder(activity)
             .setTitle(R.string.action_ai_menu)
             .setItems(labels.toTypedArray()) { _, which ->
-                if (which < actions.size) run(actions[which].id, target) else openSettings()
+                when {
+                    which < actions.size -> run(actions[which].id, target)
+                    which == actions.size -> openAgent(target)
+                    else -> openSettings()
+                }
             }
             .show()
+    }
+
+    /** 今のタブのページから Web エージェントを始める（別の隔離した画面で動く）。 */
+    fun openAgent(target: Int) {
+        val url = controller.getTabOrNull(target)?.url
+        if (!AgentActivity.isWeb(url)) {
+            Toast.makeText(activity, R.string.agent_only_web, Toast.LENGTH_LONG).show()
+            return
+        }
+        activity.startActivity(AgentActivity.intent(activity, url!!))
     }
 
     // ---- 材料集め ----

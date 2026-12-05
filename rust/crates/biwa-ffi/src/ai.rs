@@ -209,6 +209,86 @@ impl From<AiApprovalDecision> for biwa_ai::Decision {
     }
 }
 
+/// エージェントを始めたときの情報。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AgentSessionInfo {
+    pub session_id: String,
+    /// 固定したサイト（scheme://host[:port]）。
+    pub origin: String,
+    pub max_steps: u32,
+    /// 見本の接続先（AI に送らず、目的に書いた手順を1行ずつ動かす）。
+    pub sample: bool,
+    /// 鍵の参照名（SecretVault から出して agent_step に渡す）。
+    pub secret_refs: Vec<String>,
+}
+
+/// エージェントの1手。`status` が "execute" のときだけ操作を実行し、`agent_report` で結果を返す。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AgentStepResult {
+    pub step_index: u32,
+    pub max_steps: u32,
+    /// "execute" / "blocked" / "finished" / "stopped"
+    pub status: String,
+    /// "click" / "type" / "select" / "scroll" / "navigate" / "back" / "call_tool" / "done"（無ければ空）
+    pub kind: String,
+    pub element_id: Option<u32>,
+    /// type の文字・select の項目。
+    pub text: Option<String>,
+    /// 入れたあと Enter で送る。
+    pub enter: bool,
+    pub scroll_down: bool,
+    pub url: Option<String>,
+    pub tool_name: Option<String>,
+    pub tool_args_json: Option<String>,
+    /// AI の説明（ページの文に影響されている恐れがあるので、そのまま信じない）。
+    pub thought: String,
+    /// 利用者向けの説明（「[3]「検索」に「靴」と入れる」など）。
+    pub description: String,
+    /// 止めた理由・答え。
+    pub message: String,
+    /// 人が確認して許した危険の種類（"purchase" など）。
+    pub approved_risk: Option<String>,
+}
+
+impl From<biwa_ai::AgentStep> for AgentStepResult {
+    fn from(s: biwa_ai::AgentStep) -> Self {
+        use biwa_ai::AgentAction as A;
+        let mut r = Self {
+            step_index: s.step_index,
+            max_steps: s.max_steps,
+            status: s.status.as_str().to_owned(),
+            kind: s.action.as_ref().map(|a| a.kind().to_owned()).unwrap_or_default(),
+            element_id: None,
+            text: None,
+            enter: false,
+            scroll_down: false,
+            url: None,
+            tool_name: None,
+            tool_args_json: None,
+            thought: s.thought,
+            description: s.description,
+            message: s.message,
+            approved_risk: s.approved.map(|k| k.as_str().to_owned()),
+        };
+        match s.action {
+            Some(A::Click { id }) => r.element_id = Some(id),
+            Some(A::Type { id, text, enter }) | Some(A::Select { id, value: text, enter }) => {
+                r.element_id = Some(id);
+                r.text = Some(text);
+                r.enter = enter;
+            }
+            Some(A::Scroll { down }) => r.scroll_down = down,
+            Some(A::Navigate { url }) => r.url = Some(url),
+            Some(A::CallTool { name, args_json }) => {
+                r.tool_name = Some(name);
+                r.tool_args_json = Some(args_json);
+            }
+            Some(A::Back) | Some(A::Done { .. }) | None => {}
+        }
+        r
+    }
+}
+
 #[derive(Debug, Clone, uniffi::Record)]
 pub struct AiMcpTool {
     pub name: String,
@@ -387,6 +467,18 @@ impl RunEvents for SinkEvents {
         let _ = self.sink.on_tool_call(self.task_id.clone(), tool.to_owned(), risk);
     }
 
+    fn agent_action(&self, action: &str, risk: &biwa_ai::AgentRisk) {
+        let risk = match risk {
+            biwa_ai::AgentRisk::Safe => AgentActionRisk::SafeAuto,
+            biwa_ai::AgentRisk::NeedsApproval { kind, target_origin } => AgentActionRisk::RequiresHumanApproval {
+                reason: kind.as_str().to_owned(),
+                target_origin: target_origin.clone(),
+            },
+            biwa_ai::AgentRisk::Blocked { reason } => AgentActionRisk::BlockedPolicyViolation { reason: reason.clone() },
+        };
+        let _ = self.sink.on_tool_call(self.task_id.clone(), action.to_owned(), risk);
+    }
+
     fn approval(&self, req: &ApprovalRequest) -> bool {
         // 受け口が壊れていたら答えが来ないので、その場で断る（作業は Cancelled で終わる）
         let ok = self.sink.on_approval_request(self.task_id.clone(), req.into()).is_ok();
@@ -453,10 +545,13 @@ impl From<AiError> for CoreError {
                     "local_rag" => "保存したページに関係しそうなものが見つかりませんでした",
                     "question" => "質問を入れてください",
                     "conversation" => "前のやりとりが見つかりません。もう一度ボタンから始めてください",
+                    "goal" => "エージェントにしてほしいことを入れてください",
+                    "agent" => "エージェントが見つかりません。もう一度始めてください",
                     _ => "このページから本文を取り出せませんでした",
                 },
                 "閉じる",
             ),
+            AiError::Agent(msg) => Self::user(C::UnsafeAgentActionBlocked, msg, "閉じる"),
             AiError::Cancelled => Self::Cancelled,
             AiError::Io(d) => Self::internal(d),
         }

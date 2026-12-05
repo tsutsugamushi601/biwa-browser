@@ -1,0 +1,20 @@
+# cargo about generate about.hbs -o THIRD_PARTY_RUST.html で、アプリに入る Rust の部品のライセンス一覧を作る。
+# 許可するライセンスは deny.toml と同じ（GPL・LGPL・AGPL は無い）。CI が毎回作って成果物に付ける。
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+    "CC0-1.0",
+]
+# アプリに入るのは Android 向けの部品だけ
+targets = ["aarch64-linux-android", "armv7-linux-androideabi", "x86_64-linux-android"]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+# 道具（uniffi-bindgen）はアプリに入らない
+private = { ignore = true }

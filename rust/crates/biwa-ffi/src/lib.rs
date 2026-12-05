@@ -32,7 +32,7 @@ pub use content::{
     SearchHit,
 };
 pub use ai::{
-    AiActionInfo, AiApprovalDecision, AiApprovalRequest, AiConfigSummary, AiImportReport, AiLlmProfile, AiMcpServer,
+    AgentSessionInfo, AgentStepResult, AiActionInfo, AiApprovalDecision, AiApprovalRequest, AiConfigSummary, AiImportReport, AiLlmProfile, AiMcpServer,
     AiMcpTool, AiPresetInfo, AiRunInput, AiRunResult, AiTabInput, AiTriggerLayout,
 };
 pub use error::{CallbackError, CoreError, UserFriendlyErrorCode};
@@ -83,7 +83,8 @@ fn open_rag(data_dir: &Path) -> Result<biwa_rag::RagStore, CoreError> {
     }
 }
 
-/// エージェントの操作の危険度（Phase 5 で使う。StreamEventSink の型として今から定義しておく）。
+/// エージェントの操作の危険度（`StreamEventSink::on_tool_call` で、安全ゲートの判定を知らせる）。
+/// `reason` は確認の種類（"submit" / "purchase" / "publish" / "delete" / "cross_origin" / "page_tool"）。
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Enum)]
 pub enum AgentActionRisk {
     SafeAuto,
@@ -691,6 +692,67 @@ impl BiwaRustCore {
     /// 接続テストで使う鍵の参照名。
     pub fn ai_llm_secret_refs(&self, profile_id: String) -> Vec<String> {
         self.ai.llm_secret_refs(&profile_id)
+    }
+
+    // ---- Web エージェント（Phase 5）----
+
+    /// エージェントを始める。`start_url` のサイトに固定する（http・https だけ）。
+    pub fn agent_start(&self, goal: String, start_url: String) -> Result<AgentSessionInfo, CoreError> {
+        let s = self.ai.agent_start(&goal, &start_url)?;
+        Ok(AgentSessionInfo {
+            session_id: s.session_id,
+            origin: s.origin,
+            max_steps: s.max_steps,
+            sample: s.sample,
+            secret_refs: s.secret_refs,
+        })
+    }
+
+    /// 次の1手を決める。`snapshot_json` は隔離した WebView で agent.js が作ったページの様子。
+    /// 危ない操作は `sink.on_approval_request` で確認が来る（毎回。「許可」も今回だけ）。
+    /// `cancel_task(task_id)` で止められる（そのときは Cancelled）。
+    pub async fn agent_step(
+        &self,
+        task_id: String,
+        session_id: String,
+        snapshot_json: String,
+        secrets: std::collections::HashMap<String, String>,
+        sink: Box<dyn StreamEventSink>,
+    ) -> Result<AgentStepResult, CoreError> {
+        let guard = self.tasks.register(&task_id);
+        let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
+        run_on_runtime(async move {
+            let token = guard.token();
+            let events = ai::SinkEvents { task_id: task_id.clone(), sink };
+            let r = engine.agent_step(http.reqwest(), &session_id, &snapshot_json, &secrets, &events, &token).await;
+            drop(guard);
+            match r {
+                Ok(s) => Ok(s.into()),
+                Err(e) => {
+                    let e = CoreError::from(e);
+                    if let CoreError::UserFacing { code, user_message, suggested_action } = &e {
+                        let _ = events.sink.on_error(task_id, *code, user_message.clone(), suggested_action.clone());
+                    }
+                    Err(e)
+                }
+            }
+        })
+        .await
+    }
+
+    /// 実行した操作の結果を返す（次の手を考える材料）。
+    pub fn agent_report(&self, session_id: String, ok: bool, result: String) -> Result<(), CoreError> {
+        Ok(self.ai.agent_report(&session_id, ok, &result)?)
+    }
+
+    /// エージェントを終える。覚えていた中身を捨てる。
+    pub fn agent_end(&self, session_id: String) -> bool {
+        self.ai.agent_end(&session_id)
+    }
+
+    /// AI の答えの画像を、読み込まれない文字に置き換える（コピー・共有の前に）。
+    pub fn ai_neutralize_images(&self, text: String) -> String {
+        biwa_ai::text::neutralize_md_images(&text)
     }
 
     /// 外部ツールの一覧（「使ってよいツール」を選ぶ画面用）。

@@ -41,6 +41,9 @@ pub enum AiError {
     /// 利用者が「キャンセル」を選んだ・取り消した。
     #[error("cancelled")]
     Cancelled,
+    /// エージェントを始められない・続けられない（文はそのまま画面に出す）。
+    #[error("agent: {0}")]
+    Agent(String),
     #[error("io: {0}")]
     Io(String),
 }

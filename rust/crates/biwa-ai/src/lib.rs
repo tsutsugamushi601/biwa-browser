@@ -7,6 +7,7 @@
 //! - 外へ送る前の確認は Rust が依頼を出し、Kotlin の答えを待つ（[`approval`]）。
 //! - AI は genai、外部ツールは rmcp（Streamable HTTP）。通信は biwa-net の reqwest を使う。
 
+pub mod agent;
 pub mod approval;
 pub mod config;
 pub mod error;
@@ -22,6 +23,7 @@ use std::sync::{Arc, Mutex, RwLock};
 
 use tokio_util::sync::CancellationToken;
 
+pub use agent::{AgentAction, AgentRisk, AgentStart, AgentStep, StepStatus};
 pub use approval::{ApprovalRequest, Decision};
 pub use config::{BiwaConfig, ConfigIssues};
 pub use error::AiError;
@@ -63,6 +65,7 @@ pub struct AiEngine {
     config: RwLock<Arc<BiwaConfig>>,
     pub(crate) approvals: approval::Approvals,
     pub(crate) conversations: Mutex<VecDeque<(String, run::Conversation)>>,
+    pub(crate) agents: agent::AgentSessions,
     /// 設定を書き換える処理を1つずつにする。
     write_lock: Mutex<()>,
 }
@@ -95,6 +98,7 @@ impl AiEngine {
             config: RwLock::new(Arc::new(cfg)),
             approvals: approval::Approvals::open(dir.join("grants.json")),
             conversations: Mutex::new(VecDeque::new()),
+            agents: agent::AgentSessions::default(),
             write_lock: Mutex::new(()),
         };
         Ok((engine, notes))
