@@ -1,7 +1,7 @@
 {
   "title": "Browser settings",
   "pattern_match": "Pattern match",
-  "pattern_match_info": "URL allows you to open in other applications, change JavaScript and UserAgent, set block<br>For writing, see <a href=\"regex.html\">Pattern specification",
+  "pattern_match_info": "URL allows you to open in other applications, change JavaScript and UserAgent, set block<br>For writing, see <a href=\"regex.html\">Pattern specification</a>",
   "user_script": "UserScript settings",
   "user_script_info": "Can manage UserScript",
   "ad_block": "Ad block settings",

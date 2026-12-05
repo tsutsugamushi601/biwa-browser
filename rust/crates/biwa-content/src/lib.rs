@@ -9,9 +9,11 @@
 //! 2. `extract`: 浄化した HTML から dom_smoothie（Readability 方式）で本文を選び、
 //!    Markdown（AI・端末内検索用）と読みやすい HTML（リーダーモード用）にする。
 //! 3. `text`: 文字単位の区切り（総文字数・続きの位置）と見えない文字の除去。
+//! 4. `help`: 内蔵ヘルプの HTML に訳を当てる（画面の中の JavaScript を使わない）。
 
 pub mod bookmark;
 pub mod extract;
+pub mod help;
 pub mod sanitize;
 pub mod text;
 

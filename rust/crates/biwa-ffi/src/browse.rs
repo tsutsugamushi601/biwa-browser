@@ -5,7 +5,7 @@
 //!
 //! - 「広告ブロックしないページ」の照合・利用者の一覧の読み込み・マイニング対策（biwa-adblock）
 //! - 利用者の URL パターン・ユーザースクリプトの見出しと対象ページ・URL の表示（biwa-url）
-//! - ブックマークの HTML の読み書き（biwa-content）
+//! - ブックマークの HTML の読み書き・内蔵ヘルプの訳当て（biwa-content）
 
 use std::sync::Arc;
 
@@ -164,6 +164,26 @@ impl UserScriptMeta {
     pub fn matches(&self, url: String) -> bool {
         self.inner.matches(&url)
     }
+}
+
+// ---- 内蔵ヘルプ ----
+
+/// 内蔵ヘルプ（`biwa://help/`）の HTML に訳を当てる。`translation_json` は端末の言語の訳、
+/// `fallback_json` は英語の訳。読めない JSON は空の訳として扱う。
+/// `open_id` は開いて見せる項目（URL の `open`）。
+#[uniffi::export]
+pub fn help_localize_html(
+    html: String,
+    translation_json: String,
+    fallback_json: String,
+    open_id: Option<String>,
+) -> Result<String, CoreError> {
+    Ok(biwa_content::help::localize_help_html(
+        &html,
+        &translation_json,
+        &fallback_json,
+        open_id.as_deref(),
+    )?)
 }
 
 // ---- URL の表示 ----
