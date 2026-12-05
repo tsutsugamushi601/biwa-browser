@@ -132,7 +132,7 @@ class StartActivityPreferenceActivity : ThemeActivity(), StartActivityPreference
 
     override fun onAppSelected(type: Int, info: AppInfo) {
         val intent = Intent()
-        intent.setClassName(info.packageName, info.className)
+        intent.setClassName(info.packageName!!, info.className!!)
 
         when (type) {
             RESULT_REQUEST_SHARE -> {
@@ -146,7 +146,7 @@ class StartActivityPreferenceActivity : ThemeActivity(), StartActivityPreference
 
         val result = Intent().apply {
             putExtra(Intent.EXTRA_INTENT, intent)
-            putExtra(EXTRA_ICON, info.icon.getBitmap())
+            putExtra(EXTRA_ICON, info.icon!!.getBitmap())
         }
         setResult(RESULT_OK, result)
         finish()

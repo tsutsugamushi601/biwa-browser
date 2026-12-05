@@ -31,7 +31,7 @@ class BrowserTabManager(private val tabManager: TabManager, private val controll
         val tab = add(web, toolbarManager.addNewTabView())
         tab.tabType = type
         if (type == TabType.WINDOW) {
-            tab.parent = tabManager.getIndexData(tabManager.currentTabNo).id
+            tab.parent = tabManager.getIndexData(tabManager.currentTabNo)!!.id
         }
         return tab
     }

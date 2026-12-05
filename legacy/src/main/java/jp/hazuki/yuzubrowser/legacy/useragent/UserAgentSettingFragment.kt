@@ -28,8 +28,8 @@ import dagger.hilt.android.AndroidEntryPoint
 import dagger.hilt.android.qualifiers.ApplicationContext
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.databinding.RecyclerWithFabBinding
-import jp.hazuki.yuzubrowser.legacy.useragent.SelectActionDialog.DELETE
-import jp.hazuki.yuzubrowser.legacy.useragent.SelectActionDialog.EDIT
+import jp.hazuki.yuzubrowser.legacy.useragent.SelectActionDialog.Companion.DELETE
+import jp.hazuki.yuzubrowser.legacy.useragent.SelectActionDialog.Companion.EDIT
 import jp.hazuki.yuzubrowser.ui.extensions.applyIconColor
 import jp.hazuki.yuzubrowser.ui.widget.recycler.DividerItemDecoration
 import jp.hazuki.yuzubrowser.ui.widget.recycler.OnRecyclerListener

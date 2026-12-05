@@ -162,7 +162,7 @@ constructor(context: Context, attrs: AttributeSet?, mode: Int, left: Boolean, va
     private inner class ListTouch : ItemTouchHelper.Callback() {
 
         override fun getMovementFlags(recyclerView: androidx.recyclerview.widget.RecyclerView, viewHolder: androidx.recyclerview.widget.RecyclerView.ViewHolder): Int {
-            return if ((viewHolder as TabListRecyclerBaseAdapter.ViewHolder).indexData.isPinning) {
+            return if ((viewHolder as TabListRecyclerBaseAdapter.ViewHolder).indexData!!.isPinning) {
                 if (horizontal) {
                     ItemTouchHelper.Callback.makeFlag(ItemTouchHelper.ACTION_STATE_DRAG, ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT)
                 } else {
@@ -195,7 +195,7 @@ constructor(context: Context, attrs: AttributeSet?, mode: Int, left: Boolean, va
 
                 val current = position == tabManager.currentTabNo
 
-                removedTab = RemovedTab(position, tabManager.get(position))
+                removedTab = RemovedTab(position, tabManager.get(position)!!)
 
                 callback.requestRemoveTab(position, false)
 
