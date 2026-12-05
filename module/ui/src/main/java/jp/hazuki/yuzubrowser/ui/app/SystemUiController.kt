@@ -99,6 +99,8 @@ sealed class SystemUiController(
 
         override fun updateConfigure() {
             super.updateConfigure()
+            // API 35 以降は下の statusBarColor / navigationBarColor が効かないので、バーの位置に自前で塗る
+            EdgeToEdgeSupport.setBarColors(window, statusBarColor, navigationBarColor)
 
             window.also {
                 it.statusBarColor = statusBarColor
@@ -178,6 +180,7 @@ sealed class SystemUiController(
 
         override fun updateConfigure() {
             super.updateConfigure()
+            EdgeToEdgeSupport.setBarColors(window, statusBarColor, navigationBarColor)
 
             window.also {
                 it.clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)

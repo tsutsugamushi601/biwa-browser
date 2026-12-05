@@ -31,6 +31,7 @@ import jp.hazuki.yuzubrowser.download.registerDownloadNotification
 import jp.hazuki.yuzubrowser.legacy.settings.data.AppData
 import jp.hazuki.yuzubrowser.provider.ProviderManager
 import jp.hazuki.yuzubrowser.ui.BrowserApplication
+import jp.hazuki.yuzubrowser.ui.app.EdgeToEdgeSupport
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import javax.inject.Inject
 
@@ -52,6 +53,7 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
 
     override fun onCreate() {
         super.onCreate()
+        EdgeToEdgeSupport.register(this)
         registerDownloadNotification()
         registerAdBlockNotification()
 
