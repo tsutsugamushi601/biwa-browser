@@ -10,6 +10,7 @@ members = [
     "crates/biwa-ai",
     "crates/biwa-url",
     "tools/uniffi-bindgen",
+    "tools/biwa-devtools",
 ]
 
 [workspace.package]

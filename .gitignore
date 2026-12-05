@@ -11,6 +11,8 @@ app/release
 
 # Generated files
 bin/
+# Rust の実行ファイルのソース（src/bin）は生成物ではない
+!rust/**/src/bin/
 gen/
 out/
 
