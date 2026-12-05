@@ -17,11 +17,21 @@
 package jp.hazuki.yuzubrowser.ui.app
 
 import android.annotation.SuppressLint
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.KeyEvent
 import android.view.ViewConfiguration
+import androidx.activity.OnBackPressedCallback
 
+/**
+ * 戻るボタンの「押す」と「長押し」を別の動作に割り当てるための画面の土台。
+ *
+ * - Android 15 以前などで戻るボタンがキーとして届くときは、dispatchKeyEvent で押した長さを測る。
+ * - Android 16 以降（targetSdk 36）は「予測型の戻る」によりキーが届かず onBackPressed も呼ばれないため、
+ *   OnBackPressedDispatcher の受け口で onBackKeyPressed を呼ぶ。この場合、長押しは OS が区別しないので使えない。
+ * キーとして届いたときは UP で消費するので、受け口と二重に動くことはない。
+ */
 @SuppressLint("Registered")
 open class LongPressFixActivity : ThemeActivity() {
     private val longPressTimeout = ViewConfiguration.getLongPressTimeout()
@@ -31,6 +41,17 @@ open class LongPressFixActivity : ThemeActivity() {
     private var waiting: Boolean = false
 
     private val longPress = Runnable { onBackKeyLongPressed() }
+
+    private val backCallback = object : OnBackPressedCallback(true) {
+        override fun handleOnBackPressed() {
+            onBackKeyPressed()
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        onBackPressedDispatcher.addCallback(this, backCallback)
+    }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.keyCode == KeyEvent.KEYCODE_BACK) {
@@ -61,10 +82,21 @@ open class LongPressFixActivity : ThemeActivity() {
         handler.removeCallbacks(longPress)
     }
 
+    @Deprecated("Deprecated in Java")
+    @Suppress("DEPRECATION")
     override fun onBackPressed() {}
 
+    /**
+     * 戻るの既定の動作。自分の受け口を一時的に外して、画面内の他の受け口（フラグメントなど）か
+     * OS の既定（画面を閉じる）に任せる。
+     */
     open fun onBackKeyPressed() {
-        super.onBackPressed()
+        backCallback.isEnabled = false
+        try {
+            onBackPressedDispatcher.onBackPressed()
+        } finally {
+            backCallback.isEnabled = true
+        }
     }
 
     open fun onBackKeyLongPressed() {

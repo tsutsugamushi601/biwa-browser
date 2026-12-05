@@ -21,11 +21,14 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
 import android.content.*
+import android.content.pm.ServiceInfo
 import android.net.Uri
 import android.os.*
 import android.provider.MediaStore
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
+import androidx.core.content.ContextCompat
 import androidx.documentfile.provider.DocumentFile
 import dagger.hilt.android.AndroidEntryPoint
 import jp.hazuki.yuzubrowser.core.utility.extensions.resolvePath
@@ -64,6 +67,8 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
 
     private val threadList = mutableListOf<DownloadThread>()
     private val observers = mutableListOf<Messenger>()
+    private lateinit var serviceNotification: android.app.Notification
+    @Volatile private var timedOut = false
 
     @Inject
     lateinit var okHttpClient: OkHttpClient
@@ -78,7 +83,7 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
         notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         messenger = Messenger(ServiceClient(this))
 
-        val notify = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_DOWNLOAD_SERVICE)
+        serviceNotification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_DOWNLOAD_SERVICE)
             .setContentTitle(getText(R.string.download_service))
             .setSmallIcon(R.drawable.ic_yuzubrowser_white)
             .setPriority(NotificationCompat.PRIORITY_MIN)
@@ -91,9 +96,38 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
         val filter = IntentFilter(INTENT_ACTION_CANCEL_DOWNLOAD)
         filter.addAction(INTENT_ACTION_PAUSE_DOWNLOAD)
 
-        registerReceiver(notificationControl, filter)
+        // Android 14 以降は受け口を外に公開するか明示が必要。通知のボタン（自分のアプリ）からだけ受ける
+        ContextCompat.registerReceiver(this, notificationControl, filter, ContextCompat.RECEIVER_NOT_EXPORTED)
 
-        startForeground(Int.MIN_VALUE, notify)
+    }
+
+    /**
+     * ダウンロードを始めるときだけ前面サービスにする（Android 14 以降は種類の明示が必要）。
+     * 一覧画面がつないでいるだけの間は前面にしないので、dataSync の1日6時間の枠を無駄に使わない。
+     * 枠を使い切った後などで断られたら false。
+     */
+    private fun startForegroundForDownload(): Boolean {
+        if (timedOut) return false
+        return try {
+            ServiceCompat.startForeground(this, Int.MIN_VALUE, serviceNotification,
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0)
+            true
+        } catch (e: IllegalStateException) {
+            // ForegroundServiceStartNotAllowedException など
+            ErrorReport.printAndWriteLog(e)
+            false
+        }
+    }
+
+    // Android 15 以降、dataSync の前面サービスは1日6時間までで、超えると呼ばれる。止めないと異常終了になる
+    override fun onTimeout(startId: Int, fgsType: Int) {
+        super.onTimeout(startId, fgsType)
+        timedOut = true
+        synchronized(threadList) {
+            threadList.forEach { it.abort() }
+        }
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+        stopSelf()
     }
 
     override fun onDestroy() {
@@ -103,13 +137,17 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
             }
         }
         unregisterReceiver(notificationControl)
-        stopForeground(true)
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
     }
 
     override fun onBind(intent: Intent?): IBinder = messenger.binder
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent == null) {
+            stopSelf()
+            return START_NOT_STICKY
+        }
+        if (!startForegroundForDownload()) {
             stopSelf()
             return START_NOT_STICKY
         }
@@ -310,7 +348,7 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
                 setContentTitle(info.name)
                 setWhen(info.startTime)
                 setProgress(0, 0, true)
-                setContentIntent(PendingIntent.getActivity(applicationContext, 0, intentFor<DownloadListActivity>(), 0))
+                setContentIntent(PendingIntent.getActivity(applicationContext, 0, intentFor<DownloadListActivity>(), PendingIntent.FLAG_IMMUTABLE))
                 notificationManager.notify(info.id.toInt(), build())
             }
             updateInfo(ServiceSocket.UPDATE, info)
@@ -345,7 +383,7 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
                 setAutoCancel(true)
                 setContentText(getText(R.string.download_success))
                 setSmallIcon(android.R.drawable.stat_sys_download_done)
-                setContentIntent(PendingIntent.getActivity(applicationContext, 0, info.createFileOpenIntent(this@DownloadService, downloadedFile), 0))
+                setContentIntent(PendingIntent.getActivity(applicationContext, 0, info.createFileOpenIntent(this@DownloadService, downloadedFile), PendingIntent.FLAG_IMMUTABLE))
                 notificationManager.notify(info.id.toInt(), build())
             }
             updateInfo(ServiceSocket.UPDATE, info)
@@ -372,7 +410,7 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
                 setAutoCancel(true)
                 setContentText(getText(R.string.download_fail))
                 setSmallIcon(android.R.drawable.stat_sys_warning)
-                setContentIntent(PendingIntent.getActivity(applicationContext, 0, intentFor<DownloadListActivity>(), 0))
+                setContentIntent(PendingIntent.getActivity(applicationContext, 0, intentFor<DownloadListActivity>(), PendingIntent.FLAG_IMMUTABLE))
                 notificationManager.notify(info.id.toInt(), build())
             }
             updateInfo(ServiceSocket.UPDATE, info)
@@ -388,14 +426,14 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
                     setAutoCancel(true)
                     setContentText(getText(R.string.download_paused))
                     setSmallIcon(R.drawable.ic_pause_white_24dp)
-                    setContentIntent(PendingIntent.getActivity(applicationContext, 0, intentFor<DownloadListActivity>(), 0))
+                    setContentIntent(PendingIntent.getActivity(applicationContext, 0, intentFor<DownloadListActivity>(), PendingIntent.FLAG_IMMUTABLE))
 
                     val resume = Intent(this@DownloadService, DownloadService::class.java).apply {
                         action = INTENT_ACTION_RESTART_DOWNLOAD
                         putExtra(INTENT_EXTRA_DOWNLOAD_ID, info.id)
                     }
                     addAction(R.drawable.ic_start_white_24dp, getText(R.string.resume_download),
-                        PendingIntent.getService(this@DownloadService, info.id.toInt(), resume, 0))
+                        PendingIntent.getService(this@DownloadService, info.id.toInt(), resume, PendingIntent.FLAG_IMMUTABLE))
                     notificationManager.notify(info.id.toInt(), build())
                 }
             } else {
@@ -423,14 +461,14 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
                 isActionAdded = true
                 notification.run {
                     if (info.resumable) {
-                        val pause = Intent(INTENT_ACTION_PAUSE_DOWNLOAD).apply { putExtra(INTENT_EXTRA_DOWNLOAD_ID, info.id) }
+                        val pause = Intent(INTENT_ACTION_PAUSE_DOWNLOAD).setPackage(packageName).apply { putExtra(INTENT_EXTRA_DOWNLOAD_ID, info.id) }
                         addAction(R.drawable.ic_pause_white_24dp, getText(R.string.pause_download),
-                            PendingIntent.getBroadcast(this@DownloadService, info.id.toInt(), pause, PendingIntent.FLAG_UPDATE_CURRENT))
+                            PendingIntent.getBroadcast(this@DownloadService, info.id.toInt(), pause, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
                     }
 
-                    val cancel = Intent(INTENT_ACTION_CANCEL_DOWNLOAD).apply { putExtra(INTENT_EXTRA_DOWNLOAD_ID, info.id) }
+                    val cancel = Intent(INTENT_ACTION_CANCEL_DOWNLOAD).setPackage(packageName).apply { putExtra(INTENT_EXTRA_DOWNLOAD_ID, info.id) }
                     addAction(R.drawable.ic_cancel_white_24dp, getText(android.R.string.cancel),
-                        PendingIntent.getBroadcast(this@DownloadService, info.id.toInt(), cancel, PendingIntent.FLAG_UPDATE_CURRENT))
+                        PendingIntent.getBroadcast(this@DownloadService, info.id.toInt(), cancel, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
                 }
             }
         }
@@ -454,6 +492,7 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
             synchronized(threadList) {
                 threadList.remove(this)
                 if (threadList.isEmpty()) {
+                    ServiceCompat.stopForeground(this@DownloadService, ServiceCompat.STOP_FOREGROUND_REMOVE)
                     stopSelf()
                 }
             }
@@ -471,7 +510,7 @@ class DownloadService : Service(), ServiceClient.ServiceClientListener {
                 setAutoCancel(true)
                 setContentText(getText(message))
                 setSmallIcon(android.R.drawable.stat_sys_warning)
-                setContentIntent(PendingIntent.getActivity(applicationContext, 0, intentFor<DownloadListActivity>(), 0))
+                setContentIntent(PendingIntent.getActivity(applicationContext, 0, intentFor<DownloadListActivity>(), PendingIntent.FLAG_IMMUTABLE))
                 notificationManager.notify(info.id.toInt(), build())
             }
             updateInfo(ServiceSocket.UPDATE, info)

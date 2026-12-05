@@ -53,7 +53,6 @@ object Versions {
     const val header_decor = "0.2.8"
     const val materialprogressbar = "1.6.1"
     const val mockito = "5.25.0"
-    const val powermock = "2.0.9"
     const val jsoup = "1.24.1"
     const val re2j = "1.9"
     const val webkit = "1.18.0"
@@ -107,8 +106,6 @@ object Libs {
     const val androidRunner = "androidx.test.ext:junit:${Versions.runner}"
     const val assertk = "com.willowtreeapps.assertk:assertk-jvm:${Versions.assertk}"
     const val mockito = "org.mockito:mockito-core:${Versions.mockito}"
-    const val powerMockJunit = "org.powermock:powermock-module-junit4:${Versions.powermock}"
-    const val powerMockMockito = "org.powermock:powermock-api-mockito2:${Versions.powermock}"
 
     //Other
     const val okhttp = "com.squareup.okhttp3:okhttp:${Versions.okhttp}"

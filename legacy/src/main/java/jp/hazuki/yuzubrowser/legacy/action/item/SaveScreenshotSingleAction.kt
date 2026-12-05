@@ -44,6 +44,8 @@ class SaveScreenshotSingleAction : SingleAction, Parcelable {
                     }
                     FIELD_NAME_SAVE_FOLDER -> {
                         if (reader.peek() != JsonReader.Token.STRING) return
+                        // 保存先の指定は今は使わない（保存先は端末の写真フォルダ）。値を読み飛ばさないと、この後の設定が読めなくなる
+                        reader.skipValue()
                     }
                     else -> reader.skipValue()
                 }

@@ -65,3 +65,8 @@ captures/
 
 /reference
 app/fabric.properties
+
+# Release signing (never commit)
+keystore.properties
+*.jks
+*.keystore

@@ -405,6 +405,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (!checkBrowserPermission()) {
             ui { requestBrowserPermissions(asyncPermissions) }
         }
+        ui { requestNotificationPermissionOnce(asyncPermissions) }
         if (AppPrefs.ad_block.get()) {
             ui {
                 if (abpDatabase.abpDao().getAll().checkNeedUpdate()) {

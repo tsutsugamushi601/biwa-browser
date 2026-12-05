@@ -9,7 +9,7 @@
     </item>
 
     <item
-        android:drawable="@mipmap/ic_launcher"
+        android:drawable="@drawable/ic_launcher_biwa_foreground"
         android:top="15dp"
         android:bottom="15dp"
         android:left="26dp"

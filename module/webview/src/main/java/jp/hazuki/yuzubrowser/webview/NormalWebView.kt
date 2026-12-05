@@ -64,7 +64,7 @@ internal class NormalWebView @JvmOverloads constructor(
 
     init {
         isNestedScrollingEnabled = true
-        addJavascriptInterface(webViewCallback, WebViewCallback.INTERFACE_KEY)
+        webViewCallback.install(this)
     }
 
     override val isBackForwardListEmpty: Boolean
@@ -327,7 +327,9 @@ internal class NormalWebView @JvmOverloads constructor(
     }
 
     override fun onPageDocumentStart() {
-        evaluateJavascript(webViewCallback.createInjectScript(), null)
+        if (webViewCallback.needsManualInject) {
+            evaluateJavascript(webViewCallback.createInjectScript(), null)
+        }
     }
 
     override fun onDomContentLoaded() {

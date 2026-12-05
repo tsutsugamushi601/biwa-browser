@@ -20,6 +20,7 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
+import androidx.activity.addCallback
 import androidx.activity.viewModels
 
 import jp.hazuki.yuzubrowser.legacy.R
@@ -48,10 +49,11 @@ class UserScriptEditActivity : ThemeActivity() {
 
         title = intent.getStringExtra(Intent.EXTRA_TITLE) ?: ""
         viewModel.text.value = mUserScript.data
-    }
 
-    override fun onBackPressed() {
-        showSaveDialog(true)
+        // Android 16 以降は onBackPressed が呼ばれないので、戻るの受け口で保存の確認を出す
+        onBackPressedDispatcher.addCallback(this) {
+            showSaveDialog(true)
+        }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {

@@ -18,14 +18,11 @@ package jp.hazuki.yuzubrowser.legacy.settings.activity
 
 import android.app.AlertDialog
 import android.app.Dialog
-import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.webkit.WebView
 import androidx.fragment.app.DialogFragment
 import androidx.preference.Preference
 import jp.hazuki.yuzubrowser.core.utility.extensions.getVersionName
-import jp.hazuki.yuzubrowser.legacy.Constants
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.licenses.LicensesActivity
 import jp.hazuki.yuzubrowser.legacy.utils.AppUtils
@@ -57,12 +54,13 @@ class AboutFragment : YuzuPreferenceFragment() {
             true
         }
 
+        // 元の作者のページではなく、Biwa のデータの扱いをアプリの中で示す
         findPreference<Preference>("privacy_policy")!!.setOnPreferenceClickListener {
-            startActivity(Intent().apply {
-                setClassName(requireContext(), Constants.activity.MAIN_BROWSER)
-                action = Constants.intent.ACTION_OPEN_DEFAULT
-                data = Uri.parse("https://github.com/hazuki0x0/YuzuBrowser/wiki/Privacy-policy")
-            })
+            AlertDialog.Builder(requireActivity())
+                .setTitle(R.string.pref_privacy_policy)
+                .setMessage(R.string.privacy_policy_text)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
             true
         }
     }

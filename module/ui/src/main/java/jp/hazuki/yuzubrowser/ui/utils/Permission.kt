@@ -128,6 +128,20 @@ class PermissionDialog : DialogFragment() {
     }
 }
 
+private const val NOTIFICATION_ASKED = "notification_asked"
+
+/**
+ * Android 13 以降で、ダウンロードの進み具合などの通知を出す許可を1回だけ聞く。
+ * 断られてもダウンロード自体は動く（通知が出ないだけ）ので、結果は使わない。
+ */
+suspend fun AppCompatActivity.requestNotificationPermissionOnce(asyncPermissions: AsyncPermissions) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+    if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) return
+    if (pref.getBoolean(NOTIFICATION_ASKED, false)) return
+    pref.edit().putBoolean(NOTIFICATION_ASKED, true).apply()
+    asyncPermissions.request(Manifest.permission.POST_NOTIFICATIONS)
+}
+
 private const val NO_NEED = "no_need"
 
 private fun Context.setNoNeed(noNeed: Boolean) {

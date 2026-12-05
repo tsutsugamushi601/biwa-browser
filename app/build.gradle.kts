@@ -15,6 +15,7 @@
  * limitations under the License.
  */
 
+import java.util.Properties
 import java.text.SimpleDateFormat
 import java.util.Date
 
@@ -30,6 +31,13 @@ val gitHash: String = runCatching {
         .standardOutput.asText.get().trim()
 }.getOrDefault("unknown")
 val buildTime: String = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX").format(Date())
+
+// リリース版の署名鍵の場所とパスワードは keystore.properties（git に入れない）に書く。無ければ署名なしで作る。
+// 書く項目: storeFile（リポジトリの一番上からの相対パス）、storePassword、keyAlias、keyPassword
+val keystorePropsFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().apply {
+    if (keystorePropsFile.exists()) keystorePropsFile.inputStream().use { load(it) }
+}
 
 android {
     // コード上のパッケージ（R・BuildConfig の置き場所）は元のまま。端末上のアプリ ID だけ独自にする。
@@ -51,6 +59,18 @@ android {
         resValue("string", "package_build_time", buildTime)
     }
 
+    signingConfigs {
+        val storeFilePath: String? = keystoreProps.getProperty("storeFile")
+        if (storeFilePath != null) {
+            create("release") {
+                storeFile = rootProject.file(storeFilePath)
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -61,6 +81,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release")
         }
         debug {
             applicationIdSuffix = ".debug"
