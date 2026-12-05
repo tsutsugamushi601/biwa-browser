@@ -14,28 +14,29 @@
  * limitations under the License.
  */
 
-apply plugin: 'com.android.library'
+plugins {
+    id("com.android.library")
+}
 
 android {
-    namespace 'com.android.colorpicker'
+    namespace = "jp.hazuki.asyncpermissions"
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-    compileSdk Build.compile_sdk_version
-    defaultConfig {
-        minSdk Build.min_sdk_version
-    }
+    compileSdk = Build.compile_sdk_version
 
-    sourceSets.main {
-        manifest.srcFile 'AndroidManifest.xml'
-        java.srcDirs = ['src']
-        kotlin.srcDirs = ['src']
-        res.srcDirs = ['res']
+    defaultConfig {
+        minSdk = Build.min_sdk_version
     }
 }
 
 dependencies {
-    implementation Libs.support_appcompat_v7
+    implementation(Libs.kotlin_stdlib)
+    implementation(Libs.kotlin_coroutines)
+    implementation(Libs.kotlin_coroutines_android)
+
+    implementation(AndroidX.activty)
+    implementation(AndroidX.appcompat)
 }

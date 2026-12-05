@@ -14,35 +14,37 @@
  * limitations under the License.
  */
 
-apply plugin: 'com.android.library'
-apply plugin: 'org.jetbrains.kotlin.plugin.parcelize'
+plugins {
+    id("com.android.library")
+    id("org.jetbrains.kotlin.plugin.parcelize")
+}
 
 android {
-    namespace 'jp.hazuki.yuzubrowser.browser.connecter'
+    namespace = "jp.hazuki.yuzubrowser.browser.connecter"
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-    compileSdk Build.compile_sdk_version
+    compileSdk = Build.compile_sdk_version
 
     defaultConfig {
-        minSdk Build.min_sdk_version
+        minSdk = Build.min_sdk_version
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            isMinifyEnabled = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
 
 dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 
-    testImplementation Libs.junit
-    androidTestImplementation Libs.androidRunner
+    testImplementation(Libs.junit)
+    androidTestImplementation(Libs.androidRunner)
 }

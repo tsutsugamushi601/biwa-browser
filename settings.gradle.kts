@@ -14,4 +14,23 @@
  * limitations under the License.
  */
 
-include ':app', ':core-rust', ':libraries:floatingactionbutton', ':libraries:colorpicker', ':libraries:asyncpermissions', ':legacy', ':module:ui', ':module:core', ':languages', ':module:webview', ':browser', ':module:favicon', ':module:download', ':module:adblock', ':module:bookmark', ':module:connecter', ':module:history', ':module:search'
+include(
+    ":app",
+    ":core-rust",
+    ":libraries:floatingactionbutton",
+    ":libraries:colorpicker",
+    ":libraries:asyncpermissions",
+    ":legacy",
+    ":module:ui",
+    ":module:core",
+    ":languages",
+    ":module:webview",
+    ":browser",
+    ":module:favicon",
+    ":module:download",
+    ":module:adblock",
+    ":module:bookmark",
+    ":module:connecter",
+    ":module:history",
+    ":module:search"
+)
