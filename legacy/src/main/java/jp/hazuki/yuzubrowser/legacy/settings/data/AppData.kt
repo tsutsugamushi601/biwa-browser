@@ -50,7 +50,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 
 object AppData {
-    private const val PREF_VERSION = 2
+    private const val PREF_VERSION = 3
     private const val TAG = "AppData"
 
     @JvmStatic
@@ -234,6 +234,10 @@ object AppData {
                 }
             }
 
+            if (prefVersionCode < 3) {
+                fixGoogleSearchUrls(context, moshi)
+            }
+
             AppPrefs.lastLaunchPrefVersion.set(PREF_VERSION)
             modified = true
         }
@@ -251,6 +255,31 @@ object AppData {
         }
 
         if (modified) AppPrefs.commit(context)
+    }
+
+    /** Google の古い携帯向けの入口（`/m?q=`）。今は 403 の「We're sorry」画面になる。 */
+    private val OLD_GOOGLE_SEARCH = Regex("""^(?:https?://)?(www\.google\.[a-z.]+)/m\?q=%s$""")
+
+    private fun String.toCurrentGoogleSearchUrl(): String =
+        OLD_GOOGLE_SEARCH.matchEntire(this)?.let { "https://${it.groupValues[1]}/search?q=%s" } ?: this
+
+    /** 保存済みの検索 URL のうち、Google の古い入口を今の `/search?q=` に直す。 */
+    private fun fixGoogleSearchUrls(context: Context, moshi: Moshi) {
+        val current = AppPrefs.search_url.get()
+        val fixed = current.toCurrentGoogleSearchUrl()
+        if (fixed != current) AppPrefs.search_url.set(fixed)
+
+        val manager = SearchUrlManager(context, moshi)
+        val settings = manager.load()
+        var changed = false
+        for (item in settings.items) {
+            val url = item.url.toCurrentGoogleSearchUrl()
+            if (url != item.url) {
+                item.url = url
+                changed = true
+            }
+        }
+        if (changed) manager.save(settings)
     }
 
     @JvmStatic

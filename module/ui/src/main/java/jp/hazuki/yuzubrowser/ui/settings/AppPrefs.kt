@@ -344,7 +344,7 @@ object AppPrefs {
     @JvmField
     val searchSuggestBookmarks = BooleanContainer("search_suggest_bookmarks", true)
     @JvmField
-    val search_url = StringContainer("search_url", "http://www.google.com/m?q=%s")
+    val search_url = StringContainer("search_url", "https://www.google.com/search?q=%s")
     @JvmField
     val searchUrlShowIcon = BooleanContainer("search_url_show_icon", true)
     @JvmField
