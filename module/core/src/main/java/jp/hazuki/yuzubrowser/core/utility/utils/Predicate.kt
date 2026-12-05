@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.core.utility.utils;
+package jp.hazuki.yuzubrowser.core.utility.utils
 
-public interface Predicate<T> {
-    boolean evaluate(T object);
+fun interface Predicate<T> {
+    fun evaluate(obj: T): Boolean
 }

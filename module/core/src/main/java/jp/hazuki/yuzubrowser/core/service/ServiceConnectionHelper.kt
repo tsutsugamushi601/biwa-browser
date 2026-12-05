@@ -14,14 +14,12 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.core.service;
+package jp.hazuki.yuzubrowser.core.service
 
-import android.os.IBinder;
+import android.os.IBinder
 
-import androidx.annotation.Nullable;
+interface ServiceConnectionHelper<T> {
+    fun onBind(service: IBinder): T
 
-public interface ServiceConnectionHelper<T> {
-    T onBind(IBinder service);
-
-    void onUnbind(@Nullable T service);
+    fun onUnbind(service: T?)
 }
