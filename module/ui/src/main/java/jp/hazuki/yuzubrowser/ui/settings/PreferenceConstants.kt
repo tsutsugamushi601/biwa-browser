@@ -14,22 +14,20 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.ui.settings.container;
+package jp.hazuki.yuzubrowser.ui.settings
 
-import android.content.SharedPreferences;
+object PreferenceConstants {
+    const val DOWNLOAD_DO_NOTHING = 0
+    const val DOWNLOAD_AUTO = 1
+    const val DOWNLOAD_DOWNLOAD = 2
+    const val DOWNLOAD_OPEN = 3
+    const val DOWNLOAD_SELECT = 4
+    const val DOWNLOAD_SHARE = 5
 
-public class IntContainer extends BaseContainer<Integer> {
-    public IntContainer(String name, Integer def_value) {
-        super(name, def_value);
-    }
+    const val FILE_ACCESS_DISABLE = 0
+    const val FILE_ACCESS_SAFER = 1
+    const val FILE_ACCESS_ENABLE = 2
 
-    @Override
-    public void read(SharedPreferences shared_preference) {
-        mValue = shared_preference.getInt(mName, mDefValue);
-    }
-
-    @Override
-    public void write(SharedPreferences.Editor editor) {
-        editor.putInt(mName, mValue);
-    }
+    const val TOOLBAR_LOCATION_UNDEFINED = -1
+    const val TOOLBAR_LOCATION_TOP = 0
 }

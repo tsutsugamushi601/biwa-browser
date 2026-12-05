@@ -41,7 +41,7 @@ open class AbstractToolbar(context: Context) : LinearLayout(context) {
 
         if (themeData?.toolbarButtonBackgroundPress != null) {
             val press: Drawable
-            press = themeData.toolbarButtonBackgroundPress
+            press = themeData.toolbarButtonBackgroundPress!!
             val drawable = StateListDrawable()
             drawable.addState(intArrayOf(android.R.attr.state_pressed), press)
             drawable.addState(StateSet.WILD_CARD, resources.getDrawable(R.drawable.swipebtn_image_background_normal, context.theme))

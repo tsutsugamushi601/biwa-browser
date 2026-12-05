@@ -629,7 +629,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             BrowserController.REQUEST_DEFAULT_USERAGENT -> {
                 if (resultCode != RESULT_OK || data == null) return
                 val ua = data.getStringExtra(Intent.EXTRA_TEXT)
-                AppPrefs.user_agent.set(ua)
+                AppPrefs.user_agent.set(ua ?: "")
                 val browserUA = getRealUserAgent(ua, AppPrefs.fake_chrome.get())
                 AppPrefs.commit(this, AppPrefs.user_agent)
                 for (tabData in tabManagerIn.loadedData) {

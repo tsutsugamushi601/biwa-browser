@@ -14,23 +14,17 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.ui.settings.container;
+package jp.hazuki.yuzubrowser.ui.settings.container
 
-import android.content.SharedPreferences;
+import android.content.SharedPreferences
 
-public class BooleanContainer extends BaseContainer<Boolean> {
-    public BooleanContainer(String name, Boolean def_value) {
-        super(name, def_value);
+open class StringContainer(name: String, def_value: String) : BaseContainer<String>(name, def_value) {
+    override fun read(shared_preference: SharedPreferences) {
+        // 既定値がある限り null は返らない
+        mValue = shared_preference.getString(mName, mDefValue) ?: mDefValue
     }
 
-    @Override
-    public void read(SharedPreferences shared_preference) {
-        mValue = shared_preference.getBoolean(mName, mDefValue);
-    }
-
-    @Override
-    public void write(SharedPreferences.Editor editor) {
-        editor.putBoolean(mName, mValue);
+    override fun write(editor: SharedPreferences.Editor) {
+        editor.putString(mName, mValue)
     }
 }
-

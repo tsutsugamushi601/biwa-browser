@@ -14,22 +14,16 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.ui.settings.container;
+package jp.hazuki.yuzubrowser.ui.settings.container
 
-import android.content.SharedPreferences;
+import android.content.SharedPreferences
 
-public class LongContainer extends BaseContainer<Long> {
-    public LongContainer(String name, Long def_value) {
-        super(name, def_value);
+open class IntContainer(name: String, def_value: Int) : BaseContainer<Int>(name, def_value) {
+    override fun read(shared_preference: SharedPreferences) {
+        mValue = shared_preference.getInt(mName, mDefValue)
     }
 
-    @Override
-    public void read(SharedPreferences shared_preference) {
-        mValue = shared_preference.getLong(mName, mDefValue);
-    }
-
-    @Override
-    public void write(SharedPreferences.Editor editor) {
-        editor.putLong(mName, mValue);
+    override fun write(editor: SharedPreferences.Editor) {
+        editor.putInt(mName, mValue)
     }
 }

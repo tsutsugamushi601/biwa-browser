@@ -14,22 +14,23 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.ui.settings.container;
+package jp.hazuki.yuzubrowser.ui.settings.container
 
-import android.content.SharedPreferences;
+abstract class BaseContainer<T> protected constructor(
+    @JvmField protected val mName: String,
+    @JvmField protected val mDefValue: T,
+) : Containable {
 
-public class FloatContainer extends BaseContainer<Float> {
-    public FloatContainer(String name, Float def_value) {
-        super(name, def_value);
+    @JvmField
+    protected var mValue: T = mDefValue
+
+    fun get(): T = mValue
+
+    fun set(value: T) {
+        mValue = value
     }
 
-    @Override
-    public void read(SharedPreferences shared_preference) {
-        mValue = shared_preference.getFloat(mName, mDefValue);
-    }
-
-    @Override
-    public void write(SharedPreferences.Editor editor) {
-        editor.putFloat(mName, mValue);
+    fun resetToDefaultValue() {
+        mValue = mDefValue
     }
 }
