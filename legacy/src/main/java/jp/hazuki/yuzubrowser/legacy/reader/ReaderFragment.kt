@@ -38,8 +38,7 @@ import jp.hazuki.yuzubrowser.ui.dialog.ProgressDialog
 import jp.hazuki.yuzubrowser.ui.extensions.decodePunyCodeUrlHost
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.checkStoragePermission
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import jp.hazuki.yuzubrowser.legacy.localsearch.PageHtmlHolder
 import okhttp3.OkHttpClient
 import java.io.File
 import javax.inject.Inject
@@ -72,7 +71,8 @@ class ReaderFragment : Fragment() {
                 && fontPath.startsWith("content")) {
                 val fd = requireContext().contentResolver.openFileDescriptor(Uri.parse(fontPath), "r")
                 if (fd != null) {
-                    bodyTextView.typeface = Typeface.Builder(fd.fileDescriptor).build()
+                    // 読み込んだら閉じる（開きっぱなしにしない）
+                    fd.use { bodyTextView.typeface = Typeface.Builder(it.fileDescriptor).build() }
                 } else {
                     Toast.makeText(activity, R.string.font_not_found, Toast.LENGTH_SHORT).show()
                 }
@@ -119,25 +119,24 @@ class ReaderFragment : Fragment() {
             it.show(childFragmentManager, "loading")
         }
 
+        // 表示中のページの HTML（ブラウザ画面から預かった物）。無ければ通信で取り直す
+        val html = PageHtmlHolder.take(arguments.getString(ARG_HTML_TOKEN))
         ui {
-            val data = withContext(Dispatchers.Default) {
-                okHttp.decodeToReaderData(activity.applicationContext, url, arguments.getString(ARG_UA))
-            }
+            val result = okHttp.loadReaderData(activity.applicationContext, url, arguments.getString(ARG_UA), html)
             if (isAdded) {
                 if (isResumed) {
                     dialog.dismiss()
                 }
-                if (data != null) {
-                    setText(data.title, data.body)
-                } else {
-                    setFailedText()
+                when (result) {
+                    is ReaderResult.Success -> setText(result.data.title, result.data.body)
+                    is ReaderResult.Failure -> setFailedText(result.message)
                 }
             }
         }
     }
 
-    private fun setFailedText() {
-        setText(getString(R.string.untitled), getString(R.string.loading_failed))
+    private fun setFailedText(message: String? = null) {
+        setText(getString(R.string.untitled), message ?: getString(R.string.loading_failed))
     }
 
     private fun setText(title: String, body: CharSequence) {
@@ -187,12 +186,14 @@ class ReaderFragment : Fragment() {
     companion object {
         private const val ARG_URL = "url"
         private const val ARG_UA = "ua"
+        private const val ARG_HTML_TOKEN = "html_token"
 
-        operator fun invoke(url: String?, userAgent: String?): ReaderFragment {
+        operator fun invoke(url: String?, userAgent: String?, htmlToken: String? = null): ReaderFragment {
             return ReaderFragment().apply {
                 arguments = Bundle().apply {
                     putString(ARG_URL, url)
                     putString(ARG_UA, userAgent)
+                    putString(ARG_HTML_TOKEN, htmlToken)
                 }
             }
         }

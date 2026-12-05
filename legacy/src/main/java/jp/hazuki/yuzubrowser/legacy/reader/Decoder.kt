@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2017-2019 Hazuki
+ * Copyright (C) 2026 Biwa Browser contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,52 +20,84 @@ package jp.hazuki.yuzubrowser.legacy.reader
 import android.content.Context
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
-import android.os.Build
 import android.text.Html
-import android.text.Spanned
-import android.text.TextUtils
 import android.webkit.WebSettings
 import jp.hazuki.yuzubrowser.core.utility.log.Logger
 import jp.hazuki.yuzubrowser.core.utility.utils.ImageUtils
 import jp.hazuki.yuzubrowser.download.getImage
-import jp.hazuki.yuzubrowser.legacy.reader.snacktory.HtmlFetcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
-import java.util.*
+import okhttp3.Request
+import org.biwa.core.BiwaCore
+import org.biwa.core.ffi.CoreException
+import java.io.IOException
+import java.util.Locale
 
-fun OkHttpClient.decodeToReaderData(context: Context, url: String, userAgent: String?): ReaderData? {
-    val fetcher = HtmlFetcher()
-    if (userAgent.isNullOrEmpty()) {
-        fetcher.userAgent = WebSettings.getDefaultUserAgent(context)
-    } else {
-        fetcher.userAgent = userAgent
+/** 通信で取り直すときの HTML の上限。 */
+private const val MAX_FETCH_BYTES = 8L * 1024 * 1024
+
+sealed class ReaderResult {
+    class Success(val data: ReaderData) : ReaderResult()
+    class Failure(val message: String?) : ReaderResult()
+}
+
+/**
+ * リーダーモードの本文を作る。`html` があれば（表示中のページの DOM）それを、無ければ `url` を取り直して、
+ * Rust の本文抽出（lol_html で浄化 → dom_smoothie）に通す。
+ */
+suspend fun OkHttpClient.loadReaderData(
+    context: Context,
+    url: String,
+    userAgent: String?,
+    html: String?,
+): ReaderResult {
+    val source = html ?: withContext(Dispatchers.IO) { fetchHtml(context, url, userAgent) }
+        ?: return ReaderResult.Failure(null)
+    val view = try {
+        BiwaCore.get(context).extractReaderView(source, url)
+    } catch (e: CoreException.UserFacing) {
+        return ReaderResult.Failure(e.userMessage)
+    } catch (e: CoreException) {
+        return ReaderResult.Failure(null)
     }
-
-    fetcher.referrer = url
-    val locale = Locale.getDefault()
-    val language = locale.language + "-" + locale.country
-    if (language.length >= 5) {
-        fetcher.language = language
-    }
-
-    try {
-        val result = fetcher.fetchAndExtract(this, url, 2500, true)
-        if (!TextUtils.isEmpty(result.text)) {
-            val html: Spanned = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                Html.fromHtml(result.text, Html.FROM_HTML_MODE_LEGACY, Html.ImageGetter { getImage(context, it, url, userAgent) }, null)
-            } else {
-                @Suppress("DEPRECATION")
-                Html.fromHtml(result.text, Html.ImageGetter { getImage(context, it, url, userAgent) }, null)
-            }
-            return ReaderData(result.title, html)
+    // 画像の読み込み（通信）を伴うので IO で
+    val body = withContext(Dispatchers.IO) {
+        try {
+            Html.fromHtml(view.html, Html.FROM_HTML_MODE_LEGACY, { getImage(context, it, url, userAgent) }, null)
+        } catch (e: OutOfMemoryError) {
+            Logger.w("reader", e, "Out of memory")
+            null
         }
-    } catch (e: Exception) {
-        e.printStackTrace()
-    } catch (e: OutOfMemoryError) {
-        System.gc()
-        Logger.w("reader", e, "Out of memory")
-    }
+    } ?: return ReaderResult.Failure(null)
+    val title = view.title.ifEmpty { url }
+    return ReaderResult.Success(ReaderData(title, body))
+}
 
-    return null
+private fun OkHttpClient.fetchHtml(context: Context, url: String, userAgent: String?): String? {
+    if (!url.startsWith("http://") && !url.startsWith("https://")) return null
+    val locale = Locale.getDefault()
+    val request = try {
+        Request.Builder()
+            .url(url)
+            .header("User-Agent", if (userAgent.isNullOrEmpty()) WebSettings.getDefaultUserAgent(context) else userAgent)
+            .header("Accept", "text/html,application/xhtml+xml")
+            .header("Accept-Language", locale.toLanguageTag())
+            .build()
+    } catch (e: IllegalArgumentException) {
+        return null
+    }
+    return try {
+        newCall(request).execute().use { resp ->
+            val body = resp.body ?: return null
+            if (!resp.isSuccessful || body.contentLength() > MAX_FETCH_BYTES) return null
+            val type = body.contentType()
+            if (type != null && type.subtype != "html" && type.subtype != "xhtml+xml") return null
+            body.string()
+        }
+    } catch (e: IOException) {
+        null
+    }
 }
 
 private fun OkHttpClient.getImage(context: Context, imageUrl: String, url: String, userAgent: String?): Drawable {

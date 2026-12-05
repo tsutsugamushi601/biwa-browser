@@ -147,6 +147,44 @@ impl HttpClient {
     }
 }
 
+impl HttpClient {
+    /// JSON を POST して JSON の応答を受け取る（AI・埋め込みの API 用）。`bearer` は
+    /// `Authorization: Bearer` に付ける鍵（ログには出さない）。2xx 以外は `Status`。
+    pub async fn post_json(
+        &self,
+        url: &str,
+        bearer: Option<&str>,
+        body: &serde_json::Value,
+        max_bytes: usize,
+    ) -> Result<serde_json::Value, NetError> {
+        let parsed = parse_http_url(url)?;
+        // URL に書いた利用者名・パスワードはログや画面に出やすいので受け付けない（鍵は bearer で渡す）
+        if !parsed.username().is_empty() || parsed.password().is_some() {
+            return Err(NetError::InvalidUrl("URL に利用者名やパスワードは入れられません".into()));
+        }
+        let mut req = self.inner.post(parsed).json(body);
+        if let Some(key) = bearer.filter(|k| !k.is_empty()) {
+            req = req.bearer_auth(key);
+        }
+        let mut resp = req.send().await.map_err(classify)?;
+        let status = resp.status();
+        if !status.is_success() {
+            return Err(NetError::Status(status.as_u16()));
+        }
+        if resp.content_length().is_some_and(|n| n > max_bytes as u64) {
+            return Err(NetError::TooLarge);
+        }
+        let mut buf = Vec::new();
+        while let Some(chunk) = resp.chunk().await.map_err(classify)? {
+            if buf.len() + chunk.len() > max_bytes {
+                return Err(NetError::TooLarge);
+            }
+            buf.extend_from_slice(&chunk);
+        }
+        serde_json::from_slice(&buf).map_err(|e| NetError::Other(format!("応答が JSON ではありません: {e}")))
+    }
+}
+
 fn parse_http_url(url: &str) -> Result<reqwest::Url, NetError> {
     let parsed = reqwest::Url::parse(url).map_err(|e| NetError::InvalidUrl(e.to_string()))?;
     if !matches!(parsed.scheme(), "http" | "https") {

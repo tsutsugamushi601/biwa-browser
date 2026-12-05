@@ -68,7 +68,7 @@ class ReaderActivity : ThemeActivity() {
 
             if (savedInstanceState == null) {
                 supportFragmentManager.beginTransaction()
-                    .replace(R.id.container, ReaderFragment(url, ua))
+                    .replace(R.id.container, ReaderFragment(url, ua, intent.getStringExtra(EXTRA_HTML_TOKEN)))
                     .commit()
             }
         } else {
@@ -91,5 +91,10 @@ class ReaderActivity : ThemeActivity() {
             }
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    companion object {
+        /** 表示中のページの HTML の預かり札（[jp.hazuki.yuzubrowser.legacy.localsearch.PageHtmlHolder]）。 */
+        const val EXTRA_HTML_TOKEN = "jp.hazuki.yuzubrowser.legacy.reader.extra.html_token"
     }
 }

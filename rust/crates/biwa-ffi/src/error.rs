@@ -17,6 +17,8 @@ pub enum UserFriendlyErrorCode {
     RateLimitedOrQuota,
     ModelTimeoutOrError,
     InvalidConfigJson,
+    /// ページから本文を取り出せなかった（リーダーモード・保存）。
+    ContentNotReadable,
     UnsafeAgentActionBlocked,
     InternalError,
 }

@@ -342,4 +342,30 @@
     <string name="site">サイト</string>
     <string name="updating_ad_filters">広告ブロックフィルタを更新中</string>
     <string name="do_nothing">なにもしない</string>
+
+    <!-- 端末内メモ検索（Phase 3） -->
+    <string name="local_search">端末内メモ検索</string>
+    <string name="local_search_hint">保存したページから探す言葉</string>
+    <string name="local_search_empty_index">まだ保存したページがありません。「後で読む」で保存すると、ここで探せます。</string>
+    <string name="local_search_no_results">見つかりませんでした</string>
+    <string name="local_search_searching">探しています…</string>
+    <string name="local_search_results">%1$d 件（%2$s）</string>
+    <string name="local_search_mode_keyword">言葉で探しました</string>
+    <string name="local_search_mode_hybrid">言葉と意味で探しました</string>
+    <string name="local_search_embedding_settings">意味でも探す設定</string>
+    <string name="local_search_embedding_description">言葉が違っても、意味の近いページを探せるようにします。文章を数の並びにする AI の接続先（OpenAI 互換。自宅の LAN のサーバーも使えます）を入れてください。保存したページの文章がその接続先へ送られます。</string>
+    <string name="local_search_embedding_enabled">意味でも探す</string>
+    <string name="local_search_embedding_endpoint">接続先のアドレス（例: http://192.168.1.20:11434/v1）</string>
+    <string name="local_search_embedding_model">モデル名</string>
+    <string name="local_search_embedding_dimensions">次元（例: 256）</string>
+    <string name="local_search_embedding_api_key">API キー（空欄なら前の値のまま）</string>
+    <string name="local_search_embedding_query_prefix">検索語の前に付ける文（任意）</string>
+    <string name="local_search_embedding_document_prefix">ページの前に付ける文（任意）</string>
+    <string name="local_search_embedding_delete_key">API キーを消す</string>
+    <string name="local_search_embedding_preparing">保存済みのページを、意味で探せるよう準備しています…</string>
+    <string name="local_search_embedding_prepared">意味で探す準備ができました（%d 個）</string>
+    <string name="local_search_embedding_skipped">検索用に保存しましたが、意味で探す準備はできませんでした: %s</string>
+    <string name="local_search_embedding_model_changed">モデルが前と違います。前の準備を捨てて作り直しますか？</string>
+    <string name="local_search_rebuild">作り直す</string>
+    <string name="local_search_key_deleted">API キーを消しました</string>
 </resources>

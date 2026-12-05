@@ -64,6 +64,8 @@ import jp.hazuki.yuzubrowser.legacy.browser.BrowserController
 import jp.hazuki.yuzubrowser.legacy.browser.BrowserManager
 import jp.hazuki.yuzubrowser.legacy.browser.Scripts
 import jp.hazuki.yuzubrowser.legacy.pattern.url.PatternUrlActivity
+import jp.hazuki.yuzubrowser.legacy.localsearch.PageHtmlHolder
+import jp.hazuki.yuzubrowser.legacy.localsearch.readOuterHtml
 import jp.hazuki.yuzubrowser.legacy.reader.ReaderActivity
 import jp.hazuki.yuzubrowser.legacy.readitlater.ReadItLaterActivity
 import jp.hazuki.yuzubrowser.legacy.resblock.ResourceBlockListActivity
@@ -1030,7 +1032,11 @@ class ActionExecutor(
                 intent.putExtra(Constants.intent.EXTRA_USER_AGENT, tab.mWebView.webSettings.userAgentString)
                 intent.putExtra(Constants.intent.EXTRA_MODE_FULLSCREEN, controller.isFullscreenMode && DisplayUtils.isNeedFullScreenFlag())
                 intent.putExtra(Constants.intent.EXTRA_MODE_ORIENTATION, controller.requestedOrientationByCtrl)
-                startActivity(intent)
+                // 表示中の DOM から本文を取る（ログイン後のページ・スクリプトで作るページもそのまま読める）
+                tab.mWebView.readOuterHtml { html ->
+                    if (html != null) intent.putExtra(ReaderActivity.EXTRA_HTML_TOKEN, PageHtmlHolder.put(html))
+                    startActivity(intent)
+                }
             }
             SingleAction.READ_IT_LATER -> controller.savePage(controller.getTab(actionTarget))
             SingleAction.READ_IT_LATER_LIST -> startActivity(Intent(controller.activity, ReadItLaterActivity::class.java))

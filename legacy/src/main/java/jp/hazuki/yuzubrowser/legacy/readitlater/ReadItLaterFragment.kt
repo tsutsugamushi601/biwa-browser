@@ -26,6 +26,7 @@ import android.widget.TextView
 import jp.hazuki.yuzubrowser.core.utility.utils.FontUtils
 import jp.hazuki.yuzubrowser.legacy.Constants
 import jp.hazuki.yuzubrowser.legacy.R
+import jp.hazuki.yuzubrowser.legacy.localsearch.LocalSearchIndex
 import jp.hazuki.yuzubrowser.ui.BrowserApplication
 import jp.hazuki.yuzubrowser.ui.extensions.decodePunyCodeUrlHost
 import jp.hazuki.yuzubrowser.ui.provider.IReadItLaterProvider
@@ -55,8 +56,11 @@ class ReadItLaterFragment : androidx.fragment.app.Fragment(), OnRecyclerListener
         recyclerView.layoutManager = androidx.recyclerview.widget.LinearLayoutManager(activity)
         recyclerView.addItemDecoration(DividerItemDecoration(activity))
 
-        adapter = ReaderAdapter(activity, getList(), this)
+        val list = getList()
+        adapter = ReaderAdapter(activity, list, this)
         recyclerView.adapter = adapter
+        // 一覧から消えた物を端末内メモ検索からも片付ける
+        LocalSearchIndex.removeOrphans(activity, list.mapTo(HashSet()) { it.time })
     }
 
     override fun onRecyclerItemClicked(v: View, position: Int) {
@@ -87,9 +91,9 @@ class ReadItLaterFragment : androidx.fragment.app.Fragment(), OnRecyclerListener
             R.id.delete -> {
                 val items = adapter.selectedItems
                 val resolver = activity.contentResolver
-                items.reversed()
-                        .map { adapter.remove(it) }
-                        .forEach { resolver.delete(readItLaterProvider.getEditUri(it.time), null, null) }
+                val removed = items.reversed().map { adapter.remove(it) }
+                removed.forEach { resolver.delete(readItLaterProvider.getEditUri(it.time), null, null) }
+                LocalSearchIndex.deleteReadItLater(activity, removed.map { it.time })
 
                 adapter.notifyDataSetChanged()
                 p0.finish()

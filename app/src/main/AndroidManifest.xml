@@ -307,6 +307,10 @@
         <activity
             android:name="jp.hazuki.yuzubrowser.legacy.readitlater.ReadItLaterActivity"
             android:label="@string/read_it_later"/>
+        <activity
+            android:name="jp.hazuki.yuzubrowser.legacy.localsearch.LocalSearchActivity"
+            android:label="@string/local_search"
+            android:windowSoftInputMode="adjustResize"/>
 
         <provider
             android:authorities="${applicationId}.readItLaterProvider"

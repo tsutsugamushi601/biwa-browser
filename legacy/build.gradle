@@ -84,7 +84,6 @@ dependencies {
     ksp Libs.moshiCodeGen
 
     implementation Libs.header_decor
-    implementation Libs.jsoup
     implementation project(':libraries:floatingactionbutton')
     implementation project(':libraries:colorpicker')
     implementation project(':libraries:asyncpermissions')

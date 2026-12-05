@@ -21,6 +21,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.widget.Toast
 import jp.hazuki.yuzubrowser.legacy.R
+import jp.hazuki.yuzubrowser.legacy.localsearch.LocalSearchIndex
 import jp.hazuki.yuzubrowser.legacy.utils.extensions.browserApplicationContext
 import jp.hazuki.yuzubrowser.ui.provider.IReadItLaterProvider
 import jp.hazuki.yuzubrowser.webview.CustomWebView
@@ -47,6 +48,10 @@ fun readItLater(context: Context, resolver: ContentResolver, url: String?, webVi
         cursor.close()
         if (webView.saveWebArchiveMethod(path)) {
             Toast.makeText(context, context.getString(R.string.saved_file) + webView.title, Toast.LENGTH_SHORT).show()
+            // 端末内メモ検索にも入れる（本文を取り出して索引にする）
+            uri.lastPathSegment?.toLongOrNull()?.let { time ->
+                LocalSearchIndex.indexReadItLater(context, time, page, webView.title ?: page, webView)
+            }
             return
         }
     }

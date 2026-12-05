@@ -344,4 +344,30 @@
     <string name="site">Site</string>
     <string name="updating_ad_filters">Updating Ad block filters</string>
     <string name="do_nothing">Do nothing</string>
+
+    <!-- 端末内メモ検索（Phase 3） -->
+    <string name="local_search">Search saved pages</string>
+    <string name="local_search_hint">Words to find in saved pages</string>
+    <string name="local_search_empty_index">No pages saved yet. Save pages with \"Read it later\" and search them here.</string>
+    <string name="local_search_no_results">Nothing found</string>
+    <string name="local_search_searching">Searching…</string>
+    <string name="local_search_results">%1$d found (%2$s)</string>
+    <string name="local_search_mode_keyword">by words</string>
+    <string name="local_search_mode_hybrid">by words and meaning</string>
+    <string name="local_search_embedding_settings">Search by meaning</string>
+    <string name="local_search_embedding_description">Find pages with a similar meaning even when the words differ. Enter an AI server that turns text into numbers (OpenAI compatible; a server on your home network also works). The text of saved pages is sent to that server.</string>
+    <string name="local_search_embedding_enabled">Also search by meaning</string>
+    <string name="local_search_embedding_endpoint">Server address (e.g. http://192.168.1.20:11434/v1)</string>
+    <string name="local_search_embedding_model">Model name</string>
+    <string name="local_search_embedding_dimensions">Dimensions (e.g. 256)</string>
+    <string name="local_search_embedding_api_key">API key (blank keeps the saved one)</string>
+    <string name="local_search_embedding_query_prefix">Text before search words (optional)</string>
+    <string name="local_search_embedding_document_prefix">Text before pages (optional)</string>
+    <string name="local_search_embedding_delete_key">Delete API key</string>
+    <string name="local_search_embedding_preparing">Preparing saved pages for search by meaning…</string>
+    <string name="local_search_embedding_prepared">Ready for search by meaning (%d parts)</string>
+    <string name="local_search_embedding_skipped">Saved for search, but search by meaning is not ready: %s</string>
+    <string name="local_search_embedding_model_changed">The model is different from before. Discard the old preparation and make it again?</string>
+    <string name="local_search_rebuild">Rebuild</string>
+    <string name="local_search_key_deleted">API key deleted</string>
 </resources>

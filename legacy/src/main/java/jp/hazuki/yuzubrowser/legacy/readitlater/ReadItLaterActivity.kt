@@ -16,9 +16,12 @@
 
 package jp.hazuki.yuzubrowser.legacy.readitlater
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
 import android.view.MenuItem
 import jp.hazuki.yuzubrowser.legacy.R
+import jp.hazuki.yuzubrowser.legacy.localsearch.LocalSearchActivity
 import jp.hazuki.yuzubrowser.ui.app.ThemeActivity
 
 class ReadItLaterActivity : ThemeActivity() {
@@ -35,11 +38,20 @@ class ReadItLaterActivity : ThemeActivity() {
         }
     }
 
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.read_it_later, menu)
+        return true
+    }
+
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
 
         when (item.itemId) {
             android.R.id.home -> {
                 finish()
+                return true
+            }
+            R.id.localSearch -> {
+                startActivity(Intent(this, LocalSearchActivity::class.java))
                 return true
             }
         }
