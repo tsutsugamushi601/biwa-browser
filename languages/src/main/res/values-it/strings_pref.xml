@@ -137,8 +137,6 @@
     <string name="pref_pause_web_tab_change_disable_summary">Disabilitato a causa di un bug in WebView</string>
     <string name="pref_btn_custom">Pulsante barra personalizzata</string>
     <string name="pref_custom_bar">Barra personalizzata</string>
-    <string name="pref_save_formdata">Salva i dati dei moduli Web</string>
-    <string name="pref_web_app_cache">Abilita cache dell\'applicazione</string>
     <string name="pref_web_geolocation">Abilita geolocalizzazione</string>
     <string name="pref_privacy_settings">Impostazioni privacy</string>
     <string name="pref_clear_browser_data">Cancella i dati</string>
@@ -147,8 +145,6 @@
     <string-array name="pref_layout_algorithm_list">
         <item>Normale</item>
         <item>Auto-dimensionamento del testo</item>
-        <item>Colonna singola (deprecata)</item>
-        <item>Colonne strette (deprecate)</item>
     </string-array>
 
     <string name="pref_save_history">Salva cronologia</string>
@@ -381,7 +377,6 @@
     <string name="pref_snap_toolbar">Barra strumenti rapida</string>
     <string name="pref_toolbar_show_loading">Mostra barra degli strumenti durante il caricamento</string>
     <string name="pref_enable_safe_browsing">Abilita navigazione sicura</string>
-    <string name="pref_required_android_O">Android 8.0 (Oreo) o superiore è richiesto per disabilitare</string>
     <string name="pref_always_show_url">Mostra sempre l\'URL</string>
     <string name="pref_show_favicon">Mostra favicon</string>
     <string name="pref_save_tab_for_crash">Salva le schede in alta frequenza</string>

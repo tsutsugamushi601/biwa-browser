@@ -16,7 +16,6 @@
 
 package jp.hazuki.yuzubrowser.legacy.settings.activity
 
-import android.os.Build
 import android.os.Bundle
 import androidx.preference.Preference
 import androidx.preference.SwitchPreference
@@ -30,39 +29,22 @@ class PrivacyFragment : YuzuPreferenceFragment() {
         addPreferencesFromResource(R.xml.pref_privacy)
 
         val privateMode: SwitchPreference = findPreference("private_mode")!!
-        val formData = findPreference<Preference>("save_formdata")!!
         val webDB = findPreference<Preference>("web_db")!!
         val webDom = findPreference<Preference>("web_dom_db")!!
         val geo = findPreference<Preference>("web_geolocation")!!
-        val appCache = findPreference<Preference>("web_app_cache")!!
 
         val enableSettings = !privateMode.isChecked
 
-        formData.isEnabled = enableSettings
         webDB.isEnabled = enableSettings
         webDom.isEnabled = enableSettings
         geo.isEnabled = enableSettings
-        appCache.isEnabled = enableSettings
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            preferenceScreen.removePreference(formData)
-        } else {
-            findPreference<Preference>("safe_browsing")!!.run {
-                isEnabled = false
-                setSummary(R.string.pref_required_android_O)
-            }
-        }
 
         privateMode.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
             val newSettings = !(newValue as Boolean)
 
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O)
-                formData.isEnabled = newSettings
-
             webDB.isEnabled = newSettings
             webDom.isEnabled = newSettings
             geo.isEnabled = newSettings
-            appCache.isEnabled = newSettings
             true
         }
 

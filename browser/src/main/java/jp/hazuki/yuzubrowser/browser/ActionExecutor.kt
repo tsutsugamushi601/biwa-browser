@@ -19,7 +19,6 @@ package jp.hazuki.yuzubrowser.browser
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.text.TextUtils
@@ -683,12 +682,12 @@ class ActionExecutor(
                     AlertDialog.Builder(controller.activity)
                             .setItems(R.array.translate_language_list) { _, which ->
                                 val to1 = controller.resourcesByInfo.getStringArray(R.array.translate_language_values)[which]
-                                val url = URLUtil.composeSearchUrl(tab.url, "http://translate.google.com/translate?sl=${from ?: ""}&tl=$to1&u=%s", "%s")
+                                val url = URLUtil.composeSearchUrl(tab.url, "https://translate.google.com/translate?sl=${from ?: ""}&tl=$to1&u=%s", "%s")
                                 controller.loadUrl(tab, url)
                             }
                             .show()
                 } else {
-                    val url = URLUtil.composeSearchUrl(tab.url, "http://translate.google.com/translate?sl=$from&tl=$to&u=%s", "%s")
+                    val url = URLUtil.composeSearchUrl(tab.url, "https://translate.google.com/translate?sl=$from&tl=$to&u=%s", "%s")
                     controller.loadUrl(tab, url)
                 }
             }
@@ -978,13 +977,8 @@ class ActionExecutor(
             }
             SingleAction.VIBRATION -> {
                 val vibrator = controller.activity.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    vibrator.vibrate(VibrationEffect.createOneShot(
-                            (action as VibrationSingleAction).time.toLong(), VibrationEffect.DEFAULT_AMPLITUDE))
-                } else {
-                    @Suppress("DEPRECATION")
-                    vibrator.vibrate((action as VibrationSingleAction).time.toLong())
-                }
+                vibrator.vibrate(VibrationEffect.createOneShot(
+                        (action as VibrationSingleAction).time.toLong(), VibrationEffect.DEFAULT_AMPLITUDE))
             }
             SingleAction.TOAST -> Toast.makeText(controller.applicationContextInfo, (action as ToastAction).text, Toast.LENGTH_SHORT).show()
             SingleAction.PRIVATE -> {

@@ -51,10 +51,6 @@
 
 
     <SwitchPreference
-        android:key="save_formdata"
-        android:title="@string/pref_save_formdata"
-        app:iconSpaceReserved="false" />
-    <SwitchPreference
         android:key="web_db"
         android:title="@string/pref_web_db"
         app:iconSpaceReserved="false" />
@@ -71,10 +67,6 @@
         android:key="google_signin_handoff"
         android:summary="@string/pref_google_signin_handoff_summary"
         android:title="@string/pref_google_signin_handoff"
-        app:iconSpaceReserved="false" />
-    <SwitchPreference
-        android:key="web_app_cache"
-        android:title="@string/pref_web_app_cache"
         app:iconSpaceReserved="false" />
 
     <SwitchPreference

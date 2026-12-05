@@ -39,18 +39,10 @@ fun createFileOpenIntent(context: Context, uri: Uri, mimeType: String, name: Str
             val provider = (context.applicationContext as BrowserApplication).providerManager.downloadFileProvider
             provider.getUriFromUri(uri)
         }
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.N -> {
+        else -> {
             val provider = (context.applicationContext as BrowserApplication).providerManager.downloadFileProvider
             val path = uri.path ?: ""
             if (uri.scheme == "file") provider.getUriFromPath(path) else provider.getUriFromUri(uri)
-        }
-        else -> {
-            if (uri.scheme == "file") {
-                uri
-            } else {
-                val path = uri.resolvePath(context)
-                if (path != null) Uri.parse("file://$path") else uri
-            }
         }
     }
 
@@ -74,25 +66,23 @@ fun getDownloadFolderUri(context: Context): Uri {
 }
 
 fun Context.registerDownloadNotification() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+    val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        val service = NotificationChannel(
-            NOTIFICATION_CHANNEL_DOWNLOAD_SERVICE,
-            getString(R.string.download_service),
-            NotificationManager.IMPORTANCE_MIN)
+    val service = NotificationChannel(
+        NOTIFICATION_CHANNEL_DOWNLOAD_SERVICE,
+        getString(R.string.download_service),
+        NotificationManager.IMPORTANCE_MIN)
 
-        service.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+    service.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
 
-        val notify = NotificationChannel(
-                NOTIFICATION_CHANNEL_DOWNLOAD_NOTIFY,
-                getString(R.string.download_notify),
-                NotificationManager.IMPORTANCE_LOW)
+    val notify = NotificationChannel(
+            NOTIFICATION_CHANNEL_DOWNLOAD_NOTIFY,
+            getString(R.string.download_notify),
+            NotificationManager.IMPORTANCE_LOW)
 
-        notify.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+    notify.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
 
-        manager.createNotificationChannels(listOf(service, notify))
-    }
+    manager.createNotificationChannels(listOf(service, notify))
 }
 
 fun DownloadFileInfo.createFileOpenIntent(context: Context, downloadedFile: DocumentFile): Intent {

@@ -137,8 +137,6 @@
     <string name="pref_pause_web_tab_change_disable_summary">Отключено из-за ошибки в WebView</string>
     <string name="pref_btn_custom">Пользовательская кнопка панели</string>
     <string name="pref_custom_bar">Пользовательская панель</string>
-    <string name="pref_save_formdata">Сохранять данные форм</string>
-    <string name="pref_web_app_cache">Включить кеш приложения</string>
     <string name="pref_web_geolocation">Включить геолокацию</string>
     <string name="pref_privacy_settings">Приватность</string>
     <string name="pref_clear_browser_data">Очистить данные</string>
@@ -147,8 +145,6 @@
     <string-array name="pref_layout_algorithm_list">
         <item>Обычный</item>
         <item>Авторазмер текста</item>
-        <item>Один столбец (не рекомендуется)</item>
-        <item>Узкие столбцы (не рекомендуется)</item>
     </string-array>
 
     <string name="pref_save_history">Сохранять историю</string>
@@ -381,7 +377,6 @@
     <string name="pref_snap_toolbar">Фиксировать панели инструментов</string>
     <string name="pref_toolbar_show_loading">Показывать панель инструментов при загрузке</string>
     <string name="pref_enable_safe_browsing">Включить безопасный просмотр</string>
-    <string name="pref_required_android_O">Для отключения требуется Android 8.0 или выше</string>
     <string name="pref_always_show_url">Всегда показывать адрес</string>
     <string name="pref_show_favicon">Показывать значок сайта</string>
     <string name="pref_save_tab_for_crash">Сохранять часто открываемые вкладки</string>

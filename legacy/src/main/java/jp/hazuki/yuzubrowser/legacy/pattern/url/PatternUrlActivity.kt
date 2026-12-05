@@ -441,7 +441,7 @@ class PatternUrlActivity : PatternActivity<PatternUrlChecker>() {
             val pm = activity.packageManager
             val intentUrl = url.replace("*", "")
             intent = Intent(Intent.ACTION_VIEW,
-                    Uri.parse(if (WebUtils.maybeContainsUrlScheme(intentUrl)) intentUrl else "http://$intentUrl"))
+                    Uri.parse(if (WebUtils.maybeContainsUrlScheme(intentUrl)) intentUrl else "https://$intentUrl"))
             val openAppList = pm.queryIntentActivities(intent, PackageManager.MATCH_ALL)
             Collections.sort(openAppList, ResolveInfo.DisplayNameComparator(pm))
 

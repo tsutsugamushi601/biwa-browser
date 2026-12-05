@@ -60,7 +60,6 @@ import jp.hazuki.yuzubrowser.browser.manager.UserActionManager
 import jp.hazuki.yuzubrowser.browser.tab.TabManagerFactory
 import jp.hazuki.yuzubrowser.browser.view.Toolbar
 import jp.hazuki.yuzubrowser.core.eventbus.LocalEventBus
-import jp.hazuki.yuzubrowser.core.utility.extensions.appCacheFilePath
 import jp.hazuki.yuzubrowser.core.utility.extensions.getRealUserAgent
 import jp.hazuki.yuzubrowser.core.utility.extensions.getResColor
 import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
@@ -652,7 +651,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 var uri = data.data ?: return
                 val mineType = data.getStringExtra(FastDownloadActivity.EXTRA_MINE_TYPE)
 
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N && uri.scheme == "file") {
+                if (uri.scheme == "file") {
                     val provider = (applicationContext as BrowserApplication).providerManager.downloadFileProvider
                     uri = provider.getUriFromPath(uri.path ?: "")
                 }
@@ -1282,10 +1281,6 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (finish_clear and 0x08 != 0) {
             WebViewDatabase.getInstance(applicationContext).clearHttpAuthUsernamePassword()
         }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O && finish_clear and 0x10 != 0) {
-            @Suppress("DEPRECATION")
-            WebViewDatabase.getInstance(applicationContext).clearFormData()
-        }
         if (finish_clear and 0x20 != 0) {
             val manager = BrowserHistoryManager.getInstance(this)
             manager.deleteAll()
@@ -1609,15 +1604,9 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 it.mWebView.setAcceptThirdPartyCookies(
                     CookieManager.getInstance(), enableCookie && AppPrefs.accept_third_cookie.get())
 
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-                    @Suppress("DEPRECATION")
-                    settings.saveFormData = noPrivate && AppPrefs.save_formdata.get()
-                }
                 settings.databaseEnabled = noPrivate && AppPrefs.web_db.get()
                 settings.domStorageEnabled = noPrivate && AppPrefs.web_dom_db.get()
                 settings.geolocationEnabled = noPrivate && AppPrefs.web_geolocation.get()
-                settings.appCacheEnabled = noPrivate && AppPrefs.web_app_cache.get()
-                settings.setAppCachePath(appCacheFilePath)
             }
 
             toolbar.notifyChangeWebState()

@@ -137,8 +137,6 @@
     <string name="pref_pause_web_tab_change_disable_summary">由于 WebView 的程序错误已被禁用</string>
     <string name="pref_btn_custom">常用栏按钮</string>
     <string name="pref_custom_bar">常用栏</string>
-    <string name="pref_save_formdata">保存网页表单数据</string>
-    <string name="pref_web_app_cache">启用应用程序缓存</string>
     <string name="pref_web_geolocation">启用地理位置信息</string>
     <string name="pref_privacy_settings">隐私设置</string>
     <string name="pref_clear_browser_data">清除数据</string>
@@ -147,8 +145,6 @@
     <string-array name="pref_layout_algorithm_list">
         <item>正常</item>
         <item>自动缩放文字</item>
-        <item>单列显示（不推荐）</item>
-        <item>窄列显示（不推荐）</item>
     </string-array>
 
     <string name="pref_save_history">保存历史记录</string>
@@ -381,7 +377,6 @@
     <string name="pref_snap_toolbar">快速收放工具栏</string>
     <string name="pref_toolbar_show_loading">加载时显示工具栏</string>
     <string name="pref_enable_safe_browsing">启用安全浏览</string>
-    <string name="pref_required_android_O">需要 Android 8.0 (Oreo) 或更高版本才能关闭</string>
     <string name="pref_always_show_url">始终显示地址</string>
     <string name="pref_show_favicon">显示网站图标</string>
     <string name="pref_save_tab_for_crash">定期保存标签页</string>

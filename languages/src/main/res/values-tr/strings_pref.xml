@@ -137,8 +137,6 @@
     <string name="pref_pause_web_tab_change_disable_summary">WebView\'daki bir hata nedeniyle devre dışı bırakıldı</string>
     <string name="pref_btn_custom">Özel çubuk düğmesi</string>
     <string name="pref_custom_bar">Özel çubuk</string>
-    <string name="pref_save_formdata">Web formlarındaki verileri kaydet</string>
-    <string name="pref_web_app_cache">Uygulama önbelleğini etkinleştir</string>
     <string name="pref_web_geolocation">Coğrafi konumu etkinleştir</string>
     <string name="pref_privacy_settings">Gizlilik ayarları</string>
     <string name="pref_clear_browser_data">Veriyi temizle</string>
@@ -147,8 +145,6 @@
     <string-array name="pref_layout_algorithm_list">
         <item>Normal</item>
         <item>Metin otomatik boyutlandırma</item>
-        <item>Tek sütun (kullanımdan kaldırıldı)</item>
-        <item>Dar sütunlar (kullanımdan kaldırıldı)</item>
     </string-array>
 
     <string name="pref_save_history">Geçmişi kaydet</string>
@@ -384,7 +380,6 @@
     <string name="pref_snap_toolbar">Araç Çubuğunu Yasla</string>
     <string name="pref_toolbar_show_loading">Yüklerken araç çubuğunu göster</string>
     <string name="pref_enable_safe_browsing">Güvenli göz atmayı etkinleştir</string>
-    <string name="pref_required_android_O">Devre dışı bırakmak için Android 8.0 (Oreo) veya daha üstü gerekir</string>
     <string name="pref_always_show_url">Her zaman URL göster</string>
     <string name="pref_show_favicon">Favicon göster</string>
     <string name="pref_save_tab_for_crash">Sekme sıklığını kaydet</string>

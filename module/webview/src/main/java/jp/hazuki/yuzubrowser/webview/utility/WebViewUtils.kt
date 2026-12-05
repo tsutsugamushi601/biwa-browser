@@ -19,7 +19,6 @@ package jp.hazuki.yuzubrowser.webview.utility
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.os.Build
 import android.webkit.WebView
 import android.webkit.WebViewDatabase
 import jp.hazuki.yuzubrowser.core.utility.utils.ImageUtils
@@ -89,21 +88,13 @@ object WebViewUtils {
     @JvmStatic
     @Suppress("DEPRECATION")
     fun getHttpAuthUsernamePassword(context: Context, webView: CustomWebView, host: String?, realm: String?): Array<String>? {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            WebViewDatabase.getInstance(context).getHttpAuthUsernamePassword(host, realm)
-        } else {
-            webView.getHttpAuthUsernamePassword(host!!, realm!!)
-        }
+        return WebViewDatabase.getInstance(context).getHttpAuthUsernamePassword(host, realm)
     }
 
     @JvmStatic
     @Suppress("DEPRECATION")
     fun setHttpAuthUsernamePassword(context: Context, webView: CustomWebView,
                                     host: String?, realm: String?, username: String?, password: String?) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            WebViewDatabase.getInstance(context).setHttpAuthUsernamePassword(host, realm, username, password)
-        } else {
-            webView.setHttpAuthUsernamePassword(host!!, realm!!, username!!, password!!)
-        }
+        WebViewDatabase.getInstance(context).setHttpAuthUsernamePassword(host, realm, username, password)
     }
 }

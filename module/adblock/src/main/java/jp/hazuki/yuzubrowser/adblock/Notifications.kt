@@ -20,22 +20,19 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import android.os.Build
 
 const val NOTIFICATION_CHANNEL_ADBLOCK_FILTER_UPDATE = "jp.hazuki.yuzubrowser.channel.abp.update"
 
 fun Context.registerAdBlockNotification() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+    val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
-        val service = NotificationChannel(
-            NOTIFICATION_CHANNEL_ADBLOCK_FILTER_UPDATE,
-            getString(R.string.updating_ad_filters),
-            NotificationManager.IMPORTANCE_MIN)
+    val service = NotificationChannel(
+        NOTIFICATION_CHANNEL_ADBLOCK_FILTER_UPDATE,
+        getString(R.string.updating_ad_filters),
+        NotificationManager.IMPORTANCE_MIN)
 
-        service.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+    service.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
 
 
-        manager.createNotificationChannels(listOf(service))
-    }
+    manager.createNotificationChannels(listOf(service))
 }

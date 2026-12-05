@@ -137,8 +137,6 @@
     <string name="pref_pause_web_tab_change_disable_summary">WebViewのバグのため無効</string>
     <string name="pref_btn_custom">カスタムバーボタン</string>
     <string name="pref_custom_bar">カスタムバー</string>
-    <string name="pref_save_formdata">フォームデータを保存</string>
-    <string name="pref_web_app_cache">アプリケーションキャッシュを有効にする</string>
     <string name="pref_web_geolocation">位置情報を有効にする</string>
     <string name="pref_privacy_settings">プライバシー設定</string>
     <string name="pref_clear_browser_data">データの消去</string>
@@ -147,8 +145,6 @@
     <string-array name="pref_layout_algorithm_list">
         <item>Normal</item>
         <item>Text autosizing</item>
-        <item>Single column (非推奨)</item>
-        <item>Narrow columns (非推奨)</item>
     </string-array>
 
     <string name="pref_save_history">履歴の保存</string>
@@ -393,7 +389,6 @@
     <string name="pref_snap_toolbar">ツールバーをスナップ</string>
     <string name="pref_toolbar_show_loading">読み込み時にツールバーを表示</string>
     <string name="pref_enable_safe_browsing">セーフブラウジングを有効にする</string>
-    <string name="pref_required_android_O">無効化にはandroid 8.0 (Oreo)以上が必要です</string>
     <string name="pref_always_show_url">常にURLを表示する</string>
     <string name="pref_show_favicon">ファビコンを表示</string>
     <string name="pref_save_tab_for_crash">タブを高頻度で保存する</string>

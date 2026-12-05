@@ -137,8 +137,6 @@
     <string name="pref_pause_web_tab_change_disable_summary">Deaktiviert wegen eines Fehlers in WebView</string>
     <string name="pref_btn_custom">Benutzerdefinierte Leistenschaltfläche</string>
     <string name="pref_custom_bar">Benutzerdefinierte Leiste</string>
-    <string name="pref_save_formdata">aten von Webformularen speichern</string>
-    <string name="pref_web_app_cache">Anwendungszwischenspeicher aktivieren</string>
     <string name="pref_web_geolocation">Geolokalisierung aktivieren</string>
     <string name="pref_privacy_settings">Datenschutzeinstellungen</string>
     <string name="pref_clear_browser_data">Daten löschen</string>
@@ -147,8 +145,6 @@
     <string-array name="pref_layout_algorithm_list">
         <item>Normal</item>
         <item>Automatische Schriftgröße</item>
-        <item>Einspaltig (veraltet)</item>
-        <item>Schmale Spalten (veraltet)</item>
     </string-array>
 
     <string name="pref_save_history">Verlauf speichern</string>
@@ -381,7 +377,6 @@
     <string name="pref_snap_toolbar">Snap-Symbolleiste</string>
     <string name="pref_toolbar_show_loading">Symbolleiste beim Laden anzeigen</string>
     <string name="pref_enable_safe_browsing">Sicheres Surfen aktivieren</string>
-    <string name="pref_required_android_O">Android 8.0 (Oreo) oder höher ist erforderlich, um die Funktion zu deaktivieren.</string>
     <string name="pref_always_show_url">URL immer anzeigen</string>
     <string name="pref_show_favicon">Seiten-Logo anzeigen (FavIcon)</string>
     <string name="pref_save_tab_for_crash">Reiter in einer hohen Häufigkeit speichern.</string>

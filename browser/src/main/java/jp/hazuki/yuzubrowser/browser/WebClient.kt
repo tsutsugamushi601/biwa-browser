@@ -25,7 +25,6 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.net.http.SslError
-import android.os.Build
 import android.os.Message
 import android.view.View
 import android.webkit.*
@@ -276,24 +275,20 @@ class WebClient(
         setting.displayZoomButtons = AppPrefs.show_zoom_button.get()
         setting.cacheMode = AppPrefs.web_cache.get()
         setting.javaScriptCanOpenWindowsAutomatically = AppPrefs.web_popup.get()
-        setting.layoutAlgorithm = WebSettings.LayoutAlgorithm.valueOf(AppPrefs.layout_algorithm.get())
+        // 今の WebView が対応するのは NORMAL と TEXT_AUTOSIZING だけ（古い SINGLE_COLUMN・NARROW_COLUMNS は NORMAL 扱い）
+        setting.layoutAlgorithm = when (AppPrefs.layout_algorithm.get()) {
+            "TEXT_AUTOSIZING" -> WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING
+            else -> WebSettings.LayoutAlgorithm.NORMAL
+        }
         setting.loadsImagesAutomatically = !AppPrefs.block_web_images.get()
 
         val noPrivate = !AppPrefs.private_mode.get()
         setting.databaseEnabled = noPrivate && AppPrefs.web_db.get()
         setting.domStorageEnabled = noPrivate && AppPrefs.web_dom_db.get()
         setting.geolocationEnabled = noPrivate && AppPrefs.web_geolocation.get()
-        setting.appCacheEnabled = noPrivate && AppPrefs.web_app_cache.get()
         setting.webTheme = AppPrefs.webTheme.get()
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            setting.safeBrowsingEnabled = AppPrefs.safe_browsing.get()
-        } else {
-            @Suppress("DEPRECATION")
-            setting.saveFormData = noPrivate && AppPrefs.save_formdata.get()
-        }
-
-        setting.setAppCachePath(activity.appCacheFilePath)
+        setting.safeBrowsingEnabled = AppPrefs.safe_browsing.get()
 
         var webViewTheme: CustomWebView.WebViewTheme? = null
         val theme = ThemeData.getInstance()

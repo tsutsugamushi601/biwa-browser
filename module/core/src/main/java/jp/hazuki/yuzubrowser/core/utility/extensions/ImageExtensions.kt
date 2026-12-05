@@ -30,7 +30,7 @@ fun Drawable.getBitmap(): Bitmap {
         bitmap
     } else if (this is VectorDrawable) {
         getBitmap()
-    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && this is AdaptiveIconDrawable) {
+    } else if (this is AdaptiveIconDrawable) {
         getBitmap()
     } else {
         throw IllegalArgumentException("unsupported drawable type : ${javaClass.name}")

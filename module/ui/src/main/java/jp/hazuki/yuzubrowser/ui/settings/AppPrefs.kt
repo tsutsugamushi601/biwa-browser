@@ -122,12 +122,6 @@ object AppPrefs {
     @JvmField
     val pause_web_background = BooleanContainer("pause_web_background", true)
     @JvmField
-    val save_formdata = BooleanContainer("save_formdata", true)
-    //TODO: Restore this when Google fixes the bug where the WebView is blank after calling onPause followed by onResume.
-    //public static final BooleanContainer pause_web_tab_change = new BooleanContainer("pause_web_tab_change", true);
-    @JvmField
-    val web_app_cache = BooleanContainer("web_app_cache", true)
-    @JvmField
     val web_geolocation = BooleanContainer("web_geolocation", true)
     @JvmField
     val google_signin_handoff = BooleanContainer("google_signin_handoff", true)

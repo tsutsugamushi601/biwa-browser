@@ -19,7 +19,6 @@ package jp.hazuki.yuzubrowser.webview
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Paint
-import android.os.Build
 import android.os.Message
 import android.print.PrintDocumentAdapter
 import android.view.ContextMenu
@@ -32,7 +31,6 @@ import android.widget.FrameLayout
 import androidx.collection.ArrayMap
 import androidx.collection.SimpleArrayMap
 import jp.hazuki.yuzubrowser.core.utility.common.listener.OnTouchEventListener
-import jp.hazuki.yuzubrowser.core.utility.extensions.appCacheFilePath
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollChangedListener
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollableChangeListener
 import jp.hazuki.yuzubrowser.webview.page.WebViewPage
@@ -517,16 +515,9 @@ internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(con
         toSetting.javaScriptCanOpenWindowsAutomatically = fromSetting.javaScriptCanOpenWindowsAutomatically
         toSetting.layoutAlgorithm = fromSetting.layoutAlgorithm
         toSetting.webTheme = fromSetting.webTheme
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            toSetting.safeBrowsingEnabled = fromSetting.safeBrowsingEnabled
-        } else {
-            @Suppress("DEPRECATION")
-            toSetting.saveFormData = fromSetting.saveFormData
-        }
+        toSetting.safeBrowsingEnabled = fromSetting.safeBrowsingEnabled
 
         //Unknown get
-        toSetting.appCacheEnabled = fromSetting.appCacheEnabled
-        toSetting.setAppCachePath(context.appCacheFilePath)
         toSetting.geolocationEnabled = fromSetting.geolocationEnabled
     }
 

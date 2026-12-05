@@ -88,8 +88,7 @@ sealed class SystemUiController(
         fun create(window: Window): SystemUiController {
             return when {
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> ControllerApi30(window)
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.O -> ControllerApi26(window)
-                else -> ControllerApi23(window)
+                else -> ControllerApi26(window)
             }
         }
     }

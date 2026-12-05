@@ -20,7 +20,6 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Context
 import android.content.DialogInterface
-import android.os.Build
 import android.os.Bundle
 import android.util.AttributeSet
 import android.view.LayoutInflater
@@ -118,10 +117,9 @@ class FinishAlertDialog private constructor(
             //else
             //	closeallCheckBox.setChecked((def & 0x1000) != 0);
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                formdataCheckBox.visibility = View.GONE
-                formdataCheckBox.isChecked = false
-            }
+            // フォームの入力の記録は Android 8 以降の WebView には無いので、消す項目も出さない
+            formdataCheckBox.visibility = View.GONE
+            formdataCheckBox.isChecked = false
 
             val builder = AlertDialog.Builder(activity)
             builder.setTitle(if (showMessage) R.string.confirm else R.string.pref_clear_data_at_finish)

@@ -140,8 +140,6 @@
     <string name="pref_pause_web_tab_change_disable_summary">Відключено через помилки в WebView</string>
     <string name="pref_btn_custom">Кнопка користувацької панелі</string>
     <string name="pref_custom_bar">Користувацька панель</string>
-    <string name="pref_save_formdata">Зберігати дані веб-форм</string>
-    <string name="pref_web_app_cache">Увімкнути кеш додатків</string>
     <string name="pref_web_geolocation">Увімкнути геолокацію</string>
     <string name="pref_privacy_settings">Налаштування конфіденційності</string>
     <string name="pref_clear_browser_data">Очистити дані</string>
@@ -150,8 +148,6 @@
     <string-array name="pref_layout_algorithm_list">
         <item>Нормальний</item>
         <item>Авторозмір тексту</item>
-        <item>Один стовпець (застарілий)</item>
-        <item>Вузькі стовпці (застарілий)</item>
     </string-array>
 
     <string name="pref_save_history">Зберігати історію</string>
@@ -385,7 +381,6 @@
     <string name="pref_snap_toolbar">Прив\'язка панелі інструментів</string>
     <string name="pref_toolbar_show_loading">Показувати панель інструментів під час завантаження</string>
     <string name="pref_enable_safe_browsing">Увімкнути безпечний перегляд</string>
-    <string name="pref_required_android_O">Android 8.0 (Oreo) або вище потрібно відключити</string>
     <string name="pref_always_show_url">Завжди показувати URL-адресу</string>
     <string name="pref_show_favicon">Показувати піктограми вибраного</string>
     <string name="pref_save_tab_for_crash">Зберегти вкладки при збої</string>

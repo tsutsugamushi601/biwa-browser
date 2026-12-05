@@ -26,10 +26,6 @@ import jp.hazuki.yuzubrowser.webview.utility.trimForHttpHeader
 
 class YuzuWebSettings(private val origin: WebSettings) {
 
-    var appCacheEnabled = false
-        set(flag) {
-            field = flag
-        }
     var geolocationEnabled = false
         set(flag) {
             origin.setGeolocationEnabled(flag)
@@ -58,24 +54,6 @@ class YuzuWebSettings(private val origin: WebSettings) {
         get() = origin.loadWithOverviewMode
         set(overview) {
             origin.loadWithOverviewMode = overview
-        }
-
-    var saveFormData: Boolean
-        @Deprecated("")
-        get() = origin.saveFormData
-        @Deprecated("")
-        set(save) {
-            origin.saveFormData = save
-        }
-
-    var savePassword: Boolean
-        @Suppress("DEPRECATION")
-        @Deprecated("")
-        get() = origin.savePassword
-        @Suppress("DEPRECATION")
-        @Deprecated("")
-        set(save) {
-            origin.savePassword = save
         }
 
     var textZoom: Int
@@ -312,22 +290,6 @@ class YuzuWebSettings(private val origin: WebSettings) {
 
     fun supportMultipleWindows(): Boolean {
         return origin.supportMultipleWindows()
-    }
-
-    @Suppress("DEPRECATION")
-    @Deprecated("")
-    fun setGeolocationDatabasePath(databasePath: String) {
-        origin.setGeolocationDatabasePath(databasePath)
-    }
-
-    fun setAppCachePath(appCachePath: String) {
-        // AppCache は WebView から削除済み（API 33 で API 自体も削除）。呼び出し側を残すため何もしない。
-    }
-
-    @Suppress("DEPRECATION")
-    @Deprecated("")
-    fun setAppCacheMaxSize(appCacheMaxSize: Long) {
-        // AppCache は削除済み。何もしない。
     }
 
     fun setNeedInitialFocus(flag: Boolean) {
