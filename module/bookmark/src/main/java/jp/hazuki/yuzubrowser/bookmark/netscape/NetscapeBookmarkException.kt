@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.bookmark.netscape;
+package jp.hazuki.yuzubrowser.bookmark.netscape
 
-public class NetscapeBookmarkException extends Exception {
-}
+class NetscapeBookmarkException : Exception()
