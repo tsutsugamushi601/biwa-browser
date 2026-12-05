@@ -81,6 +81,7 @@ dependencies {
     implementation project(':legacy')
     implementation project(':module:core')
     implementation project(':module:webview')
+    implementation project(':core-rust')
     implementation project(':languages')
     implementation project(':module:favicon')
     implementation project(':module:download')

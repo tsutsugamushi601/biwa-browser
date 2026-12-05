@@ -134,6 +134,19 @@ open class CustomWebViewClient : WebViewClient() {
 
     open fun shouldOverrideKeyEvent(web: CustomWebView, event: KeyEvent): Boolean = false
 
+    /**
+     * ページを描く別プロセス（レンダラ）が落ちた・メモリ不足で止められた。
+     * true を返したら、その WebView はもう使えない（捨てて作り直す）。false だとアプリごと終わる。
+     */
+    open fun onRenderProcessGone(web: CustomWebView, didCrash: Boolean): Boolean = false
+
+    override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
+        return if (view is CustomWebView)
+            onRenderProcessGone(view as CustomWebView, detail.didCrash())
+        else
+            false
+    }
+
     override fun shouldOverrideKeyEvent(view: WebView, event: KeyEvent): Boolean {
         return if (view is CustomWebView)
             shouldOverrideKeyEvent(view as CustomWebView, event)

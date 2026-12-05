@@ -30,6 +30,7 @@ import android.media.AudioManager
 import android.os.*
 import android.print.PrintManager
 import android.text.TextUtils
+import android.util.Log
 import android.view.*
 import android.webkit.*
 import android.widget.*
@@ -532,6 +533,43 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     override fun onLowMemory() {
         super.onLowMemory()
         videoLoadingProgressView = null
+        tabManagerIn.trimLiveTabs(1)
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // 裏に回ってメモリが足りなくなってきたら、いまのタブ以外の WebView を保存して捨てる
+        // （Android 14 以降は UI_HIDDEN と BACKGROUND しか届かない）
+        @Suppress("DEPRECATION")
+        if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL) {
+            tabManagerIn.trimLiveTabs(1)
+        }
+    }
+
+    override fun onRenderProcessGone(web: CustomWebView, didCrash: Boolean) {
+        Log.w(TAG, "renderer gone (crash=$didCrash)")
+        val tab = tabManagerIn.findLoaded(web)
+        if (tab == null) {
+            (web.view.parent as? ViewGroup)?.removeView(web.view)
+            web.destroy()
+            return
+        }
+        val isCurrent = tabManagerIn.currentTabData === tab
+        if (isCurrent) detachWebView(tab)
+        tabManagerIn.discardWebView(tab)
+        if (isCurrent && !isActivityDestroyed) {
+            // 最後に保存した状態（無ければ URL）から作り直して表示する。
+            // setCurrentTab は使わない（今のタブを取り直すと新しい WebView が「前のタブ」扱いになる）
+            webViewFindDialog?.run { if (isVisible) hide() }
+            webViewPageFastScroller?.close()
+            webViewAutoScrollManager?.stop()
+            val no = tabManagerIn.currentTabNo
+            val newTab = tabManagerIn[no]
+            attachWebView(newTab)
+            toolbar.changeCurrentTab(no, null, newTab)
+            adjustBrowserPadding(newTab)
+            Toast.makeText(applicationContext, R.string.tab_renderer_gone_reloaded, Toast.LENGTH_SHORT).show()
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -890,16 +928,29 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         webViewPageFastScroller?.close()
         webViewAutoScrollManager?.stop()
 
-        oldTab?.run {
-            mWebView.setOnMyCreateContextMenuListener(null)
-            mWebView.setWebViewTouchDetector(null)
-            mWebView.scrollableChangeListener = null
-            binding.webFrameLayout.removeView(mWebView.view)
-            webViewBehavior.setWebView(null)
-            binding.webViewFastScroller.detachWebView()
-        }
+        oldTab?.let { detachWebView(it) }
+        attachWebView(newTab)
 
-        newTab.mWebView.let {
+        if (oldTab == null || oldTab.mWebView.isScrollable != newTab.mWebView.isScrollable) {
+            adjustBrowserPadding(newTab)
+        }
+    }
+
+    /** 表示中のタブの WebView を画面から外す。 */
+    private fun detachWebView(tab: MainTabData) {
+        tab.mWebView.run {
+            setOnMyCreateContextMenuListener(null)
+            setWebViewTouchDetector(null)
+            scrollableChangeListener = null
+            binding.webFrameLayout.removeView(view)
+        }
+        webViewBehavior.setWebView(null)
+        binding.webViewFastScroller.detachWebView()
+    }
+
+    /** タブの WebView を画面に付けて、操作の受け口をつなぐ。 */
+    private fun attachWebView(tab: MainTabData) {
+        tab.mWebView.let {
             it.resumeTimers()
             it.onResume()
             (it.view.parent as? ViewGroup)?.removeView(it.view)
@@ -913,11 +964,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             it.scrollableChangeListener = scrollableChangeListener
             userActionManager.setGestureDetector(it)
         }
-        CookieManager.getInstance().setAcceptCookie(newTab.isEnableCookie)
-
-        if (oldTab == null || oldTab.mWebView.isScrollable != newTab.mWebView.isScrollable) {
-            adjustBrowserPadding(newTab)
-        }
+        CookieManager.getInstance().setAcceptCookie(tab.isEnableCookie)
     }
 
     private fun addTab(index: Int, tab: MainTabData) {
@@ -948,11 +995,12 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
         if (AppPrefs.save_closed_tab.get()) {
             val outState = Bundle()
-            oldWeb.saveState(outState)
+            oldWeb.saveStateLimited(outState, CLOSED_TAB_STATE_LIMIT)
             outState.putInt(TAB_TYPE, oldData.tabType)
-            if (closedTabs == null)
-                closedTabs = ArrayDeque()
-            closedTabs!!.push(outState)
+            val tabs = closedTabs ?: ArrayDeque<Bundle>().also { closedTabs = it }
+            tabs.push(outState)
+            // メモリに置く分なので、古いものから捨てる
+            while (tabs.size > MAX_CLOSED_TABS) tabs.pollLast()
         }
 
         oldWeb.setEmbeddedTitleBarMethod(null)
@@ -1773,6 +1821,9 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     companion object {
         private const val TAG = "BrowserActivity"
         private const val TAB_TYPE = "tabType"
+        /** 閉じたタブ1つ分の状態の上限（メモリに置く）。 */
+        private const val CLOSED_TAB_STATE_LIMIT = 256 * 1024
+        private const val MAX_CLOSED_TABS = 10
         private const val EXTRA_DATA_TARGET = "BrowserActivity.target"
         const val EXTRA_WINDOW_MODE = "window_mode"
         const val EXTRA_SHOULD_OPEN_IN_NEW_TAB = "shouldOpenInNewTab"

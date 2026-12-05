@@ -181,6 +181,7 @@
     <string name="page_info">Page information</string>
     <string name="tab_history">Tab history</string>
     <string name="tab_restored_succeed">Tab restored!</string>
+    <string name="tab_renderer_gone_reloaded">The page stopped responding, so it was reloaded.</string>
     <string name="tab_restored_failed">No closed tab</string>
     <string name="tab_restored_setting_error">Please turn on [Browser settings]-[Save closed tabs]</string>
     <string name="toggle_enable">Enabled!</string>

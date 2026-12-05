@@ -157,7 +157,14 @@ public class TabStorage {
         if (listener != null) {
             listener.onWebViewCreated(tab);
         }
-        webView.restoreState(bundle);
+        String fallbackUrl = bundle.getString(KEY_FALLBACK_URL);
+        if (bundle.isEmpty() || fallbackUrl != null) {
+            // 状態が無い・大きすぎて URL だけ残したとき: 開き直す
+            String url = fallbackUrl != null ? fallbackUrl : data.getUrl();
+            if (url != null && !url.isEmpty()) webView.loadUrl(url);
+        } else {
+            webView.restoreState(bundle);
+        }
         return tab;
     }
 
@@ -166,8 +173,8 @@ public class TabStorage {
         saveIndexData();
 
         Bundle bundle = new Bundle();
-        tabData.mWebView.saveState(bundle);
-        saveBundle(new File(tabPath, Long.toString(data.getId())), bundle);
+        tabData.mWebView.saveStateLimited(bundle, MAX_WEBVIEW_STATE_BYTES);
+        saveBundle(new File(tabPath, Long.toString(data.getId())), bundle, data.getUrl());
 
         return data;
     }
@@ -228,18 +235,27 @@ public class TabStorage {
         new File(tabPath, id + FILE_TAB_THUMBNAIL_SUFFIX).delete();
     }
 
+    /** 1つのタブの WebView の状態の上限。超える分は古い履歴から捨てる（WebViewCompat.saveState）。 */
+    private static final int MAX_WEBVIEW_STATE_BYTES = 512 * 1024;
+    /** 保存ファイル1つの上限。超えたら URL だけ残す。 */
+    private static final int MAX_STATE_FILE_BYTES = 2 * 1024 * 1024;
+    private static final String KEY_FALLBACK_URL = "biwa.tab.fallback_url";
+
     private Bundle loadBundle(File file) {
         if (file.exists()) {
             try (InputStream is = new BufferedInputStream(new FileInputStream(file))) {
-                Parcel parcel = Parcel.obtain();
                 byte[] b = IOUtils.readByte(is);
-                parcel.unmarshall(b, 0, b.length);
-                parcel.setDataPosition(0);
-                Bundle bundle = parcel.readBundle(Bundle.class.getClassLoader());
-                parcel.recycle();
-
-                return bundle != null ? bundle : new Bundle();
-            } catch (IOException | IllegalArgumentException e) {
+                Parcel parcel = Parcel.obtain();
+                try {
+                    parcel.unmarshall(b, 0, b.length);
+                    parcel.setDataPosition(0);
+                    Bundle bundle = parcel.readBundle(Bundle.class.getClassLoader());
+                    return bundle != null ? bundle : new Bundle();
+                } finally {
+                    parcel.recycle();
+                }
+            } catch (IOException | RuntimeException e) {
+                // 壊れた・別の版のファイル（BadParcelableException なども）は無視して URL から開き直す
                 ErrorReport.printAndWriteLog(e);
             }
         }
@@ -247,17 +263,41 @@ public class TabStorage {
     }
 
     void saveBundle(long id, Bundle bundle) {
-        saveBundle(new File(tabPath, Long.toString(id)), bundle);
+        saveBundle(new File(tabPath, Long.toString(id)), bundle, null);
     }
 
-    private void saveBundle(File file, Bundle bundle) {
-        try (OutputStream os = new BufferedOutputStream(new FileOutputStream(file))) {
-            Parcel parcel = Parcel.obtain();
-            parcel.writeBundle(bundle);
-            os.write(parcel.marshall());
-            parcel.recycle();
+    /**
+     * 一時ファイルに書いてから名前を変える（途中で落ちても壊れたファイルを残さない）。
+     * 大きすぎる状態（すばやく戻る機能で多くのページを持つときなど）は、URL だけにして保存する。
+     */
+    private void saveBundle(File file, Bundle bundle, String url) {
+        byte[] bytes = marshall(bundle);
+        if (bytes.length > MAX_STATE_FILE_BYTES) {
+            Bundle fallback = new Bundle();
+            if (url != null) fallback.putString(KEY_FALLBACK_URL, url);
+            bytes = marshall(fallback);
+        }
+        File tmp = new File(file.getPath() + ".tmp");
+        try (OutputStream os = new BufferedOutputStream(new FileOutputStream(tmp))) {
+            os.write(bytes);
         } catch (IOException e) {
             ErrorReport.printAndWriteLog(e);
+            tmp.delete();
+            return;
+        }
+        if (!tmp.renameTo(file)) {
+            file.delete();
+            if (!tmp.renameTo(file)) tmp.delete();
+        }
+    }
+
+    private static byte[] marshall(Bundle bundle) {
+        Parcel parcel = Parcel.obtain();
+        try {
+            parcel.writeBundle(bundle);
+            return parcel.marshall();
+        } finally {
+            parcel.recycle();
         }
     }
 

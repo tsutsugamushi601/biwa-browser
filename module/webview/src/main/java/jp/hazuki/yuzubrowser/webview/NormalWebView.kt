@@ -18,6 +18,7 @@ package jp.hazuki.yuzubrowser.webview
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.os.Bundle
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
@@ -25,6 +26,8 @@ import android.view.ViewConfiguration
 import android.view.ViewGroup
 import androidx.core.view.NestedScrollingChildHelper
 import androidx.core.view.ViewCompat
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import jp.hazuki.yuzubrowser.core.utility.common.listener.OnTouchEventListener
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollChangedListener
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollableChangeListener
@@ -62,9 +65,13 @@ internal class NormalWebView @JvmOverloads constructor(
     private val scrollSlop: Int = ViewConfiguration.get(context).scaledPagingTouchSlop
     private var scrollableHeight: (() -> Int)? = null
 
+    /** 文書の始めに入れる機能がない古い WebView のときだけ true（ページごとに手で入れる）。 */
+    private val bridgesNeedManualInject: Boolean
+
     init {
         isNestedScrollingEnabled = true
         webViewCallback.install(this)
+        bridgesNeedManualInject = !PageScriptBridge.install(this)
     }
 
     override val isBackForwardListEmpty: Boolean
@@ -93,7 +100,11 @@ internal class NormalWebView @JvmOverloads constructor(
     override var isToolbarShowing: Boolean = false
     override var renderingMode = 0
 
+    @Volatile
     override var isBlock = false
+
+    @Volatile
+    override var mainFrameUrl: String? = null
     private var isOverScrolling = false
 
     override val canPullToRefresh: Boolean
@@ -326,9 +337,20 @@ internal class NormalWebView @JvmOverloads constructor(
         scrollableHeight = listener
     }
 
+    override fun saveStateLimited(outState: Bundle, maxBytes: Int) {
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.SAVE_STATE)) {
+            WebViewCompat.saveState(this, outState, maxBytes, true)
+        } else {
+            saveState(outState)
+        }
+    }
+
     override fun onPageDocumentStart() {
         if (webViewCallback.needsManualInject) {
             evaluateJavascript(webViewCallback.createInjectScript(), null)
+        }
+        if (bridgesNeedManualInject) {
+            PageScriptBridge.manualScripts().forEach { evaluateJavascript(it, null) }
         }
     }
 

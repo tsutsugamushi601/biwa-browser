@@ -82,6 +82,9 @@ interface BrowserController : BrowserInfo {
     fun expandToolbar()
     fun adjustBrowserPadding(tab: MainTabData)
     fun onPageFinished()
+
+    /** ページを描く別プロセス（レンダラ）が落ちた。その WebView を捨てて、表示中なら作り直す。 */
+    fun onRenderProcessGone(web: CustomWebView, didCrash: Boolean)
     suspend fun requestLocationPermission(): Boolean
     suspend fun requestStoragePermission(): Boolean
 

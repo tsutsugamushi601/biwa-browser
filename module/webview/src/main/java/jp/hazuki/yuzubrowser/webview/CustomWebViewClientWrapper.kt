@@ -87,6 +87,9 @@ open class CustomWebViewClientWrapper(private val customWebView: CustomWebView) 
         webViewClient?.onPageCommitVisible(customWebView, url)
     }
 
+    override fun onRenderProcessGone(web: CustomWebView, didCrash: Boolean): Boolean =
+            webViewClient?.onRenderProcessGone(customWebView, didCrash) ?: false
+
     fun setWebViewClient(webViewClient: CustomWebViewClient?) {
         this.webViewClient = webViewClient
     }

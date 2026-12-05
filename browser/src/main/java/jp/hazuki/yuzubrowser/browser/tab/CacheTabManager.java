@@ -16,6 +16,8 @@
 
 package jp.hazuki.yuzubrowser.browser.tab;
 
+import android.app.ActivityManager;
+import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
@@ -60,7 +62,7 @@ public class CacheTabManager implements TabManager, TabCache.OnCacheOverFlowList
 
     CacheTabManager(BrowserActivity activity, WebViewFactory factory, FaviconManager faviconManager) {
         mWebBrowser = activity;
-        mTabCache = new TabCache<>(AppPrefs.tabs_cache_number.get(), this);
+        mTabCache = new TabCache<>(liveTabLimit(activity), this);
         mTabStorage = new TabStorage(activity, factory);
         this.faviconManager = faviconManager;
         mTabView = new ArrayList<>();
@@ -322,7 +324,7 @@ public class CacheTabManager implements TabManager, TabCache.OnCacheOverFlowList
     @Override
     public void onPreferenceReset() {
         synchronized (mTabCache) {
-            mTabCache.setSize(AppPrefs.tabs_cache_number.get());
+            mTabCache.setSize(liveTabLimit(mWebBrowser));
         }
         onLayoutCreated();
     }
@@ -399,13 +401,67 @@ public class CacheTabManager implements TabManager, TabCache.OnCacheOverFlowList
         return tabData;
     }
 
+    /**
+     * 同時に生かしておく WebView の数。設定（tab_cache_number）のまま。
+     * ただしメモリの少ない端末では 3 までにする（WebView 1つで数十〜数百 MB 使うため）。
+     */
+    private static int liveTabLimit(Context context) {
+        int size = Math.max(1, AppPrefs.tabs_cache_number.get());
+        ActivityManager am = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        if (am != null && am.isLowRamDevice()) size = Math.min(size, LOW_RAM_LIVE_TABS);
+        return size;
+    }
+
+    private static final int LOW_RAM_LIVE_TABS = 3;
+
+    @Override
+    public MainTabData findLoaded(CustomWebView web) {
+        synchronized (mTabCache) {
+            for (MainTabData tabData : mTabCache.values()) {
+                if (tabData.mWebView == web) return tabData;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void discardWebView(MainTabData tab) {
+        synchronized (mTabCache) {
+            mTabCache.remove(tab.getId());
+        }
+        tab.mWebView.setEmbeddedTitleBarMethod(null);
+        tab.mWebView.destroy();
+        int index = mTabStorage.indexOf(tab.getId());
+        if (index >= 0) {
+            tabFaviconManager.setFavicon(mTabView.get(index), mTabStorage.getIndexData(index));
+        }
+    }
+
+    @Override
+    public void trimLiveTabs(int keep) {
+        List<MainTabData> evict = new ArrayList<>();
+        synchronized (mTabCache) {
+            int over = mTabCache.size() - Math.max(1, keep);
+            // 古く使ったものから（TabCache は使った順に並ぶ）
+            for (MainTabData tab : mTabCache.values()) {
+                if (over <= 0) break;
+                if (tab.getId() == currentId) continue;
+                evict.add(tab);
+                over--;
+            }
+            for (MainTabData tab : evict) mTabCache.remove(tab.getId());
+        }
+        for (MainTabData tab : evict) onCacheOverflow(tab);
+    }
+
     @Override
     public void onCacheOverflow(MainTabData tabData) {
-        mTabStorage.saveWebView(tabData);
-        mTabStorage.saveIndexData();
+        mTabStorage.saveWebView(tabData); // 一覧（index）の保存もこの中でする
         tabData.mWebView.setEmbeddedTitleBarMethod(null);
         tabData.mWebView.destroy();
         int index = mTabStorage.indexOf(tabData.getId());
-        tabFaviconManager.setFavicon(mTabView.get(index), mTabStorage.getIndexData(index));
+        if (index >= 0) {
+            tabFaviconManager.setFavicon(mTabView.get(index), mTabStorage.getIndexData(index));
+        }
     }
 }

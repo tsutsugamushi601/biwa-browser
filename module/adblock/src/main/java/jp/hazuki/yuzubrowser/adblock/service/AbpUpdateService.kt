@@ -23,37 +23,33 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.ResultReceiver
+import android.util.Log
 import androidx.core.app.JobIntentService
 import androidx.core.content.getSystemService
 import dagger.hilt.android.AndroidEntryPoint
 import jp.hazuki.yuzubrowser.adblock.BROADCAST_ACTION_UPDATE_AD_BLOCK_DATA
-import jp.hazuki.yuzubrowser.adblock.filter.abp.*
-import jp.hazuki.yuzubrowser.adblock.filter.unified.UnifiedFilter
-import jp.hazuki.yuzubrowser.adblock.filter.unified.element.ElementFilter
+import jp.hazuki.yuzubrowser.adblock.adblockKey
+import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpBlackListFile
+import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpElementListFile
+import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpWhiteListFile
+import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpWhitePageListFile
+import jp.hazuki.yuzubrowser.adblock.filter.abp.isNeedUpdate
 import jp.hazuki.yuzubrowser.adblock.filter.unified.getFilterDir
-import jp.hazuki.yuzubrowser.adblock.filter.unified.io.ElementWriter
-import jp.hazuki.yuzubrowser.adblock.filter.unified.io.FilterWriter
 import jp.hazuki.yuzubrowser.adblock.repository.AdBlockPref
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDatabase
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpEntity
 import jp.hazuki.yuzubrowser.core.eventbus.LocalEventBus
 import jp.hazuki.yuzubrowser.core.utility.extensions.isConnectedWifi
-import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import kotlinx.coroutines.runBlocking
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import java.io.BufferedReader
+import org.biwa.core.BiwaCore
+import org.biwa.core.ffi.CoreException
 import java.io.File
 import java.io.IOException
-import java.nio.charset.Charset
 import javax.inject.Inject
 
 @AndroidEntryPoint
 class AbpUpdateService : JobIntentService() {
-
-    @Inject
-    internal lateinit var okHttpClient: OkHttpClient
 
     @Inject
     internal lateinit var abpDatabase: AbpDatabase
@@ -77,7 +73,8 @@ class AbpUpdateService : JobIntentService() {
         var result = false
         var nextUpdateTime = Long.MAX_VALUE
         val now = System.currentTimeMillis()
-        abpDatabase.abpDao().getAll().forEach {
+        // 使っていない一覧は取りに行かない（使い始めたときに AdBlockController が取りに行く）
+        abpDatabase.abpDao().getAll().filter { it.enabled }.forEach {
             if (forceUpdate || it.isNeedUpdate()) {
                 val localResult = updateInternal(it, forceUpdate)
                 if (localResult && it.expires > 0) {
@@ -108,144 +105,52 @@ class AbpUpdateService : JobIntentService() {
         }
     }
 
+    /**
+     * 一覧を取得して Rust コアへ保存する（照合用の組み立ては AdBlockController.update で行う）。
+     * @return 中身が変わったら true
+     */
     private suspend fun updateInternal(entity: AbpEntity, forceUpdate: Boolean = false): Boolean {
-        return when {
-            entity.url == "biwa://adblock/filter" -> updateAssets(entity)
-            entity.url.startsWith("http") -> updateHttp(entity, forceUpdate)
-            entity.url.startsWith("file") -> updateFile(entity)
-            else -> false
-        }
-    }
-
-    private suspend fun updateHttp(entity: AbpEntity, forceUpdate: Boolean): Boolean {
-
-        val request = try {
-            Request.Builder()
-                .url(entity.url)
-                .get()
-        } catch (e: IllegalArgumentException) {
+        val core = BiwaCore.get(applicationContext)
+        val key = entity.adblockKey
+        val info = try {
+            when {
+                entity.url == "biwa://adblock/filter" ->
+                    core.adblockPutList(key, assets.open("adblock/yuzu_filter.txt").bufferedReader().use { it.readText() })
+                entity.url.startsWith("http") -> core.adblockFetchList(key, entity.url, forceUpdate)
+                entity.url.startsWith("file") -> {
+                    val path = Uri.parse(entity.url).path ?: return false
+                    core.adblockPutList(key, File(path).readText())
+                }
+                else -> return false
+            }
+        } catch (e: CoreException.UserFacing) {
+            Log.w(TAG, "filter list update failed: ${entity.url}: ${e.userMessage}")
+            return false
+        } catch (e: CoreException) {
+            Log.w(TAG, "filter list update failed: ${entity.url}", e)
+            return false
+        } catch (e: IOException) {
+            Log.w(TAG, "filter list read failed: ${entity.url}", e)
             return false
         }
 
-        if (!forceUpdate) {
-            entity.lastModified?.let {
-                val dir = getFilterDir()
-
-                if (dir.getAbpBlackListFile(entity).exists() ||
-                    dir.getAbpWhiteListFile(entity).exists() ||
-                    dir.getAbpWhitePageListFile(entity).exists())
-                    request.addHeader("If-Modified-Since", it)
-            }
-        }
-
-        val call = okHttpClient.newCall(request.build())
-        try {
-            val response = call.execute()
-
-            if (response.code == 304) {
-                entity.lastLocalUpdate = System.currentTimeMillis()
-                abpDatabase.abpDao().update(entity)
-                return false
-            }
-            response.body?.run {
-                val charset = contentType()?.charset() ?: Charsets.UTF_8
-                source().inputStream().bufferedReader(charset).use { reader ->
-                    if (decode(reader, charset, entity)) {
-                        entity.lastLocalUpdate = System.currentTimeMillis()
-                        entity.lastModified = response.header("Last-Modified")
-                        abpDatabase.abpDao().update(entity)
-                        return true
-                    }
-                }
-            }
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        return false
-    }
-
-    private suspend fun updateFile(entity: AbpEntity): Boolean {
-        val path = Uri.parse(entity.url).path ?: return false
-        val file = File(path)
-        if (file.lastModified() < entity.lastLocalUpdate) return false
-
-        try {
-            file.inputStream().bufferedReader().use { reader ->
-                return decode(reader, Charsets.UTF_8, entity)
-            }
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        return false
-    }
-
-    private suspend fun updateAssets(entity: AbpEntity): Boolean {
-        if (entity.version == "2") {
-            val dir = getFilterDir()
-
-            if (dir.getAbpBlackListFile(entity).exists() &&
-                dir.getAbpWhiteListFile(entity).exists() &&
-                dir.getAbpWhitePageListFile(entity).exists()) return false
-        }
-
-        assets.open("adblock/yuzu_filter.txt").bufferedReader().use {
-            return decode(it, Charsets.UTF_8, entity)
-        }
-    }
-
-    private suspend fun decode(reader: BufferedReader, charset: Charset, entity: AbpEntity): Boolean {
-        val decoder = AbpFilterDecoder()
-        if (!decoder.checkHeader(reader, charset)) return false
-
-        val set = decoder.decode(reader, entity.url)
-
-        val info = set.filterInfo
-        entity.title = info.title
-        entity.expires = info.expires ?: -1
-        entity.homePage = info.homePage
-        entity.version = info.version
-        entity.lastUpdate = info.lastUpdate
+        info.title?.let { entity.title = it }
+        entity.expires = info.expiresHours?.toInt() ?: -1
+        entity.homePage = info.homepage
+        entity.lastModified = info.lastModified
         entity.lastLocalUpdate = System.currentTimeMillis()
-        val dir = getFilterDir()
-
-        val writer = FilterWriter()
-        writer.write(dir.getAbpBlackListFile(entity), set.blackList)
-        writer.write(dir.getAbpWhiteListFile(entity), set.whiteList)
-        writer.write(dir.getAbpWhitePageListFile(entity), set.elementDisableFilter)
-
-        val elementWriter = ElementWriter()
-        elementWriter.write(dir.getAbpElementListFile(entity), set.elementList)
-
         abpDatabase.abpDao().update(entity)
-        return true
+        deleteLegacyFiles(entity)
+        return info.changed
     }
 
-    private fun FilterWriter.write(file: File, list: List<UnifiedFilter>) {
-        if (list.isNotEmpty()) {
-            try {
-                file.outputStream().buffered().use {
-                    write(it, list)
-                }
-            } catch (e: IOException) {
-                ErrorReport.printAndWriteLog(e)
-            }
-        } else {
-            if (file.exists()) file.delete()
-        }
-    }
-
-    private fun ElementWriter.write(file: File, list: List<ElementFilter>) {
-        if (list.isNotEmpty()) {
-            try {
-                file.outputStream().buffered().use {
-                    write(it, list)
-                }
-            } catch (e: IOException) {
-                ErrorReport.printAndWriteLog(e)
-            }
-        } else {
-            if (file.exists()) file.delete()
-        }
+    /** 以前の版（Kotlin の照合）が作っていた変換済みファイルを消す。 */
+    private fun deleteLegacyFiles(entity: AbpEntity) {
+        val dir = getFilterDir()
+        dir.getAbpBlackListFile(entity).delete()
+        dir.getAbpWhiteListFile(entity).delete()
+        dir.getAbpWhitePageListFile(entity).delete()
+        dir.getAbpElementListFile(entity).delete()
     }
 
     companion object {
@@ -264,11 +169,13 @@ class AbpUpdateService : JobIntentService() {
         private const val A_DAY = 24 * AN_HOUR
 
         private const val JOB_ID = 10
+        private const val TAG = "AbpUpdateService"
 
         fun updateAll(context: Context, forceUpdate: Boolean = false, result: UpdateResult? = null) {
             if (!forceUpdate) {
                 val prefs = AdBlockPref.get(context.applicationContext)
-                if (prefs.abpNextUpdateTime < System.currentTimeMillis()) return
+                // 次の更新時刻がまだ先なら何もしない（以前は不等号が逆で、期限を過ぎると更新しなかった）
+                if (prefs.abpNextUpdateTime > System.currentTimeMillis()) return
 
                 if (AppPrefs.abpUpdateWifiOnly.get()) {
                     val cm = context.getSystemService<ConnectivityManager>()!!

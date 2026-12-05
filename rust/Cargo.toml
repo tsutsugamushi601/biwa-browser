@@ -19,6 +19,7 @@ publish = false
 
 [workspace.dependencies]
 biwa-net = { path = "crates/biwa-net" }
+biwa-adblock = { path = "crates/biwa-adblock" }
 
 uniffi = "0.33"
 tokio = { version = "1.54", features = ["rt-multi-thread", "sync", "time", "macros"] }

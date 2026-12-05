@@ -78,6 +78,16 @@ impl From<NetError> for CoreError {
                 "時間内に応答がありませんでした",
                 "再試行",
             ),
+            NetError::Status(code) => Self::user(
+                C::NetworkOffline,
+                format!("サーバーがエラーを返しました（{code}）。アドレスが変わったかもしれません"),
+                "再試行",
+            ),
+            NetError::TooLarge => Self::user(
+                C::NetworkOffline,
+                "データが大きすぎるため受け取りをやめました",
+                "アドレスを確かめる",
+            ),
             NetError::Connect(_) | NetError::Other(_) => Self::user(
                 C::NetworkOffline,
                 "つながりませんでした。通信の状態を確かめてください",

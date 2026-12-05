@@ -19,8 +19,13 @@ package jp.hazuki.yuzubrowser
 import android.app.Application
 import android.content.Context
 import android.content.ContextWrapper
+import android.os.SystemClock
+import android.util.Log
 import android.webkit.WebView
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewStartUpConfig
+import androidx.webkit.WebViewStartUpResult
 import com.squareup.moshi.Moshi
 import dagger.hilt.android.HiltAndroidApp
 import jp.hazuki.yuzubrowser.adblock.registerAdBlockNotification
@@ -34,6 +39,8 @@ import jp.hazuki.yuzubrowser.provider.ProviderManager
 import jp.hazuki.yuzubrowser.ui.BrowserApplication
 import jp.hazuki.yuzubrowser.ui.app.EdgeToEdgeSupport
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
+import org.biwa.core.BiwaCore
+import java.util.concurrent.Executors
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -69,6 +76,34 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
             WebView.enableSlowWholeDocumentDraw()
         }
         Logger.isDebug = BuildConfig.DEBUG
+        // 上の enableSlowWholeDocumentDraw より後（WebView 本体の読み込みが始まる前に呼ぶ決まりのため）
+        startUpInBackground()
+    }
+
+    /**
+     * 最初の画面を出すまでの待ちを減らすため、重い準備を裏のスレッドで先に始める。
+     * - Rust コア（広告ブロックのエンジンの読み込みを含む）
+     * - WebView 本体の読み込み（androidx.webkit の startUpWebView。最初のタブを作るときに待たされにくくなる）
+     */
+    @OptIn(WebViewCompat.ExperimentalAsyncStartUp::class)
+    private fun startUpInBackground() {
+        val executor = Executors.newSingleThreadExecutor { Thread(it, "biwa-startup") }
+        executor.execute {
+            try {
+                BiwaCore.get(this)
+            } catch (e: Throwable) {
+                Log.e(TAG, "core warm-up failed", e)
+            }
+        }
+        val started = SystemClock.elapsedRealtime()
+        WebViewCompat.startUpWebView(this, WebViewStartUpConfig.Builder(executor).build(),
+            object : WebViewCompat.WebViewStartUpCallback {
+                override fun onSuccess(result: WebViewStartUpResult) {
+                    Log.i(TAG, "WebView ready in ${SystemClock.elapsedRealtime() - started}ms " +
+                        "(UI thread ${result.totalTimeInUiThreadMillis}ms)")
+                    executor.shutdown()
+                }
+            })
     }
 
     override fun attachBaseContext(base: Context) {

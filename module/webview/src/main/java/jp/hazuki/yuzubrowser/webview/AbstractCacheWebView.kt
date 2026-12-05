@@ -39,6 +39,9 @@ import jp.hazuki.yuzubrowser.webview.page.WebViewPage
 import jp.hazuki.yuzubrowser.webview.utility.WebViewUtility
 import jp.hazuki.yuzubrowser.webview.utility.trimForHttpHeader
 
+/** 履歴を残す WebView（すばやく戻る機能）で、1ページ分の状態の上限。 */
+internal const val PAGE_STATE_LIMIT = 256 * 1024
+
 internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(context), CustomWebView, WebViewUtility {
     protected var id = System.currentTimeMillis()
 
@@ -52,7 +55,11 @@ internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(con
     private var webLayerType: Int = 0
     private var webLayerPaint: Paint? = null
     override var renderingMode = 0
+    @Volatile
     override var isBlock = false
+
+    @Volatile
+    override var mainFrameUrl: String? = null
     private var acceptThirdPartyCookies: Boolean = false
     private var verticalScrollBarEnabled: Boolean = false
     private var onScrollChangedListener: OnScrollChangedListener? = null

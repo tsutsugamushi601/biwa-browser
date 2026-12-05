@@ -118,6 +118,10 @@ class WebClient(
     private var browserHistoryManager: BrowserHistoryAsyncManager? = null
     private var resourceCheckerList: ArrayList<ResourceChecker>? = null
     private var adBlockController: AdBlockController? = null
+        set(value) {
+            field = value
+            AdBlockWebBridge.controller = value
+        }
     private var miningProtector: MiningProtector? = null
     private var userScriptList: ArrayList<UserScript>? = null
     private var webUploadHandler: WebUploadHandler? = null
@@ -126,6 +130,11 @@ class WebClient(
     }
     private val invertDisableJs by SoftCache {
         activity.readAssetsText("scripts/invert-min.js").replace("%s", "false")
+    }
+
+    init {
+        // WebView を作る前に（見た目の非表示のスクリプトと Service Worker の遮断）
+        AdBlockWebBridge.install()
     }
 
     var isEnableHistory
@@ -162,6 +171,7 @@ class WebClient(
     }
 
     fun destroy() {
+        if (AdBlockWebBridge.controller === adBlockController) AdBlockWebBridge.controller = null
         browserHistoryManager?.destroy()
         browserHistoryManager = null
         webUploadHandler?.destroy()
@@ -368,6 +378,8 @@ class WebClient(
         }
 
         override fun onPageStarted(web: CustomWebView, url: String, favicon: Bitmap?) {
+            // 戻る・進む（一番上のページの通信が来ない）や転送の後も、親ページの URL を今のページに合わせる
+            web.mainFrameUrl = url
             val data = controller.getTabOrNull(web) ?: return
 
             if (AppPrefs.toolbar_auto_open.get()) {
@@ -422,7 +434,10 @@ class WebClient(
             if (data === controller.currentTabData) {
                 controller.notifyChangeWebState(data)
 
-                web.view.postDelayed({ controller.adjustBrowserPadding(data) }, 50)
+                web.view.postDelayed({
+                    // 50ms の間にタブが替わったり、表示が止まって作り直したりしていたら何もしない
+                    if (data === controller.currentTabData && data.mWebView === web) controller.adjustBrowserPadding(data)
+                }, 50)
             }
 
             controller.tabManager.takeThumbnailIfNeeded(data)
@@ -463,13 +478,6 @@ class WebClient(
             if (web.isInvertMode) {
                 web.evaluateJavascript(invertEnableJs, null)
             }
-            val adBlockController = adBlockController
-            if (adBlockController != null) {
-                adBlockController.loadScript(Uri.parse(url))?.let {
-                    web.evaluateJavascript(it, null)
-                }
-            }
-
             applyUserScript(web, url, UserScript.RunAt.END)
         }
 
@@ -542,6 +550,12 @@ class WebClient(
             }
         }
 
+        override fun onRenderProcessGone(web: CustomWebView, didCrash: Boolean): Boolean {
+            // true を返さないとアプリごと終わる。WebView は controller 側で捨てて作り直す
+            controller.onRenderProcessGone(web, didCrash)
+            return true
+        }
+
         override fun shouldInterceptRequest(web: CustomWebView, request: WebResourceRequest): WebResourceResponse? {
             if ("biwa".equals(request.url.scheme, ignoreCase = true)) {
                 if (request.url.isHelpUrl()) {
@@ -567,20 +581,21 @@ class WebClient(
             val uri = Uri.parse(tabIndexData.url ?: "")
 
             adBlockController?.run {
-                val host = uri.host
-                if (host != null) {
-                    if (request.isForMainFrame) {
-                        web.isBlock = !isWhitePage(request.url)
-                    }
+                if (request.isForMainFrame) {
+                    // タブの URL（UI スレッドで後から変わる）ではなく、ここで覚えた URL を親ページとして使う
+                    web.mainFrameUrl = request.url.toString()
+                    web.isBlock = !isWhitePage(request.url)
+                }
 
-                    if (web.isBlock) {
-                        val filter = isBlock(request.getContentRequest(uri ?: Uri.parse("")))
-                        if (filter != null) {
-                            return if (request.isForMainFrame) {
-                                createMainFrameDummy(activity, request.url, filter.pattern)
-                            } else {
-                                createDummy(request.url)
-                            }
+                if (web.isBlock) {
+                    // 出したページ: メインフレームなら無し、それ以外は今読んでいる一番上のページ
+                    val pageUrl = if (request.isForMainFrame) "" else web.mainFrameUrl ?: tabIndexData.url ?: ""
+                    val decision = check(request, pageUrl)
+                    if (decision.blocked) {
+                        return if (request.isForMainFrame) {
+                            createMainFrameDummy(activity, request.url, decision.matchedFilter ?: "")
+                        } else {
+                            createDummy(decision)
                         }
                     }
                 }

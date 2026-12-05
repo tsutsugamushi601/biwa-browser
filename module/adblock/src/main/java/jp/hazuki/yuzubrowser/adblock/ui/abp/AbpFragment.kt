@@ -25,7 +25,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import dagger.hilt.android.AndroidEntryPoint
+import jp.hazuki.yuzubrowser.adblock.BROADCAST_ACTION_UPDATE_AD_BLOCK_DATA
 import jp.hazuki.yuzubrowser.adblock.R
+import jp.hazuki.yuzubrowser.adblock.adblockKey
+import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpElementListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpBlackListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpWhiteListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpWhitePageListFile
@@ -34,7 +37,11 @@ import jp.hazuki.yuzubrowser.adblock.filter.unified.getFilterDir
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDatabase
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpEntity
 import jp.hazuki.yuzubrowser.adblock.service.AbpUpdateService
+import jp.hazuki.yuzubrowser.core.eventbus.LocalEventBus
+import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
 import jp.hazuki.yuzubrowser.core.utility.utils.ui
+import org.biwa.core.BiwaCore
+import org.biwa.core.ffi.CoreException
 import jp.hazuki.yuzubrowser.ui.extensions.applyIconColor
 import jp.hazuki.yuzubrowser.ui.widget.recycler.OnRecyclerListener
 import javax.inject.Inject
@@ -126,6 +133,13 @@ class AbpFragment : Fragment(), OnRecyclerListener, AddAbpDialog.OnAddItemListen
             dir.getAbpBlackListFile(entity).delete()
             dir.getAbpWhiteListFile(entity).delete()
             dir.getAbpWhitePageListFile(entity).delete()
+            dir.getAbpElementListFile(entity).delete()
+            try {
+                BiwaCore.get(requireContext()).adblockRemoveList(entity.adblockKey)
+            } catch (e: CoreException) {
+                ErrorReport.printAndWriteLog(e)
+            }
+            LocalEventBus.getDefault().notify(BROADCAST_ACTION_UPDATE_AD_BLOCK_DATA)
             val i = adapter.items.indexOf(entity)
             adapter.items.removeAt(i)
             adapter.notifyItemRemoved(i)

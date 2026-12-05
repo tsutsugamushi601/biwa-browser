@@ -9,6 +9,7 @@
 
 uniffi::setup_scaffolding!("biwa_core");
 
+mod adblock;
 #[cfg(target_os = "android")]
 mod android;
 mod error;
@@ -21,6 +22,9 @@ use std::time::Duration;
 
 use tokio::runtime::Runtime;
 
+pub use adblock::{
+    AdblockBuildReport, CosmeticInjection, FilterListInfo, NetworkCheckDecision, NetworkCheckInput,
+};
 pub use error::{CallbackError, CoreError, UserFriendlyErrorCode};
 pub use logging::NativeLogSink;
 use tasks::{TaskRegistry, run_on_runtime};
@@ -87,6 +91,7 @@ pub struct BiwaRustCore {
     cache_dir: PathBuf,
     http: biwa_net::HttpClient,
     tasks: Arc<TaskRegistry>,
+    adblock: Arc<biwa_adblock::Adblock>,
 }
 
 #[uniffi::export]
@@ -110,12 +115,14 @@ impl BiwaRustCore {
             let _enter = runtime().enter();
             biwa_net::HttpClient::new()?
         };
+        let adblock = Arc::new(biwa_adblock::Adblock::open(&data_dir)?);
         tracing::info!("BiwaRustCore {} ready", env!("CARGO_PKG_VERSION"));
         Ok(Arc::new(Self {
             data_dir,
             cache_dir,
             http,
             tasks: Arc::new(TaskRegistry::default()),
+            adblock,
         }))
     }
 
@@ -194,6 +201,98 @@ impl BiwaRustCore {
             Ok(())
         })
         .await
+    }
+
+    // ---- 広告ブロック ----
+
+    /// 使う一覧と利用者のルールを決めて、エンジンを用意する。前回と同じなら何もしない。
+    /// 入力が同じなら保存済みのバイナリから読むので速い（2回目以降の起動）。
+    pub async fn adblock_apply_config(
+        &self,
+        list_keys: Vec<String>,
+        user_rules: String,
+    ) -> Result<AdblockBuildReport, CoreError> {
+        let ab = Arc::clone(&self.adblock);
+        run_on_runtime(async move {
+            let config = biwa_adblock::AdblockConfig {
+                list_keys,
+                user_rules,
+            };
+            tokio::task::spawn_blocking(move || ab.apply_config(&config))
+                .await
+                .map_err(|e| CoreError::internal(format!("adblock build: {e}")))?
+                .map(Into::into)
+                .map_err(Into::into)
+        })
+        .await
+    }
+
+    /// 一覧をネットから取って保存する（変わっていなければ取り直さない。`force` で必ず取る）。
+    /// 反映は `adblock_apply_config` で。
+    pub async fn adblock_fetch_list(
+        &self,
+        key: String,
+        url: String,
+        force: bool,
+    ) -> Result<FilterListInfo, CoreError> {
+        let ab = Arc::clone(&self.adblock);
+        let http = self.http.clone();
+        run_on_runtime(async move {
+            let info = ab.fetch_list(&http, &key, &url, force).await?;
+            tracing::info!(key, changed = info.changed, bytes = info.bytes, "adblock list fetched");
+            Ok(info.into())
+        })
+        .await
+    }
+
+    /// 一覧の本文を直接置く（アプリ内の一覧・端末のファイル）。裏のスレッドから呼ぶこと。
+    pub fn adblock_put_list(&self, key: String, text: String) -> Result<FilterListInfo, CoreError> {
+        Ok(self.adblock.put_list(&key, &text)?.into())
+    }
+
+    pub fn adblock_remove_list(&self, key: String) -> Result<(), CoreError> {
+        Ok(self.adblock.remove_list(&key)?)
+    }
+
+    pub fn adblock_list_info(&self, key: String) -> Result<Option<FilterListInfo>, CoreError> {
+        Ok(self.adblock.list_info(&key)?.map(Into::into))
+    }
+
+    /// Yuzu の書式の利用者リスト（ブロック・許可）を ABP の書式へ直す。
+    pub fn adblock_legacy_rules(&self, deny: Vec<String>, allow: Vec<String>) -> String {
+        biwa_adblock::legacy::rules_text(
+            deny.iter().map(String::as_str),
+            allow.iter().map(String::as_str),
+        )
+    }
+
+    /// 通信を止めるか決める。どのスレッドからでも呼べる（速い）。
+    pub fn check_network_request(&self, input: NetworkCheckInput) -> NetworkCheckDecision {
+        self.adblock
+            .check(&biwa_adblock::NetworkQuery {
+                url: &input.url,
+                source_url: &input.source_url,
+                request_type: input.request_type.as_deref(),
+                sec_fetch_dest: input.sec_fetch_dest.as_deref(),
+                accept: input.accept.as_deref(),
+                is_main_frame: input.is_main_frame,
+            })
+            .into()
+    }
+
+    /// ページを開くときに隠す要素とスクリプトレット。
+    pub fn get_cosmetic_resources(&self, url: String) -> CosmeticInjection {
+        self.adblock.cosmetic(&url).into()
+    }
+
+    /// ページに現れた class / id から、隠すセレクタを引く。
+    pub fn resolve_dynamic_selectors(
+        &self,
+        classes: Vec<String>,
+        ids: Vec<String>,
+        exceptions: Vec<String>,
+    ) -> Vec<String> {
+        self.adblock.hidden_selectors(&classes, &ids, &exceptions)
     }
 }
 

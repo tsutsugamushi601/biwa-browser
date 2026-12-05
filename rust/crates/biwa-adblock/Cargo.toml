@@ -1,9 +1,23 @@
 [package]
 name = "biwa-adblock"
-description = "広告ブロック（Phase 2 で adblock-rust を入れる）"
+description = "広告ブロック（Brave の adblock-rust を使う。フィルタの取得・版付きキャッシュ・差し替え）"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish.workspace = true
 
 [dependencies]
+biwa-net.workspace = true
+# MPL-2.0。ソースは写さず、依存として使うだけ。
+# 既定の single-thread を外す（Engine を Send + Sync にして、どのスレッドからも引けるようにする）。
+adblock = { version = "0.13.6", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+arc-swap = "1.9"
+base64 = "0.23"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

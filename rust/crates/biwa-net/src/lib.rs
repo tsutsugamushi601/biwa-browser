@@ -24,6 +24,10 @@ pub enum NetError {
     Tls(String),
     #[error("時間内に応答がありませんでした")]
     Timeout,
+    #[error("サーバーがエラーを返しました（{0}）")]
+    Status(u16),
+    #[error("データが大きすぎます")]
+    TooLarge,
     #[error("通信に失敗しました: {0}")]
     Other(String),
 }
@@ -62,13 +66,7 @@ impl HttpClient {
 
     /// `url` に GET を送り、状態・HTTP 版・本文の長さ・かかった時間を返す（本文は捨てる）。
     pub async fn probe(&self, url: &str) -> Result<ProbeResult, NetError> {
-        let parsed = reqwest::Url::parse(url).map_err(|e| NetError::InvalidUrl(e.to_string()))?;
-        if !matches!(parsed.scheme(), "http" | "https") {
-            return Err(NetError::InvalidUrl(format!(
-                "{} は使えません",
-                parsed.scheme()
-            )));
-        }
+        let parsed = parse_http_url(url)?;
         let started = Instant::now();
         let resp = self.inner.get(parsed).send().await.map_err(classify)?;
         let status = resp.status().as_u16();
@@ -81,6 +79,83 @@ impl HttpClient {
             elapsed_ms: started.elapsed().as_millis() as u64,
         })
     }
+}
+
+/// 条件付き GET の結果。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FetchOutcome {
+    /// 前回から変わっていない（304）。
+    NotModified,
+    Fetched {
+        body: Vec<u8>,
+        etag: Option<String>,
+        last_modified: Option<String>,
+    },
+}
+
+impl HttpClient {
+    /// `url` を条件付き GET で取る（`etag`・`last_modified` は前回の応答のもの）。
+    /// http/https だけ。本文が `max_bytes` を超えたら途中で止めてエラーにする。2xx 以外もエラー。
+    pub async fn fetch_conditional(
+        &self,
+        url: &str,
+        etag: Option<&str>,
+        last_modified: Option<&str>,
+        max_bytes: usize,
+    ) -> Result<FetchOutcome, NetError> {
+        use reqwest::header::{ETAG, IF_MODIFIED_SINCE, IF_NONE_MATCH, LAST_MODIFIED};
+
+        let parsed = parse_http_url(url)?;
+        let mut req = self.inner.get(parsed);
+        if let Some(v) = etag {
+            req = req.header(IF_NONE_MATCH, v);
+        }
+        if let Some(v) = last_modified {
+            req = req.header(IF_MODIFIED_SINCE, v);
+        }
+        let mut resp = req.send().await.map_err(classify)?;
+        let status = resp.status();
+        if status == reqwest::StatusCode::NOT_MODIFIED {
+            return Ok(FetchOutcome::NotModified);
+        }
+        if !status.is_success() {
+            return Err(NetError::Status(status.as_u16()));
+        }
+        if resp.content_length().is_some_and(|n| n > max_bytes as u64) {
+            return Err(NetError::TooLarge);
+        }
+        let header = |name| {
+            resp.headers()
+                .get(name)
+                .and_then(|v: &reqwest::header::HeaderValue| v.to_str().ok())
+                .map(str::to_owned)
+        };
+        let etag = header(ETAG);
+        let last_modified = header(LAST_MODIFIED);
+        let mut body = Vec::new();
+        while let Some(chunk) = resp.chunk().await.map_err(classify)? {
+            if body.len() + chunk.len() > max_bytes {
+                return Err(NetError::TooLarge);
+            }
+            body.extend_from_slice(&chunk);
+        }
+        Ok(FetchOutcome::Fetched {
+            body,
+            etag,
+            last_modified,
+        })
+    }
+}
+
+fn parse_http_url(url: &str) -> Result<reqwest::Url, NetError> {
+    let parsed = reqwest::Url::parse(url).map_err(|e| NetError::InvalidUrl(e.to_string()))?;
+    if !matches!(parsed.scheme(), "http" | "https") {
+        return Err(NetError::InvalidUrl(format!(
+            "{} は使えません",
+            parsed.scheme()
+        )));
+    }
+    Ok(parsed)
 }
 
 /// reqwest のエラーを、利用者向けに分けやすい種類へ振り分ける。

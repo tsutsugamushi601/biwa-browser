@@ -246,7 +246,7 @@ internal class LimitCacheWebView(context: Context, private val moshi: Moshi) : A
 
         for (tabData in tabCache.values) {
             val state = Bundle()
-            tabData.webView.saveState(state)
+            tabData.webView.saveStateLimited(state, PAGE_STATE_LIMIT)
             tabSaveData.put(tabData.id, state)
             outState.putBoolean(BUNDLE_LOADED + tabData.id, true)
         }
@@ -288,7 +288,7 @@ internal class LimitCacheWebView(context: Context, private val moshi: Moshi) : A
 
     override fun onCacheOverflow(tabData: WebViewPage) {
         val bundle = Bundle()
-        tabData.webView.saveState(bundle)
+        tabData.webView.saveStateLimited(bundle, PAGE_STATE_LIMIT)
         tabSaveData.put(tabData.id, bundle)
         tabData.webView.setEmbeddedTitleBarMethod(null)
         tabData.webView.destroy()

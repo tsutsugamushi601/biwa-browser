@@ -60,6 +60,18 @@ public interface TabManager {
 
     MainTabData get(CustomWebView web);
 
+    /** 生きている WebView の中からだけ探す（見つからなくても作り直さない）。 */
+    MainTabData findLoaded(CustomWebView web);
+
+    /**
+     * WebView を保存せずに捨てる（レンダラが落ちて使えなくなったとき）。
+     * 次にそのタブを使うときに、最後に保存した状態（無ければ URL）から作り直す。
+     */
+    void discardWebView(MainTabData tab);
+
+    /** 生きている WebView を keep 個まで減らす（いまのタブは残す。減らす分は状態を保存してから捨てる）。 */
+    void trimLiveTabs(int keep);
+
     TabIndexData getIndexData(int no);
 
     TabIndexData getIndexData(long id);

@@ -1,0 +1,143 @@
+// Copyright (C) 2026 Biwa Browser contributors
+// SPDX-License-Identifier: Apache-2.0
+
+//! 広告ブロックの窓口（Kotlin へ見せる型と変換）。中身は biwa-adblock。
+
+use biwa_adblock::{AdblockError, BuildReport, CosmeticResult, ListInfo, NetworkVerdict};
+
+use crate::error::{CoreError, UserFriendlyErrorCode};
+
+/// 通信1件の問い合わせ（WebView の shouldInterceptRequest / Service Worker から）。
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct NetworkCheckInput {
+    pub url: String,
+    /// その通信を出したページ。分からなければ空文字。
+    pub source_url: String,
+    /// 種類が分かっていれば（例: "websocket"）。分からなければ None（下の見出しから推し量る）。
+    pub request_type: Option<String>,
+    /// 要求の見出し `Sec-Fetch-Dest`。
+    pub sec_fetch_dest: Option<String>,
+    /// 要求の見出し `Accept`。
+    pub accept: Option<String>,
+    pub is_main_frame: bool,
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct NetworkCheckDecision {
+    pub blocked: bool,
+    /// 止めるときに返す置き換え（無ければ空の中身を返す）。
+    pub redirect_mime: Option<String>,
+    pub redirect_body: Option<Vec<u8>>,
+    pub rewritten_url: Option<String>,
+    pub matched_filter: Option<String>,
+    /// 決めた種類（ログ・確認用）。
+    pub request_type: String,
+}
+
+impl From<NetworkVerdict> for NetworkCheckDecision {
+    fn from(v: NetworkVerdict) -> Self {
+        let (redirect_mime, redirect_body) = match v.redirect {
+            Some((m, b)) => (Some(m), Some(b)),
+            None => (None, None),
+        };
+        Self {
+            blocked: v.blocked,
+            redirect_mime,
+            redirect_body,
+            rewritten_url: v.rewritten_url,
+            matched_filter: v.matched_filter,
+            request_type: v.request_type.to_owned(),
+        }
+    }
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct CosmeticInjection {
+    pub hide_selectors: Vec<String>,
+    pub injected_script: String,
+    pub generic_exceptions: Vec<String>,
+    /// true なら一般ルール（ページに出てきた class/id から引くもの）を使わない。
+    pub generichide: bool,
+}
+
+impl From<CosmeticResult> for CosmeticInjection {
+    fn from(c: CosmeticResult) -> Self {
+        Self {
+            hide_selectors: c.hide_selectors,
+            injected_script: c.injected_script,
+            generic_exceptions: c.exceptions,
+            generichide: c.generichide,
+        }
+    }
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct FilterListInfo {
+    pub key: String,
+    pub url: Option<String>,
+    pub title: Option<String>,
+    pub homepage: Option<String>,
+    pub expires_hours: Option<u32>,
+    pub last_modified: Option<String>,
+    pub fetched_at_ms: u64,
+    pub bytes: u64,
+    /// 今回の取得で中身が変わった。
+    pub changed: bool,
+}
+
+impl From<ListInfo> for FilterListInfo {
+    fn from(i: ListInfo) -> Self {
+        Self {
+            key: i.key,
+            url: i.url,
+            title: i.title,
+            homepage: i.homepage,
+            expires_hours: i.expires_hours,
+            last_modified: i.last_modified,
+            fetched_at_ms: i.fetched_at_ms,
+            bytes: i.bytes,
+            changed: i.changed,
+        }
+    }
+}
+
+#[derive(Debug, Clone, uniffi::Record)]
+pub struct AdblockBuildReport {
+    pub unchanged: bool,
+    pub from_cache: bool,
+    pub missing_keys: Vec<String>,
+    pub list_count: u32,
+    pub elapsed_ms: u64,
+}
+
+impl From<BuildReport> for AdblockBuildReport {
+    fn from(r: BuildReport) -> Self {
+        Self {
+            unchanged: r.unchanged,
+            from_cache: r.from_cache,
+            missing_keys: r.missing_keys,
+            list_count: r.list_count,
+            elapsed_ms: r.elapsed_ms,
+        }
+    }
+}
+
+impl From<AdblockError> for CoreError {
+    fn from(e: AdblockError) -> Self {
+        match e {
+            AdblockError::Net(n) => n.into(),
+            AdblockError::InvalidKey(k) => CoreError::user(
+                UserFriendlyErrorCode::InvalidConfigJson,
+                format!("フィルタ一覧の名前が正しくありません（{k}）"),
+                "設定を開く",
+            ),
+            AdblockError::NotAFilterList => CoreError::user(
+                UserFriendlyErrorCode::InvalidConfigJson,
+                "このアドレスはフィルタの一覧ではありません（Web ページが返ってきました）",
+                "アドレスを確かめる",
+            ),
+            AdblockError::Io(io) => CoreError::internal(format!("adblock io: {io}")),
+            AdblockError::Join(j) => CoreError::internal(format!("adblock join: {j}")),
+        }
+    }
+}

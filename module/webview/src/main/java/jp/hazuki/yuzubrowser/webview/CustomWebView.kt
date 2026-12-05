@@ -92,6 +92,9 @@ interface CustomWebView {
 
     var isBlock: Boolean
 
+    /** いま読み込んでいる一番上のページの URL（通信を見るスレッドで書き換える。広告ブロックの親ページ判定用）。 */
+    var mainFrameUrl: String?
+
     val canPullToRefresh: Boolean
 
     fun canGoBack(): Boolean
@@ -158,6 +161,14 @@ interface CustomWebView {
     fun resumeTimers()
 
     fun saveState(outState: Bundle): WebBackForwardList?
+
+    /**
+     * [maxBytes] 以内で状態を保存する（大きすぎるときは古い履歴から捨てる）。
+     * 対応していない WebView では [saveState] と同じ。
+     */
+    fun saveStateLimited(outState: Bundle, maxBytes: Int) {
+        saveState(outState)
+    }
 
     fun setDownloadListener(listener: DownloadListener?)
 

@@ -1,5 +1,6 @@
 /*
- * Copyright (C) 2017-2019 Hazuki
+ * Copyright (C) 2017-2021 Hazuki
+ * Copyright (C) 2026 Biwa Browser contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,103 +19,152 @@ package jp.hazuki.yuzubrowser.adblock
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
+import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
-import jp.hazuki.yuzubrowser.adblock.core.*
-import jp.hazuki.yuzubrowser.adblock.filter.ContentFilter
-import jp.hazuki.yuzubrowser.adblock.filter.abp.ABP_PREFIX_ALLOW
-import jp.hazuki.yuzubrowser.adblock.filter.abp.ABP_PREFIX_DENY
-import jp.hazuki.yuzubrowser.adblock.filter.abp.ABP_PREFIX_DISABLE_ELEMENT_PAGE
-import jp.hazuki.yuzubrowser.adblock.filter.unified.element.ElementContainer
-import jp.hazuki.yuzubrowser.adblock.filter.unified.getFilterDir
+import jp.hazuki.yuzubrowser.adblock.core.FilterContainer
+import jp.hazuki.yuzubrowser.adblock.core.ContentRequest
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDao
+import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpEntity
 import jp.hazuki.yuzubrowser.adblock.repository.original.AdBlockManager
+import jp.hazuki.yuzubrowser.adblock.service.AbpUpdateService
 import jp.hazuki.yuzubrowser.core.utility.extensions.getNoCacheResponse
 import jp.hazuki.yuzubrowser.core.utility.utils.IOUtils
-import jp.hazuki.yuzubrowser.core.utility.utils.getMimeType
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.async
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import org.biwa.core.BiwaCore
+import org.biwa.core.ffi.CosmeticInjection
+import org.biwa.core.ffi.NetworkCheckDecision
+import org.biwa.core.ffi.NetworkCheckInput
 import java.io.ByteArrayInputStream
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 
-class AdBlockController(private val context: Context, private val abpDao: AbpDao) {
-    private val dummyImage: ByteArray = IOUtils.readByte(context.resources.assets.open("blank.png"))
-    private val dummy = WebResourceResponse("text/plain", "UTF-8", EmptyInputStream())
+/**
+ * 広告ブロック（照合は Rust コアの adblock-rust、購読一覧と利用者の一覧はこれまでの画面のまま）。
+ *
+ * - [update] で、有効な購読一覧と利用者のブロック・許可一覧を Rust へ渡す。入力が前回と同じなら
+ *   保存済みのエンジンを読むだけ（2回目以降の起動は速い）。
+ * - 「広告ブロックしないページ」（white_page 一覧）はサイト別のシールドとしてここで判定する。
+ */
+class AdBlockController(context: Context, private val abpDao: AbpDao) {
+    private val context = context.applicationContext
+    private val dummyImage: ByteArray = IOUtils.readByte(this.context.resources.assets.open("blank.png"))
+    private val manager: AdBlockManager = AdBlockManager(this.context)
+    private val core = BiwaCore.get(this.context)
 
-    private val manager: AdBlockManager = AdBlockManager(context)
-    private var adBlocker: Blocker? = null
-    private var elementBlocker: CosmeticFiltering? = null
-    private var isAbpIgnoreGenericElement = false
+    @Volatile
+    private var allowPages: FilterContainer? = null
+
+    @Volatile
     private var waitForLoading: CountDownLatch? = null
+
+    /** update を頼んだ回数（一番新しい分だけ流す）。 */
+    private val generation = AtomicInteger()
+
+    /** 見た目の非表示（要素隠し）を使うか。 */
+    @Volatile
+    var isCosmeticEnabled = AppPrefs.isAbpUseElementHide.get()
+        private set
 
     init {
         update()
     }
 
     fun update() {
-        waitForLoading = CountDownLatch(1)
-        GlobalScope.launch(Dispatchers.IO) {
+        val latch = CountDownLatch(1)
+        waitForLoading = latch
+        isCosmeticEnabled = AppPrefs.isAbpUseElementHide.get()
+        val gen = generation.incrementAndGet()
+        // 1本ずつ順に流す（古い方が新しい方を上書きしないように）。後から頼まれた分があれば古い分は飛ばす
+        scope.launch {
             try {
-                val abpLoader = AbpLoader(context.getFilterDir(), abpDao.getAll())
-                val deny = async {
-                    FilterContainer().also {
-                        abpLoader.loadAll(ABP_PREFIX_DENY).forEach(it::plusAssign)
-                    }
-                }
-                val allow = async {
-                    FilterContainer().also {
-                        abpLoader.loadAll(ABP_PREFIX_ALLOW).forEach(it::plusAssign)
-                    }
-                }
-                val allowPage = async {
-                    FilterContainer().also {
-                        manager.getCachedMatcherList(AdBlockManager.ALLOW_PAGE_TABLE_NAME).forEach(it::plusAssign)
-                    }
-                }
+                if (gen != generation.get()) return@launch
+                val pages = FilterContainer()
+                manager.getCachedMatcherList(AdBlockManager.ALLOW_PAGE_TABLE_NAME).forEach(pages::plusAssign)
+                allowPages = pages
 
-                if (AppPrefs.isAbpUseElementHide.get()) {
-                    val disableCosmetic = async {
-                        FilterContainer().also {
-                            abpLoader.loadAll(ABP_PREFIX_DISABLE_ELEMENT_PAGE).forEach(it::plusAssign)
-                        }
-                    }
-                    val elementFilter = async {
-                        ElementContainer().also {
-                            abpLoader.loadAllElementFilter().forEach(it::plusAssign)
-                        }
-                    }
+                val entities = abpDao.getAll()
+                val keys = entities.filter { it.enabled }.map { it.adblockKey }
+                val deny = AdBlockManager.getProvider(context, AdBlockManager.TYPE_DENY_TABLE).enableItems.map { it.match }
+                val allow = AdBlockManager.getProvider(context, AdBlockManager.TYPE_ALLOW_TABLE).enableItems.map { it.match }
+                val userRules = core.adblockLegacyRules(deny, allow)
 
-                    elementBlocker = CosmeticFiltering(disableCosmetic.await(), elementFilter.await())
-                }
+                val report = core.adblockApplyConfig(keys, userRules)
+                Log.i(TAG, "adblock ready: lists=${report.listCount} cache=${report.fromCache} " +
+                    "unchanged=${report.unchanged} ${report.elapsedMs}ms")
 
-                adBlocker = Blocker(allowPage.await(), allow.await(), deny.await())
-
-                isAbpIgnoreGenericElement = AppPrefs.isAbpIgnoreGenericElement.get()
+                // 本文がまだ無い一覧（入れ直し直後・以前の版からの移行）は取りに行く（1回だけ）
+                requestMissing(entities, report.missingKeys)
+            } catch (e: Exception) {
+                Log.e(TAG, "adblock update failed", e)
             } finally {
-                waitForLoading?.countDown()
-                waitForLoading = null
+                latch.countDown()
+                if (waitForLoading === latch) waitForLoading = null
             }
         }
     }
 
-    fun isWhitePage(pageUrl: Uri): Boolean {
-        waitForLoading?.await()
-        return adBlocker?.isWhitePage(pageUrl) ?: false
+    private fun requestMissing(entities: List<AbpEntity>, missing: List<String>) {
+        if (missing.isEmpty()) return
+        synchronized(requested) {
+            entities.filter { it.enabled && it.adblockKey in missing && requested.add(it.adblockKey) }
+        }.forEach { AbpUpdateService.update(context, it) }
     }
 
-    fun isBlock(contentRequest: ContentRequest): ContentFilter? {
-        waitForLoading?.await()
-        return adBlocker?.isBlock(contentRequest)
+    /** 読み込み中なら少し待つ（起動直後に広告が漏れないように。待ちすぎてページを止めないよう上限つき）。 */
+    private fun awaitReady() {
+        waitForLoading?.await(LOAD_WAIT_SECONDS, TimeUnit.SECONDS)
     }
 
-    fun createDummy(uri: Uri): WebResourceResponse {
-        val mimeType = getMimeType(uri.toString())
-        return if (mimeType.startsWith("image/")) {
+    /**
+     * 広告ブロックしないページ（サイト別のシールドを外したページ）か。
+     * @param wait 読み込み中なら待つ（UI スレッドからは false で呼ぶ）
+     */
+    fun isWhitePage(pageUrl: Uri, wait: Boolean = true): Boolean {
+        if (wait) awaitReady()
+        val pages = allowPages ?: return false
+        return pages[ContentRequest(pageUrl, pageUrl, ContentRequest.TYPE_DOCUMENT, false)] != null
+    }
+
+    /**
+     * 通信を止めるか決める。
+     * @param pageUrl その通信を出したページ（分からなければ空）
+     */
+    fun check(request: WebResourceRequest, pageUrl: String): NetworkCheckDecision {
+        awaitReady()
+        val headers = request.requestHeaders
+        val url = request.url.toString()
+        val type = when (request.url.scheme?.lowercase()) {
+            "ws", "wss" -> "websocket"
+            else -> if (headers.header("X-Requested-With") == "XMLHttpRequest") "xmlhttprequest" else null
+        }
+        return core.checkNetworkRequest(NetworkCheckInput(
+            url = url,
+            sourceUrl = pageUrl,
+            requestType = type,
+            secFetchDest = headers.header("Sec-Fetch-Dest"),
+            accept = headers.header("Accept"),
+            isMainFrame = request.isForMainFrame,
+        ))
+    }
+
+    /** 止めた通信に返す中身（置き換えがあればそれ、なければ空）。 */
+    fun createDummy(decision: NetworkCheckDecision): WebResourceResponse {
+        val mime = decision.redirectMime
+        val body = decision.redirectBody
+        if (mime != null && body != null) {
+            return WebResourceResponse(mime, null, ByteArrayInputStream(body))
+        }
+        return if (decision.requestType == "image") {
             WebResourceResponse("image/png", null, ByteArrayInputStream(dummyImage))
         } else {
-            dummy
+            WebResourceResponse("text/plain", "UTF-8", EmptyInputStream())
         }
     }
 
@@ -122,24 +172,50 @@ class AdBlockController(private val context: Context, private val abpDao: AbpDao
         val builder = StringBuilder("<meta charset=utf-8>" +
             "<meta content=\"width=device-width,initial-scale=1,minimum-scale=1\"name=viewport>" +
             "<style>body{padding:5px 15px;background:#fafafa}body,p{text-align:center}p{margin:20px 0 0}" +
-            "pre{margin:5px 0;padding:5px;background:#ddd}</style><title>")
+            "pre{margin:5px 0;padding:5px;background:#ddd;white-space:pre-wrap;word-break:break-all}</style><title>")
             .append(context.getText(R.string.pref_ad_block))
             .append("</title><p>")
             .append(context.getText(R.string.ad_block_blocked_page))
             .append("<pre>")
-            .append(uri)
+            .append(uri.toString().escapeHtml())
             .append("</pre><p>")
             .append(context.getText(R.string.ad_block_blocked_filter))
             .append("<pre>")
-            .append(pattern)
+            .append(pattern.escapeHtml())
             .append("</pre>")
 
         return getNoCacheResponse("text/html", builder)
     }
 
-    fun loadScript(url: Uri): String? {
-        val cosmetic = elementBlocker ?: return null
+    /** ページを開いたときに隠す要素とスクリプトレット。使わない設定なら null。 */
+    fun cosmetic(frameUrl: String): CosmeticInjection? {
+        if (!isCosmeticEnabled) return null
+        return core.getCosmeticResources(frameUrl)
+    }
 
-        return cosmetic.loadScript(url)
+    /** ページに現れた class / id から、隠すセレクタを引く。 */
+    fun dynamicSelectors(classes: List<String>, ids: List<String>, exceptions: List<String>): List<String> {
+        if (!isCosmeticEnabled) return emptyList()
+        return core.resolveDynamicSelectors(classes, ids, exceptions)
+    }
+
+    private fun Map<String, String>.header(name: String): String? =
+        entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.value
+
+    private fun String.escapeHtml(): String =
+        replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
+
+    companion object {
+        private const val TAG = "AdBlock"
+        private const val LOAD_WAIT_SECONDS = 5L
+
+        @OptIn(ExperimentalCoroutinesApi::class)
+        private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(1))
+        /** このプロセスで取りに行った一覧（何度も頼まないように）。 */
+        private val requested = HashSet<String>()
     }
 }
+
+/** Rust コアで一覧を区別する名前。 */
+val AbpEntity.adblockKey: String
+    get() = "abp_$entityId"

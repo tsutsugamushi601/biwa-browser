@@ -12,6 +12,7 @@ crate-type = ["cdylib", "lib"]
 
 [dependencies]
 biwa-net.workspace = true
+biwa-adblock.workspace = true
 uniffi.workspace = true
 tokio.workspace = true
 tokio-util.workspace = true

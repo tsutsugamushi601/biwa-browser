@@ -192,7 +192,7 @@ internal class CacheWebView(context: Context) : AbstractCacheWebView(context), W
         outState.putInt("CacheWebView.WEB_CURRENT_COUNT", current)
         for ((i, web) in mList.withIndex()) {
             val state = Bundle()
-            web.webView.saveState(state)
+            web.webView.saveStateLimited(state, PAGE_STATE_LIMIT)
             outState.putBundle("CacheWebView.WEB_NO$i", state)
         }
         return null

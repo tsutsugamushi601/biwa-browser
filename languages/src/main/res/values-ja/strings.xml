@@ -179,6 +179,7 @@
     <string name="page_info">ページ情報</string>
     <string name="tab_history">タブ内履歴</string>
     <string name="tab_restored_succeed">タブを復元しました</string>
+    <string name="tab_renderer_gone_reloaded">ページの表示が止まったため、読み込み直しました</string>
     <string name="tab_restored_failed">復元できるタブがありません</string>
     <string name="tab_restored_setting_error">[ブラウザ設定]-[閉じたタブを保存]をオンにしてください</string>
     <string name="toggle_enable">オンにしました</string>

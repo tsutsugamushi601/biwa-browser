@@ -124,6 +124,7 @@ dependencies {
     ksp(Libs.moshiCodeGen)
     implementation(Libs.okhttp)
     implementation(AndroidX.appcompat)
+    implementation(AndroidX.webkit)
     implementation(AndroidX.fix_preference)
     implementation(AndroidX.room)
     implementation(AndroidX.documentFile)
@@ -141,6 +142,7 @@ dependencies {
     implementation(project(":module:bookmark"))
     implementation(project(":module:history"))
     implementation(project(":module:search"))
+    implementation(project(":core-rust"))
     implementation(Libs.kotlin_stdlib)
 
     implementation(Dagger.hilt)
