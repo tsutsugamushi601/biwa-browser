@@ -101,7 +101,7 @@ pub async fn stream_chat(
         _ = cancel.cancelled() => return Err(AiError::Cancelled),
         r = tokio::time::timeout(timeout, client.exec_chat_stream(target, req, Some(&opts))) => r,
     };
-    let mut res = started.map_err(|_| AiError::Timeout)?.map_err(|e| classify(label, &e))?;
+    let mut res = started.map_err(|_| AiError::Timeout)?.map_err(|e| classify(label, key, &e))?;
 
     let mut full = String::new();
     loop {
@@ -111,7 +111,7 @@ pub async fn stream_chat(
             n = tokio::time::timeout(timeout, res.stream.next()) => n,
         };
         let Some(ev) = next.map_err(|_| AiError::Timeout)? else { break };
-        match ev.map_err(|e| classify(label, &e))? {
+        match ev.map_err(|e| classify(label, key, &e))? {
             ChatStreamEvent::Chunk(c) => {
                 if c.content.is_empty() {
                     continue;
@@ -153,7 +153,24 @@ fn ollama_base(endpoint: &str) -> String {
     format!("{e}/")
 }
 
-fn classify(label: &str, e: &genai::Error) -> AiError {
+/// エラーの文に付いてくる窓口の返事（JSON）から、人が読む説明を取り出す。
+/// OpenAI・Gemini・Anthropic は `{"error":{"message":…}}`、Ollama は `{"error":"…"}`。
+/// 鍵がそのまま書かれていたら伏せ、長すぎる文は切る。
+fn service_reason(detail: &str, key: Option<&str>) -> Option<String> {
+    let from = detail.find("Body:").unwrap_or(0);
+    let start = from + detail[from..].find('{')?;
+    let end = detail.rfind('}')?;
+    let body: serde_json::Value = serde_json::from_str(detail.get(start..=end)?).ok()?;
+    let err = body.get("error").unwrap_or(&body);
+    let msg = err.as_str().or_else(|| err.get("message").and_then(|m| m.as_str()))?;
+    let mut msg = msg.split_whitespace().collect::<Vec<_>>().join(" ");
+    if let Some(k) = key.filter(|k| k.len() >= 8) {
+        msg = msg.replace(k, "（APIキー）");
+    }
+    (!msg.is_empty()).then(|| short(&msg, 300))
+}
+
+fn classify(label: &str, key: Option<&str>, e: &genai::Error) -> AiError {
     let detail = e.to_string();
     tracing::warn!(label, "llm error: {}", short(&detail, 600));
     // ストリームの途中のエラーは status() に出ず、文の中に "Status: 401" とだけ書かれる
@@ -163,8 +180,9 @@ fn classify(label: &str, e: &genai::Error) -> AiError {
             401 | 403 => AiError::AuthFailed(label.to_owned()),
             429 => AiError::RateLimited,
             408 | 504 => AiError::Timeout,
-            404 => AiError::Model(format!("{label}: モデル名かアドレスが見つかりません")),
-            _ => AiError::Model(format!("{label}: {}", short(&detail, 200))),
+            // Gemini は鍵の誤りを 400（API_KEY_INVALID）で返す
+            400 if detail.contains("API_KEY_INVALID") => AiError::AuthFailed(label.to_owned()),
+            _ => AiError::Service { label: label.to_owned(), status: s, reason: service_reason(&detail, key) },
         };
     }
     let lower = detail.to_ascii_lowercase();
@@ -253,5 +271,28 @@ mod tests {
         assert_eq!(ollama_base("http://192.168.1.5:11434"), "http://192.168.1.5:11434/");
         assert_eq!(ollama_base("http://h:11434/api/"), "http://h:11434/");
         assert_eq!(ollama_base("http://h:11434/v1"), "http://h:11434/");
+    }
+
+    #[test]
+    fn service_reasons() {
+        // genai の文の形（Gemini の 404）
+        let gemini = "HTTP error\nStatus: 404 Not Found Not Found\nBody: {\n  \"error\": {\n    \"code\": 404,\n    \
+            \"message\": \"This model models/x is no longer available. Please use models/y.\",\n    \"status\": \"NOT_FOUND\"\n  }\n}\n";
+        assert_eq!(
+            service_reason(gemini, None).as_deref(),
+            Some("This model models/x is no longer available. Please use models/y.")
+        );
+        // Ollama は error が文字列
+        assert_eq!(service_reason("Status: 404 Body: {\"error\":\"model 'q' not found\"}", None).as_deref(), Some("model 'q' not found"));
+        // 鍵が書かれていたら伏せる
+        let leaked = "Body: {\"error\":{\"message\":\"bad key sk-secret-123456\"}}";
+        assert_eq!(service_reason(leaked, Some("sk-secret-123456")).as_deref(), Some("bad key （APIキー）"));
+        // JSON が無い・読めない
+        assert_eq!(service_reason("Status: 500 oops", None), None);
+        assert_eq!(service_reason("Body: {not json}", None), None);
+        assert_eq!(service_reason("Body: {\"error\":{\"code\":1}}", None), None);
+        // 長すぎる文は切る
+        let long = format!("Body: {{\"error\":{{\"message\":\"{}\"}}}}", "a".repeat(500));
+        assert_eq!(service_reason(&long, None).unwrap().chars().count(), 301);
     }
 }

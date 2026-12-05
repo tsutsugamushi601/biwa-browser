@@ -25,6 +25,9 @@ pub enum AiError {
     /// AI がエラーを返した（モデル名の誤り・中身の拒否など）。
     #[error("model error: {0}")]
     Model(String),
+    /// AI の窓口が HTTP のエラーで断った。`reason` は窓口が返した説明（あれば。鍵は伏せてある）。
+    #[error("service error from {label} (status {status}): {}", reason.as_deref().unwrap_or("-"))]
+    Service { label: String, status: u16, reason: Option<String> },
     /// 外部ツールが失敗を返した。
     #[error("tool error: {0}")]
     Tool(String),
@@ -69,6 +72,7 @@ impl AiError {
                 | Self::Timeout
                 | Self::Network(_)
                 | Self::Model(_)
+                | Self::Service { .. }
         )
     }
 }

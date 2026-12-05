@@ -516,6 +516,19 @@ impl From<AiError> for CoreError {
                 "AIがエラーを返しました。モデル名が正しいか確かめてください",
                 "設定を開く",
             ),
+            AiError::Service { status, reason, .. } => {
+                let head = if status == 404 {
+                    "AIの窓口でモデルが見つかりませんでした。モデル名とアドレスを確かめてください"
+                } else {
+                    "AIがエラーを返しました。モデル名が正しいか確かめてください"
+                };
+                // 窓口の説明（「代わりに○○を使って」など）があれば、そのまま添える
+                let msg = match reason {
+                    Some(r) => format!("{head}\nAIからの説明: {r}"),
+                    None => format!("{head}（{status}）"),
+                };
+                Self::user(C::ModelTimeoutOrError, msg, "設定を開く")
+            }
             AiError::Tool(d) => Self::user(
                 C::ModelTimeoutOrError,
                 if d.trim().is_empty() { "外部ツールが失敗を返しました".to_owned() } else { format!("外部ツールが失敗を返しました：{d}") },
