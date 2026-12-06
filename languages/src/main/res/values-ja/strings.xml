@@ -368,4 +368,11 @@
     <string name="local_search_embedding_model_changed">モデルが前と違います。前の準備を捨てて作り直しますか？</string>
     <string name="local_search_rebuild">作り直す</string>
     <string name="local_search_key_deleted">API キーを消しました</string>
+    <string name="adshield_fallback_toast">このサイトでは Ad-Shield 対策が効かなかったので、このサイトでは止めました（広告が表示されます）</string>
+    <string name="wall_dialog_title">広告ブロックの壁</string>
+    <string name="wall_dialog_message">このページは「広告ブロックを切ってください」という表示で隠されています。消しますか？\n\n%1$s</string>
+    <string name="wall_remove">消す</string>
+    <string name="wall_remove_always">このサイトでは次から自動で</string>
+    <string name="wall_keep">そのまま</string>
+    <string name="wall_removed_toast">広告ブロックの壁を消しました</string>
 </resources>

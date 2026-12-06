@@ -141,6 +141,8 @@ class WebClient(
         AdBlockWebBridge.install()
         // Ad-Shield 入りと分かったサイトにだけ文書の始めに入れるスクリプト
         AdShieldGuard.init(activity)
+        // 「広告ブロックを切ってください」の幕を、聞いてから消す
+        WallGuard.install(activity)
     }
 
     var isEnableHistory
@@ -199,6 +201,7 @@ class WebClient(
 
         isEnableHistory = !AppPrefs.private_mode.get() && AppPrefs.save_history.get()
         AdShieldGuard.persist = isEnableHistory
+        WallGuard.persist = isEnableHistory
 
         resourceCheckerList = if (AppPrefs.resblock_enable.get()) {
             ResourceBlockManager(activity.applicationContext).list
@@ -584,6 +587,8 @@ class WebClient(
             var miningChecked = false
             adBlockController?.run {
                 if (request.isForMainFrame) {
+                    // Ad-Shield の壁のページへ移されたら、元のページへ戻す（そのサイトでは tinyShield をやめる）
+                    AdShieldGuard.recoverFromWall(web, request.url)?.let { return it }
                     // タブの URL（UI スレッドで後から変わる）ではなく、ここで覚えた URL を親ページとして使う
                     web.mainFrameUrl = request.url.toString()
                     web.isBlock = !isWhitePage(request.url)

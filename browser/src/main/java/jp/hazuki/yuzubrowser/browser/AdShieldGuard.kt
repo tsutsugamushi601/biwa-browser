@@ -18,9 +18,15 @@ package jp.hazuki.yuzubrowser.browser
 
 import android.content.Context
 import android.net.Uri
+import android.util.Base64
 import android.util.Log
+import android.webkit.WebResourceResponse
+import jp.hazuki.yuzubrowser.legacy.R
+import jp.hazuki.yuzubrowser.ui.widget.longToast
 import jp.hazuki.yuzubrowser.webview.CustomWebView
 import jp.hazuki.yuzubrowser.webview.ScopedDocumentStartScript
+import org.json.JSONObject
+import java.io.ByteArrayInputStream
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -36,11 +42,23 @@ import java.util.concurrent.ConcurrentHashMap
  * そこで、ページが Ad-Shield の読み込み元へ通信したのを見て、そのサイトを覚え（端末に保存）、そのサイトにだけ入れる。
  * 覚えたばかりのときは、まだ読み込み中なら1回だけ読み直す（すぐに広告の少ないページになる）。
  * 広告ブロックを切っているとき・ホワイトリストのページでは入れない。
+ *
+ * 保険: tinyShield が古くなって Ad-Shield に見つかると、ページごと「広告表示の許可を」のページ
+ * （report.error-report.com/modal。ページにかぶさる幕ではない）へ移される。そのときは元のページへ戻し、
+ * そのサイトでは tinyShield をやめる（広告は出るが読める）。同梱の tinyShield の版を変えたら、もう一度試す。
  */
 object AdShieldGuard {
     private const val TAG = "AdShieldGuard"
     private const val PREFS = "adshield_guard"
     private const val KEY_HOSTS = "hosts"
+    private const val KEY_FAILED = "failed"
+    private const val KEY_FAILED_VERSION = "failed_version"
+
+    /** 同梱の tinyShield の版（NOTICE.txt と同じ）。変えたら「効かなかったサイト」をやり直す。 */
+    private const val SCRIPT_VERSION = "4.1.0"
+
+    /** Ad-Shield の「広告表示の許可を」のページ。 */
+    private const val REPORT_HOST = "report.error-report.com"
     private const val MAX_HOSTS = 2000
     private const val SCRIPT_ASSET = "adblock/tinyshield/tinyshield.js"
     private val HOST_NAME = Regex("[a-z0-9-]+(\\.[a-z0-9-]+)+")
@@ -59,6 +77,13 @@ object AdShieldGuard {
 
     /** ホワイトリストのページとして開かれた、覚えたサイト（この間だけ入れない）。 */
     private val suppressed: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    /** tinyShield が効かず、Ad-Shield の壁のページへ移されたサイト（このサイトには入れない）。 */
+    private val failed: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+    /** 壁の iframe が出て読み直したサイト・壁のページから戻したサイト（繰り返さないよう、それぞれ1サイトにつき1回だけ）。 */
+    private val wallFrameReloaded: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    private val wallRecovered: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
     /** 覚えたときに読み直したサイト（読み直しは1サイトにつき1回だけ）。 */
     private val reloaded: MutableSet<String> = ConcurrentHashMap.newKeySet()
@@ -87,7 +112,11 @@ object AdShieldGuard {
     fun init(context: Context) {
         if (initialized) return
         appContext = context.applicationContext
-        prefs().getStringSet(KEY_HOSTS, null)?.let { hosts += it }
+        val prefs = prefs()
+        prefs.getStringSet(KEY_HOSTS, null)?.let { hosts += it }
+        if (prefs.getString(KEY_FAILED_VERSION, null) == SCRIPT_VERSION) {
+            prefs.getStringSet(KEY_FAILED, null)?.let { failed += it }
+        }
         ScopedDocumentStartScript.register(script)
         initialized = true
         updateOrigins()
@@ -109,8 +138,61 @@ object AdShieldGuard {
     }
 
     /**
+     * メインフレームを読み込む前（shouldInterceptRequest のスレッド）。
+     * Ad-Shield が tinyShield を入れたサイトから壁のページへ移そうとしているなら、そのサイトでは tinyShield をやめて、
+     * 元のページへ戻す応答を返す（履歴に壁のページを残さない）。それ以外は null。
+     */
+    fun recoverFromWall(web: CustomWebView, url: Uri): WebResourceResponse? {
+        if (!initialized || !enabled) return null
+        if (!isReportModal(url)) return null
+        val original = url.getQueryParameter("url")?.let(::decodeBase64) ?: return null
+        val originalUri = Uri.parse(original)
+        if (originalUri.scheme != "https" && originalUri.scheme != "http") return null
+        val host = originalUri.host?.lowercase() ?: return null
+        // tinyShield を入れていたサイトのときだけ（入れていないのに出た壁は、ほかの原因なのでそのまま見せる）
+        // もうやめたサイト（壁の iframe で先にやめた時など）でも、1サイトにつき1回だけ戻す（戻しても出るならそのまま見せる）
+        val turnedOff = markFailed(host)
+        if (host !in failed || !wallRecovered.add(host)) return null
+        // 戻った直後は Ad-Shield が壁を iframe で重ねてくることがある（読み直すと消える）ので、もう1回だけ読み直せるようにする
+        wallFrameReloaded.remove(host)
+        val view = web.webView
+        view.post {
+            ScopedDocumentStartScript.refresh(view)
+            if (turnedOff) appContext.longToast(R.string.adshield_fallback_toast)
+        }
+        val html = "<!DOCTYPE html><meta charset=\"utf-8\"><script>location.replace(" +
+            JSONObject.quote(originalUri.toString()).replace("<", "\\u003c") + ")</script>"
+        return WebResourceResponse("text/html", "UTF-8", ByteArrayInputStream(html.toByteArray()))
+    }
+
+    /** tinyShield を入れていたサイトを「効かなかった」にする。入れていなかった・もう記録済みなら false。 */
+    private fun markFailed(host: String): Boolean {
+        if (host !in hosts || host in suppressed || !failed.add(host)) return false
+        Log.d(TAG, "tinyShield did not work on a site; turned it off there")
+        if (persist) {
+            prefs().edit().putStringSet(KEY_FAILED, HashSet(failed)).putString(KEY_FAILED_VERSION, SCRIPT_VERSION).apply()
+        }
+        updateOrigins()
+        return true
+    }
+
+    private fun isReportModal(url: Uri): Boolean =
+        REPORT_HOST.equals(url.host, ignoreCase = true) && url.path?.startsWith("/modal") == true
+
+    private fun decodeBase64(text: String): String? = try {
+        String(Base64.decode(text, Base64.DEFAULT), Charsets.UTF_8)
+    } catch (e: IllegalArgumentException) {
+        try {
+            String(Base64.decode(text, Base64.URL_SAFE), Charsets.UTF_8)
+        } catch (e: IllegalArgumentException) {
+            null
+        }
+    }
+
+    /**
      * ページの中の通信（shouldInterceptRequest のスレッド。広告ブロックをかけるページのときだけ呼ぶ）。
      * Ad-Shield の読み込み元への通信なら、出したページのサイトを覚える。
+     * 壁のページ（report.error-report.com/modal）を iframe で重ねてきたら、tinyShield をやめて1回だけ読み直す。
      */
     fun onSubresource(web: CustomWebView, url: Uri, pageUrl: String) {
         if (!initialized || !enabled) return
@@ -119,6 +201,10 @@ object AdShieldGuard {
         val pageHost = Uri.parse(pageUrl).host?.lowercase() ?: return
         // 決まりの形（"https://ホスト名"）に入れられるホスト名だけ（IP アドレスの [::1] などは入れない）
         if (!HOST_NAME.matches(pageHost) || isSignal(pageHost)) return
+        if (isReportModal(url)) {
+            onWallFrame(web, pageHost)
+            return
+        }
         if (pageHost in hosts || hosts.size >= MAX_HOSTS) return
         if (!hosts.add(pageHost)) return
         Log.d(TAG, "learned an Ad-Shield site")
@@ -134,6 +220,22 @@ object AdShieldGuard {
         }
     }
 
+    /**
+     * Ad-Shield が壁のページを iframe でページに重ねた（tinyShield が見つかった直後や、壁のページから戻った直後に出る）。
+     * tinyShield を入れていたらやめて読み直す。もうやめたサイトでも、読み直すと出なくなるので1回だけ読み直す。
+     */
+    private fun onWallFrame(web: CustomWebView, pageHost: String) {
+        val turnedOff = markFailed(pageHost)
+        if (pageHost !in failed || !wallFrameReloaded.add(pageHost)) return
+        val view = web.webView
+        view.post {
+            ScopedDocumentStartScript.refresh(view)
+            if (turnedOff) appContext.longToast(R.string.adshield_fallback_toast)
+            val current = web.getUrl()?.let { Uri.parse(it).host }
+            if (pageHost.equals(current, ignoreCase = true)) web.reload()
+        }
+    }
+
     private fun isSignal(host: String): Boolean = SIGNAL_DOMAINS.any { domain ->
         host.equals(domain, ignoreCase = true) ||
             (host.length > domain.length && host.endsWith(domain, ignoreCase = true) && host[host.length - domain.length - 1] == '.')
@@ -143,7 +245,7 @@ object AdShieldGuard {
         val origins = if (enabled && initialized) {
             val set = HashSet<String>()
             for (host in hosts) {
-                if (host in suppressed) continue
+                if (host in suppressed || host in failed) continue
                 set += "https://$host"
                 set += "http://$host"
             }

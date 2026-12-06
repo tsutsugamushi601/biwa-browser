@@ -56,6 +56,12 @@ pub fn mining_should_block(url: String, page_url: String) -> bool {
     biwa_adblock::mining::should_block(&url, &page_url)
 }
 
+/// 「広告ブロックを切ってください」の壁（ページにかぶさる幕）の文言らしいか。
+#[uniffi::export]
+pub fn adblock_is_wall_text(text: String) -> bool {
+    biwa_adblock::wall::is_anti_adblock_wall(&text)
+}
+
 // ---- URL パターン ----
 
 /// 利用者の URL パターン（ワイルドカードか `[正規表現]`）。

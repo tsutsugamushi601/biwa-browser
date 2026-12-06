@@ -14,6 +14,7 @@ mod lists;
 pub mod mining;
 pub mod request_type;
 mod resources;
+pub mod wall;
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

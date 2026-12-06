@@ -370,4 +370,11 @@
     <string name="local_search_embedding_model_changed">The model is different from before. Discard the old preparation and make it again?</string>
     <string name="local_search_rebuild">Rebuild</string>
     <string name="local_search_key_deleted">API key deleted</string>
+    <string name="adshield_fallback_toast">Ad-Shield protection did not work on this site, so it was turned off here. Ads will be shown.</string>
+    <string name="wall_dialog_title">Ad blocker wall</string>
+    <string name="wall_dialog_message">This page is covered by a message asking you to turn off your ad blocker. Remove it?\n\n%1$s</string>
+    <string name="wall_remove">Remove</string>
+    <string name="wall_remove_always">Always on this site</string>
+    <string name="wall_keep">Leave it</string>
+    <string name="wall_removed_toast">Removed the ad blocker wall</string>
 </resources>
