@@ -1,0 +1,20 @@
+tinyShield (https://github.com/FilteringDev/tinyShield)
+Author: PiQuark6046 and contributors
+
+tinyshield.js in this directory is the script body of tinyShield 4.1.0
+(npm package @filteringdev/tinyshield@4.1.0, dist/tinyShield.user.js,
+git commit 3c8fd00d5ef1af6327d3eb2943538cde2a805409), with only the
+userscript metadata block (// ==UserScript== ... // ==/UserScript==) removed.
+The code itself is not modified.
+
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
+A copy of the license is in LICENSE.txt in this directory.
+
+The Source Code Form of tinyshield.js is available at
+https://github.com/FilteringDev/tinyShield/tree/3c8fd00d5ef1af6327d3eb2943538cde2a805409
+
+Biwa Browser loads this file as-is into pages that it has seen load
+Ad-Shield (see browser/src/main/java/jp/hazuki/yuzubrowser/browser/AdShieldGuard.kt).
+The rest of Biwa Browser is licensed under the Apache License, Version 2.0.

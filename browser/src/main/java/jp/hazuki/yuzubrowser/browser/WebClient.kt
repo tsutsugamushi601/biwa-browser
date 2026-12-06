@@ -120,6 +120,7 @@ class WebClient(
         set(value) {
             field = value
             AdBlockWebBridge.controller = value
+            AdShieldGuard.enabled = value != null
         }
     /** マイニング対策（組み込みの一覧と照合は Rust コアの biwa-adblock の mining）。 */
     @Volatile
@@ -138,6 +139,8 @@ class WebClient(
     init {
         // WebView を作る前に（見た目の非表示のスクリプトと Service Worker の遮断）
         AdBlockWebBridge.install()
+        // Ad-Shield 入りと分かったサイトにだけ文書の始めに入れるスクリプト
+        AdShieldGuard.init(activity)
     }
 
     var isEnableHistory
@@ -195,6 +198,7 @@ class WebClient(
             AppPrefs.night_mode_bright.get())
 
         isEnableHistory = !AppPrefs.private_mode.get() && AppPrefs.save_history.get()
+        AdShieldGuard.persist = isEnableHistory
 
         resourceCheckerList = if (AppPrefs.resblock_enable.get()) {
             ResourceBlockManager(activity.applicationContext).list
@@ -583,11 +587,13 @@ class WebClient(
                     // タブの URL（UI スレッドで後から変わる）ではなく、ここで覚えた URL を親ページとして使う
                     web.mainFrameUrl = request.url.toString()
                     web.isBlock = !isWhitePage(request.url)
+                    AdShieldGuard.onMainFrame(web, request.url, web.isBlock)
                 }
 
                 if (web.isBlock) {
                     // 出したページ: メインフレームなら無し、それ以外は今読んでいる一番上のページ
                     val pageUrl = if (request.isForMainFrame) "" else web.mainFrameUrl ?: tabIndexData.url ?: ""
+                    if (!request.isForMainFrame) AdShieldGuard.onSubresource(web, request.url, pageUrl)
                     // メインフレームは出したページの扱いが違う（下の単独の判定はタブの URL を使う）ので一緒にしない
                     val withMining = miningProtect && !request.isForMainFrame
                     val decision = adblockStats.measure { check(request, pageUrl, withMining) }

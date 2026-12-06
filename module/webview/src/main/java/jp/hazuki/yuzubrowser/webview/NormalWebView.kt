@@ -122,6 +122,7 @@ internal class NormalWebView @JvmOverloads constructor(
         isNestedScrollingEnabled = true
         webViewCallback.install(this)
         bridgesNeedManualInject = !PageScriptBridge.install(this)
+        ScopedDocumentStartScript.refresh(this)
     }
 
     override val isBackForwardListEmpty: Boolean
