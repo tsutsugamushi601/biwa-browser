@@ -50,7 +50,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 
 object AppData {
-    private const val PREF_VERSION = 3
+    private const val PREF_VERSION = 4
     private const val TAG = "AppData"
 
     @JvmStatic
@@ -236,6 +236,10 @@ object AppData {
 
             if (prefVersionCode < 3) {
                 fixGoogleSearchUrls(context, moshi)
+            }
+
+            if (prefVersionCode < 4) {
+                renameBuiltinFilterList(abpDatabase)
             }
 
             AppPrefs.lastLaunchPrefVersion.set(PREF_VERSION)

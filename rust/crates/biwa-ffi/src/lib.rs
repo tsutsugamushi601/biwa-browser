@@ -166,6 +166,8 @@ impl BiwaRustCore {
             biwa_net::HttpClient::new()?
         };
         let adblock = Arc::new(biwa_adblock::Adblock::open(&data_dir)?);
+        #[cfg(target_os = "android")]
+        android::register_adblock(&adblock);
         let rag = Arc::new(open_rag(&data_dir)?);
         let (ai, ai_notices) = biwa_ai::AiEngine::open(&data_dir)?;
         tracing::info!("BiwaRustCore {} ready", env!("CARGO_PKG_VERSION"));

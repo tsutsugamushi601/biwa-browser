@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.browser
 
+import android.os.Debug
 import android.util.Log
 import java.util.concurrent.atomic.AtomicLong
 
@@ -23,6 +24,7 @@ import java.util.concurrent.atomic.AtomicLong
  * 通信ごとの判定（広告ブロック・マイニング対策）にかかった時間を数える。
  * ページを読み終えるたびに logcat（タグ BiwaPerf）へ1行出して数え直す。URL は出さない。
  * 判定は WebView の通信用のいくつものスレッドから呼ばれるので、数は Atomic で持つ。
+ * cpu はそのスレッドが実際に計算に使った時間。avg との差は、順番待ちや他の処理に CPU を取られて待った時間。
  *
  * ふだんは何もしない。測るときは `adb shell setprop log.tag.BiwaPerf DEBUG` のあとアプリを起動し直す。
  */
@@ -30,19 +32,22 @@ internal class RequestCheckStats(private val name: String) {
     private val count = AtomicLong()
     private val totalNanos = AtomicLong()
     private val maxNanos = AtomicLong()
+    private val cpuNanos = AtomicLong()
 
     inline fun <T> measure(block: () -> T): T {
         if (!enabled) return block()
         val start = System.nanoTime()
+        val cpuStart = Debug.threadCpuTimeNanos()
         try {
             return block()
         } finally {
-            record(System.nanoTime() - start)
+            record(System.nanoTime() - start, Debug.threadCpuTimeNanos() - cpuStart)
         }
     }
 
-    fun record(nanos: Long) {
+    fun record(nanos: Long, cpu: Long) {
         count.incrementAndGet()
+        cpuNanos.addAndGet(cpu)
         totalNanos.addAndGet(nanos)
         maxNanos.accumulateAndGet(nanos, ::maxOf)
     }
@@ -52,8 +57,9 @@ internal class RequestCheckStats(private val name: String) {
         val n = count.getAndSet(0)
         val total = totalNanos.getAndSet(0)
         val max = maxNanos.getAndSet(0)
+        val cpu = cpuNanos.getAndSet(0)
         if (n == 0L) return null
-        return "$name n=$n avg=${total / n / 1000}us max=${max / 1000}us total=${total / 1_000_000}ms"
+        return "$name n=$n avg=${total / n / 1000}us cpu=${cpu / n / 1000}us max=${max / 1000}us total=${total / 1_000_000}ms"
     }
 
     companion object {

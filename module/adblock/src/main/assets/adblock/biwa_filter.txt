@@ -1,6 +1,6 @@
 [Adblock Plus 2.0]
-! Title: Yuzu filter
-! Version: 1
+! Title: Biwa filter
+! Version: 2
 _ads$third-party
 .a8.net$third-party
 .accesstrade.net$third-party

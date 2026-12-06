@@ -28,6 +28,7 @@ import org.biwa.core.ffi.AiApprovalRequest
 import org.biwa.core.ffi.CoreException
 import org.biwa.core.ffi.LegacyUrlMatcher
 import org.biwa.core.ffi.NetscapeBookmark
+import org.biwa.core.ffi.NetworkCheckInput
 import org.biwa.core.ffi.StreamEventSink
 import org.biwa.core.ffi.UserFriendlyErrorCode
 import org.biwa.core.ffi.UserScriptMeta
@@ -147,6 +148,25 @@ object CoreSelfCheck {
             val html = bookmarkWriteNetscape(listOf(NetscapeBookmark(null, "A&B", "https://a.test/", 1, null)))
             check(bookmarkParseNetscape(html).single().title == "A&B") { "bookmark round trip" }
             "legacy/mining/pattern/userscript/idn/bookmark"
+        }
+        check("adblock-fast-path") {
+            // JNI の近道（FastAdblock）が UniFFI の判定と同じ答えを出すか
+            val core = BiwaCore.get(context)
+            val cases = listOf(
+                "https://coinhive.com/lib.js" to "https://news.example/",
+                "https://news.example/a.js" to "https://news.example/",
+                "https://cdn.example.net/ad.png" to "",
+            )
+            for ((url, page) in cases) {
+                val bits = FastAdblock.check(url, page, null, "script", "*/*", false, true)
+                check(bits != FastAdblock.UNAVAILABLE) { "unavailable" }
+                val full = core.checkNetworkRequest(NetworkCheckInput(url, page, null, "script", "*/*", false, true))
+                check((bits and FastAdblock.BLOCKED != 0) == full.blocked) { "blocked differs: $url" }
+                check((bits and FastAdblock.MINING_BLOCKED != 0) == full.miningBlocked) { "mining differs: $url" }
+            }
+            check(FastAdblock.check(cases[0].first, cases[0].second, null, null, null, false, true) and
+                FastAdblock.MINING_BLOCKED != 0) { "mining bit" }
+            "jni == uniffi"
         }
         return results
     }

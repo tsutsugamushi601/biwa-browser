@@ -147,3 +147,51 @@ impl From<AdblockError> for CoreError {
         }
     }
 }
+
+/// JNI の近道（android.rs の `FastAdblock.check`）が返す数字の作り方。Kotlin の FastAdblock と揃える。
+#[cfg_attr(not(target_os = "android"), allow(dead_code))] // 使うのは android.rs だけ（テストは PC でも）
+pub(crate) mod fast {
+    use biwa_adblock::NetworkVerdict;
+
+    pub(crate) const BLOCKED: i32 = 1;
+    pub(crate) const MINING_BLOCKED: i32 = 1 << 1;
+    pub(crate) const HAS_REDIRECT: i32 = 1 << 2;
+    pub(crate) const IS_IMAGE: i32 = 1 << 3;
+    /// 使えない（コアがまだ無い・文字を読めない）。Kotlin は UniFFI の判定に切り替える。
+    pub(crate) const UNAVAILABLE: i32 = -1;
+
+    pub(crate) fn verdict_bits(v: &NetworkVerdict) -> i32 {
+        let mut bits = 0;
+        if v.blocked {
+            bits |= BLOCKED;
+        }
+        if v.mining_blocked {
+            bits |= MINING_BLOCKED;
+        }
+        if v.redirect.is_some() {
+            bits |= HAS_REDIRECT;
+        }
+        if v.request_type == "image" {
+            bits |= IS_IMAGE;
+        }
+        bits
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn bits() {
+            let v = NetworkVerdict {
+                blocked: true,
+                mining_blocked: true,
+                redirect: Some(("text/plain".into(), vec![])),
+                request_type: "image",
+                ..Default::default()
+            };
+            assert_eq!(verdict_bits(&v), BLOCKED | MINING_BLOCKED | HAS_REDIRECT | IS_IMAGE);
+            assert_eq!(verdict_bits(&NetworkVerdict::default()), 0);
+        }
+    }
+}

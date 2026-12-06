@@ -36,6 +36,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.biwa.core.BiwaCore
+import org.biwa.core.FastAdblock
 import org.biwa.core.ffi.CosmeticInjection
 import org.biwa.core.ffi.LegacyUrlMatcher
 import org.biwa.core.ffi.NetworkCheckDecision
@@ -133,9 +134,13 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
 
     /**
      * 通信を止めるか決める。
+     *
+     * ふだんは JNI の近道（[FastAdblock]）で「止めるか」だけを調べる。置き換えの中身や一致したフィルタが
+     * 要るとき（置き換えのある通信・メインフレームを止めるとき）と、近道が使えないときだけ UniFFI で調べ直す。
+     * 近道の答えから作った結果では、`requestType` は画像なら "image"・それ以外は空、`rewrittenUrl` は null。
      * @param pageUrl その通信を出したページ（分からなければ空）
+     * @param withMining マイニング対策も同じ呼び出しで調べる（結果は [NetworkCheckDecision.miningBlocked]）
      */
-    /** @param withMining マイニング対策も同じ呼び出しで調べる（結果は [NetworkCheckDecision.miningBlocked]） */
     fun check(request: WebResourceRequest, pageUrl: String, withMining: Boolean = false): NetworkCheckDecision {
         awaitReady()
         val headers = request.requestHeaders
@@ -144,13 +149,32 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
             "ws", "wss" -> "websocket"
             else -> if (headers.header("X-Requested-With") == "XMLHttpRequest") "xmlhttprequest" else null
         }
+        val secFetchDest = headers.header("Sec-Fetch-Dest")
+        val accept = headers.header("Accept")
+        val isMainFrame = request.isForMainFrame
+
+        val bits = FastAdblock.check(url, pageUrl, type, secFetchDest, accept, isMainFrame, withMining)
+        if (bits != FastAdblock.UNAVAILABLE) {
+            val blocked = bits and FastAdblock.BLOCKED != 0
+            if (!blocked || (bits and FastAdblock.HAS_REDIRECT == 0 && !isMainFrame)) {
+                return NetworkCheckDecision(
+                    blocked = blocked,
+                    miningBlocked = bits and FastAdblock.MINING_BLOCKED != 0,
+                    redirectMime = null,
+                    redirectBody = null,
+                    rewrittenUrl = null,
+                    matchedFilter = null,
+                    requestType = if (bits and FastAdblock.IS_IMAGE != 0) "image" else "",
+                )
+            }
+        }
         return core.checkNetworkRequest(NetworkCheckInput(
             url = url,
             sourceUrl = pageUrl,
             requestType = type,
-            secFetchDest = headers.header("Sec-Fetch-Dest"),
-            accept = headers.header("Accept"),
-            isMainFrame = request.isForMainFrame,
+            secFetchDest = secFetchDest,
+            accept = accept,
+            isMainFrame = isMainFrame,
             checkMining = withMining,
         ))
     }

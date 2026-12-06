@@ -8,4 +8,5 @@
 
 # Rust（JNI）から名前で呼ばれる
 -keep class org.biwa.core.BiwaNative { native <methods>; }
+-keep class org.biwa.core.FastAdblock { native <methods>; }
 -keep, includedescriptorclasses class org.rustls.platformverifier.** { *; }

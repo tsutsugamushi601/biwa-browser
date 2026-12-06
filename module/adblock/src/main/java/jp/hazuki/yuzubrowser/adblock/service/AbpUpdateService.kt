@@ -115,7 +115,7 @@ class AbpUpdateService : JobIntentService() {
         val info = try {
             when {
                 entity.url == "biwa://adblock/filter" ->
-                    core.adblockPutList(key, assets.open("adblock/yuzu_filter.txt").bufferedReader().use { it.readText() })
+                    core.adblockPutList(key, assets.open("adblock/biwa_filter.txt").bufferedReader().use { it.readText() })
                 entity.url.startsWith("http") -> core.adblockFetchList(key, entity.url, forceUpdate)
                 entity.url.startsWith("file") -> {
                     val path = Uri.parse(entity.url).path ?: return false

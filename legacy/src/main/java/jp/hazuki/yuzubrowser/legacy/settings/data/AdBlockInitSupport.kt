@@ -36,3 +36,14 @@ fun disableYuzuList(abpDatabase: AbpDatabase) = runBlocking {
     entity.enabled = false
     dao.update(entity)
 }
+
+/** 内蔵の一覧の名前を、Yuzu のころの「Yuzu filter」から「Biwa filter」に直す（利用者が付け直した名前は変えない）。 */
+fun renameBuiltinFilterList(abpDatabase: AbpDatabase) = runBlocking {
+    val dao = abpDatabase.abpDao()
+    dao.getAll()
+        .filter { it.url == "biwa://adblock/filter" && it.title == "Yuzu filter" }
+        .forEach {
+            it.title = "Biwa filter"
+            dao.update(it)
+        }
+}
