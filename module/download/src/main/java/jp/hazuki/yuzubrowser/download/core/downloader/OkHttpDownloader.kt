@@ -54,7 +54,7 @@ class OkHttpDownloader(
         val downloadFile = if (downloadRequest.isScopedStorageMode) {
             rootFile
         } else {
-            val existTmp = rootFile.findFile("${info.name}$TMP_FILE_SUFFIX")
+            val existTmp = rootFile.findTmpFile(info.name)
 
             if (info.resumable && info.checkFlag(DownloadFileInfo.STATE_PAUSED) && existTmp != null) {
                 info.currentSize = existTmp.length()
@@ -199,7 +199,7 @@ class OkHttpDownloader(
 
     private fun deleteTempIfNeed(rootFile: DocumentFile) {
         if (info.state == DownloadFileInfo.STATE_UNKNOWN_ERROR || info.state == DownloadFileInfo.STATE_CANCELED) {
-            rootFile.findFile("${info.name}$TMP_FILE_SUFFIX")?.delete()
+            rootFile.findTmpFile(info.name)?.delete()
         }
     }
 

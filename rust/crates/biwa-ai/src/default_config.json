@@ -11,7 +11,7 @@
       "gesture_sensitivity": 1.0
     },
     "yuzu_full_custom": {
-      "name": "フルカスタマイズ（Yuzu全開）",
+      "name": "フルカスタマイズ（全部入り）",
       "description": "3列クイックコントロール・ボタンのフリック操作・全アクション・パイプライン開放",
       "ui_mode": "full_custom",
       "enabled_action_ids": ["*"],

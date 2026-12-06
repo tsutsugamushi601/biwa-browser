@@ -28,11 +28,16 @@ import jp.hazuki.yuzubrowser.core.utility.utils.FileUtils
 import jp.hazuki.yuzubrowser.core.utility.utils.createUniqueFileName
 import jp.hazuki.yuzubrowser.core.utility.utils.getExtensionFromMimeType
 import jp.hazuki.yuzubrowser.core.utility.utils.getMimeTypeFromExtension
+import jp.hazuki.yuzubrowser.download.LEGACY_TMP_FILE_SUFFIX
 import jp.hazuki.yuzubrowser.download.TMP_FILE_SUFFIX
 import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
 import java.io.IOException
 import java.net.URLDecoder
 import java.util.*
+
+/** ダウンロード途中のファイルを探す（以前の版の名前で残っている分も）。 */
+internal fun DocumentFile.findTmpFile(name: String): DocumentFile? =
+    findFile("$name$TMP_FILE_SUFFIX") ?: findFile("$name$LEGACY_TMP_FILE_SUFFIX")
 
 internal fun ContentResolver.saveBase64Image(imageData: Base64Image, file: DocumentFile): Boolean {
     if (imageData.isValid) {

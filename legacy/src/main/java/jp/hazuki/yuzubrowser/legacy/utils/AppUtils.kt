@@ -24,7 +24,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 object AppUtils {
     @JvmStatic
     fun getVersionDeviceInfo(context: Context): String {
-        return "Yuzu " + context.getVersionName() + "/" +
+        return "Biwa " + context.getVersionName() + "/" +
             Build.MANUFACTURER + "/" +
             Build.MODEL + "/" +
             Build.VERSION.RELEASE + "/" +

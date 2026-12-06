@@ -26,6 +26,7 @@ import jp.hazuki.yuzubrowser.core.utility.storage.toDocumentFile
 import jp.hazuki.yuzubrowser.download.TMP_FILE_SUFFIX
 import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
 import jp.hazuki.yuzubrowser.download.core.data.DownloadRequest
+import jp.hazuki.yuzubrowser.download.core.utils.findTmpFile
 import java.io.IOException
 import java.net.MalformedURLException
 import java.net.URL
@@ -65,7 +66,7 @@ class UniversalDownloader(private val context: Context, private val info: Downlo
         val downloadFile = if (request.isScopedStorageMode) {
             rootFile
         } else {
-            val existTmp = rootFile.findFile("${info.name}$TMP_FILE_SUFFIX")
+            val existTmp = rootFile.findTmpFile(info.name)
 
             if (info.resumable) {
                 info.resumable = false
@@ -177,7 +178,7 @@ class UniversalDownloader(private val context: Context, private val info: Downlo
 
     private fun deleteTempIfNeed(rootFile: DocumentFile) {
         if (info.state == DownloadFileInfo.STATE_UNKNOWN_ERROR || info.state == DownloadFileInfo.STATE_CANCELED) {
-            rootFile.findFile("${info.name}$TMP_FILE_SUFFIX")?.delete()
+            rootFile.findTmpFile(info.name)?.delete()
         }
     }
 

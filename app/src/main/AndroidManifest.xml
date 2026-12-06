@@ -291,6 +291,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
 
                 <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.biwatheme" />
+                <!-- 以前の版（Yuzu Browser）向けに配られているテーマも開けるように -->
                 <data android:pathPattern=".*\\.yuzutheme" />
                 <data android:host="*" />
                 <data android:scheme="file" />

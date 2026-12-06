@@ -19,7 +19,10 @@ package jp.hazuki.yuzubrowser.download
 import jp.hazuki.yuzubrowser.ui.INTENT_ACTION_PREFIX
 import jp.hazuki.yuzubrowser.ui.INTENT_EXTRA_PREFIX
 
-const val TMP_FILE_SUFFIX = ".yuzudownload"
+const val TMP_FILE_SUFFIX = ".biwadownload"
+
+/** 以前の版（Yuzu Browser の名前）が残した途中のファイル。続きから落とすときと片付けるときに探す。 */
+const val LEGACY_TMP_FILE_SUFFIX = ".yuzudownload"
 
 const val NOTIFICATION_CHANNEL_DOWNLOAD_SERVICE = "jp.hazuki.yuzubrowser.channel.dl.service"
 const val NOTIFICATION_CHANNEL_DOWNLOAD_NOTIFY = "jp.hazuki.yuzubrowser.channel.dl.notify2"

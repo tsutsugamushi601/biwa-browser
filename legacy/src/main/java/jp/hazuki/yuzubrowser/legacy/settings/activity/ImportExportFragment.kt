@@ -116,7 +116,7 @@ class ImportExportFragment : YuzuPreferenceFragment() {
         findPreference<Preference>("backup_settings")!!.setOnPreferenceClickListener {
             val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                 type = "*/*"
-                putExtra(Intent.EXTRA_TITLE, "yuzu_backup_${FileUtils.getTimeFileName()}$EXT")
+                putExtra(Intent.EXTRA_TITLE, "biwa_backup_${FileUtils.getTimeFileName()}$EXT")
             }
             backupSettingsLauncher.launch(intent)
             false
@@ -211,7 +211,7 @@ class ImportExportFragment : YuzuPreferenceFragment() {
         val uri = it.data!!.data ?: return@registerForStartActivityForResult
         val file = DocumentFile.fromSingleUri(requireContext(), uri)!!
         val name = file.name
-        if (name == null || !name.endsWith(EXT_SPEED_DIAL)) {
+        if (name == null || !(name.endsWith(EXT_SPEED_DIAL) || name.endsWith(LEGACY_EXT_SPEED_DIAL))) {
             requireContext().actionMessage(false)
             return@registerForStartActivityForResult
         }
@@ -240,7 +240,7 @@ class ImportExportFragment : YuzuPreferenceFragment() {
         val uri = it.data!!.data ?: return@registerForStartActivityForResult
         val file = DocumentFile.fromSingleUri(requireContext(), uri)!!
         val name = file.name
-        if (name == null || !name.endsWith(EXT)) {
+        if (name == null || !(name.endsWith(EXT) || name.endsWith(LEGACY_EXT))) {
             requireContext().actionMessage(false)
             return@registerForStartActivityForResult
         }
@@ -290,8 +290,11 @@ class ImportExportFragment : YuzuPreferenceFragment() {
     }
 
     companion object {
-        private const val EXT = ".yuzubackup"
-        private const val EXT_SPEED_DIAL = ".yuzudial"
+        private const val EXT = ".biwabackup"
+        private const val EXT_SPEED_DIAL = ".biwadial"
+        /** 以前の版（Yuzu Browser の名前）で作ったバックアップも読み込めるように。 */
+        private const val LEGACY_EXT = ".yuzubackup"
+        private const val LEGACY_EXT_SPEED_DIAL = ".yuzudial"
     }
 
 }
