@@ -30,8 +30,8 @@ import android.widget.TextView
 import androidx.core.util.forEach
 import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.RecyclerView
-import ca.barrenechea.widget.recyclerview.decoration.StickyHeaderAdapter
-import ca.barrenechea.widget.recyclerview.decoration.StickyHeaderDecoration
+import jp.hazuki.yuzubrowser.ui.widget.recycler.StickyHeaderAdapter
+import jp.hazuki.yuzubrowser.ui.widget.recycler.StickyHeaderDecoration
 import jp.hazuki.yuzubrowser.core.utility.extensions.binarySearchLong
 import jp.hazuki.yuzubrowser.core.utility.extensions.getResColor
 import jp.hazuki.yuzubrowser.download.R
@@ -290,8 +290,8 @@ class DownloadListAdapter(
         return HeaderHolder(inflater.inflate(R.layout.recycler_view_header, parent, false))
     }
 
-    override fun onBindHeaderViewHolder(viewholder: HeaderHolder, position: Int) {
-        viewholder.header.text = dateFormat.format(Date(items[position].startTime))
+    override fun onBindHeaderViewHolder(viewHolder: HeaderHolder, position: Int) {
+        viewHolder.header.text = dateFormat.format(Date(items[position].startTime))
     }
 
     class HeaderHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

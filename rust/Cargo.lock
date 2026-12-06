@@ -244,7 +244,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-adblock"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "adblock",
  "arc-swap",
@@ -260,7 +260,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-ai"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "biwa-content",
  "futures-util",
@@ -279,7 +279,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-content"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "dom_smoothie",
  "lol_html",
@@ -289,7 +289,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-ffi"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "biwa-adblock",
  "biwa-ai",
@@ -308,7 +308,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-net"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "reqwest",
  "rustls",
@@ -319,7 +319,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-rag"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "biwa-net",
  "rusqlite",
@@ -3255,7 +3255,7 @@ dependencies = [
 
 [[package]]
 name = "uniffi-bindgen"
-version = "0.1.0"
+version = "1.0.0"
 dependencies = [
  "uniffi",
 ]

@@ -97,7 +97,7 @@ class OkHttpDownloader(
                 ?: throw DownloadException("Can not open file. mimetype:${info.mimeType}, filename:${info.name}$TMP_FILE_SUFFIX, Exists:${rootFile.exists()}, Writable:${rootFile.canWrite()}, Uri:${rootFile.uri}")
 
             BufferedOutputStream(os).use { out ->
-                response.body!!.source().use { source ->
+                response.body.source().use { source ->
                     downloadListener?.onStartDownload(info)
                     var len: Int
                     var progress = info.currentSize

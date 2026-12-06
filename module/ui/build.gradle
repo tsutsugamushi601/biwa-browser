@@ -30,7 +30,6 @@ android {
     defaultConfig {
         minSdk Build.min_sdk_version
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
@@ -40,10 +39,6 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-
-    testImplementation Libs.junit
-    androidTestImplementation Libs.espressoCore
-    androidTestImplementation Libs.androidRunner
 
     implementation AndroidX.appcompat
     implementation AndroidX.design

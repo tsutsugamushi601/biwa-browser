@@ -3,6 +3,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
+        android:id="@+id/synonyms"
+        android:title="@string/local_search_synonyms"
+        app:showAsAction="never" />
+
+    <item
         android:id="@+id/embeddingSettings"
         android:title="@string/local_search_embedding_settings"
         app:showAsAction="never" />

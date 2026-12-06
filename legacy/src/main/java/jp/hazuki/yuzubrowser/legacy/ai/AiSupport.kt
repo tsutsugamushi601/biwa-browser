@@ -82,6 +82,7 @@ object AiBuiltins {
         "builtin_reader_mode" to SingleAction.READER_MODE,
         "builtin_read_later" to SingleAction.READ_IT_LATER,
         "builtin_read_later_list" to SingleAction.READ_IT_LATER_LIST,
+        "builtin_local_search" to SingleAction.LOCAL_SEARCH,
         "builtin_menu" to SingleAction.OPEN_OPTIONS_MENU,
         "builtin_ai_menu" to SingleAction.AI_MENU,
     )

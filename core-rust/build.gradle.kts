@@ -180,8 +180,7 @@ dependencies {
     implementation(Libs.datastorePreferences)
     addProvider("implementation", rustlsPlatformVerifierVersion.map { "org.rustls:rustls-platform-verifier:$it" })
 
-    // 計器テストは新しい androidx.test を使う（Libs の古い版は Android 12 以降の exported 必須に未対応）
-    androidTestImplementation("androidx.test.ext:junit:1.3.0")
-    androidTestImplementation("androidx.test:runner:1.7.0")
-    androidTestImplementation("androidx.test:core:1.7.0")
+    androidTestImplementation(Libs.androidRunner)
+    androidTestImplementation(Libs.androidTestRunner)
+    androidTestImplementation(Libs.androidTestCore)
 }

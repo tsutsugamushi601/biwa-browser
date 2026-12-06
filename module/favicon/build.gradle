@@ -29,18 +29,12 @@ android {
     defaultConfig {
         minSdk Build.min_sdk_version
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-
     }
 
 }
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-    testImplementation Libs.junit
-    androidTestImplementation Libs.espressoCore
-    androidTestImplementation Libs.androidTestCore
-    androidTestImplementation Libs.androidRunner
 
     implementation Libs.kotlin_stdlib
     implementation Libs.kotlin_coroutines

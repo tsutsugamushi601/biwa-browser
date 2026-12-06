@@ -342,7 +342,6 @@
     <string name="update_all">Update all</string>
     <string name="add_filter">Add filter</string>
     <string name="site">Site</string>
-    <string name="updating_ad_filters">Updating Ad block filters</string>
     <string name="do_nothing">Do nothing</string>
 
     <!-- 端末内メモ検索（Phase 3） -->
@@ -370,4 +369,15 @@
     <string name="local_search_embedding_model_changed">The model is different from before. Discard the old preparation and make it again?</string>
     <string name="local_search_rebuild">Rebuild</string>
     <string name="local_search_key_deleted">API key deleted</string>
+    <string name="local_search_saved_pages">%1$d saved pages (%2$d / %3$d pieces ready for meaning search)</string>
+    <string name="local_search_saved_page_info">Saved %1$s · %2$d characters</string>
+    <string name="local_search_open">Open</string>
+    <string name="local_search_remove">Remove from search</string>
+    <string name="local_search_remove_confirm">Remove \"%s\" from the saved page search? (It stays in \"Read it later\".)</string>
+    <string name="local_search_removed">Removed from search</string>
+    <string name="local_search_synonyms">Synonyms</string>
+    <string name="local_search_synonyms_description">One group per line. Separate words with the same meaning by commas (e.g. phone, smartphone). Searching any of them also finds the others. Lines starting with # are notes.</string>
+    <string name="local_search_synonyms_reset">Defaults</string>
+    <string name="local_search_synonyms_saved">Saved %d synonym groups</string>
+    <string name="local_search_synonyms_skipped">These lines were not saved:\n%s</string>
 </resources>

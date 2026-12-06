@@ -246,6 +246,7 @@ class ActionIconManager(val info: BrowserInfo) {
             SingleAction.WEB_THEME -> return info.resourcesByInfo.getDrawable(R.drawable.ic_baseline_dark_mode_24, info.themeByInfo)
             SingleAction.AI_ACTION -> return info.resourcesByInfo.getDrawable(R.drawable.ic_ai_white_24dp, info.themeByInfo)
             SingleAction.AI_MENU -> return info.resourcesByInfo.getDrawable(R.drawable.ic_ai_menu_white_24dp, info.themeByInfo)
+            SingleAction.LOCAL_SEARCH -> return info.resourcesByInfo.getDrawable(R.drawable.ic_search_white_24dp, info.themeByInfo)
             else -> {
                 Toast.makeText(info.applicationContextInfo, "Unknown action:" + action.id, Toast.LENGTH_LONG).show()
                 return null

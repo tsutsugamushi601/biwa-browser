@@ -23,9 +23,5 @@
   @com.squareup.moshi.ToJson *;
 }
 
-# OkHttp / Okio
--dontwarn okio.**
+# OkHttp 5 は自分の R8 ルールを持っている。Okio の注釈だけ黙らせる
 -dontwarn javax.annotation.**
--keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
--dontwarn org.codehaus.mojo.animal_sniffer.*
--dontwarn okhttp3.internal.platform.ConscryptPlatform

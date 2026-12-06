@@ -16,6 +16,6 @@ android {
 }
 
 dependencies {
-    implementation Libs.support_appcompat_v7
-    implementation Libs.support_design
+    implementation AndroidX.appcompat
+    implementation AndroidX.design
 }

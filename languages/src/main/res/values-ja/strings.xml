@@ -340,7 +340,6 @@
     <string name="update_all">全て更新</string>
     <string name="add_filter">フィルタの追加</string>
     <string name="site">サイト</string>
-    <string name="updating_ad_filters">広告ブロックフィルタを更新中</string>
     <string name="do_nothing">なにもしない</string>
 
     <!-- 端末内メモ検索（Phase 3） -->
@@ -368,4 +367,15 @@
     <string name="local_search_embedding_model_changed">モデルが前と違います。前の準備を捨てて作り直しますか？</string>
     <string name="local_search_rebuild">作り直す</string>
     <string name="local_search_key_deleted">API キーを消しました</string>
+    <string name="local_search_saved_pages">保存したページ %1$d 件（意味で探す準備 %2$d / %3$d 個）</string>
+    <string name="local_search_saved_page_info">%1$s に保存・%2$d 文字</string>
+    <string name="local_search_open">開く</string>
+    <string name="local_search_remove">検索から外す</string>
+    <string name="local_search_remove_confirm">「%s」を端末内メモ検索から外しますか？（「後で読む」の保存はそのまま残ります）</string>
+    <string name="local_search_removed">検索から外しました</string>
+    <string name="local_search_synonyms">言い換え（同義語）</string>
+    <string name="local_search_synonyms_description">1行に1組、同じ意味の語を「,」か「、」で区切って書きます（例: スマホ, スマートフォン）。どれかで探すと、ほかの語でも見つかります。# で始まる行はメモです。</string>
+    <string name="local_search_synonyms_reset">初めの内容</string>
+    <string name="local_search_synonyms_saved">言い換えを %d 組保存しました</string>
+    <string name="local_search_synonyms_skipped">次の行は保存しませんでした:\n%s</string>
 </resources>

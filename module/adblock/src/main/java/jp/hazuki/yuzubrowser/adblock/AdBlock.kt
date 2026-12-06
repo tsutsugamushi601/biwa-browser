@@ -21,7 +21,7 @@ import android.webkit.WebResourceRequest
 import androidx.core.util.PatternsCompat
 import jp.hazuki.yuzubrowser.adblock.core.ContentRequest
 import jp.hazuki.yuzubrowser.core.utility.utils.getMimeTypeFromExtension
-import okhttp3.internal.publicsuffix.PublicSuffix
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import java.util.*
 
 const val BROADCAST_ACTION_UPDATE_AD_BLOCK_DATA = "jp.hazuki.yuzubrowser.adblock.broadcast.update.adblock"
@@ -37,10 +37,12 @@ fun WebResourceRequest.isThirdParty(pageUri: Uri): Boolean {
         return true
     }
 
-    val db = PublicSuffix.get()
-
-    return db.getEffectiveTldPlusOne(hostName) != db.getEffectiveTldPlusOne(pageHost)
+    return registrableDomain(hostName) != registrableDomain(pageHost)
 }
+
+/** 登録できる単位のドメイン（example.co.jp など。公開サフィックス一覧は OkHttp が持つ）。分からなければホスト名のまま。 */
+private fun registrableDomain(host: String): String =
+    "https://$host/".toHttpUrlOrNull()?.topPrivateDomain() ?: host
 
 
 fun WebResourceRequest.getContentRequest(pageUri: Uri) =

@@ -31,7 +31,6 @@ android {
     defaultConfig {
         minSdk Build.min_sdk_version
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
@@ -42,12 +41,6 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-
-    testImplementation Libs.junit
-    testImplementation Libs.assertk
-    testImplementation Libs.mockito
-    androidTestImplementation Libs.espressoCore
-    androidTestImplementation Libs.androidRunner
 
     implementation AndroidX.appcompat
     implementation AndroidX.design
@@ -75,6 +68,4 @@ dependencies {
     implementation Dagger.hilt
     ksp Dagger.hiltCompiler
 
-    implementation Libs.header_decor
-    implementation 'com.github.turing-tech:MaterialScrollBar:13.3.4'
 }

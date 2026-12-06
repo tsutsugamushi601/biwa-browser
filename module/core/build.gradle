@@ -50,6 +50,5 @@ dependencies {
     implementation Libs.kotlin_coroutines
     implementation Libs.kotlin_coroutines_android
 
-    implementation Libs.okhttp
 }
 
