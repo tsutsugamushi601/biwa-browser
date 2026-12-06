@@ -33,6 +33,7 @@ import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpBlackListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpElementListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpWhiteListFile
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getAbpWhitePageListFile
+import jp.hazuki.yuzubrowser.adblock.filter.abp.BUILTIN_FILTER_URL
 import jp.hazuki.yuzubrowser.adblock.filter.abp.isNeedUpdate
 import jp.hazuki.yuzubrowser.adblock.filter.abp.getFilterDir
 import jp.hazuki.yuzubrowser.adblock.repository.AdBlockPref
@@ -114,7 +115,7 @@ class AbpUpdateService : JobIntentService() {
         val key = entity.adblockKey
         val info = try {
             when {
-                entity.url == "biwa://adblock/filter" ->
+                entity.url == BUILTIN_FILTER_URL ->
                     core.adblockPutList(key, assets.open("adblock/biwa_filter.txt").bufferedReader().use { it.readText() })
                 entity.url.startsWith("http") -> core.adblockFetchList(key, entity.url, forceUpdate)
                 entity.url.startsWith("file") -> {
@@ -190,6 +191,20 @@ class AbpUpdateService : JobIntentService() {
             }
 
             enqueueWork(context, AbpUpdateService::class.java, JOB_ID, intent)
+        }
+
+        private var builtinRefreshed = false
+
+        /**
+         * 内蔵の一覧（Biwa filter）をアセットから読み直す。起動ごとに1回、次の更新時刻や Wi-Fi に関係なく行う。
+         * 中身はアプリと一緒に届くので、アプリを更新した直後から新しい中身を使うため（同じ中身なら何も変わらない）。
+         * メインスレッドから呼ぶ。
+         */
+        fun refreshBuiltinOnce(context: Context, entities: List<AbpEntity>) {
+            if (builtinRefreshed) return
+            val builtin = entities.firstOrNull { it.enabled && it.url == BUILTIN_FILTER_URL } ?: return
+            builtinRefreshed = true
+            update(context, builtin)
         }
 
         fun update(context: Context, abpEntity: AbpEntity, result: UpdateResult? = null) {

@@ -44,6 +44,12 @@ pub fn builtin() -> Vec<Resource> {
         res("noop.css", &[], ResourceType::Mime(TextCss), b""),
         res("noop.json", &["noopjson"], ResourceType::Mime(ApplicationJson), b"{}"),
         res("1x1.gif", &["1x1-transparent.gif"], ResourceType::Mime(ImageGif), GIF_1X1),
+        res(
+            "googletagservices_gpt.js",
+            &["googletagservices.com/gpt.js"],
+            ResourceType::Mime(ApplicationJavascript),
+            GPT_STUB.as_bytes(),
+        ),
         res("set-constant.js", &["set.js"], ResourceType::Template, SET_CONSTANT.as_bytes()),
         with_deps(
             res("abort-on-property-read.js", &["aopr.js"], ResourceType::Template, ABORT_ON_READ.as_bytes()),
@@ -56,6 +62,68 @@ pub fn builtin() -> Vec<Resource> {
         res("biwa-silence-error.fn", &[], ResourceType::Mime(FnJavascript), SILENCE_ERROR.as_bytes()),
     ]
 }
+
+/// Google の広告タグ（gpt.js）を止めたときに代わりに返す物。`googletag.cmd.push(fn)` の fn をすぐ呼び、
+/// `googletag.pubads().refresh()` などを何もしない形で受け付ける（ページのスクリプトがエラーで止まらないように）。
+const GPT_STUB: &str = r#"(function () {
+var noop = function () {};
+var chain = function (obj, names) { names.forEach(function (n) { obj[n] = function () { return obj; }; }); return obj; };
+var slot = chain({}, ['addService', 'clearCategoryExclusions', 'clearTargeting', 'defineSizeMapping', 'set',
+  'setCategoryExclusion', 'setClickUrl', 'setCollapseEmptyDiv', 'setConfig', 'setForceSafeFrame',
+  'setSafeFrameConfig', 'setTargeting', 'updateTargetingFromMap']);
+slot.getAdUnitPath = function () { return ''; };
+slot.getSlotElementId = function () { return ''; };
+slot.getTargeting = function () { return []; };
+slot.getTargetingKeys = function () { return []; };
+slot.getResponseInformation = function () { return null; };
+slot.get = function () { return null; };
+slot.getServices = function () { return []; };
+slot.getSizes = function () { return []; };
+var pubads = chain({}, ['addEventListener', 'removeEventListener', 'clear', 'clearCategoryExclusions',
+  'clearTargeting', 'collapseEmptyDivs', 'disableInitialLoad', 'display', 'enableAsyncRendering',
+  'enableLazyLoad', 'enableSingleRequest', 'enableVideoAds', 'refresh', 'set', 'setCentering',
+  'setCategoryExclusion', 'setCookieOptions', 'setForceSafeFrame', 'setLocation', 'setPrivacySettings',
+  'setPublisherProvidedId', 'setRequestNonPersonalizedAds', 'setSafeFrameConfig', 'setTagForChildDirectedTreatment',
+  'setTagForUnderAgeOfConsent', 'setTargeting', 'setVideoContent', 'updateCorrelator']);
+pubads.get = function () { return null; };
+pubads.getAttributeKeys = function () { return []; };
+pubads.getName = function () { return 'publisher_ads'; };
+pubads.getSlotIdMap = function () { return {}; };
+pubads.getSlots = function () { return []; };
+pubads.getTargeting = function () { return []; };
+pubads.getTargetingKeys = function () { return []; };
+pubads.isInitialLoadDisabled = function () { return true; };
+var gt = window.googletag || {};
+var queued = Array.isArray(gt.cmd) ? gt.cmd : [];
+var run = function (f) { try { if (typeof f === 'function') f(); } catch (e) {} };
+gt.apiReady = true;
+gt.pubadsReady = true;
+gt.pubads = function () { return pubads; };
+var companion = chain({}, ['addEventListener', 'removeEventListener', 'set', 'setRefreshUnfilledSlots']);
+companion.get = function () { return null; };
+companion.getAttributeKeys = function () { return []; };
+var content = chain({}, ['addEventListener', 'removeEventListener', 'set', 'setContent']);
+content.get = function () { return null; };
+content.getAttributeKeys = function () { return []; };
+gt.companionAds = function () { return companion; };
+gt.content = function () { return content; };
+gt.enums = { OutOfPageFormat: { TOP_ANCHOR: 2, BOTTOM_ANCHOR: 3, REWARDED: 4, INTERSTITIAL: 5,
+  LEFT_SIDE_RAIL: 6, RIGHT_SIDE_RAIL: 7, AD_INTERSTITIAL: 5, GAME_MANUAL_INTERSTITIAL: 8 },
+  TrafficSource: { ORGANIC: 0, PURCHASED: 1 } };
+gt.defineSlot = function () { return slot; };
+gt.defineOutOfPageSlot = function () { return slot; };
+gt.destroySlots = function () { return true; };
+gt.getVersion = function () { return ''; };
+gt.display = noop; gt.enableServices = noop; gt.disablePublisherConsole = noop;
+gt.openConsole = noop; gt.setAdIframeTitle = noop; gt.setConfig = noop;
+gt.sizeMapping = function () { var b = { addSize: function () { return b; }, build: function () { return []; } }; return b; };
+// cmd は配列のまま（Array.isArray や length を見るページがある）、push だけ「すぐ呼ぶ」に替える
+var cmd = [];
+cmd.push = function () { for (var i = 0; i < arguments.length; i++) run(arguments[i]); return cmd.length; };
+gt.cmd = cmd;
+window.googletag = gt;
+queued.forEach(run);
+})();"#;
 
 // --- スクリプトレット ---
 // 「function 名前(引数…) {」で始まる形にすると、adblock-rust がフィルタの引数を JSON の文字列として

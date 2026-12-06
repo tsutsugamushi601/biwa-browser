@@ -451,9 +451,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         ui { requestNotificationPermissionOnce(asyncPermissions) }
         if (AppPrefs.ad_block.get()) {
             ui {
-                if (abpDatabase.abpDao().getAll().checkNeedUpdate()) {
+                val lists = abpDatabase.abpDao().getAll()
+                if (lists.checkNeedUpdate()) {
                     AbpUpdateService.updateAll(this@BrowserActivity)
                 }
+                AbpUpdateService.refreshBuiltinOnce(this@BrowserActivity, lists)
             }
         }
     }

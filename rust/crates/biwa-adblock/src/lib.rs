@@ -317,3 +317,5 @@ fn decode_data_url(url: &str) -> Option<(String, Vec<u8>)> {
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod builtin_filter_tests;

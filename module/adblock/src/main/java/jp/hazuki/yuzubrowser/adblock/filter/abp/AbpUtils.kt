@@ -60,6 +60,9 @@ fun List<AbpEntity>.checkNeedUpdate(): Boolean {
     return false
 }
 
+/** 内蔵の一覧（Biwa filter）の URL。中身はアプリのアセット `adblock/biwa_filter.txt`。 */
+const val BUILTIN_FILTER_URL = "biwa://adblock/filter"
+
 fun AbpEntity.isNeedUpdate(): Boolean {
     val now = System.currentTimeMillis()
     if (now - lastLocalUpdate >= (if (expires > 0) expires * AN_HOUR else A_DAY)) {
