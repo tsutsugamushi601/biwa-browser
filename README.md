@@ -1,89 +1,32 @@
-# Yuzu browser
-[![license](https://img.shields.io/github/license/hazuki0x0/YuzuBrowser.svg)](http://www.apache.org/licenses/LICENSE-2.0)
-&nbsp;Stable: [![GitHub release](https://img.shields.io/github/release/hazuki0x0/YuzuBrowser.svg)](https://play.google.com/store/apps/details?id=jp.hazuki.yuzubrowser)
-&nbsp;Latest: [![GitHub release](https://img.shields.io/github/v/release/hazuki0x0/YuzuBrowser?include_prereleases)](https://github.com/hazuki0x0/YuzuBrowser/releases)
+# Biwa Browser
 
-<img src="app/src/main/ic_launcher-web.png" width="192" height="192">
+[Yuzu Browser](https://github.com/hazuki0x0/YuzuBrowser)（Apache-2.0）をフォークして近代化した Android ブラウザ。
+Yuzu のツールバー・ジェスチャー・アクションのカスタマイズはそのままに、広告ブロック・本文抽出・端末内検索・
+AI/MCP 連携・Web エージェントを Rust 製の共有ライブラリ `libbiwa_core.so` 1つにまとめている。
 
-Yuzu browser is an open source power full web browser.
+- Android 8.0（API 26）以上。アプリ ID は `org.biwa.browser`。
+- Firebase・Google の解析/広告部品は入っていない。AI 機能は利用者が設定した接続先にだけ通信する。
 
-You can create your own browser using custom UI and custom buttons.
+## 文書
 
-This browser based on Mikan Browser.
+| 文書 | 中身 |
+|---|---|
+| [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md) | 仕様（制約・構成・Phase 0〜5 の完了条件） |
+| [rust/README.md](rust/README.md) | Rust コアの道具・コマンド・広告ブロックとエージェントの守りの仕組み・CI |
+| [Privacy.md](Privacy.md) | プライバシー |
 
-## Download and install
-**Android 6.0 or higher is required.**
+## ビルド
 
-<a href="https://play.google.com/store/apps/details?id=jp.hazuki.yuzubrowser">
-<img src="https://cloud.githubusercontent.com/assets/15681348/25552469/9d87214c-2cd5-11e7-8ada-6cf0c69df419.png" width="200px"></a>
+Rust（Android ターゲット 3つ）・`cargo-ndk`・NDK `29.0.14206865`・JDK 21 が要る（詳しくは `rust/README.md`）。
 
-Or prebuilt apk file is here
+```sh
+./gradlew :app:assembleDebug       # Rust コアごと APK を作る
+cd rust && cargo test --workspace   # Rust の単体テスト
+```
 
-https://github.com/Hazuki0x0/YuzuBrowser/releases
+リリース署名は `keystore.properties`（git に入れない）に書く。書き方は `app/build.gradle.kts` の先頭。
 
-## Theme
-Yuzu Browser supports custom theme.
+## ライセンス
 
-You can create custom theme with [theme creator app](https://play.google.com/store/apps/details?id=jp.hazuki.yuzubrowser.themecreator).
-
-You can use it if you have the theme of Mikan Browser.
-
-However, as the theme has been expanded, not all displays change.
-
-#### New theme pack sample
-for version 2.3 or later
-
-Just download the theme pack and tap it to import!
-
-You can unzip and edit this theme.
-
-[Theme material dark](https://github.com/hazuki0x0/YuzuBrowser/releases/download/v3.1.1/theme_material_dark.yuzutheme)
-(default theme)
-
-[Theme material light](https://github.com/hazuki0x0/YuzuBrowser/releases/download/v3.1.1/theme_material_light.yuzutheme)
-
-> Aug. 14, 2017 update for 3.1.1
-
-
-##### Classic theme sample
-For versions prior to version 2.3
-
-For installation method and specifications, please check the Readme.txt in the archive.
-
-You should use new theme pack if you are using version 2.3 or later
-
-[Theme material dark](https://github.com/Hazuki0x0/YuzuBrowser/releases/download/v1.1.0/yuzu_theme_material_dark.zip)
-
-[Theme material light](https://github.com/Hazuki0x0/YuzuBrowser/releases/download/v1.1.0/yuzu_theme_material_light.zip)
-
-## Contributing
-Contributions are always welcome
-
-TL;DR
-- Create an issue (except for minor fixes and additional translations/translation fixes).
-- Create a branch for your patch.
-- Create a pull request on the dev branch.
-
-Details are in [Contributing.md](https://github.com/hazuki0x0/YuzuBrowser/blob/dev/Contributing.md)
-
-## Build
-
-    $ git clone https://github.com/Hazuki0x0/YuzuBrowser.git
-    $ cd YuzuBrowser
-    $ ./gradlew build
-
-
-## License
-    Copyright (C) 2017-2021 Hazuki
-
-    Licensed under the Apache License, Version 2.0 (the "License");
-    you may not use this file except in compliance with the License.
-    You may obtain a copy of the License at
-
-        http://www.apache.org/licenses/LICENSE-2.0
-
-    Unless required by applicable law or agreed to in writing, software
-    distributed under the License is distributed on an "AS IS" BASIS,
-    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-    See the License for the specific language governing permissions and
-    limitations under the License.
+Apache License 2.0（[LICENSE](LICENSE)）。Yuzu Browser 由来の部分は Copyright (C) 2017-2021 Hazuki。
+Rust の部品のライセンス一覧は CI の成果物 `THIRD_PARTY_RUST.html`。

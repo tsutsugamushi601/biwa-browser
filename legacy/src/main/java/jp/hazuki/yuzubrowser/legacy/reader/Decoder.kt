@@ -89,7 +89,7 @@ private fun OkHttpClient.fetchHtml(context: Context, url: String, userAgent: Str
     }
     return try {
         newCall(request).execute().use { resp ->
-            val body = resp.body ?: return null
+            val body = resp.body
             if (!resp.isSuccessful || body.contentLength() > MAX_FETCH_BYTES) return null
             val type = body.contentType()
             if (type != null && type.subtype != "html" && type.subtype != "xhtml+xml") return null

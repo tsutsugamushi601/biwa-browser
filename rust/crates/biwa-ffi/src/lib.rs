@@ -28,8 +28,8 @@ pub use adblock::{
     AdblockBuildReport, CosmeticInjection, FilterListInfo, NetworkCheckDecision, NetworkCheckInput,
 };
 pub use content::{
-    EmbeddingSettings, ExtractedArticle, RagIndexReport, RagSearchResult, RagStats, ReaderView,
-    SearchHit,
+    EmbeddingSettings, ExtractedArticle, RagDocument, RagIndexReport, RagSearchResult, RagStats,
+    ReaderView, SearchHit, SynonymsReport,
 };
 pub use ai::{
     AgentSessionInfo, AgentStepResult, AiActionInfo, AiApprovalDecision, AiApprovalRequest, AiConfigSummary, AiImportReport, AiLlmProfile, AiMcpServer,
@@ -308,10 +308,6 @@ impl BiwaRustCore {
         Ok(self.adblock.remove_list(&key)?)
     }
 
-    pub fn adblock_list_info(&self, key: String) -> Result<Option<FilterListInfo>, CoreError> {
-        Ok(self.adblock.list_info(&key)?.map(Into::into))
-    }
-
     /// Yuzu の書式の利用者リスト（ブロック・許可）を ABP の書式へ直す。
     pub fn adblock_legacy_rules(&self, deny: Vec<String>, allow: Vec<String>) -> String {
         biwa_adblock::legacy::rules_text(
@@ -509,15 +505,35 @@ impl BiwaRustCore {
         run_on_runtime(blocking(move || Ok(rag.reset_vectors()?))).await
     }
 
-    /// 同義語を置き換える（1つの組 = 同じ意味の語）。
-    pub async fn rag_set_synonyms(&self, groups: Vec<Vec<String>>) -> Result<(), CoreError> {
+    /// 保存したページの一覧（新しい順）。
+    pub async fn rag_documents(&self) -> Result<Vec<RagDocument>, CoreError> {
         let rag = Arc::clone(&self.rag);
-        run_on_runtime(blocking(move || Ok(rag.set_synonym_groups(&groups)?))).await
+        run_on_runtime(blocking(move || Ok(rag.documents()?.into_iter().map(Into::into).collect()))).await
     }
 
-    pub async fn rag_synonyms(&self) -> Result<Vec<Vec<String>>, CoreError> {
+    /// 同義語を「1行に1組（語は `,`・`、`・空白で区切る）」の文で返す。
+    pub async fn rag_synonyms_text(&self) -> Result<String, CoreError> {
         let rag = Arc::clone(&self.rag);
-        run_on_runtime(blocking(move || Ok(rag.synonym_groups()?))).await
+        run_on_runtime(blocking(move || Ok(biwa_rag::synonyms::format_text(&rag.synonym_groups()?)))).await
+    }
+
+    /// 同義語を文から読んで置き換える。使えなかった行は保存せず、理由を返す。
+    pub async fn rag_set_synonyms_text(&self, text: String) -> Result<SynonymsReport, CoreError> {
+        let rag = Arc::clone(&self.rag);
+        run_on_runtime(blocking(move || {
+            let parsed = biwa_rag::synonyms::parse_text(&text);
+            rag.set_synonym_groups(&parsed.groups)?;
+            Ok(SynonymsReport {
+                groups: parsed.groups.len() as u32,
+                skipped: parsed.skipped.into_iter().map(|(line, reason)| format!("{line}行目: {reason}")).collect(),
+            })
+        }))
+        .await
+    }
+
+    /// 初めの同義語（「元に戻す」用）を文で返す。
+    pub fn rag_default_synonyms_text(&self) -> String {
+        biwa_rag::synonyms::format_text(&biwa_rag::synonyms::default_groups())
     }
 
     // ---- AI・外部ツール・プリセット ----
@@ -530,11 +546,6 @@ impl BiwaRustCore {
     /// 起動時の知らせ（設定が壊れていて初期状態に戻した等）。1回だけ返す。
     pub fn ai_take_notices(&self) -> Vec<String> {
         std::mem::take(&mut *self.ai_notices.lock().unwrap_or_else(|p| p.into_inner()))
-    }
-
-    /// 設定の JSON 全体（鍵は入っていない。参照名だけ）。
-    pub fn ai_config_json(&self) -> String {
-        self.ai.config_json()
     }
 
     pub fn ai_apply_preset(&self, preset_id: String) -> Result<AiConfigSummary, CoreError> {
@@ -840,11 +851,6 @@ impl BiwaRustCore {
     pub fn site_injection(&self, url: String) -> ai::SiteInjectionJs {
         let i = self.ai.site_injection(&url);
         ai::SiteInjectionJs { start_js: i.start_js, end_js: i.end_js }
-    }
-
-    /// AI の答えの画像を、読み込まれない文字に置き換える（コピー・共有の前に）。
-    pub fn ai_neutralize_images(&self, text: String) -> String {
-        biwa_ai::text::neutralize_md_images(&text)
     }
 
     /// 外部ツールの一覧（「使ってよいツール」を選ぶ画面用）。

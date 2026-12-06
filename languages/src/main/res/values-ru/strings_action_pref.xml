@@ -52,7 +52,6 @@
         <item>Прокрутка перелистыванием</item>
     </string-array>
 
-    <string name="action_custom_name">Имя действия</string>
     <string name="action_useragent_setting">Настройки UserAgent</string>
     <string name="action_custom_setting">Настройка пользовательских действий</string>
     <string name="action_start_activity_setting">Настройка активности</string>

@@ -230,11 +230,8 @@
     <string name="pref_flick_edge">Edge check</string>
     <string name="pref_import_export">Import/Export</string>
     <string name="pref_import_bookmark">Restore bookmarks</string>
-    <string name="pref_import_bookmark_confirm">Are you sure you want to restore bookmarks?</string>
     <string name="pref_export_bookmark">Backup bookmarks</string>
-    <string name="pref_export_bookmark_confirm">Are you sure you want to backup bookmarks?</string>
     <string name="pref_import_html_bookmark">Import html bookmarks</string>
-    <string name="pref_import_html_bookmark_confirm">Are you sure you want to import bookmarks?</string>
     <string name="pref_export_html_bookmark">Export html bookmarks</string>
     <string name="pref_export_html_bookmark_confirm">Are you sure you want to export bookmarks?</string>
     <string name="pref_fast_back">Fastback</string>
@@ -273,7 +270,6 @@
     <string name="backup_settings">Backup settings</string>
     <string name="restore_settings">Restore settings</string>
     <string name="pref_backup_settings_confirm">Are you sure you want to backup settings?</string>
-    <string name="pref_restore_settings_confirm">All current settings will be lost, but are you sure to restore?\nIn addition, it restarts automatically when restoration is completed.</string>
 
     <string name="version">Version</string>
     <string name="build">Build</string>
@@ -327,8 +323,6 @@
 
     <string name="pref_force_dark_mode">Force dark mode</string>
     <string name="pref_force_web_dark_mode">Prefer web theme over force dark mode</string>
-    <string name="pref_dark_mode">Dark mode</string>
-    <string name="pref_light_mode">Light mode</string>
 
     <string-array name="pref_rendering_list">
         <item>Normal</item>
@@ -367,14 +361,11 @@
     <string name="pref_select_all">Select all</string>
     <string name="pref_ad_block_delete_confirm">Are you sure you want to delete \"%1$s\"?</string>
     <string name="pref_ad_block_delete_selected_confirm">Are you sure you want to delete selected items?</string>
-    <string name="pref_ad_block_delete">\"%1$s\" deleted.</string>
     <string name="pref_export">Export</string>
     <string name="pref_exported">Export completed</string>
     <string name="pref_delete_all">Delete all</string>
     <string name="pref_delete_all_confirm">Are you sure you want to delete all items?</string>
     <string name="pref_sort">Sort</string>
-    <string name="pref_sort_count">By count</string>
-    <string name="pref_sort_date">By date</string>
     <string name="pref_sort_name">By name</string>
     <string name="pref_sort_registration">By registration</string>
     <string name="pref_sort_name_reverse">By name(reverse)</string>
@@ -467,14 +458,10 @@
     <string name="pref_translators">Hazuki</string>
     <string name="adblock_file_large_mes">It can not be previewed or edited because the file size is larger than 1MB.\nDo you want to import?</string>
     <string name="pref_abp_filter">Ad block filters</string>
-    <string name="pref_abp_use_element_filter">Use page element hiding filter</string>
-    <string name="pref_abp_use_ignore_general_element_filter">Ignore generic element hiding filter</string>
     <string name="pref_bookmark">Bookmark settings</string>
     <string name="pref_bookmark_overflow">Item options menu settings</string>
     <string name="pref_page_background_white">Make the browser background white</string>
     <string name="pref_page_background_white_info">If you have flickers when open a new tab or switching between tabs, disable it.</string>
     <string name="pref_abp_update_wifi_only">Auto-update filters over Wi-Fi only</string>
     <string name="pref_ad_block_disable_cosmetic_filtering">Disable cosmetic filtering</string>
-    <string name="pref_send_usage">Send usage statistics</string>
-    <string name="pref_send_usage_summary">Disable to stop sending anonymous usage data and crash reports</string>
 </resources>

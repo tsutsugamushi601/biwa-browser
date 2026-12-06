@@ -1,7 +1,7 @@
 // Copyright (C) 2026 Biwa Browser contributors
 // SPDX-License-Identifier: Apache-2.0
 
-//! LLM・MCP・アクション/プリセット（Phase 4）。
+//! LLM・MCP・アクション/プリセット、Web エージェント（[`agent`]）、AI カスタマイズ（[`customize`]）。
 //!
 //! - 設定（プリセット・アクション・接続先）は `data_dir/ai/config.json`。秘密は持たず参照名だけ。
 //! - 外へ送る前の確認は Rust が依頼を出し、Kotlin の答えを待つ（[`approval`]）。

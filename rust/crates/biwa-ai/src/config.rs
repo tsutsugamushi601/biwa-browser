@@ -39,6 +39,7 @@ pub const BUILTIN_ACTION_IDS: &[&str] = &[
     "builtin_reader_mode",
     "builtin_read_later",
     "builtin_read_later_list",
+    "builtin_local_search",
     "builtin_menu",
     "builtin_ai_menu",
 ];
@@ -860,7 +861,7 @@ fn check_id(v: &mut Vec<String>, what: &str, id: &str) {
         && id.len() <= MAX_ID_LEN
         && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_');
     if !ok {
-        v.push(format!("{what}の ID「{}」は英小文字・数字・_ の64文字までにしてください", truncate_for_msg(id)));
+        v.push(format!("{what}の ID「{}」は英小文字・数字・_ の64文字までにしてください", crate::text::short(id, 40)));
     }
 }
 
@@ -868,7 +869,7 @@ fn check_name(v: &mut Vec<String>, name: Option<&str>) {
     if let Some(n) = name
         && n.chars().count() > MAX_NAME_CHARS
     {
-        v.push(format!("名前「{}」が長すぎます（{MAX_NAME_CHARS}文字まで）", truncate_for_msg(n)));
+        v.push(format!("名前「{}」が長すぎます（{MAX_NAME_CHARS}文字まで）", crate::text::short(n, 40)));
     }
 }
 
@@ -947,11 +948,6 @@ pub fn is_local_host(host: &str) -> bool {
         }
         Err(_) => false,
     }
-}
-
-fn truncate_for_msg(s: &str) -> String {
-    let t: String = s.chars().take(40).collect();
-    if t.len() < s.len() { format!("{t}…") } else { t }
 }
 
 /// serde の英語のエラーを、直す場所がわかる日本語にする。

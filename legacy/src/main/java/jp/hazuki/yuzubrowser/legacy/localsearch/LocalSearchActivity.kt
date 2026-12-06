@@ -19,6 +19,7 @@ package jp.hazuki.yuzubrowser.legacy.localsearch
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.Menu
@@ -32,6 +33,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SwitchCompat
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -46,14 +48,19 @@ import kotlinx.coroutines.launch
 import org.biwa.core.BiwaCore
 import org.biwa.core.SecretVault
 import org.biwa.core.ffi.CoreException
+import org.biwa.core.ffi.RagDocument
 import org.biwa.core.ffi.SearchHit
+import java.util.Date
 
-/** 端末内メモ検索: 「後で読む」で保存したページを、言葉（と設定があれば意味）で探す。 */
+/**
+ * 端末内メモ検索: 「後で読む」で保存したページを、言葉（と設定があれば意味）で探す。
+ * 何も探していないときは保存したページの一覧を出し、長押しで検索から外せる。
+ */
 class LocalSearchActivity : ThemeActivity() {
 
     private lateinit var queryEditText: EditText
     private lateinit var statusTextView: TextView
-    private val adapter = HitAdapter { openHit(it) }
+    private val adapter = RowAdapter(onClick = { openRow(it) }, onLongClick = { confirmRemove(it) })
     private var searchJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -78,14 +85,28 @@ class LocalSearchActivity : ThemeActivity() {
                 false
             }
         }
-        showIndexState()
+        // 検索の語を消したら、保存したページの一覧に戻る
+        queryEditText.doAfterTextChanged { if (it.isNullOrBlank()) showDocuments() }
+        showDocuments()
     }
 
-    private fun showIndexState() {
-        lifecycleScope.launch {
+    /** 保存したページの一覧と、索引の状態を出す。 */
+    private fun showDocuments() {
+        searchJob?.cancel()
+        searchJob = lifecycleScope.launch {
             try {
-                val stats = BiwaCore.get(this@LocalSearchActivity).ragStats()
-                if (stats.documents == 0uL) statusTextView.setText(R.string.local_search_empty_index)
+                val core = BiwaCore.get(this@LocalSearchActivity)
+                val stats = core.ragStats()
+                val docs = core.ragDocuments()
+                adapter.submit(docs.map { Row.Doc(it) })
+                statusTextView.text = if (stats.documents == 0uL) {
+                    getString(R.string.local_search_empty_index)
+                } else {
+                    getString(
+                        R.string.local_search_saved_pages,
+                        stats.documents.toInt(), stats.embeddedChunks.toInt(), stats.chunks.toInt(),
+                    )
+                }
             } catch (e: CoreException) {
                 statusTextView.text = (e as? CoreException.UserFacing)?.userMessage ?: ""
             }
@@ -101,7 +122,7 @@ class LocalSearchActivity : ThemeActivity() {
             try {
                 val settings = LocalSearchPrefs.settings(this@LocalSearchActivity)
                 val r = BiwaCore.get(this@LocalSearchActivity).hybridSearch(query, null, settings, 30u, 0f)
-                adapter.submit(r.hits)
+                adapter.submit(r.hits.map { Row.Hit(it) })
                 val summary = if (r.hits.isEmpty()) {
                     getString(R.string.local_search_no_results)
                 } else {
@@ -116,12 +137,12 @@ class LocalSearchActivity : ThemeActivity() {
         }
     }
 
-    private fun openHit(hit: SearchHit) {
-        val time = LocalSearchIndex.readItLaterTime(hit.docId)
+    private fun openRow(row: Row) {
+        val time = LocalSearchIndex.readItLaterTime(row.docId)
         val data = if (time != null) {
             (applicationContext as BrowserApplication).providerManager.readItLaterProvider.getReadUri(time)
         } else {
-            Uri.parse(hit.url)
+            Uri.parse(row.url)
         }
         startActivity(Intent().apply {
             setClassName(this@LocalSearchActivity, Constants.activity.MAIN_BROWSER)
@@ -129,6 +150,37 @@ class LocalSearchActivity : ThemeActivity() {
             this.data = data
         })
         finish()
+    }
+
+    /** 長押し: 開くか、検索から外すか（「後で読む」の保存は残す）。 */
+    private fun confirmRemove(row: Row) {
+        AlertDialog.Builder(this)
+            .setTitle(row.title)
+            .setItems(arrayOf(getString(R.string.local_search_open), getString(R.string.local_search_remove))) { _, which ->
+                if (which == 0) {
+                    openRow(row)
+                } else {
+                    AlertDialog.Builder(this)
+                        .setMessage(getString(R.string.local_search_remove_confirm, row.title))
+                        .setPositiveButton(R.string.local_search_remove) { _, _ -> remove(row) }
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show()
+                }
+            }
+            .show()
+    }
+
+    private fun remove(row: Row) {
+        lifecycleScope.launch {
+            try {
+                BiwaCore.get(this@LocalSearchActivity).ragDeleteDocument(row.docId)
+                adapter.remove(row.docId)
+                Toast.makeText(this@LocalSearchActivity, R.string.local_search_removed, Toast.LENGTH_SHORT).show()
+                if (queryEditText.text.isNullOrBlank()) showDocuments()
+            } catch (e: CoreException) {
+                showError(e)
+            }
+        }
     }
 
     private fun hideKeyboard() {
@@ -150,8 +202,61 @@ class LocalSearchActivity : ThemeActivity() {
                 showEmbeddingSettings()
                 return true
             }
+            R.id.synonyms -> {
+                showSynonyms()
+                return true
+            }
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    // ---- 言い換え（同義語）----
+
+    private fun showSynonyms() {
+        lifecycleScope.launch {
+            val core = BiwaCore.get(this@LocalSearchActivity)
+            val current = try {
+                core.ragSynonymsText()
+            } catch (e: CoreException) {
+                showError(e)
+                return@launch
+            }
+            if (isFinishing || isDestroyed) return@launch
+            val view = layoutInflater.inflate(R.layout.dialog_local_search_synonyms, null)
+            val edit = view.findViewById<EditText>(R.id.synonymsEditText)
+            edit.setText(current)
+            val dialog = AlertDialog.Builder(this@LocalSearchActivity)
+                .setTitle(R.string.local_search_synonyms)
+                .setView(view)
+                .setPositiveButton(android.R.string.ok) { _, _ -> saveSynonyms(edit.text.toString()) }
+                .setNeutralButton(R.string.local_search_synonyms_reset, null)
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            // 「初めの内容」は欄を書き換えるだけ（保存は OK を押したとき）
+            dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
+                edit.setText(core.ragDefaultSynonymsText())
+            }
+        }
+    }
+
+    private fun saveSynonyms(text: String) {
+        lifecycleScope.launch {
+            try {
+                val r = BiwaCore.get(this@LocalSearchActivity).ragSetSynonymsText(text)
+                val saved = getString(R.string.local_search_synonyms_saved, r.groups.toInt())
+                if (r.skipped.isEmpty()) {
+                    Toast.makeText(this@LocalSearchActivity, saved, Toast.LENGTH_SHORT).show()
+                } else if (!isFinishing && !isDestroyed) {
+                    AlertDialog.Builder(this@LocalSearchActivity)
+                        .setTitle(saved)
+                        .setMessage(getString(R.string.local_search_synonyms_skipped, r.skipped.joinToString("\n")))
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show()
+                }
+            } catch (e: CoreException) {
+                showError(e)
+            }
+        }
     }
 
     // ---- 意味でも探す設定 ----
@@ -260,26 +365,70 @@ class LocalSearchActivity : ThemeActivity() {
         statusTextView.text = getString(R.string.local_search_embedding_prepared, n.toInt())
     }
 
-    private class HitAdapter(private val onClick: (SearchHit) -> Unit) : RecyclerView.Adapter<HitAdapter.Holder>() {
-        private var hits: List<SearchHit> = emptyList()
+    /** 一覧の1行: 検索の当たりか、保存したページ。 */
+    private sealed class Row {
+        abstract val docId: String
+        abstract val url: String
+        abstract val title: String
+
+        class Hit(val hit: SearchHit) : Row() {
+            override val docId get() = hit.docId
+            override val url get() = hit.url
+            override val title get() = hit.title
+        }
+
+        class Doc(val doc: RagDocument) : Row() {
+            override val docId get() = doc.docId
+            override val url get() = doc.url
+            override val title get() = doc.title.ifEmpty { doc.url }
+        }
+    }
+
+    private class RowAdapter(
+        private val onClick: (Row) -> Unit,
+        private val onLongClick: (Row) -> Unit,
+    ) : RecyclerView.Adapter<RowAdapter.Holder>() {
+        private var rows: List<Row> = emptyList()
 
         @android.annotation.SuppressLint("NotifyDataSetChanged")
-        fun submit(list: List<SearchHit>) {
-            hits = list
+        fun submit(list: List<Row>) {
+            rows = list
             notifyDataSetChanged()
+        }
+
+        fun remove(docId: String) {
+            val i = rows.indexOfFirst { it.docId == docId }
+            if (i < 0) return
+            rows = rows.filterNot { it.docId == docId }
+            notifyItemRemoved(i)
         }
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder =
             Holder(LayoutInflater.from(parent.context).inflate(R.layout.local_search_item, parent, false))
 
-        override fun getItemCount() = hits.size
+        override fun getItemCount() = rows.size
 
         override fun onBindViewHolder(holder: Holder, position: Int) {
-            val hit = hits[position]
-            holder.title.text = if (hit.heading.isNotEmpty()) "${hit.title} › ${hit.heading}" else hit.title
-            holder.snippet.text = hit.snippet
-            holder.url.text = hit.url.decodePunyCodeUrlHost()
-            holder.itemView.setOnClickListener { onClick(hit) }
+            val row = rows[position]
+            when (row) {
+                is Row.Hit -> {
+                    val hit = row.hit
+                    holder.title.text = if (hit.heading.isNotEmpty()) "${hit.title} › ${hit.heading}" else hit.title
+                    holder.snippet.text = hit.snippet
+                }
+                is Row.Doc -> {
+                    val context = holder.itemView.context
+                    val date = DateFormat.getMediumDateFormat(context).format(Date(row.doc.updatedAtMs))
+                    holder.title.text = row.title
+                    holder.snippet.text = context.getString(R.string.local_search_saved_page_info, date, row.doc.chars.toInt())
+                }
+            }
+            holder.url.text = row.url.decodePunyCodeUrlHost()
+            holder.itemView.setOnClickListener { onClick(row) }
+            holder.itemView.setOnLongClickListener {
+                onLongClick(row)
+                true
+            }
         }
 
         class Holder(view: View) : RecyclerView.ViewHolder(view) {

@@ -230,11 +230,8 @@
     <string name="pref_flick_edge">Проверка края</string>
     <string name="pref_import_export">Импорт/экспорт</string>
     <string name="pref_import_bookmark">Восстановление закладок</string>
-    <string name="pref_import_bookmark_confirm">Вы действительно хотите восстановить закладки?</string>
     <string name="pref_export_bookmark">Резервирование закладок</string>
-    <string name="pref_export_bookmark_confirm">Вы действительно хотите создать резервную копию закладок?</string>
     <string name="pref_import_html_bookmark">Импорт закладок из HTML</string>
-    <string name="pref_import_html_bookmark_confirm">Действительно хотите импортировать закладки?</string>
     <string name="pref_export_html_bookmark">Экспорт закладок в HTML</string>
     <string name="pref_export_html_bookmark_confirm">Вы действительно хотите экспортировать закладки?</string>
     <string name="pref_fast_back">Быстрый возврат</string>
@@ -273,7 +270,6 @@
     <string name="backup_settings">Резервирование настроек</string>
     <string name="restore_settings">Восстановление настроек</string>
     <string name="pref_backup_settings_confirm">Вы действительно хотите сделать резервную копию настроек?</string>
-    <string name="pref_restore_settings_confirm">\"Все текущие настройки будут потеряны. Вы уверены, что хотите их восстановить?\nКроме того, приложение будет автоматически перезапущено после завершения восстановления.\"</string>
 
     <string name="version">Версия</string>
     <string name="build">Сборка</string>
@@ -357,14 +353,11 @@
     <string name="pref_select_all">Выбрать все</string>
     <string name="pref_ad_block_delete_confirm">Вы уверены, что хотите удалить \"%1$s\"?</string>
     <string name="pref_ad_block_delete_selected_confirm">Вы действительно хотите удалить выбранные элементы?</string>
-    <string name="pref_ad_block_delete">\"%1$s\" удалено.</string>
     <string name="pref_export">Экспорт</string>
     <string name="pref_exported">Экспорт завершён.</string>
     <string name="pref_delete_all">Удалить все</string>
     <string name="pref_delete_all_confirm">Вы действительно хотите удалить все элементы?</string>
     <string name="pref_sort">Сортировать</string>
-    <string name="pref_sort_count">По количеству</string>
-    <string name="pref_sort_date">По дате</string>
     <string name="pref_sort_name">По названию</string>
 
     <string name="pref_show_divider">Показывать разделители</string>

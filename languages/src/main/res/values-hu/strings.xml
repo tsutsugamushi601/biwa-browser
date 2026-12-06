@@ -102,7 +102,6 @@
     <string name="download_cancel">Letöltés megszakítva.</string>
     <string name="download">Letöltés</string>
     <string name="filename">Fájlnév</string>
-    <string name="download_file_overwrite">Ez a fájlnév már létezik. Felülírja?</string>
     <string name="search_editText_hint">url keresés vagy beírás</string>
     <string name="history">Előzmények</string>
     <string name="bookmark">Könyvjelzők</string>
@@ -131,7 +130,6 @@
     <string name="new_folder_name">Új mappa</string>
     <string name="folder">Mappa</string>
     <string name="sort">Rendezés</string>
-    <string name="end_sort_label">Rendezés befejezése</string>
     <string name="start_sort">Rendezés♪</string>
     <string name="end_sort">Rendezés befejezve!</string>
     <string name="edit_bookmark">Könyvjelző szerkesztése</string>
@@ -139,10 +137,8 @@
     <string name="proxy_enable">Proxy engedélyezése</string>
     <string name="proxy_mes">Proxy címe</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">A proxy cím formátuma nem megfelelő</string>
     <string name="open_file">Fájl megnyitása</string>
     <string name="open_url">URL megnyitása</string>
-    <string name="pause">Szünet</string>
     <string name="pause_download">Letöltés szüneteltetése</string>
     <string name="resume_download">Letöltés folytatása</string>
     <string name="cancel_download">Letöltés megszakítása</string>
@@ -160,7 +156,6 @@
     <string name="ssl_error_certificate_not_yet_valid_info">Az érvényesség kezdete=</string>
     <string name="ssl_error_certificate_untrusted">A tanúsítvány kiállítója (CA) nem megbízható</string>
     <string name="ssl_error_certificate_untrusted_info">CA:</string>
-    <string name="ssl_error_dont_ask_again">Ne kérdezzen rá újra ebben a munkamenetben.</string>
     <string name="username">Felhasználónév</string>
     <string name="password">Jelszó</string>
     <string name="show_password">Jelszó megjelenítése</string>
@@ -196,17 +191,11 @@
     <string name="userjs_info_description">Leírás</string>
     <string name="userjs_info_include">Tartalmazza</string>
     <string name="userjs_info_exclude">Kivétel</string>
-    <string name="userjs_add_file_confirm">Hozzáadja a fájlt - \"%s\"?</string>
     <string name="save">Mentés</string>
     <string name="not_save">Ne mentse</string>
     <string name="pattern_syntax_error">Minta szintaxis nem megfelelő</string>
-    <string name="cannot_access_folder">Hozzáférés megtagadva</string>
     <string name="add_by_edit">Hozzáadás kézi szerkesztéssel</string>
     <string name="add_from_file">Hozzáadás fájlból</string>
-    <string name="set_folder_path">Aktuális útvonal beállítása</string>
-    <string name="go_data_folder">Adat mappába navigálás</string>
-    <string name="go_sd_folder">Külső tárhelyhez navigálás</string>
-    <string name="quit">Kilépés</string>
     <string name="clipboard_empty">A vágólap üres</string>
     <string name="action_to_json">JSON string megjelenítése</string>
     <string name="json_to_action">Átalakítás műveletté</string>
@@ -222,8 +211,6 @@
     <string name="resblock_confirm_delete">Törli ezt az elemet?</string>
     <string name="resblock_res_type">Alternatív típus</string>
 
-    <string name="go_forward">Előrelépés</string>
-    <string name="go_back">Visszalépés</string>
     <string name="refresh">Frissítés</string>
 
     <string name="default_text">Alapértelmezett</string>
@@ -233,10 +220,6 @@
 
     <string name="undo">Visszavonás</string>
 
-    <string name="restoring">Helyreállítás</string>
-    <string name="backing_up">Biztonsági mentés</string>
-    <string name="importing">Importálás</string>
-    <string name="exporting">Exportálás</string>
 
     <string name="new_tab">Új lap</string>
 
@@ -252,7 +235,6 @@
 
     <string name="permission_probrem">Nincsenek meg a szükséges engedélyek </string>
     <string name="request_permission_storage_setting">Kérem koppintson [hozzáférési jogra] és engedélyezze a tárhelyet</string>
-    <string name="confirm_permission_storage">Ehhez a funkcióhoz tárhely hozzáférési engedély szükséges</string>
     <string name="confirm_permission_storage_app">Ennek az alkalmazásnak a használatához engedély szükséges a tárhelyhez</string>
 
     <string name="not_bookmark_file">Ez a fájl nem egy html könyvjelző fájl.</string>
@@ -297,7 +279,6 @@
     <string name="load_image">Kép betöltése</string>
     <string name="suggest_histories">Előzmények megjelenítése</string>
     <string name="suggest_bookmarks">Könyvjelzők megjelenítése</string>
-    <string name="search_engine_error">A keresőmotor nem található</string>
     <string name="permission_request">Hozzáférési engedély</string>
     <string name="permission_request_mes">%1$s\n\nwould like to use:\n\n%2$s</string>
     <string name="camera">Kamera</string>
@@ -308,7 +289,6 @@
     <string name="permission_ask">Kérdezzen rá</string>
     <string name="allow">Engedélyezés</string>
     <string name="block">Blokkolás</string>
-    <string name="ad_block">Reklámszűrő</string>
     <string name="ad_block_blocked_page">A reklámszűrő blokkolta a következő oldalt:</string>
     <string name="ad_block_blocked_filter">A következő szabály miatt:</string>
     <string name="breadcrumb">Breadcrumbs</string>

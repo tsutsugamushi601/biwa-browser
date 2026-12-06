@@ -31,16 +31,6 @@ android {
     defaultConfig {
         minSdk Build.min_sdk_version
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-
-
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
     }
 
     buildFeatures {
@@ -51,12 +41,6 @@ android {
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
-
-    testImplementation Libs.junit
-    testImplementation Libs.assertk
-    testImplementation Libs.mockito
-    androidTestImplementation Libs.espressoCore
-    androidTestImplementation Libs.androidRunner
 
     implementation AndroidX.appcompat
     implementation AndroidX.design

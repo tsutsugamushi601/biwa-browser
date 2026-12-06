@@ -1,4 +1,4 @@
-# cargo about generate about.hbs -o THIRD_PARTY_RUST.html で、アプリに入る Rust の部品のライセンス一覧を作る。
+# cargo about generate --locked --workspace --fail about.hbs -o THIRD_PARTY_RUST.html で、アプリに入る Rust の部品のライセンス一覧を作る。
 # 許可するライセンスは deny.toml と同じ（GPL・LGPL・AGPL は無い）。CI が毎回作って成果物に付ける。
 accepted = [
     "MIT",

@@ -230,11 +230,8 @@
     <string name="pref_flick_edge">边缘检测</string>
     <string name="pref_import_export">导入/导出</string>
     <string name="pref_import_bookmark">恢复书签</string>
-    <string name="pref_import_bookmark_confirm">是否要恢复书签？</string>
     <string name="pref_export_bookmark">备份书签</string>
-    <string name="pref_export_bookmark_confirm">是否要备份书签？</string>
     <string name="pref_import_html_bookmark">导入 html 书签</string>
-    <string name="pref_import_html_bookmark_confirm">是否要导入书签？</string>
     <string name="pref_export_html_bookmark">导出 html 书签</string>
     <string name="pref_export_html_bookmark_confirm">是否要导出书签？</string>
     <string name="pref_fast_back">快速返回</string>
@@ -273,7 +270,6 @@
     <string name="backup_settings">备份设置</string>
     <string name="restore_settings">恢复设置</string>
     <string name="pref_backup_settings_confirm">要备份设置吗？</string>
-    <string name="pref_restore_settings_confirm">将会失去当前的所有设置，要进行恢复吗？\n恢复完成后应用会自动重启。</string>
 
     <string name="version">版本</string>
     <string name="build">编译版本</string>
@@ -357,14 +353,11 @@
     <string name="pref_select_all">全选</string>
     <string name="pref_ad_block_delete_confirm">要删除“%1$s”吗？</string>
     <string name="pref_ad_block_delete_selected_confirm">要删除选中的项目吗？</string>
-    <string name="pref_ad_block_delete">“%1$s”已删除。</string>
     <string name="pref_export">导出</string>
     <string name="pref_exported">导出完成</string>
     <string name="pref_delete_all">删除所有</string>
     <string name="pref_delete_all_confirm">要删除所有项目吗？</string>
     <string name="pref_sort">排序</string>
-    <string name="pref_sort_count">按计数</string>
-    <string name="pref_sort_date">按日期</string>
     <string name="pref_sort_name">按名称</string>
 
     <string name="pref_show_divider">分隔线显示</string>

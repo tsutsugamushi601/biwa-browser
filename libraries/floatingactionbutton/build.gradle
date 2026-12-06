@@ -1,5 +1,6 @@
 apply plugin: 'com.android.library'
 
+// Clans の FloatingActionButton 1.6.4 を取り込んだもの
 android {
     namespace 'com.github.clans.fab'
 
@@ -11,23 +12,10 @@ android {
 
     defaultConfig {
         minSdk Build.min_sdk_version
-        versionCode Integer.parseInt(project.VERSION_CODE)
-        versionName project.VERSION_NAME
-    }
-    buildTypes {
-        release {
-            minifyEnabled false
-            debuggable false
-        }
-
-        debug {
-            minifyEnabled false
-            debuggable true
-        }
     }
 }
 
 dependencies {
-    implementation Libs.support_appcompat_v7
-    implementation Libs.support_design
+    implementation AndroidX.appcompat
+    implementation AndroidX.design
 }

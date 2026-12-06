@@ -11,7 +11,7 @@ targets = [
 
 [licenses]
 confidence-threshold = 0.8
-# 将来の Phase で使う予定の許可ライセンスがまだ現れなくても警告しない
+# 許可一覧は about.toml と同じにしてあり、今の依存に現れない物があっても警告しない
 unused-allowed-license = "allow"
 allow = [
     "MIT",

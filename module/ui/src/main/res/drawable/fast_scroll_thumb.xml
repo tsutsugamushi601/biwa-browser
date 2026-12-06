@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 一覧の右端のつまみ（RecyclerView の fastScroll 用。触っている間は濃く） -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <solid android:color="?attr/colorAccent" />
+            <size android:width="8dp" android:height="48dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="4dp" />
+            <solid android:color="#99888888" />
+            <size android:width="8dp" android:height="48dp" />
+        </shape>
+    </item>
+</selector>
