@@ -165,7 +165,36 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     private var scrollableChangeListener = object : OnScrollableChangeListener {
         override fun onScrollableChanged(scrollable: Boolean) {
             val tab = currentTabData ?: return
+            // ズームで「縦にスクロールできる・できない」が入れ替わるたびにページの大きさ（余白）を変えると、
+            // ページの配置がやり直しになり、その間（0.3 秒ほど）は次のズームが効かない。
+            // 指で触っている間と、指を離して少しの間は後回しにして、操作が落ち着いてからまとめて直す
+            if (tab.mWebView.isTouching || adjustAfterTouchPending) return
             adjustBrowserPadding(tab)
+        }
+    }
+
+    /** 指を離してから、ページの大きさ（余白）を直すまでの間に、次の操作がなかったか待っている */
+    private var adjustAfterTouchPending = false
+
+    private val adjustAfterTouch = Runnable {
+        adjustAfterTouchPending = false
+        requestAdjustWebView()
+    }
+
+    /** 画面に触れた指の動き。指を離したら少し待ってからページの大きさを直す（続けてズームしている間は直さない） */
+    private fun scheduleAdjustAfterTouch(action: Int) {
+        when (action) {
+            MotionEvent.ACTION_DOWN -> {
+                // 触っている間は WebView の isTouching が止めるので、ここでは待ちを取り消すだけ
+                // （指を離した合図が届かなくても、直すのが止まったままにならないように）
+                handler.removeCallbacks(adjustAfterTouch)
+                adjustAfterTouchPending = false
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                handler.removeCallbacks(adjustAfterTouch)
+                adjustAfterTouchPending = true
+                handler.postDelayed(adjustAfterTouch, ADJUST_AFTER_TOUCH_DELAY)
+            }
         }
     }
 
@@ -347,11 +376,12 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         toolbar.notifyChangeWebState()
 
         webViewBehavior.setController(this)
+        webViewBehavior.isLayoutHeld = {
+            adjustAfterTouchPending || tabManagerIn.currentTabData?.mWebView?.isTouching == true
+        }
 
         binding.webGestureOverlayView.setOnTouchListener { _, event ->
-            if (event.actionMasked == MotionEvent.ACTION_UP) {
-                requestAdjustWebView()
-            }
+            scheduleAdjustAfterTouch(event.actionMasked)
             userActionManager.onTouchEvent(event)
         }
         scrollSlop = ViewConfiguration.get(this).scaledPagingTouchSlop
@@ -476,6 +506,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             return
 
         userActionManager.resetPageTurn()
+        handler.removeCallbacks(adjustAfterTouch)
         webCustomViewHandler?.run {
             hideCustomView(this@BrowserActivity)
             webCustomViewHandler = null
@@ -1825,6 +1856,9 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     companion object {
         private const val TAG = "BrowserActivity"
+
+        /** 指を離してから、ページの大きさ（余白）を直すまでの待ち時間（ミリ秒） */
+        private const val ADJUST_AFTER_TOUCH_DELAY = 500L
         private const val TAB_TYPE = "tabType"
         /** 閉じたタブ1つ分の状態の上限（メモリに置く）。 */
         private const val CLOSED_TAB_STATE_LIMIT = 256 * 1024

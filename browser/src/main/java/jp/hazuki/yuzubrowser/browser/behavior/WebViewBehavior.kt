@@ -72,8 +72,15 @@ class WebViewBehavior(context: Context, attrs: AttributeSet) : AppBarLayout.Scro
         return super.onDependentViewChanged(parent, child, dependency)
     }
 
+    /**
+     * true の間は、ページの大きさ（余白）を変えない。2本指のズームの途中や直後に大きさが変わると、
+     * ページの配置がやり直しになって次のズームが一瞬効かなくなるため。落ち着いたら呼ぶ側がまた直す。
+     */
+    var isLayoutHeld: () -> Boolean = { false }
+
     fun adjustWebView(data: MainTabData, height: Int) {
         if (!isInitialized) return
+        if (isLayoutHeld()) return
         if (paddingHeight != height) {
             paddingHeight = height
             val params = paddingFrame.layoutParams
