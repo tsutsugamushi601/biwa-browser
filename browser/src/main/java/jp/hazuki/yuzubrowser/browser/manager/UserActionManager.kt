@@ -26,10 +26,15 @@ import android.view.ContextMenu
 import android.view.MotionEvent
 import android.view.ViewGroup
 import android.webkit.WebView
+import androidx.annotation.StringRes
+import jp.hazuki.yuzubrowser.browser.isHomePageUrl
+import jp.hazuki.yuzubrowser.browser.view.GestureFeedbackView
 import jp.hazuki.yuzubrowser.browser.view.GestureFrameLayout
+import jp.hazuki.yuzubrowser.core.utility.common.listener.OnTouchEventListener
 import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
 import jp.hazuki.yuzubrowser.core.utility.utils.MathUtils
 import jp.hazuki.yuzubrowser.legacy.R
+import jp.hazuki.yuzubrowser.legacy.action.SingleAction
 import jp.hazuki.yuzubrowser.legacy.action.manager.*
 import jp.hazuki.yuzubrowser.legacy.browser.BrowserController
 import jp.hazuki.yuzubrowser.legacy.browser.ui.PieManager
@@ -66,6 +71,78 @@ class UserActionManager(private val context: Context, private val browser: Brows
         get() = isPieEnabled && pieManager.isOpen
     private var isShowActionName = false
 
+    /** めくりの目印と当たり判定を描く、ページの上に重ねる部品 */
+    private val feedbackView = GestureFeedbackView(context)
+
+    /**
+     * めくりは本と同じ向きに固定する（指を右へ＝戻る、左へ＝進む）。フリックの設定とは切り離す。
+     * 最初のページまで戻ったところでさらに戻ると、タブを閉じる。最後の1枚なら、
+     * ホームページ（初めはスピードダイヤル）だけの新しいタブに入れ替える（すでにホームページなら何もしない）。
+     * アプリを終える、といった動きはしない。
+     */
+    private val pageTurn = PageTurnGesture(context, feedbackView, object : PageTurnGesture.Navigator {
+        override fun canTurn(web: CustomWebView, back: Boolean) = when {
+            !back -> web.canGoForward()
+            web.canGoBack() -> true
+            else -> canCloseForPageTurn(web)
+        }
+
+        override fun turn(back: Boolean) {
+            val web = browser.currentTabData?.mWebView ?: return
+            val id = when {
+                !back -> SingleAction.GO_FORWARD
+                web.canGoBack() -> SingleAction.GO_BACK
+                canCloseForPageTurn(web) -> SingleAction.CLOSE_TAB
+                else -> return
+            }
+            controller.run(SingleAction.makeInstance(id))
+        }
+    })
+
+    /** 戻る先がないときに、めくりでタブを閉じられるか（固定したタブや、最後の1枚のホームページは閉じない） */
+    private fun canCloseForPageTurn(web: CustomWebView): Boolean {
+        val tab = browser.getTabOrNull(web) ?: return false
+        if (tab.isPinning) return false
+        return browser.tabSize > 1 || !isHomePageUrl(web.getUrl())
+    }
+
+    /**
+     * WebView に届いた指の動きを、めくり操作とジェスチャー判定に渡す。
+     * めくりが指を引き取ったら、ジェスチャー判定には取り消しを1回だけ伝えて、それ以降は渡さない
+     * （長押しやダブルタップが同時に起きないように）。
+     */
+    private val webTouchListener = object : OnTouchEventListener {
+        override fun onTouchEvent(ev: MotionEvent): Boolean {
+            if (AppPrefs.page_turn_enable.get()) {
+                val web = browser.currentTabData?.mWebView
+                if (web != null) {
+                    val wasTakingOver = pageTurn.isTakingOver
+                    if (pageTurn.onTouchEvent(web, ev)) {
+                        if (!wasTakingOver) {
+                            val cancel = MotionEvent.obtain(ev)
+                            cancel.action = MotionEvent.ACTION_CANCEL
+                            gestureDetector.onTouchEvent(cancel)
+                            cancel.recycle()
+                            // 指を離した合図はもう届かないので、下部バーをここで出す・隠すのどちらかに収める
+                            browser.toolbarManager.onWebViewTapUp()
+                        }
+                        return true
+                    }
+                }
+            }
+            return gestureDetector.onTouchEvent(ev)
+        }
+    }
+
+    /** 横になぞってめくろうとしている途中か（引っ張って再読み込みなど、縦の操作に取らせない） */
+    val isPageTurnSideways: Boolean
+        get() = AppPrefs.page_turn_enable.get() && pageTurn.isSideways
+
+    /** ページが外されたとき・画面を閉じるときに、めくりの途中の状態を片付ける */
+    fun resetPageTurn() {
+        pageTurn.reset()
+    }
+
     fun setPieEnable(isEnable: Boolean, root: ViewGroup) {
         if (isEnable != isPieEnabled) {
             isPieEnabled = isEnable
@@ -77,7 +154,61 @@ class UserActionManager(private val context: Context, private val browser: Brows
                 pieManager.detachFromLayout(root)
             }
         }
+        refreshFeedback()
     }
+
+    /** めくりの目印・当たり判定の部品をページの上に置く（置いてあれば何もしない） */
+    fun attachFeedbackView(root: ViewGroup) {
+        if (feedbackView.parent == null) {
+            root.addView(feedbackView, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        refreshFeedback()
+    }
+
+    /** 設定に合わせて、当たり判定の表示を描き直す */
+    private fun refreshFeedback() {
+        val qcLeft = if (isPieEnabled) pieManager.leftEdgeSlop else 0
+        val qcRight = if (isPieEnabled) pieManager.rightEdgeSlop else 0
+        val pageTurnOn = AppPrefs.page_turn_enable.get()
+        val flickMode = when {
+            !AppPrefs.flick_enable.get() -> GestureFeedbackView.FlickMode.OFF
+            pageTurnOn -> GestureFeedbackView.FlickMode.PAUSED
+            AppPrefs.flick_edge.get() -> GestureFeedbackView.FlickMode.EDGE
+            else -> GestureFeedbackView.FlickMode.ANYWHERE
+        }
+        val (flickLeft, flickRight) = if (flickMode == GestureFeedbackView.FlickMode.EDGE) flickEdgeWidths() else 0 to 0
+        feedbackView.labels = GestureFeedbackView.Labels(
+                qc = context.getString(R.string.gesture_debug_qc),
+                flickAnywhere = context.getString(R.string.gesture_debug_flick_anywhere),
+                flickEdge = context.getString(R.string.gesture_debug_flick_edge),
+                flickOff = context.getString(R.string.gesture_debug_flick_off),
+                flickPaused = context.getString(R.string.gesture_debug_flick_paused),
+                pageTurn = context.getString(R.string.gesture_debug_page_turn_on))
+        feedbackView.zones = GestureFeedbackView.Zones(qcLeft, qcRight, flickMode, flickLeft, flickRight, pageTurnOn)
+        feedbackView.debugEnabled = AppPrefs.gesture_debug_overlay.get()
+    }
+
+    /**
+     * 画面端判定のときに、フリックを始められる左右の端の幅（px）。
+     * 端に触れた指はクイックコントロールが先に取るので、その側は取られる幅のすぐ内側から数える
+     * （そうしないとフリックを始められる幅がほぼ無くなる）。
+     */
+    private fun flickEdgeWidths(): Pair<Int, Int> {
+        val slop = browser.resourcesByInfo.getDimension(R.dimen.flick_slop).toInt()
+        return if (isPieEnabled) {
+            slop + pieManager.leftEdgeSlop to slop + pieManager.rightEdgeSlop
+        } else {
+            slop to slop
+        }
+    }
+
+    /** 左右フリック（めくり操作も同じ）に割り当てた操作をする。toLeft = 指を左へ動かした */
+    private fun runFlickAction(toLeft: Boolean) {
+        val manager = FlickActionManager.getInstance(browser.applicationContextInfo)
+        controller.run(if (toLeft) manager.flick_left.action else manager.flick_right.action)
+    }
+
+    private class FlickVerdict(val accepted: Boolean, val toLeft: Boolean, val message: String)
 
     var isEnableMultiFingerGesture: Boolean
         get() = multiFingerGestureDetector != null
@@ -121,6 +252,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
 
     fun onPreferenceReset() {
         pieManager.onPreferenceReset()
+        refreshFeedback()
     }
 
     fun onThemeChanged(themeData: ThemeData?) {
@@ -128,7 +260,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
     }
 
     fun setGestureDetector(web: CustomWebView) {
-        web.setWebViewTouchDetector(gestureDetector)
+        web.setWebViewTouchDetector(webTouchListener)
     }
 
     fun onTouchEvent(event: MotionEvent): Boolean {
@@ -310,6 +442,9 @@ class UserActionManager(private val context: Context, private val browser: Brows
         override fun onScroll(e1: MotionEvent?, e2: MotionEvent, distanceX: Float, distanceY: Float): Boolean {
             if (e1 == null)
                 return false
+            // めくりにつながる横の動きでは、指の小さな縦ぶれで下部バーを動かさない
+            if (AppPrefs.page_turn_enable.get() && pageTurn.isSideways)
+                return false
 
             val tab = browser.currentTabData
             if (tab != null) {
@@ -327,40 +462,14 @@ class UserActionManager(private val context: Context, private val browser: Brows
             val tab = browser.currentTabData ?: return false
 
             if (e1.pointerCount <= 1 || e2.pointerCount <= 1) {
-                if (!AppPrefs.flick_enable.get())
+                // めくり操作がオンの間は、同じ横の動きで二重に動かないよう左右フリックを止める
+                if (AppPrefs.page_turn_enable.get())
                     return false
 
-                if (AppPrefs.flick_disable_scroll.get() && tab.isMoved)
-                    return false
-
-                val dx = Math.abs(velocityX)
-                val dy = Math.abs(velocityY)
-                val dist = e2.x - e1.x
-
-                if (dy > dx)
-                    return false
-                if (dx < AppPrefs.flick_sensitivity_speed.get() * 100)
-                    return false
-                if (Math.abs(dist) < AppPrefs.flick_sensitivity_distance.get() * 10)
-                    return false
-                if (e2.eventTime - e1.eventTime > 300L)
-                    return false
-
-                if (AppPrefs.flick_edge.get()) {
-                    val x = e1.x
-                    val slop = browser.resourcesByInfo.getDimension(R.dimen.flick_slop).toInt()
-
-                    if (x <= tab.mWebView.view.width - slop && x >= slop) {
-                        return false
-                    }
-                }
-
-                val manager = FlickActionManager.getInstance(browser.applicationContextInfo)
-
-                if (dist < 0)
-                    controller.run(manager.flick_left.action)
-                else
-                    controller.run(manager.flick_right.action)
+                val verdict = judgeFlick(e1, e2, velocityX, velocityY, tab.isMoved, tab.mWebView.view.width)
+                feedbackView.showResult(e1.rawX, e1.rawY, e2.rawX, e2.rawY, verdict.accepted, verdict.message)
+                if (verdict.accepted)
+                    runFlickAction(verdict.toLeft)
             } else {
                 if (!AppPrefs.webswipe_enable.get())
                     return false
@@ -397,6 +506,41 @@ class UserActionManager(private val context: Context, private val browser: Brows
             }
 
             return false
+        }
+
+        /** 1本指の左右フリックが成立するかを、成立しない理由つきで決める。 */
+        private fun judgeFlick(e1: MotionEvent, e2: MotionEvent, velocityX: Float, velocityY: Float,
+                               pageMoved: Boolean, width: Int): FlickVerdict {
+            val dist = e2.x - e1.x
+            val toLeft = dist < 0
+            fun no(@StringRes id: Int, vararg args: Any) = FlickVerdict(false, toLeft, context.getString(id, *args))
+
+            if (!AppPrefs.flick_enable.get())
+                return no(R.string.gesture_debug_flick_off)
+            if (AppPrefs.flick_disable_scroll.get() && pageMoved)
+                return no(R.string.gesture_debug_scrolled)
+
+            val speed = Math.abs(velocityX)
+            if (Math.abs(velocityY) > speed)
+                return no(R.string.gesture_debug_vertical)
+            val needSpeed = AppPrefs.flick_sensitivity_speed.get() * 100
+            if (speed < needSpeed)
+                return no(R.string.gesture_debug_too_slow, speed.toInt(), needSpeed)
+            val needDist = AppPrefs.flick_sensitivity_distance.get() * 10
+            if (Math.abs(dist) < needDist)
+                return no(R.string.gesture_debug_too_short, Math.abs(dist).toInt(), needDist)
+            val took = e2.eventTime - e1.eventTime
+            if (took > FLICK_MAX_TIME)
+                return no(R.string.gesture_debug_too_long, took.toInt(), FLICK_MAX_TIME.toInt())
+
+            if (AppPrefs.flick_edge.get()) {
+                val (leftEdge, rightEdge) = flickEdgeWidths()
+                if (e1.x <= width - rightEdge && e1.x >= leftEdge)
+                    return no(R.string.gesture_debug_not_edge)
+            }
+
+            return FlickVerdict(true, toLeft, context.getString(
+                    if (toLeft) R.string.gesture_debug_flick_left else R.string.gesture_debug_flick_right))
         }
 
         private fun checkWebSwipe(sense_speed: Int, sense_dist: Int, velocity: Float, dist0: Float, dist1: Float) =
@@ -441,7 +585,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
             if (e1 == null)
                 return false
 
-            if (e2.eventTime - e1.eventTime > 300L)
+            if (e2.eventTime - e1.eventTime > FLICK_MAX_TIME)
                 return false
 
             if (e1.pointerCount <= 1 || e2.pointerCount <= 1) {
@@ -481,5 +625,10 @@ class UserActionManager(private val context: Context, private val browser: Brows
             }
             return false
         }
+    }
+
+    private companion object {
+        /** フリックとして数える、指を置いてから離すまでの長さの上限（ミリ秒） */
+        const val FLICK_MAX_TIME = 300L
     }
 }

@@ -303,6 +303,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             setOnChildScrollUpCallback { _, _ ->
                 // クイックコントロールを開いている間は、下向きの指の動きを再読み込みに取られないようにする
                 if (userActionManager.isPieOpen) return@setOnChildScrollUpCallback true
+                // 横になぞってめくろうとしている間は、指の小さな下向きのぶれで再読み込みに取られないようにする
+                if (userActionManager.isPageTurnSideways) return@setOnChildScrollUpCallback true
                 val tab = tabManagerIn.currentTabData ?: return@setOnChildScrollUpCallback true
                 !(tab.mWebView?.canPullToRefresh ?: false) || !tab.isFinished
             }
@@ -473,6 +475,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (isActivityDestroyed)
             return
 
+        userActionManager.resetPageTurn()
         webCustomViewHandler?.run {
             hideCustomView(this@BrowserActivity)
             webCustomViewHandler = null
@@ -896,6 +899,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
         webClient.onPreferenceReset()
         isEnableQuickControl = AppPrefs.qc_enable.get()
+        userActionManager.attachFeedbackView(binding.webFrameLayout)
         requestedOrientation = AppPrefs.oritentation.get()
         isFullscreenMode = AppPrefs.fullscreen.get()
         isEnableMultiFingerGesture = AppPrefs.multi_finger_gesture.get()
@@ -948,6 +952,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     /** 表示中のタブの WebView を画面から外す。 */
     private fun detachWebView(tab: MainTabData) {
+        userActionManager.resetPageTurn()
         tab.mWebView.run {
             setOnMyCreateContextMenuListener(null)
             setWebViewTouchDetector(null)

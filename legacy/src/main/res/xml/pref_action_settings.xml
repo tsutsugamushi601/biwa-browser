@@ -18,6 +18,11 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
                   xmlns:app="http://schemas.android.com/apk/res-auto"
                   android:title="@string/pref_operation_settings">
+    <SwitchPreference
+        android:key="gesture_debug_overlay"
+        android:title="@string/pref_gesture_debug_overlay"
+        android:summary="@string/pref_gesture_debug_overlay_summary"
+        app:iconSpaceReserved="false" />
     <PreferenceScreen
         android:key="ps_hardware_button"
         android:title="@string/pref_hardbtn_settings"
@@ -272,6 +277,11 @@
             <SwitchPreference
                 android:key="flick_disable_scroll"
                 android:title="@string/pref_flick_disable_scrolling"
+                app:iconSpaceReserved="false" />
+            <SwitchPreference
+                android:key="page_turn_enable"
+                android:title="@string/pref_page_turn_enable"
+                android:summary="@string/pref_page_turn_enable_summary"
                 app:iconSpaceReserved="false" />
         </PreferenceCategory>
         <PreferenceCategory

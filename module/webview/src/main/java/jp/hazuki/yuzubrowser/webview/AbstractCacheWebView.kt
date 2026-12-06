@@ -417,6 +417,9 @@ internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(con
     override fun computeHorizontalScrollExtentMethod(): Int =
         currentPage.webView.computeHorizontalScrollExtentMethod()
 
+    override val horizontalOverScrollEdge: Int
+        get() = currentPage.webView.horizontalOverScrollEdge
+
     override fun createPrintDocumentAdapter(documentName: String): PrintDocumentAdapter =
         currentPage.webView.createPrintDocumentAdapter(documentName)
 

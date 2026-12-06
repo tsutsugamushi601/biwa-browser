@@ -242,17 +242,59 @@ internal class NormalWebView @JvmOverloads constructor(
         scrollTo(x + scrollX, y + scrollY)
     }
 
+    override var horizontalOverScrollEdge = 0
+        private set
+
+    /** この指の動きをアプリ側が引き取り、ページへ取り消しを伝え済みか */
+    private var touchTakenOver = false
+
+    /** 直前に WebView が端の先へ回してきた横の動きの向き（負 = 左端の先へ、正 = 右端の先へ） */
+    private var lastOverScrollDeltaX = 0
+
+    override fun overScrollBy(deltaX: Int, deltaY: Int, scrollX: Int, scrollY: Int, scrollRangeX: Int, scrollRangeY: Int,
+                              maxOverScrollX: Int, maxOverScrollY: Int, isTouchEvent: Boolean): Boolean {
+        lastOverScrollDeltaX = deltaX
+        return super.overScrollBy(deltaX, deltaY, scrollX, scrollY, scrollRangeX, scrollRangeY,
+                maxOverScrollX, maxOverScrollY, isTouchEvent)
+    }
+
     override fun onOverScrolled(scrollX: Int, scrollY: Int, clampedX: Boolean, clampedY: Boolean) {
         super.onOverScrolled(scrollX, scrollY, clampedX, clampedY)
         isOverScrolling = scrollY <= 0
+        // WebView はページが使わなかった横の動きだけをここへ回してくる。
+        // ページが画面にちょうど収まっている（横に動けない）ときは左右どちらの端でも scrollX が 0 なので、
+        // 位置ではなく動きの向きでどちらの端かを決める
+        if (clampedX) {
+            horizontalOverScrollEdge = when {
+                lastOverScrollDeltaX < 0 -> -1
+                lastOverScrollDeltaX > 0 -> 1
+                scrollX <= 0 -> -1
+                else -> 1
+            }
+        }
     }
 
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(ev: MotionEvent?): Boolean {
+        if (ev?.actionMasked == MotionEvent.ACTION_DOWN) {
+            horizontalOverScrollEdge = 0
+            touchTakenOver = false
+        }
+
         val touchDetector = touchDetector
         if (touchDetector != null && ev != null && touchDetector.onTouchEvent(ev)) {
-            ev.action = MotionEvent.ACTION_CANCEL
-            super.onTouchEvent(ev)
+            // 指の動きをアプリ側が引き取った。ページには取り消しを1回だけ伝え、
+            // 指を離したときと同じ後始末をする（受け取った ev 自体は書き換えない）
+            if (!touchTakenOver) {
+                touchTakenOver = true
+                val cancel = MotionEvent.obtain(ev)
+                cancel.action = MotionEvent.ACTION_CANCEL
+                super.onTouchEvent(cancel)
+                cancel.recycle()
+                isTouching = false
+                isOverScrolling = false
+                stopNestedScroll()
+            }
             return true
         }
 

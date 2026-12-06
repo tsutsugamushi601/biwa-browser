@@ -224,6 +224,12 @@ interface CustomWebView {
 
     fun computeHorizontalScrollExtentMethod(): Int
 
+    /**
+     * 今の指の操作で、ページ自身が横の端を越えてなぞられた側（-1: 左端, 1: 右端, 0: まだない）。
+     * ページの中の横送り（地図・画像の横送りなど）が動きを使ったときは来ない。指を置き直すと 0 に戻る。
+     */
+    val horizontalOverScrollEdge: Int
+
     fun createPrintDocumentAdapter(documentName: String): PrintDocumentAdapter
 
     fun loadDataWithBaseURL(baseUrl: String?, data: String,

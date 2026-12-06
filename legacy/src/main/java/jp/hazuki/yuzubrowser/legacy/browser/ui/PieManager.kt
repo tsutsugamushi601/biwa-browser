@@ -72,12 +72,25 @@ class PieManager(private val context: Context, private val actionController: Act
         return true
     }
 
+    private var slop = 0
+    private var position = 0
+
+    /** 左端で、クイックコントロールが指を先に取る幅（px）。左側で開かない設定なら 0。 */
+    val leftEdgeSlop: Int
+        get() = if (position != 2) slop else 0
+
+    /** 右端で、クイックコントロールが指を先に取る幅（px）。右側で開かない設定なら 0。 */
+    val rightEdgeSlop: Int
+        get() = if (position != 1) slop else 0
+
     fun onPreferenceReset() {
         val density = context.density
+        slop = (AppPrefs.qc_slop.get() * density + 0.5f).toInt()
+        position = AppPrefs.qc_position.get()
         pie.setRadiusStart((AppPrefs.qc_rad_start.get() * density + 0.5f).toInt())
         pie.setRadiusIncrement((AppPrefs.qc_rad_inc.get() * density + 0.5f).toInt())
-        pie.setSlop((AppPrefs.qc_slop.get() * density + 0.5f).toInt())
-        pie.setPosition(AppPrefs.qc_position.get())
+        pie.setSlop(slop)
+        pie.setPosition(position)
     }
 
     fun onThemeChanged(themeData: ThemeData?) {

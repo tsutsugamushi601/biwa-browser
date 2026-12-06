@@ -692,7 +692,7 @@ class ActionExecutor(
                 }
             }
             SingleAction.NEW_TAB -> controller.openInNewTab(AppPrefs.home_page.get(), TabType.DEFAULT)
-            SingleAction.CLOSE_TAB -> if (!controller.removeTab(actionTarget)) {
+            SingleAction.CLOSE_TAB -> if (!controller.removeTab(actionTarget) && !replaceLastTabWithHome(actionTarget)) {
                 checkAndRun((action as CloseTabSingleAction).defaultAction, target)
             }
             SingleAction.CLOSE_ALL -> {
@@ -794,7 +794,7 @@ class ActionExecutor(
                 val intent = Intent(controller.applicationContextInfo, MainSettingsActivity::class.java)
                 controller.startActivity(intent, BrowserController.REQUEST_SETTING)
             }
-            SingleAction.OPEN_SPEED_DIAL -> controller.loadUrl(controller.getTab(actionTarget), "biwa:speeddial")
+            SingleAction.OPEN_SPEED_DIAL -> controller.loadUrl(controller.getTab(actionTarget), SPEED_DIAL)
             SingleAction.ADD_BOOKMARK -> controller.addBookmark(controller.getTab(actionTarget))
             SingleAction.ADD_SPEED_DIAL -> {
                 val tab = controller.getTab(actionTarget)
@@ -1120,6 +1120,21 @@ class ActionExecutor(
         controller.adjustBrowserPadding(controller.tabManager.currentTabData!!)
     }
 
+    /**
+     * 最後の1枚のタブを閉じたときは、ホームページ（設定。初めはスピードダイヤル）だけの新しいタブに入れ替える
+     * （すべて閉じたらホーム画面へ）。固定したタブや、すでにホームページを開いているときは入れ替えず false
+     * （元の「閉じられないとき」の操作に任せる）。
+     */
+    private fun replaceLastTabWithHome(target: Int): Boolean {
+        if (controller.tabSize != 1) return false
+        val tab = controller.getTabOrNull(target) ?: return false
+        if (tab.isPinning || isHomePageUrl(tab.mWebView.getUrl())) return false
+        controller.openInNewTab(AppPrefs.home_page.get().ifBlank { SPEED_DIAL }, TabType.DEFAULT)
+        val index = controller.indexOf(tab.id)
+        if (index >= 0) controller.removeTab(index, false)
+        return true
+    }
+
     private fun getString(id: Int): String = controller.activity.getString(id)
 
     private fun startActivity(intent: Intent) = controller.activity.startActivity(intent)
@@ -1139,4 +1154,17 @@ class ActionExecutor(
 
         PackageUtils.createShortcut(controller.activity, tab.title, tab.url, bitmap)
     }
+}
+
+/** スピードダイヤルのアドレス */
+private const val SPEED_DIAL = "biwa:speeddial"
+
+/**
+ * いま開いているアドレスが、設定したホームページか（末尾の / と大文字小文字の違いは見ない）。
+ * 空のホームページは何も開かないので、スピードダイヤルとみなす。
+ */
+internal fun isHomePageUrl(url: String?): Boolean {
+    if (url == null) return false
+    val home = AppPrefs.home_page.get().ifBlank { SPEED_DIAL }
+    return url.trimEnd('/').equals(home.trimEnd('/'), ignoreCase = true)
 }

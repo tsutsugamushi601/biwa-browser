@@ -162,7 +162,13 @@ object AppPrefs {
     @JvmField
     val flick_sensitivity_distance = IntContainer("flick_sensitivity_distance", 15)
     @JvmField
-    val flick_edge = BooleanContainer("flick_edge", true)
+    val flick_edge = BooleanContainer("flick_edge", false)
+    /** めくり操作: ページの横の端を越えてなぞると、左右フリックの操作をする（オンの間は左右フリックを止める） */
+    @JvmField
+    val page_turn_enable = BooleanContainer("page_turn_enable", false)
+    /** 操作の当たり判定（クイックコントロール・フリックの受付範囲と判定結果）を画面に重ねて表示する */
+    @JvmField
+    val gesture_debug_overlay = BooleanContainer("gesture_debug_overlay", false)
     @JvmField
     val flick_disable_scroll = BooleanContainer("flick_disable_scroll", true)
     @JvmField

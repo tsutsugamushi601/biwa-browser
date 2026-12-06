@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ~ Copyright (C) 2026 Biwa Browser contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+
+<resources>
+    <!-- settings -->
+    <string name="pref_page_turn_enable">Page turn</string>
+    <string name="pref_page_turn_enable_summary">At the side edge of a page, keep sliding sideways to turn the page: slide right to go back (on the first page, this closes the tab; the last tab goes to the home page), left to go forward. Flick is paused while this is on.</string>
+    <string name="pref_gesture_debug_overlay">Show touch areas (debug)</string>
+    <string name="pref_gesture_debug_overlay_summary">Shows where each gesture is accepted, and why the last one did or did not run</string>
+
+    <!-- legend -->
+    <string name="gesture_debug_qc">Quick control</string>
+    <string name="gesture_debug_flick_edge">Flick start area</string>
+    <string name="gesture_debug_flick_anywhere">Flick: anywhere</string>
+    <string name="gesture_debug_flick_off">Flick: off</string>
+    <string name="gesture_debug_flick_paused">Flick: paused (page turn is on)</string>
+    <string name="gesture_debug_page_turn_on">Page turn: slide past the page edge (right = back, left = forward)</string>
+
+    <!-- results -->
+    <string name="gesture_debug_flick_left">Flick left: run</string>
+    <string name="gesture_debug_flick_right">Flick right: run</string>
+    <string name="gesture_debug_scrolled">Not run: the page scrolled sideways</string>
+    <string name="gesture_debug_vertical">Not run: moved more up/down than sideways</string>
+    <string name="gesture_debug_too_slow">Not run: too slow (%1$d of %2$d px/s)</string>
+    <string name="gesture_debug_too_short">Not run: too short (%1$d of %2$d px)</string>
+    <string name="gesture_debug_too_long">Not run: took too long (%1$d ms, limit %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Not run: did not start in the green area</string>
+    <string name="gesture_debug_turn_back">Page turn: back</string>
+    <string name="gesture_debug_turn_close_tab">Page turn: close the tab</string>
+    <string name="gesture_debug_turn_no_back">Page turn: there is no page to go back to</string>
+    <string name="gesture_debug_turn_forward">Page turn: forward</string>
+    <string name="gesture_debug_turn_no_forward">Page turn: there is no page to go forward to</string>
+    <string name="gesture_debug_turn_short">Page turn: cancelled (%1$d%% of the way to the line)</string>
+    <string name="gesture_debug_turn_not_started">Page turn: not started (the page could still scroll, or used the slide itself)</string>
+</resources>

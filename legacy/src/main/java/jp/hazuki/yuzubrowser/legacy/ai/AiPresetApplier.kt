@@ -69,6 +69,8 @@ object AiPresetApplier {
         val qc = preset.quickControl ?: full
         AppPrefs.qc_enable.set(qc)
         AppPrefs.flick_enable.set(preset.flick ?: full)
+        // フリックは画面のどこからでも始められるようにする（端はクイックコントロールが使う）
+        AppPrefs.flick_edge.set(false)
         AppPrefs.multi_finger_gesture.set(preset.multiFingerGesture ?: false)
 
         // 感度: 既定の閾値を感度で割る（0.8 なら閾値が 1.25 倍 = 誤爆しにくい）
@@ -83,7 +85,7 @@ object AiPresetApplier {
         }
         AppPrefs.commit(
             context,
-            AppPrefs.qc_enable, AppPrefs.flick_enable, AppPrefs.multi_finger_gesture,
+            AppPrefs.qc_enable, AppPrefs.flick_enable, AppPrefs.flick_edge, AppPrefs.multi_finger_gesture,
             AppPrefs.qc_slop, AppPrefs.swipebtn_sensitivity, AppPrefs.flick_sensitivity_distance,
             AppPrefs.toolbar_url.location, AppPrefs.toolbar_custom1.location,
         )
