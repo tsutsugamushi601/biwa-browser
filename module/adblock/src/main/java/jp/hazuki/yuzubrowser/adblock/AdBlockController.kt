@@ -135,7 +135,8 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
      * 通信を止めるか決める。
      * @param pageUrl その通信を出したページ（分からなければ空）
      */
-    fun check(request: WebResourceRequest, pageUrl: String): NetworkCheckDecision {
+    /** @param withMining マイニング対策も同じ呼び出しで調べる（結果は [NetworkCheckDecision.miningBlocked]） */
+    fun check(request: WebResourceRequest, pageUrl: String, withMining: Boolean = false): NetworkCheckDecision {
         awaitReady()
         val headers = request.requestHeaders
         val url = request.url.toString()
@@ -150,6 +151,7 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
             secFetchDest = headers.header("Sec-Fetch-Dest"),
             accept = headers.header("Accept"),
             isMainFrame = request.isForMainFrame,
+            checkMining = withMining,
         ))
     }
 

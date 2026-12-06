@@ -1,0 +1,72 @@
+/*
+ * Copyright (C) 2026 Biwa Browser contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package jp.hazuki.yuzubrowser.browser
+
+import android.util.Log
+import java.util.concurrent.atomic.AtomicLong
+
+/**
+ * 通信ごとの判定（広告ブロック・マイニング対策）にかかった時間を数える。
+ * ページを読み終えるたびに logcat（タグ BiwaPerf）へ1行出して数え直す。URL は出さない。
+ * 判定は WebView の通信用のいくつものスレッドから呼ばれるので、数は Atomic で持つ。
+ *
+ * ふだんは何もしない。測るときは `adb shell setprop log.tag.BiwaPerf DEBUG` のあとアプリを起動し直す。
+ */
+internal class RequestCheckStats(private val name: String) {
+    private val count = AtomicLong()
+    private val totalNanos = AtomicLong()
+    private val maxNanos = AtomicLong()
+
+    inline fun <T> measure(block: () -> T): T {
+        if (!enabled) return block()
+        val start = System.nanoTime()
+        try {
+            return block()
+        } finally {
+            record(System.nanoTime() - start)
+        }
+    }
+
+    fun record(nanos: Long) {
+        count.incrementAndGet()
+        totalNanos.addAndGet(nanos)
+        maxNanos.accumulateAndGet(nanos, ::maxOf)
+    }
+
+    /** 今までの分を1行の文字にして数え直す。1件も無ければ null。 */
+    private fun takeSummary(): String? {
+        val n = count.getAndSet(0)
+        val total = totalNanos.getAndSet(0)
+        val max = maxNanos.getAndSet(0)
+        if (n == 0L) return null
+        return "$name n=$n avg=${total / n / 1000}us max=${max / 1000}us total=${total / 1_000_000}ms"
+    }
+
+    companion object {
+        private const val TAG = "BiwaPerf"
+
+        /** 起動したときに1回だけ見る（通信ごとに調べない）。 */
+        @JvmField
+        val enabled: Boolean = Log.isLoggable(TAG, Log.DEBUG)
+
+        fun log(vararg stats: RequestCheckStats) {
+            if (!enabled) return
+            val parts = stats.mapNotNull { it.takeSummary() }
+            if (parts.isNotEmpty()) Log.d(TAG, parts.joinToString(" | "))
+        }
+    }
+}

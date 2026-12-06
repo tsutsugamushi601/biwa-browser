@@ -331,6 +331,7 @@ impl BiwaRustCore {
                 sec_fetch_dest: input.sec_fetch_dest.as_deref(),
                 accept: input.accept.as_deref(),
                 is_main_frame: input.is_main_frame,
+                check_mining: input.check_mining,
             })
             .into()
     }

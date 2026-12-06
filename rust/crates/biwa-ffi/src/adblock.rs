@@ -20,11 +20,16 @@ pub struct NetworkCheckInput {
     /// 要求の見出し `Accept`。
     pub accept: Option<String>,
     pub is_main_frame: bool,
+    /// マイニング対策も同じ呼び出しで調べる（Rust を呼ぶ回数と URL の読み解きを1回にするため）。
+    #[uniffi(default = false)]
+    pub check_mining: bool,
 }
 
 #[derive(Debug, Clone, uniffi::Record)]
 pub struct NetworkCheckDecision {
     pub blocked: bool,
+    /// マイニング対策で止める通信か（`check_mining` のときだけ調べる）。
+    pub mining_blocked: bool,
     /// 止めるときに返す置き換え（無ければ空の中身を返す）。
     pub redirect_mime: Option<String>,
     pub redirect_body: Option<Vec<u8>>,
@@ -42,6 +47,7 @@ impl From<NetworkVerdict> for NetworkCheckDecision {
         };
         Self {
             blocked: v.blocked,
+            mining_blocked: v.mining_blocked,
             redirect_mime,
             redirect_body,
             rewritten_url: v.rewritten_url,

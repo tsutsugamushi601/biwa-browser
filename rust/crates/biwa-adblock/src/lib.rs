@@ -76,11 +76,15 @@ pub struct NetworkQuery<'a> {
     pub sec_fetch_dest: Option<&'a str>,
     pub accept: Option<&'a str>,
     pub is_main_frame: bool,
+    /// マイニング対策（[`mining::should_block`]）も同じ問い合わせで調べる。
+    pub check_mining: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct NetworkVerdict {
     pub blocked: bool,
+    /// マイニング対策で止める通信か（`check_mining` のときだけ調べる）。
+    pub mining_blocked: bool,
     /// 止めるときに、空の中身を返す代わりに使う置き換え（MIME と本文）。
     pub redirect: Option<(String, Vec<u8>)>,
     /// `$removeparam` で書き換えた URL（止めないとき）。
@@ -248,6 +252,9 @@ impl Adblock {
         let Ok(request) = Request::new(q.url, source, request_type, "GET") else {
             return verdict;
         };
+        if q.check_mining {
+            verdict.mining_blocked = mining::matches(&request, q.url, !q.source_url.is_empty());
+        }
         let loaded = self.current.load();
         let result = loaded.engine.check_network_request(&request);
         verdict.blocked = result.should_block();

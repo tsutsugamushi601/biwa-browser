@@ -77,8 +77,14 @@ pub fn should_block(url: &str, page_url: &str) -> bool {
     let Ok(request) = Request::new(url, source, "other", "GET") else {
         return false;
     };
+    matches(&request, url, !page_url.is_empty())
+}
+
+/// 読み解き済みの `request`（`url` を `page_url` か、無ければ `url` 自身を出したページとして作ったもの）で調べる。
+/// 広告ブロックの判定と同じ `Request` を使い回して、URL を2回読み解かないため。
+pub(crate) fn matches(request: &Request, url: &str, page_known: bool) -> bool {
     // 出したページが分からなければ別のサイトとみなす（Yuzu と同じ）
-    if !page_url.is_empty() && !request.is_third_party {
+    if page_known && !request.is_third_party {
         return false;
     }
     let host = request.hostname.as_str();

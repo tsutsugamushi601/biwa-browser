@@ -124,6 +124,8 @@ class WebClient(
     /** マイニング対策（組み込みの一覧と照合は Rust コアの biwa-adblock の mining）。 */
     @Volatile
     private var miningProtect = false
+    private val adblockStats = RequestCheckStats("adblock")
+    private val miningStats = RequestCheckStats("mining")
     private var userScriptList: ArrayList<UserScript>? = null
     private var webUploadHandler: WebUploadHandler? = null
     private val invertEnableJs by SoftCache {
@@ -412,6 +414,7 @@ class WebClient(
 
         override fun onPageFinished(web: CustomWebView, url: String) {
             controller.onPageFinished()
+            RequestCheckStats.log(adblockStats, miningStats)
             val data = controller.getTabOrNull(web) ?: return
             applyUserScript(web, url, UserScript.RunAt.IDLE)
 
@@ -573,6 +576,8 @@ class WebClient(
 
             val tabIndexData = controller.tabManager.getIndexData(web.identityId) ?: return null
 
+            // マイニング対策を広告ブロックの判定と一緒に済ませたか（Rust を呼ぶのを1回にする）
+            var miningChecked = false
             adBlockController?.run {
                 if (request.isForMainFrame) {
                     // タブの URL（UI スレッドで後から変わる）ではなく、ここで覚えた URL を親ページとして使う
@@ -583,7 +588,9 @@ class WebClient(
                 if (web.isBlock) {
                     // 出したページ: メインフレームなら無し、それ以外は今読んでいる一番上のページ
                     val pageUrl = if (request.isForMainFrame) "" else web.mainFrameUrl ?: tabIndexData.url ?: ""
-                    val decision = check(request, pageUrl)
+                    // メインフレームは出したページの扱いが違う（下の単独の判定はタブの URL を使う）ので一緒にしない
+                    val withMining = miningProtect && !request.isForMainFrame
+                    val decision = adblockStats.measure { check(request, pageUrl, withMining) }
                     if (decision.blocked) {
                         return if (request.isForMainFrame) {
                             createMainFrameDummy(activity, request.url, decision.matchedFilter ?: "")
@@ -591,10 +598,15 @@ class WebClient(
                             createDummy(decision)
                         }
                     }
+                    if (decision.miningBlocked) {
+                        return WebResourceResponse("text/plain", "UTF-8", EmptyInputStream())
+                    }
+                    miningChecked = withMining
                 }
             }
 
-            if (miningProtect && miningShouldBlock(request.url.toString(), tabIndexData.url ?: "")) {
+            if (miningProtect && !miningChecked &&
+                miningStats.measure { miningShouldBlock(request.url.toString(), tabIndexData.url ?: "") }) {
                 return WebResourceResponse("text/plain", "UTF-8", EmptyInputStream())
             }
 
