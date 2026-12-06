@@ -59,6 +59,9 @@ object WallGuard : PageScriptBridge {
     /** 次から聞かずに消すサイト（ホスト名、小文字）。 */
     private val autoHosts: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    /** autoHosts のうち端末に保存してよい分（保存しない間に覚えたサイトは、あとで保存するときにも入れない）。 */
+    private val savedAutoHosts: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
     /** 開いている確認（UI スレッドだけ）。 */
     private var dialog: AlertDialog? = null
 
@@ -71,7 +74,10 @@ object WallGuard : PageScriptBridge {
     fun install(context: Context) {
         if (initialized) return
         appContext = context.applicationContext
-        prefs().getStringSet(KEY_AUTO, null)?.let { autoHosts += it }
+        prefs().getStringSet(KEY_AUTO, null)?.let {
+            autoHosts += it
+            savedAutoHosts += it
+        }
         PageScriptBridge.register(this)
         initialized = true
     }
@@ -131,7 +137,7 @@ object WallGuard : PageScriptBridge {
 
     private fun remember(host: String) {
         if (autoHosts.size >= MAX_AUTO || !autoHosts.add(host)) return
-        if (persist) prefs().edit().putStringSet(KEY_AUTO, HashSet(autoHosts)).apply()
+        if (persist && savedAutoHosts.add(host)) prefs().edit().putStringSet(KEY_AUTO, HashSet(savedAutoHosts)).apply()
     }
 
     private tailrec fun Context.findActivity(): Activity? = when (this) {

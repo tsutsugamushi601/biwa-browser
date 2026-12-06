@@ -81,6 +81,10 @@ object AdShieldGuard {
     /** tinyShield が効かず、Ad-Shield の壁のページへ移されたサイト（このサイトには入れない）。 */
     private val failed: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
+    /** hosts・failed のうち端末に保存してよい分（保存しない間に覚えたサイトは、あとで保存するときにも入れない）。 */
+    private val savedHosts: MutableSet<String> = ConcurrentHashMap.newKeySet()
+    private val savedFailed: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
     /** 壁の iframe が出て読み直したサイト・壁のページから戻したサイト（繰り返さないよう、それぞれ1サイトにつき1回だけ）。 */
     private val wallFrameReloaded: MutableSet<String> = ConcurrentHashMap.newKeySet()
     private val wallRecovered: MutableSet<String> = ConcurrentHashMap.newKeySet()
@@ -113,9 +117,15 @@ object AdShieldGuard {
         if (initialized) return
         appContext = context.applicationContext
         val prefs = prefs()
-        prefs.getStringSet(KEY_HOSTS, null)?.let { hosts += it }
+        prefs.getStringSet(KEY_HOSTS, null)?.let {
+            hosts += it
+            savedHosts += it
+        }
         if (prefs.getString(KEY_FAILED_VERSION, null) == SCRIPT_VERSION) {
-            prefs.getStringSet(KEY_FAILED, null)?.let { failed += it }
+            prefs.getStringSet(KEY_FAILED, null)?.let {
+                failed += it
+                savedFailed += it
+            }
         }
         ScopedDocumentStartScript.register(script)
         initialized = true
@@ -169,8 +179,8 @@ object AdShieldGuard {
     private fun markFailed(host: String): Boolean {
         if (host !in hosts || host in suppressed || !failed.add(host)) return false
         Log.d(TAG, "tinyShield did not work on a site; turned it off there")
-        if (persist) {
-            prefs().edit().putStringSet(KEY_FAILED, HashSet(failed)).putString(KEY_FAILED_VERSION, SCRIPT_VERSION).apply()
+        if (persist && savedFailed.add(host)) {
+            prefs().edit().putStringSet(KEY_FAILED, HashSet(savedFailed)).putString(KEY_FAILED_VERSION, SCRIPT_VERSION).apply()
         }
         updateOrigins()
         return true
@@ -208,7 +218,7 @@ object AdShieldGuard {
         if (pageHost in hosts || hosts.size >= MAX_HOSTS) return
         if (!hosts.add(pageHost)) return
         Log.d(TAG, "learned an Ad-Shield site")
-        if (persist) prefs().edit().putStringSet(KEY_HOSTS, HashSet(hosts)).apply()
+        if (persist && savedHosts.add(pageHost)) prefs().edit().putStringSet(KEY_HOSTS, HashSet(savedHosts)).apply()
         updateOrigins()
         val view = web.webView
         view.post {
@@ -241,6 +251,8 @@ object AdShieldGuard {
             (host.length > domain.length && host.endsWith(domain, ignoreCase = true) && host[host.length - domain.length - 1] == '.')
     }
 
+    /** 複数のスレッドから呼ばれる。順に流して、古い一覧が新しい一覧を上書きしないようにする。 */
+    @Synchronized
     private fun updateOrigins() {
         val origins = if (enabled && initialized) {
             val set = HashSet<String>()
