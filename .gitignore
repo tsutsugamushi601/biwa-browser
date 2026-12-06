@@ -55,3 +55,6 @@ keystore.properties
 # 手元の作業用の置き場（git に入れない）
 _review/
 _staging/
+
+# Kotlin のビルド用の作業場所
+.kotlin/

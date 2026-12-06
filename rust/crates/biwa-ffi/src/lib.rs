@@ -28,8 +28,8 @@ pub use adblock::{
     AdblockBuildReport, CosmeticInjection, FilterListInfo, NetworkCheckDecision, NetworkCheckInput,
 };
 pub use content::{
-    EmbeddingSettings, ExtractedArticle, RagIndexReport, RagSearchResult, RagStats, ReaderView,
-    SearchHit,
+    EmbeddingSettings, ExtractedArticle, RagDocument, RagIndexReport, RagSearchResult, RagStats,
+    ReaderView, SearchHit, SynonymsReport,
 };
 pub use ai::{
     AgentSessionInfo, AgentStepResult, AiActionInfo, AiApprovalDecision, AiApprovalRequest, AiConfigSummary, AiImportReport, AiLlmProfile, AiMcpServer,
@@ -505,15 +505,35 @@ impl BiwaRustCore {
         run_on_runtime(blocking(move || Ok(rag.reset_vectors()?))).await
     }
 
-    /// 同義語を置き換える（1つの組 = 同じ意味の語）。
-    pub async fn rag_set_synonyms(&self, groups: Vec<Vec<String>>) -> Result<(), CoreError> {
+    /// 保存したページの一覧（新しい順）。
+    pub async fn rag_documents(&self) -> Result<Vec<RagDocument>, CoreError> {
         let rag = Arc::clone(&self.rag);
-        run_on_runtime(blocking(move || Ok(rag.set_synonym_groups(&groups)?))).await
+        run_on_runtime(blocking(move || Ok(rag.documents()?.into_iter().map(Into::into).collect()))).await
     }
 
-    pub async fn rag_synonyms(&self) -> Result<Vec<Vec<String>>, CoreError> {
+    /// 同義語を「1行に1組（語は `,`・`、`・空白で区切る）」の文で返す。
+    pub async fn rag_synonyms_text(&self) -> Result<String, CoreError> {
         let rag = Arc::clone(&self.rag);
-        run_on_runtime(blocking(move || Ok(rag.synonym_groups()?))).await
+        run_on_runtime(blocking(move || Ok(biwa_rag::synonyms::format_text(&rag.synonym_groups()?)))).await
+    }
+
+    /// 同義語を文から読んで置き換える。使えなかった行は保存せず、理由を返す。
+    pub async fn rag_set_synonyms_text(&self, text: String) -> Result<SynonymsReport, CoreError> {
+        let rag = Arc::clone(&self.rag);
+        run_on_runtime(blocking(move || {
+            let parsed = biwa_rag::synonyms::parse_text(&text);
+            rag.set_synonym_groups(&parsed.groups)?;
+            Ok(SynonymsReport {
+                groups: parsed.groups.len() as u32,
+                skipped: parsed.skipped.into_iter().map(|(line, reason)| format!("{line}行目: {reason}")).collect(),
+            })
+        }))
+        .await
+    }
+
+    /// 初めの同義語（「元に戻す」用）を文で返す。
+    pub fn rag_default_synonyms_text(&self) -> String {
+        biwa_rag::synonyms::format_text(&biwa_rag::synonyms::default_groups())
     }
 
     // ---- AI・外部ツール・プリセット ----

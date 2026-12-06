@@ -39,6 +39,7 @@ pub const BUILTIN_ACTION_IDS: &[&str] = &[
     "builtin_reader_mode",
     "builtin_read_later",
     "builtin_read_later_list",
+    "builtin_local_search",
     "builtin_menu",
     "builtin_ai_menu",
 ];
