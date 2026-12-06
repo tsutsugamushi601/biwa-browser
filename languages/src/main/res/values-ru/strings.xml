@@ -101,7 +101,6 @@
     <string name="download_cancel">Загрузка отменена.</string>
     <string name="download">Загрузка</string>
     <string name="filename">Название файла</string>
-    <string name="download_file_overwrite">Файл уже существует. Перезаписать его?</string>
     <string name="search_editText_hint">Введите запрос или адрес</string>
     <string name="history">История</string>
     <string name="bookmark">Закладки</string>
@@ -130,7 +129,6 @@
     <string name="new_folder_name">Новая папка</string>
     <string name="folder">Папка</string>
     <string name="sort">Сортировка</string>
-    <string name="end_sort_label">Завершение сортировки</string>
     <string name="start_sort">Давайте сортировать ♪</string>
     <string name="end_sort">Сортировка завершена!</string>
     <string name="edit_bookmark">Изменить закладку</string>
@@ -138,10 +136,8 @@
     <string name="proxy_enable">Включить прокси</string>
     <string name="proxy_mes">Адрес прокси</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">Неправильный формат адреса прокси</string>
     <string name="open_file">Открыть файл</string>
     <string name="open_url">Открыть адрес</string>
-    <string name="pause">Пауза</string>
     <string name="pause_download">Приостановить загрузку</string>
     <string name="resume_download">Возобновить загрузку</string>
     <string name="cancel_download">Отменить загрузку</string>
@@ -158,7 +154,6 @@
     <string name="ssl_error_certificate_not_yet_valid_info">Начало срока действия=</string>
     <string name="ssl_error_certificate_untrusted">Центр сертификации не является доверенным</string>
     <string name="ssl_error_certificate_untrusted_info">ЦС:</string>
-    <string name="ssl_error_dont_ask_again">Не спрашивать снова в этом сеансе просмотра.</string>
     <string name="username">Имя пользователя</string>
     <string name="password">Пароль</string>
     <string name="show_password">Показать пароль</string>
@@ -194,17 +189,11 @@
     <string name="userjs_info_description">Описание</string>
     <string name="userjs_info_include">Включить</string>
     <string name="userjs_info_exclude">Исключить</string>
-    <string name="userjs_add_file_confirm">Добавить файл %s?</string>
     <string name="save">Сохранить</string>
     <string name="not_save">Не сохранять</string>
     <string name="pattern_syntax_error">Синтаксическая ошибка шаблона</string>
-    <string name="cannot_access_folder">Доступ запрещён</string>
     <string name="add_by_edit">Добавить путём прямого ввода</string>
     <string name="add_from_file">Добавить из файла</string>
-    <string name="set_folder_path">Установить текущий путь</string>
-    <string name="go_data_folder">Перейти в каталог данных</string>
-    <string name="go_sd_folder">Перейти к внешнему хранилищу</string>
-    <string name="quit">Выход</string>
     <string name="clipboard_empty">Буфер обмена пуст</string>
     <string name="action_to_json">Показать строку JSON</string>
     <string name="json_to_action">Преобразовать в действие</string>
@@ -220,8 +209,6 @@
     <string name="resblock_confirm_delete">Вы действительно хотите удалить этот элемент?</string>
     <string name="resblock_res_type">Альтернативный тип</string>
 
-    <string name="go_forward">Вперёд</string>
-    <string name="go_back">Вернуться</string>
     <string name="refresh">Обновить</string>
 
     <string name="default_text">По умолчанию</string>
@@ -231,10 +218,6 @@
 
     <string name="undo">Отменить</string>
 
-    <string name="restoring">Восстановление</string>
-    <string name="backing_up">Резервное копирование</string>
-    <string name="importing">Импорт</string>
-    <string name="exporting">Экспорт</string>
 
     <string name="new_tab">Новая вкладка</string>
 
@@ -250,7 +233,6 @@
 
     <string name="permission_probrem">Недостаточно разрешений</string>
     <string name="request_permission_storage_setting">Нажмите [Разрешить доступ] и включите хранилище</string>
-    <string name="confirm_permission_storage">Для использования этой функции необходим доступ к хранилищу</string>
     <string name="confirm_permission_storage_app">Для использования этого приложения необходим доступ к хранилищу</string>
 
     <string name="not_bookmark_file">Этот файл не является HTML-файлом закладок.</string>
@@ -295,7 +277,6 @@
     <string name="load_image">Загрузка изображения</string>
     <string name="suggest_histories">Показывать историю</string>
     <string name="suggest_bookmarks">Показывать закладки</string>
-    <string name="search_engine_error">Поисковая система не найдена</string>
     <string name="permission_request">Запрос прав доступа</string>
     <string name="permission_request_mes">\"%1$s\n\nхочет использовать:\n\n%2$s\"</string>
     <string name="camera">Камера</string>
@@ -306,7 +287,6 @@
     <string name="permission_ask">Спросить</string>
     <string name="allow">Разрешить</string>
     <string name="block">Блокировка</string>
-    <string name="ad_block">Блокировщик рекламы</string>
     <string name="ad_block_blocked_page">Блокировщик рекламы заблокировал страницу:</string>
     <string name="ad_block_blocked_filter">На основании фильтра:</string>
     <string name="breadcrumb">Фрагменты</string>

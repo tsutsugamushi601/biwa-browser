@@ -102,7 +102,6 @@
     <string name="download_cancel">下载取消。</string>
     <string name="download">下载</string>
     <string name="filename">文件名</string>
-    <string name="download_file_overwrite">文件已存在。是否要覆盖？</string>
     <string name="search_editText_hint">搜索或输入地址</string>
     <string name="history">历史记录</string>
     <string name="bookmark">书签</string>
@@ -131,7 +130,6 @@
     <string name="new_folder_name">新文件夹</string>
     <string name="folder">文件夹</string>
     <string name="sort">排序</string>
-    <string name="end_sort_label">结束排序</string>
     <string name="start_sort">来排序吧♪</string>
     <string name="end_sort">排序完成！</string>
     <string name="edit_bookmark">编辑书签</string>
@@ -139,10 +137,8 @@
     <string name="proxy_enable">启用代理</string>
     <string name="proxy_mes">代理地址</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">代理地址格式错误</string>
     <string name="open_file">打开文件</string>
     <string name="open_url">打开地址</string>
-    <string name="pause">暂停</string>
     <string name="pause_download">暂停下载</string>
     <string name="resume_download">继续下载</string>
     <string name="cancel_download">取消下载</string>
@@ -160,7 +156,6 @@
     <string name="ssl_error_certificate_not_yet_valid_info">有效期开始=</string>
     <string name="ssl_error_certificate_untrusted">证书授权中心不受信任</string>
     <string name="ssl_error_certificate_untrusted_info">CA：</string>
-    <string name="ssl_error_dont_ask_again">此次浏览中不再询问。</string>
     <string name="username">用户名</string>
     <string name="password">密码</string>
     <string name="show_password">显示密码</string>
@@ -196,17 +191,11 @@
     <string name="userjs_info_description">描述</string>
     <string name="userjs_info_include">包含</string>
     <string name="userjs_info_exclude">排除</string>
-    <string name="userjs_add_file_confirm">添加文件“%s”？</string>
     <string name="save">保存</string>
     <string name="not_save">不保存</string>
     <string name="pattern_syntax_error">执行模式语法错误</string>
-    <string name="cannot_access_folder">访问被拒绝</string>
     <string name="add_by_edit">通过直接输入添加</string>
     <string name="add_from_file">通过文件添加</string>
-    <string name="set_folder_path">设定当前路径</string>
-    <string name="go_data_folder">前往 data 目录</string>
-    <string name="go_sd_folder">前往外部存储</string>
-    <string name="quit">退出</string>
     <string name="clipboard_empty">剪贴板是空的</string>
     <string name="action_to_json">显示 JSON 字符串</string>
     <string name="json_to_action">转换为行为</string>
@@ -222,8 +211,6 @@
     <string name="resblock_confirm_delete">删除此项目？</string>
     <string name="resblock_res_type">备选类型</string>
 
-    <string name="go_forward">前进</string>
-    <string name="go_back">返回</string>
     <string name="refresh">刷新</string>
 
     <string name="default_text">默认</string>
@@ -233,10 +220,6 @@
 
     <string name="undo">撤销</string>
 
-    <string name="restoring">正在恢复</string>
-    <string name="backing_up">正在备份</string>
-    <string name="importing">正在导入</string>
-    <string name="exporting">正在导出</string>
 
     <string name="new_tab">新建标签页</string>
 
@@ -252,7 +235,6 @@
 
     <string name="permission_probrem">权限不足</string>
     <string name="request_permission_storage_setting">请点击 [访问权限] 并启用存储空间权限</string>
-    <string name="confirm_permission_storage">需要存储空间权限以使用此功能</string>
     <string name="confirm_permission_storage_app">需要存储空间权限以使用此应用</string>
 
     <string name="not_bookmark_file">此文件不是书签 html 文件。</string>
@@ -297,7 +279,6 @@
     <string name="load_image">加载图像</string>
     <string name="suggest_histories">显示历史记录</string>
     <string name="suggest_bookmarks">显示书签</string>
-    <string name="search_engine_error">未找到搜索引擎</string>
     <string name="permission_request">权限请求</string>
     <string name="permission_request_mes">%1$s\n\n想要使用：\n\n%2$s</string>
     <string name="camera">相机</string>
@@ -308,7 +289,6 @@
     <string name="permission_ask">询问</string>
     <string name="allow">允许</string>
     <string name="block">拦截</string>
-    <string name="ad_block">广告拦截</string>
     <string name="ad_block_blocked_page">广告拦截功能屏蔽了以下页面：</string>
     <string name="ad_block_blocked_filter">由于以下过滤规则：</string>
     <string name="breadcrumb">面包屑导航</string>

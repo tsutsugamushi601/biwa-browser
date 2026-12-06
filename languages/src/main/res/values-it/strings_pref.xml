@@ -230,11 +230,8 @@
     <string name="pref_flick_edge">Controllo del bordo</string>
     <string name="pref_import_export">Importa/Esporta</string>
     <string name="pref_import_bookmark">Ripristina segnalibri</string>
-    <string name="pref_import_bookmark_confirm">Sei sicuro di voler ripristinare i segnalibri?</string>
     <string name="pref_export_bookmark">Backup dei segnalibri</string>
-    <string name="pref_export_bookmark_confirm">Sei sicuro di voler backuppare i segnalibri?</string>
     <string name="pref_import_html_bookmark">Importa segnalibri html</string>
-    <string name="pref_import_html_bookmark_confirm">Sei sicuro di voler importare i segnalibri?</string>
     <string name="pref_export_html_bookmark">Esporta segnalibri html</string>
     <string name="pref_export_html_bookmark_confirm">Sei sicuro di voler esportare i segnalibri?</string>
     <string name="pref_fast_back">Ritorno veloce</string>
@@ -273,7 +270,6 @@
     <string name="backup_settings">Backup delle impostazioni</string>
     <string name="restore_settings">Ripristino delle impostazioni</string>
     <string name="pref_backup_settings_confirm">Sei sicuro di voler backuppare le impostazioni?</string>
-    <string name="pref_restore_settings_confirm">Tutte le impostazioni correnti andranno perse, sei sicuro di voler ripristinare?\nInoltre, l\'app verrà riavviata automaticamente al termine del ripristino.</string>
 
     <string name="version">Versione</string>
     <string name="build">Build</string>
@@ -357,14 +353,11 @@
     <string name="pref_select_all">Seleziona tutto</string>
     <string name="pref_ad_block_delete_confirm">Sei sicuro di voler eliminare \"%1$s\"?</string>
     <string name="pref_ad_block_delete_selected_confirm">Sei sicuro di voler eliminare gli elementi selezionati?</string>
-    <string name="pref_ad_block_delete">\"%1$s\" eliminati.</string>
     <string name="pref_export">Esporta</string>
     <string name="pref_exported">Esportazione completata</string>
     <string name="pref_delete_all">Elimina tutto</string>
     <string name="pref_delete_all_confirm">Sei sicuro di voler eliminare tutti gli elementi?</string>
     <string name="pref_sort">Ordina</string>
-    <string name="pref_sort_count">Per conteggio</string>
-    <string name="pref_sort_date">Per data</string>
     <string name="pref_sort_name">Per nome</string>
 
     <string name="pref_show_divider">Visualizzazione dei divisori</string>

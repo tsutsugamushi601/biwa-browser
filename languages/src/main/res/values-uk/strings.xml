@@ -101,7 +101,6 @@
     <string name="download_cancel">Завантаження скасовано.</string>
     <string name="download">Завантаження</string>
     <string name="filename">Назва файлу</string>
-    <string name="download_file_overwrite">Файл вже існує. Перезаписати?</string>
     <string name="search_editText_hint">Шукати або ввести URL-адресу</string>
     <string name="history">Історія</string>
     <string name="bookmark">Закладки</string>
@@ -130,7 +129,6 @@
     <string name="new_folder_name">Нова папка</string>
     <string name="folder">Папка</string>
     <string name="sort">Сортувати</string>
-    <string name="end_sort_label">Кінець сортування</string>
     <string name="start_sort">Сортування\u266a</string>
     <string name="end_sort">Сортування завершено!</string>
     <string name="edit_bookmark">Редагувати закладку</string>
@@ -138,10 +136,8 @@
     <string name="proxy_enable">Увімкнути проксі-сервер</string>
     <string name="proxy_mes">Адреса проксі-сервера</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">Формат адреси проксі-сервера неправильний</string>
     <string name="open_file">Відкрити файл</string>
     <string name="open_url">Відкрити URL-адресу</string>
-    <string name="pause">Пауза</string>
     <string name="pause_download">Призупинити завантаження</string>
     <string name="resume_download">Відновити завантаження</string>
     <string name="cancel_download">Скасувати завантаження</string>
@@ -159,14 +155,13 @@
     <string name="ssl_error_certificate_not_yet_valid_info">Початок терміну дії=</string>
     <string name="ssl_error_certificate_untrusted">Сертифікат не є довіреним</string>
     <string name="ssl_error_certificate_untrusted_info">CA:</string>
-    <string name="ssl_error_dont_ask_again">Не питати для цього сеансу.</string>
     <string name="username">Ім\'я користувача</string>
     <string name="password">Пароль</string>
     <string name="show_password">Показати пароль</string>
     <string name="login">Увійти</string>
     <string name="edit_action">Редагувати дію</string>
     <string name="action_cant_empty">Дія не може бути порожньою.</string>
-    <!-- <string name="gesture_exists">Жест вже існує.</string> -->
+    <!--
     <string name="action_empty">Порожня дія</string>
     <string name="gesture_test">Тест жесту</string>
     <string name="move_up">Перемістити вгору</string>
@@ -196,17 +191,11 @@
     <string name="userjs_info_description">Опис</string>
     <string name="userjs_info_include">Включати</string>
     <string name="userjs_info_exclude">Виключати</string>
-    <string name="userjs_add_file_confirm">Додати файл "%s"?</string>
     <string name="save">Зберегти</string>
     <string name="not_save">Не зберігати</string>
     <string name="pattern_syntax_error">Помилка синтаксису шаблону</string>
-    <string name="cannot_access_folder">Доступ заборонено</string>
     <string name="add_by_edit">Додати за допомогою прямого вводу</string>
     <string name="add_from_file">Додати з файлу</string>
-    <string name="set_folder_path">Встановити поточний шлях</string>
-    <string name="go_data_folder">Перейти до каталогу даних</string>
-    <string name="go_sd_folder">Перейти до зовнішнього сховища</string>
-    <string name="quit">Вихід</string>
     <string name="clipboard_empty">Буфер обміну порожній</string>
     <string name="action_to_json">Показати рядок JSON</string>
     <string name="json_to_action">Перетворити в дію</string>
@@ -222,8 +211,6 @@
     <string name="resblock_confirm_delete">Видалити цей елемент?</string>
     <string name="resblock_res_type">Альтернативний тип</string>
 
-    <string name="go_forward">Вперед</string>
-    <string name="go_back">Назад</string>
     <string name="refresh">Оновити</string>
 
     <string name="default_text">За замовчуванням</string>
@@ -233,10 +220,6 @@
 
     <string name="undo">Скасувати</string>
 
-    <string name="restoring">Відновлення</string>
-    <string name="backing_up">Резервне копіювання</string>
-    <string name="importing">Імпорт</string>
-    <string name="exporting">Експорт</string>
 
     <string name="new_tab">Нова вкладка</string>
 
@@ -252,7 +235,6 @@
 
     <string name="permission_probrem">Недостатній дозвіл</string>
     <string name="request_permission_storage_setting">Будь ласка, натисніть [право доступу] і увімкніть зберігання</string>
-    <string name="confirm_permission_storage">Для використання цієї функції потрібен доступ до зберігання</string>
     <string name="confirm_permission_storage_app">Для використання цього додатка потрібен доступ до зберігання</string>
 
     <string name="not_bookmark_file">Цей файл не є HTML-файлом закладок.</string>
@@ -297,7 +279,6 @@
     <string name="load_image">Завантаження зображень</string>
     <string name="suggest_histories">Показувати історію</string>
     <string name="suggest_bookmarks">Показувати закладки</string>
-    <string name="search_engine_error">Пошукова система не знайдена</string>
     <string name="permission_request">Запит на дозвіл</string>
     <string name="permission_request_mes">%1$s\n\nхотів би скористатися:\n\n%2$s</string>
     <string name="camera">Камера</string>
@@ -308,7 +289,6 @@
     <string name="permission_ask">Запитати</string>
     <string name="allow">Дозволити</string>
     <string name="block">Блокувати</string>
-    <string name="ad_block">Блокування реклами</string>
     <string name="ad_block_blocked_page">Заблоковано наступну сторінку:</string>
     <string name="ad_block_blocked_filter">Через такий фільтр:</string>
     <string name="breadcrumb">Залишки</string>

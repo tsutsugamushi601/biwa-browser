@@ -230,11 +230,8 @@
     <string name="pref_flick_edge">Kantenprüfung</string>
     <string name="pref_import_export">Import/Export</string>
     <string name="pref_import_bookmark">Lesezeichen wiederherstellen</string>
-    <string name="pref_import_bookmark_confirm">Sind Sie sicher, dass Sie die Lesezeichen wiederherstellen möchten?</string>
     <string name="pref_export_bookmark">Lesezeichen sichern</string>
-    <string name="pref_export_bookmark_confirm">Sind Sie sicher, dass Sie Lesezeichen sichern möchten?</string>
     <string name="pref_import_html_bookmark">HTML-Lesezeichen importieren</string>
-    <string name="pref_import_html_bookmark_confirm">Sind Sie sicher, dass Sie Lesezeichen importieren möchten?</string>
     <string name="pref_export_html_bookmark">HTML-Lesezeichen exportieren</string>
     <string name="pref_export_html_bookmark_confirm">Sind Sie sicher, dass Sie Lesezeichen exportieren möchten?</string>
     <string name="pref_fast_back">Fastback</string>
@@ -273,7 +270,6 @@
     <string name="backup_settings">Sicherungseinstellungen</string>
     <string name="restore_settings">Einstellungen wiederherstellen</string>
     <string name="pref_backup_settings_confirm">Sind Sie sicher, dass Sie die Einstellungen sichern möchten?</string>
-    <string name="pref_restore_settings_confirm">All current settings will be lost, but are you sure to restore?\nIn addition, it restarts automatically when restoration is completed.</string>
 
     <string name="version">Version</string>
     <string name="build">Build</string>
@@ -357,14 +353,11 @@
     <string name="pref_select_all">Alles auswählen</string>
     <string name="pref_ad_block_delete_confirm">Sind Sie sicher, dass Sie \"%1$s\" löschen wollen?</string>
     <string name="pref_ad_block_delete_selected_confirm">Sind Sie sicher, dass Sie die ausgewählten Elemente löschen möchten?</string>
-    <string name="pref_ad_block_delete">\"%1$s\" gelöscht.</string>
     <string name="pref_export">Export</string>
     <string name="pref_exported">Export abgeschlossen</string>
     <string name="pref_delete_all">Alles löschen</string>
     <string name="pref_delete_all_confirm">Sind Sie sicher, dass Sie alle Elemente löschen möchten?</string>
     <string name="pref_sort">Sortierung</string>
-    <string name="pref_sort_count">Nach Anzahl</string>
-    <string name="pref_sort_date">Nach Datum</string>
     <string name="pref_sort_name">Nach Name</string>
 
     <string name="pref_show_divider">Trennungsanzeige</string>

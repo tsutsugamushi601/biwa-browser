@@ -102,7 +102,6 @@
     <string name="download_cancel">İndirme iptal edildi.</string>
     <string name="download">İndir</string>
     <string name="filename">Dosya adı</string>
-    <string name="download_file_overwrite">Dosya zaten var. Üzerine yazılsın mı?</string>
     <string name="search_editText_hint">Url\'yi arayın veya yazın</string>
     <string name="history">Geçmiş</string>
     <string name="bookmark">Yer imi</string>
@@ -131,7 +130,6 @@
     <string name="new_folder_name">Yeni dizin</string>
     <string name="folder">Dizin</string>
     <string name="sort">Sırala</string>
-    <string name="end_sort_label">Sıralamayı bitir</string>
     <string name="start_sort">Haydi sırala\u266a</string>
     <string name="end_sort">Sıralama tamamlandı!</string>
     <string name="edit_bookmark">Yer imini düzenle</string>
@@ -139,10 +137,8 @@
     <string name="proxy_enable">Vekili etkinleştir</string>
     <string name="proxy_mes">Vekil adresi</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">Vekil adres biçimi yanlış</string>
     <string name="open_file">Dosya aç</string>
     <string name="open_url">URL aç</string>
-    <string name="pause">Duraklat</string>
     <string name="pause_download">İndirmeyi duraklat</string>
     <string name="resume_download">İndirmeyi devam ettir</string>
     <string name="cancel_download">İndirmeyi iptal et</string>
@@ -160,7 +156,6 @@
     <string name="ssl_error_certificate_not_yet_valid_info">Geçerlilik süresi başlangıcı=</string>
     <string name="ssl_error_certificate_untrusted">Sertifika yetkilisi güvenilir değil</string>
     <string name="ssl_error_certificate_untrusted_info">CA:</string>
-    <string name="ssl_error_dont_ask_again">Bu tarayıcı oturumu için tekrar sorma.</string>
     <string name="username">Kullanıcı adı</string>
     <string name="password">Şifre</string>
     <string name="show_password">Şifreyi göster</string>
@@ -196,17 +191,11 @@
     <string name="userjs_info_description">Tanım</string>
     <string name="userjs_info_include">Dahil et</string>
     <string name="userjs_info_exclude">Hariç tut</string>
-    <string name="userjs_add_file_confirm">\"%s\" dosyası eklensin mi?</string>
     <string name="save">Kaydet</string>
     <string name="not_save">Kaydetme</string>
     <string name="pattern_syntax_error">Desen sözdizimi hatası</string>
-    <string name="cannot_access_folder">Erişim reddedildi</string>
     <string name="add_by_edit">Doğrudan girdiyle ekle</string>
     <string name="add_from_file">Dosyadan ekle</string>
-    <string name="set_folder_path">Geçerli yolu ayarla</string>
-    <string name="go_data_folder">Veri dizinine git</string>
-    <string name="go_sd_folder">Harici depolamaya git</string>
-    <string name="quit">Çık</string>
     <string name="clipboard_empty">Pano boş</string>
     <string name="action_to_json">JSON dizesini göster</string>
     <string name="json_to_action">Eyleme dönüştür</string>
@@ -222,8 +211,6 @@
     <string name="resblock_confirm_delete">Bu öğe silinsin mi?</string>
     <string name="resblock_res_type">Alternatif tür</string>
 
-    <string name="go_forward">İleri git</string>
-    <string name="go_back">Geri git</string>
     <string name="refresh">Yenile</string>
 
     <string name="default_text">Varsayılan</string>
@@ -233,10 +220,6 @@
 
     <string name="undo">Geri al</string>
 
-    <string name="restoring">Geri yükleme</string>
-    <string name="backing_up">Yedekleme</string>
-    <string name="importing">İçe aktarma</string>
-    <string name="exporting">Dışa aktarma</string>
 
     <string name="new_tab">Yeni sekme</string>
 
@@ -252,7 +235,6 @@
 
     <string name="permission_probrem">Yetersiz izin</string>
     <string name="request_permission_storage_setting">Lütfen [erişim hakkı] üzerine dokunun ve depolamayı etkinleştirin</string>
-    <string name="confirm_permission_storage">Bu işlevi kullanmak için depolama erişimine ihtiyacınız var.</string>
     <string name="confirm_permission_storage_app">Bu uygulamayı kullanmak için depolama erişimine ihtiyacınız var.</string>
 
     <string name="not_bookmark_file">Bu dosya yer imi html dosyası değil.</string>
@@ -297,7 +279,6 @@
     <string name="load_image">Resmi yükle</string>
     <string name="suggest_histories">Geçmişi göster</string>
     <string name="suggest_bookmarks">Yer imini göster</string>
-    <string name="search_engine_error">Arama motoru yok</string>
     <string name="permission_request">İzin isteği</string>
     <string name="permission_request_mes">%1$s\n\nkullanmak istiyor:\n\n%2$s</string>
     <string name="camera">Kamera</string>
@@ -308,7 +289,6 @@
     <string name="permission_ask">Sor</string>
     <string name="allow">İzin ver</string>
     <string name="block">Engelle</string>
-    <string name="ad_block">Reklam engelleme</string>
     <string name="ad_block_blocked_page">Reklam engelleme aşağıdaki sayfayı engelledi:</string>
     <string name="ad_block_blocked_filter">Aşağıdaki süzgeç nedeniyle:</string>
     <string name="breadcrumb">Kırıklar</string>

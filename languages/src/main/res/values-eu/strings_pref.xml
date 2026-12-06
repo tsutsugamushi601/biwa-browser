@@ -205,7 +205,6 @@
         <item>Eskuina</item>
     </string-array>
 
-    <string name="pref_import_bookmark_confirm">Ziur gogokoak berreskuratu nahi dituzula?</string>
     <string name="pref_export_bookmark">Gogokoen babes-kopia</string>
     <string name="pref_import_html_bookmark">Inportatu gogokoak</string>
     <string name="pref_fast_back_cache_size_comment">0 = mugagabea</string>

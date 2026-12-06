@@ -52,7 +52,6 @@
         <item>Scorrimento a getto</item>
     </string-array>
 
-    <string name="action_custom_name">Nome dell\'azione</string>
     <string name="action_useragent_setting">Impostazioni UserAgent</string>
     <string name="action_custom_setting">Impostazioni azione personalizzata</string>
     <string name="action_start_activity_setting">Impostazioni attività</string>

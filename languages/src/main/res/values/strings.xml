@@ -109,7 +109,6 @@
     <string name="download_cancel">Download canceled.</string>
     <string name="download">Download</string>
     <string name="filename">File name</string>
-    <string name="download_file_overwrite">The file already exists. Overwrite it?</string>
     <string name="search_editText_hint">Search or type url</string>
     <string name="history">History</string>
     <string name="bookmark">Bookmark</string>
@@ -138,7 +137,6 @@
     <string name="new_folder_name">New folder</string>
     <string name="folder">Folder</string>
     <string name="sort">Sort</string>
-    <string name="end_sort_label">End sorting</string>
     <string name="start_sort">Let\'s sort\u266a</string>
     <string name="end_sort">Sorting complete!</string>
     <string name="edit_bookmark">Edit bookmark</string>
@@ -146,10 +144,8 @@
     <string name="proxy_enable">Enable proxy</string>
     <string name="proxy_mes">Proxy address</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">Proxy address format is wrong</string>
     <string name="open_file">Open file</string>
     <string name="open_url">Open URL</string>
-    <string name="pause">Pause</string>
     <string name="pause_download">Pause download</string>
     <string name="resume_download">Resume download</string>
     <string name="cancel_download">Cancel download</string>
@@ -167,7 +163,6 @@
     <string name="ssl_error_certificate_not_yet_valid_info">Start of validity period=</string>
     <string name="ssl_error_certificate_untrusted">The certificate authority is not trusted</string>
     <string name="ssl_error_certificate_untrusted_info">CA:</string>
-    <string name="ssl_error_dont_ask_again">Don\'t ask again for this browsing session.</string>
     <string name="username">User name</string>
     <string name="password">Password</string>
     <string name="show_password">Show password</string>
@@ -204,19 +199,13 @@
     <string name="userjs_info_description">Description</string>
     <string name="userjs_info_include">Include</string>
     <string name="userjs_info_exclude">Exclude</string>
-    <string name="userjs_add_file_confirm">Add file "%s"?</string>
     <string name="save">Save</string>
     <string name="not_save">Not save</string>
     <string name="pattern_syntax_error">Pattern syntax error</string>
-    <string name="cannot_access_folder">Access denied</string>
     <string name="add_by_edit">Add by direct input</string>
     <string name="add_from_file">Add from file</string>
     <string name="from_theme_file">Theme file</string>
     <string name="from_theme_folder">Theme directory</string>
-    <string name="set_folder_path">Set current path</string>
-    <string name="go_data_folder">Go to data directory</string>
-    <string name="go_sd_folder">Go to external storage</string>
-    <string name="quit">Quit</string>
     <string name="clipboard_empty">Clipboard is empty</string>
     <string name="action_to_json">Show JSON string</string>
     <string name="json_to_action">Convert to action</string>
@@ -232,8 +221,6 @@
     <string name="resblock_confirm_delete">Delete this item?</string>
     <string name="resblock_res_type">Alternative type</string>
 
-    <string name="go_forward">Go forward</string>
-    <string name="go_back">Go back</string>
     <string name="refresh">Refresh</string>
 
     <string name="default_text">Default</string>
@@ -244,10 +231,6 @@
 
     <string name="undo">Undo</string>
 
-    <string name="restoring">Restoring</string>
-    <string name="backing_up">Backing up</string>
-    <string name="importing">Importing</string>
-    <string name="exporting">Exporting</string>
 
     <string name="new_tab">New tab</string>
 
@@ -263,7 +246,6 @@
 
     <string name="permission_probrem">Insufficient permission</string>
     <string name="request_permission_storage_setting">Please tap [Permissions] and enable storage</string>
-    <string name="confirm_permission_storage">You need storage access to use this function</string>
     <string name="confirm_permission_storage_app">You need storage access to use this app</string>
     <string name="request_permission_location_setting">Please tap [Permissions] and enable location</string>
 
@@ -312,7 +294,6 @@
     <string name="load_image">Load image</string>
     <string name="suggest_histories">Show history</string>
     <string name="suggest_bookmarks">Show bookmark</string>
-    <string name="search_engine_error">Search engine not found</string>
     <string name="permission_request">Permission request</string>
     <string name="permission_request_mes">%1$s\n\nwould like to use:\n\n%2$s</string>
     <string name="camera">Camera</string>
@@ -323,7 +304,6 @@
     <string name="permission_ask">Ask</string>
     <string name="allow">Allow</string>
     <string name="block">Block</string>
-    <string name="ad_block">Ad block</string>
     <string name="ad_block_blocked_page">Ad block blocked the following page:</string>
     <string name="ad_block_blocked_filter">Because of the following filter:</string>
     <string name="breadcrumb">Breadcrumbs</string>
