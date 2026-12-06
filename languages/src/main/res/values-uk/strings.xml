@@ -161,7 +161,6 @@
     <string name="login">Увійти</string>
     <string name="edit_action">Редагувати дію</string>
     <string name="action_cant_empty">Дія не може бути порожньою.</string>
-    <!--
     <string name="action_empty">Порожня дія</string>
     <string name="gesture_test">Тест жесту</string>
     <string name="move_up">Перемістити вгору</string>
