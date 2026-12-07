@@ -37,7 +37,9 @@ class WebViewFactory(private val moshi: Moshi) {
             }
         }
 
-    fun create(context: Context, @WebViewType mode: Int): CustomWebView {
+    fun create(baseContext: Context, @WebViewType mode: Int): CustomWebView {
+        // タブごとに、ページを暗くするかを切り替えられる Context を渡す（WebThemeContext）
+        val context = WebThemeContext(baseContext, WebThemeContext.isDarkWebTheme(AppPrefs.webTheme.get()))
         return when (mode) {
             MODE_NORMAL -> NormalWebView(context)
             MODE_CACHE -> CacheWebView(context)

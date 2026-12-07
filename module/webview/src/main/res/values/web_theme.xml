@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- WebView に渡す Context のテーマ。WebThemeContext が切り替える -->
+    <style name="BiwaWebContent.Light" parent="">
+        <item name="android:isLightTheme">true</item>
+    </style>
+    <style name="BiwaWebContent.Dark" parent="">
+        <item name="android:isLightTheme">false</item>
+    </style>
+</resources>

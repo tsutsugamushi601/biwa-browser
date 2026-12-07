@@ -429,16 +429,17 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         }
 
         LocalEventBus.getDefault().observe(this, this::onNotifyEvent)
-
-        delayAction?.let {
-            actionController.run(it)
-            delayAction = null
-        }
     }
 
     override fun onResume() {
         super.onResume()
         isResumed = true
+        // 「アクション一覧」で選んだ操作。結果は onStart の後・onResume の前に届くので、
+        // onStart で見ていた時は、次にアプリを開き直すまで動かなかった
+        delayAction?.let {
+            delayAction = null
+            actionController.run(it)
+        }
     }
 
     override fun onPostResume() {

@@ -19,6 +19,8 @@ out/
 # Gradle files
 .gradle/
 build/
+# PDF.js の本体（同梱する物。上の build/ で落とさない）
+!/module/download/src/main/assets/pdfjs/build/
 
 # Local configuration file (sdk path, etc)
 local.properties

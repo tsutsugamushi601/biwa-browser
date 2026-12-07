@@ -24,7 +24,11 @@ import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewFeature
 import jp.hazuki.yuzubrowser.webview.utility.trimForHttpHeader
 
-class YuzuWebSettings(private val origin: WebSettings) {
+class YuzuWebSettings(
+    private val origin: WebSettings,
+    /** タブの WebView に渡した Context。ページを暗くするかをこれで切り替える */
+    private val themeContext: WebThemeContext? = null,
+) {
 
     var geolocationEnabled = false
         set(flag) {
@@ -298,12 +302,16 @@ class YuzuWebSettings(private val origin: WebSettings) {
 
     @SuppressLint("RequiresFeature")
     private fun setWebTheme() {
-        // With targetSdk 33+ setForceDark does nothing; algorithmic darkening replaces it.
-        // It only takes effect while the app itself is shown in a dark theme.
+        // targetSdk 33 以降は setForceDark が効かず、algorithmic darkening に替わった。
+        // これは WebView の Context のテーマが暗い時だけ効くので、そのテーマも合わせて切り替える
         if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
             val allowDarkening = when (webTheme) {
                 WEB_THEME_PREFER_WEB_OVER_FORCE_DARK, WEB_THEME_FORCE_DARK -> true
                 else -> false
+            }
+            if (themeContext?.setDark(WebThemeContext.isDarkWebTheme(webTheme)) == true) {
+                // テーマを変えただけでは WebView が設定を読み直さない。値を一度変えて読み直させる
+                WebSettingsCompat.setAlgorithmicDarkeningAllowed(origin, !allowDarkening)
             }
             WebSettingsCompat.setAlgorithmicDarkeningAllowed(origin, allowDarkening)
             return
