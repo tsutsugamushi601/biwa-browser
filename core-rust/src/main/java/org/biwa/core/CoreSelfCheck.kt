@@ -166,7 +166,15 @@ object CoreSelfCheck {
             }
             check(FastAdblock.check(cases[0].first, cases[0].second, null, null, null, false, true) and
                 FastAdblock.MINING_BLOCKED != 0) { "mining bit" }
-            "jni == uniffi"
+            // 隠すセレクタの近道（名前を改行でまとめて渡す）も同じ答えか
+            val classes = listOf("ad", "adsbygoogle", "banner-ad", "content")
+            val ids = listOf("ad", "top-ad", "main")
+            val fastSel = checkNotNull(FastAdblock.hiddenSelectors(classes.joinToString("\n"), ids.joinToString("\n"), "")) {
+                "selectors unavailable"
+            }
+            val fullSel = core.resolveDynamicSelectors(classes, ids, emptyList())
+            check(fastSel.split('\n').filter { it.isNotEmpty() }.toSet() == fullSel.toSet()) { "selectors differ" }
+            "jni == uniffi (selectors ${fullSel.size})"
         }
         return results
     }

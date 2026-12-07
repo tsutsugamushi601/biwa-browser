@@ -218,9 +218,15 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
         return core.getCosmeticResources(frameUrl)
     }
 
-    /** ページに現れた class / id から、隠すセレクタを引く。 */
+    /**
+     * ページに現れた class / id から、隠すセレクタを引く。何度も呼ばれるので、ふだんは JNI の近道
+     * （[FastAdblock.hiddenSelectors]、名前を1本の文字にまとめて渡す）を使う。どのスレッドからでも呼べる。
+     */
     fun dynamicSelectors(classes: List<String>, ids: List<String>, exceptions: List<String>): List<String> {
         if (!isCosmeticEnabled) return emptyList()
+        val found = FastAdblock.hiddenSelectors(
+            classes.joinToString("\n"), ids.joinToString("\n"), exceptions.joinToString("\n"))
+        if (found != null) return if (found.isEmpty()) emptyList() else found.split('\n')
         return core.resolveDynamicSelectors(classes, ids, exceptions)
     }
 

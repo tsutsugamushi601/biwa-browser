@@ -422,7 +422,8 @@ class WebClient(
 
         override fun onPageFinished(web: CustomWebView, url: String) {
             controller.onPageFinished()
-            RequestCheckStats.log(adblockStats, miningStats)
+            RequestCheckStats.log(adblockStats, miningStats, AdBlockWebBridge.cosmeticRustStats,
+                AdBlockWebBridge.cosmeticAllStats, AdBlockWebBridge.dynamicUiStats, AdBlockWebBridge.dynamicRustStats, AdBlockWebBridge.dynamicAllStats)
             val data = controller.getTabOrNull(web) ?: return
             applyUserScript(web, url, UserScript.RunAt.IDLE)
 

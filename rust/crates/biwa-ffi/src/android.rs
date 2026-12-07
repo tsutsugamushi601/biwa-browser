@@ -102,3 +102,33 @@ pub fn check<'caller>(
         })
         .resolve::<LogErrorAndDefault>()
 }
+
+/// ページに現れた class・id（それぞれ改行で区切った1本の文字）から隠すセレクタを引き、改行で区切って返す
+/// （無ければ空）。使えなければ null。名前の一覧を UniFFI で受け渡すと、引く手間の何百倍もかかるため。
+/// class・id は空白を含まないので、改行で区切っても混ざらない。
+#[jni_mangle("org.biwa.core.FastAdblock")]
+pub fn hidden_selectors<'caller>(
+    mut unowned_env: EnvUnowned<'caller>,
+    _class: JClass<'caller>,
+    classes: JString<'caller>,
+    ids: JString<'caller>,
+    exceptions: JString<'caller>,
+) -> JString<'caller> {
+    unowned_env
+        .with_env(|env| -> Result<JString<'caller>, jni::errors::Error> {
+            let Some(adblock) = ADBLOCK.get() else {
+                return Ok(JString::default());
+            };
+            let classes = lines(chars(env, &classes)?);
+            let ids = lines(chars(env, &ids)?);
+            let exceptions = lines(chars(env, &exceptions)?);
+            let found = adblock.hidden_selectors(&classes, &ids, &exceptions);
+            env.new_string(found.join("\n"))
+        })
+        .resolve::<LogErrorAndDefault>()
+}
+
+fn lines<'a>(s: Option<MUTF8Chars<'a, &'a JString<'a>>>) -> Vec<String> {
+    let Some(s) = s else { return Vec::new() };
+    s.to_str().split('\n').filter(|l| !l.is_empty()).map(str::to_owned).collect()
+}

@@ -49,4 +49,11 @@ object FastAdblock {
         isMainFrame: Boolean,
         checkMining: Boolean,
     ): Int
+
+    /**
+     * ページに現れた class・id から隠すセレクタを引く。名前はそれぞれ改行で区切った1本の文字で渡し、
+     * 答えも改行区切り（無ければ空）。使えないときは null（UniFFI の `resolveDynamicSelectors` に切り替える）。
+     */
+    @JvmStatic
+    external fun hiddenSelectors(classes: String, ids: String, exceptions: String): String?
 }

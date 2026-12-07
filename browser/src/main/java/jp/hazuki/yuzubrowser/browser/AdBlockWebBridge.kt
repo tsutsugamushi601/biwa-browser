@@ -29,6 +29,9 @@ import jp.hazuki.yuzubrowser.webview.PageScriptBridge
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.util.concurrent.ArrayBlockingQueue
+import java.util.concurrent.ThreadPoolExecutor
+import java.util.concurrent.TimeUnit
 
 /**
  * 広告ブロックを WebView につなぐ（プロセスで1つ）。
@@ -43,8 +46,36 @@ object AdBlockWebBridge : PageScriptBridge {
     private const val MAX_NAMES = 1000
     private const val MAX_NAME_LENGTH = 256
 
+    /** ページのスクリプトが送る「現れた class・id」の書き出し（JSON.stringify の並びのまま）。 */
+    private const val IDS_PREFIX = "{\"t\":\"ids\""
+
+    /** "ids" のメッセージの長さの上限（名前は 1000 個・256 文字までしか使わないので、それより十分長い分は捨てる）。 */
+    private const val MAX_IDS_MESSAGE = 1 shl 20
+    private const val MAX_PENDING = 64
+
     @Volatile
     var controller: AdBlockController? = null
+
+    /**
+     * 見た目の非表示にかかった時間。rust は Rust を呼ぶ所だけ、all は JSON の読み書きと返事まで。
+     * cosmetic は UI スレッド、dynsel は [worker]（dynsel-ui は UI スレッドで受け渡しに使った分）。
+     */
+    internal val cosmeticRustStats = RequestCheckStats("cosmetic-rust")
+    internal val cosmeticAllStats = RequestCheckStats("cosmetic-all")
+    internal val dynamicUiStats = RequestCheckStats("dynsel-ui")
+    internal val dynamicRustStats = RequestCheckStats("dynsel-rust")
+    internal val dynamicAllStats = RequestCheckStats("dynsel-all")
+
+    /**
+     * ページに現れた class・id から隠すセレクタを引く処理を流すスレッド。何度も来るので UI スレッドから外す
+     * （スクロールを止めない）。1本だけにして、来た順に流す。ページが送りすぎても溜めすぎないよう、
+     * 待ちは [MAX_PENDING] 件までにして、あふれたら古い方を捨てる（隠しが少し漏れるだけで済む）。
+     */
+    private val worker = ThreadPoolExecutor(
+        1, 1, 0L, TimeUnit.MILLISECONDS, ArrayBlockingQueue(MAX_PENDING),
+        { r -> Thread(r, "biwa-cosmetic").apply { isDaemon = true } },
+        ThreadPoolExecutor.DiscardOldestPolicy(),
+    )
 
     private var serviceWorkerInstalled = false
 
@@ -80,22 +111,51 @@ object AdBlockWebBridge : PageScriptBridge {
     override fun onMessage(view: WebView, data: String, sourceOrigin: Uri, isMainFrame: Boolean, reply: (String) -> Unit) {
         val ab = controller ?: return
         if (!ab.isCosmeticEnabled) return
+        if (data.startsWith(IDS_PREFIX)) {
+            if (data.length > MAX_IDS_MESSAGE) return
+            // JSON を読むところから別のスレッドで。返事（replyProxy）は UI スレッドから送る決まりなので post で戻す
+            dynamicUiStats.measure {
+                worker.execute { dynamicAllStats.measure { onIds(ab, view, data, reply) } }
+            }
+            return
+        }
+        cosmeticAllStats.measure {
+            val msg = try {
+                JSONObject(data)
+            } catch (e: JSONException) {
+                return
+            }
+            if (msg.optString("t") == "init") onInit(ab, view, msg.optString("u"), sourceOrigin, isMainFrame, reply)
+        }
+    }
+
+    /** [worker] のスレッドで動く。 */
+    private fun onIds(ab: AdBlockController, view: WebView, data: String, reply: (String) -> Unit) {
         val msg = try {
             JSONObject(data)
         } catch (e: JSONException) {
             return
         }
-        when (msg.optString("t")) {
-            "init" -> onInit(ab, view, msg.optString("u"), sourceOrigin, isMainFrame, reply)
-            "ids" -> {
-                val classes = msg.optJSONArray("c").toNames()
-                val ids = msg.optJSONArray("i").toNames()
-                val exceptions = msg.optJSONArray("ex").toNames()
-                if (classes.isEmpty() && ids.isEmpty()) return
-                val selectors = ab.dynamicSelectors(classes, ids, exceptions)
-                if (selectors.isNotEmpty()) {
-                    reply(JSONObject().put("t", "sel").put("css", JSONArray(selectors)).toString())
-                }
+        val classes = msg.optJSONArray("c").toNames()
+        val ids = msg.optJSONArray("i").toNames()
+        val exceptions = msg.optJSONArray("ex").toNames()
+        if (classes.isEmpty() && ids.isEmpty()) return
+        dynamicRustStats.addItems(classes.size + ids.size)
+        val selectors = try {
+            dynamicRustStats.measure { ab.dynamicSelectors(classes, ids, exceptions) }
+        } catch (e: Exception) {
+            Log.w(TAG, "dynamic selectors failed", e)
+            return
+        }
+        dynamicAllStats.addItems(selectors.size)
+        if (selectors.isEmpty()) return
+        val out = JSONObject().put("t", "sel").put("css", JSONArray(selectors)).toString()
+        view.post {
+            // タブを閉じた後に届いても落ちないように
+            try {
+                reply(out)
+            } catch (e: Exception) {
+                Log.w(TAG, "reply failed", e)
             }
         }
     }
@@ -111,11 +171,12 @@ object AdBlockWebBridge : PageScriptBridge {
         val pageUrl = view.url ?: frameUrl
         if (ab.isWhitePage(Uri.parse(pageUrl), wait = false)) return
         val c = try {
-            ab.cosmetic(frameUrl) ?: return
+            cosmeticRustStats.measure { ab.cosmetic(frameUrl) } ?: return
         } catch (e: Exception) {
             Log.w(TAG, "cosmetic failed", e)
             return
         }
+        cosmeticRustStats.addItems(c.hideSelectors.size)
         val out = JSONObject()
             .put("t", "init")
             .put("css", JSONArray(c.hideSelectors))
@@ -142,7 +203,8 @@ object AdBlockWebBridge : PageScriptBridge {
         val list = ArrayList<String>(n)
         for (i in 0 until n) {
             val s = optString(i)
-            if (s.isNotEmpty() && s.length <= MAX_NAME_LENGTH) list += s
+            // 改行の入った名前は使わない（近道は改行で区切って Rust へ渡すので、1つの名前が割れてしまう）
+            if (s.isNotEmpty() && s.length <= MAX_NAME_LENGTH && '\n' !in s) list += s
         }
         return list
     }

@@ -33,6 +33,7 @@ internal class RequestCheckStats(private val name: String) {
     private val totalNanos = AtomicLong()
     private val maxNanos = AtomicLong()
     private val cpuNanos = AtomicLong()
+    private val items = AtomicLong()
 
     inline fun <T> measure(block: () -> T): T {
         if (!enabled) return block()
@@ -43,6 +44,11 @@ internal class RequestCheckStats(private val name: String) {
         } finally {
             record(System.nanoTime() - start, Debug.threadCpuTimeNanos() - cpuStart)
         }
+    }
+
+    /** 受け渡した件数（名前・セレクタの数など）を足す。 */
+    fun addItems(n: Int) {
+        if (enabled) items.addAndGet(n.toLong())
     }
 
     fun record(nanos: Long, cpu: Long) {
@@ -58,8 +64,10 @@ internal class RequestCheckStats(private val name: String) {
         val total = totalNanos.getAndSet(0)
         val max = maxNanos.getAndSet(0)
         val cpu = cpuNanos.getAndSet(0)
+        val it = items.getAndSet(0)
         if (n == 0L) return null
-        return "$name n=$n avg=${total / n / 1000}us cpu=${cpu / n / 1000}us max=${max / 1000}us total=${total / 1_000_000}ms"
+        return "$name n=$n avg=${total / n / 1000}us cpu=${cpu / n / 1000}us max=${max / 1000}us total=${total / 1_000_000}ms" +
+            if (it > 0) " items=$it" else ""
     }
 
     companion object {
