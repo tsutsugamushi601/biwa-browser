@@ -53,6 +53,7 @@ dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 
     testImplementation(Libs.junit)
+    testImplementation(Libs.mockwebserver)
     androidTestImplementation(Libs.espressoCore)
     androidTestImplementation(Libs.androidRunner)
 

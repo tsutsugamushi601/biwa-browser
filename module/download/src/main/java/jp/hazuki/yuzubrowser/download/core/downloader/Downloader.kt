@@ -21,12 +21,15 @@ import androidx.documentfile.provider.DocumentFile
 import jp.hazuki.yuzubrowser.download.DOWNLOAD_TMP_TYPE
 import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
 import jp.hazuki.yuzubrowser.download.core.data.DownloadRequest
+import jp.hazuki.yuzubrowser.download.core.engine.MemoryPartStore
+import jp.hazuki.yuzubrowser.download.core.engine.PartStore
 import okhttp3.OkHttpClient
 
 interface Downloader {
     var downloadListener: DownloadListener?
 
-    fun download(): Boolean
+    /** 終わるまで戻らない（IO のスレッドで呼ぶ） */
+    suspend fun download(): Boolean
 
     fun cancel() = Unit
 
@@ -35,7 +38,13 @@ interface Downloader {
     fun abort() = Unit
 
     companion object {
-        fun getDownloader(context: Context, okHttpClient: OkHttpClient, info: DownloadFileInfo, request: DownloadRequest): Downloader {
+        fun getDownloader(
+            context: Context,
+            okHttpClient: OkHttpClient,
+            info: DownloadFileInfo,
+            request: DownloadRequest,
+            partStore: PartStore = MemoryPartStore(),
+        ): Downloader {
             return if (info.url.startsWith("data:")) {
                 val semicolon = info.url.indexOf(';')
                 if (info.url.startsWith(DOWNLOAD_TMP_TYPE, semicolon)) {
@@ -45,10 +54,23 @@ interface Downloader {
                 }
 
             } else if (info.url.startsWith("http:", true) || info.url.startsWith("https:", true)) {
-                OkHttpDownloader(context, okHttpClient, info, request)
+                HttpDownloader(context, okHttpClient, info, request, partStore)
             } else {
                 UniversalDownloader(context, info, request)
             }
+        }
+    }
+
+    /** 止め方。後ろほど強い（一時停止の後に取り消されたら取り消し）。 */
+    enum class StopRequest {
+        ABORT, PAUSE, CANCEL;
+
+        fun stronger(other: StopRequest?): StopRequest = if (other == null || this > other) this else other
+
+        fun applyTo(downloader: Downloader) = when (this) {
+            ABORT -> downloader.abort()
+            PAUSE -> downloader.pause()
+            CANCEL -> downloader.cancel()
         }
     }
 

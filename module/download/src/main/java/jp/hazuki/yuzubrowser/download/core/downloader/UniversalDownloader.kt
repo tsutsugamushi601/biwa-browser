@@ -37,7 +37,7 @@ class UniversalDownloader(private val context: Context, private val info: Downlo
 
     private var abort = false
 
-    override fun download(): Boolean {
+    override suspend fun download(): Boolean {
         val conn: URLConnection
         try {
             conn = URL(info.url).openConnection()

@@ -30,7 +30,7 @@ class Base64Downloader(
 ) : Downloader {
     override var downloadListener: Downloader.DownloadListener? = null
 
-    override fun download(): Boolean {
+    override suspend fun download(): Boolean {
         downloadListener?.onStartDownload(info)
         val image = decodeBase64Image(info.url)
         val rootFile = info.root.toDocumentFile(context)

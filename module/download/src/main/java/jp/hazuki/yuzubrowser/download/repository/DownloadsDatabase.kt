@@ -22,10 +22,12 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
+import jp.hazuki.yuzubrowser.download.core.data.DownloadPartEntity
 import jp.hazuki.yuzubrowser.download.core.utils.UriConverter
 import jp.hazuki.yuzubrowser.download.repository.migration.Migration1To2
+import jp.hazuki.yuzubrowser.download.repository.migration.Migration2To3
 
-@Database(entities = [DownloadFileInfo::class], version = 2, exportSchema = false)
+@Database(entities = [DownloadFileInfo::class, DownloadPartEntity::class], version = 3, exportSchema = false)
 @TypeConverters(UriConverter::class)
 abstract class DownloadsDatabase : RoomDatabase() {
     abstract fun downloadsDao(): DownloadsDao
@@ -33,7 +35,7 @@ abstract class DownloadsDatabase : RoomDatabase() {
     companion object {
         fun createInstance(context: Context): DownloadsDatabase {
             return Room.databaseBuilder(context, DownloadsDatabase::class.java, FILENAME)
-                .addMigrations(Migration1To2())
+                .addMigrations(Migration1To2(), Migration2To3())
                 .build()
         }
 

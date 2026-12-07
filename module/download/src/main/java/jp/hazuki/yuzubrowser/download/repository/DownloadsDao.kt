@@ -19,6 +19,7 @@ package jp.hazuki.yuzubrowser.download.repository
 import android.net.Uri
 import androidx.room.*
 import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
+import jp.hazuki.yuzubrowser.download.core.data.DownloadPartEntity
 
 @Dao
 interface DownloadsDao {
@@ -37,16 +38,48 @@ interface DownloadsDao {
     }
 
     @Query("select * from downloads where id = :id")
-    operator fun get(id: Long): DownloadFileInfo
+    operator fun get(id: Long): DownloadFileInfo?
 
     @Query("select * from downloads order by startTime desc limit :count offset :offset")
     suspend fun getList(offset: Int, count: Int): List<DownloadFileInfo>
 
     @Delete
-    suspend fun delete(info: DownloadFileInfo)
+    suspend fun deleteInfo(info: DownloadFileInfo)
 
     @Delete
-    suspend fun delete(list: List<DownloadFileInfo>)
+    suspend fun deleteInfo(list: List<DownloadFileInfo>)
+
+    /** 一覧から消すときは、途中の記録も一緒に消す */
+    @Transaction
+    suspend fun delete(info: DownloadFileInfo) {
+        deleteInfo(info)
+        deleteParts(info.id)
+    }
+
+    @Transaction
+    suspend fun delete(list: List<DownloadFileInfo>) {
+        deleteInfo(list)
+        list.forEach { deleteParts(it.id) }
+    }
+
+    @Query("select * from download_parts where downloadId = :downloadId order by idx")
+    fun getParts(downloadId: Long): List<DownloadPartEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    fun insertParts(parts: List<DownloadPartEntity>)
+
+    @Query("delete from download_parts where downloadId = :downloadId")
+    fun deleteParts(downloadId: Long)
+
+    @Transaction
+    fun replaceParts(downloadId: Long, parts: List<DownloadPartEntity>) {
+        deleteParts(downloadId)
+        insertParts(parts)
+    }
+
+    /** 記録が消えたダウンロードの途中の記録を片付ける */
+    @Query("delete from download_parts where downloadId not in (select id from downloads)")
+    fun deleteOrphanParts()
 
     @Query("update downloads set state = ${(DownloadFileInfo.STATE_UNKNOWN_ERROR or DownloadFileInfo.STATE_PAUSED)} where state = ${DownloadFileInfo.STATE_DOWNLOADING}")
     fun cleanUp()

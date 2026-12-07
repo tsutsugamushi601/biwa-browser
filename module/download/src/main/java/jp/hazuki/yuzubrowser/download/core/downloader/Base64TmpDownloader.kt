@@ -34,7 +34,7 @@ class Base64TmpDownloader(
 ) : Downloader {
     override var downloadListener: Downloader.DownloadListener? = null
 
-    override fun download(): Boolean {
+    override suspend fun download(): Boolean {
         downloadListener?.onStartDownload(info)
         val base64File = File(context.cacheDir, DOWNLOAD_TMP_FILENAME)
         try {

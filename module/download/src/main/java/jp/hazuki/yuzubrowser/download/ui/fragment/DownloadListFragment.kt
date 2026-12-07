@@ -40,8 +40,7 @@ import jp.hazuki.yuzubrowser.download.core.utils.getFile
 import jp.hazuki.yuzubrowser.download.createFileOpenIntent
 import jp.hazuki.yuzubrowser.download.reDownload
 import jp.hazuki.yuzubrowser.download.repository.DownloadsDao
-import jp.hazuki.yuzubrowser.download.service.connection.ActivityClient
-import jp.hazuki.yuzubrowser.download.ui.DownloadCommandController
+import jp.hazuki.yuzubrowser.download.service.DownloadTracker
 import jp.hazuki.yuzubrowser.ui.ACTIVITY_MAIN_BROWSER
 import jp.hazuki.yuzubrowser.ui.BrowserApplication
 import jp.hazuki.yuzubrowser.ui.extensions.addCallback
@@ -49,21 +48,25 @@ import jp.hazuki.yuzubrowser.ui.extensions.intentFor
 import jp.hazuki.yuzubrowser.ui.widget.longToast
 import jp.hazuki.yuzubrowser.ui.widget.recycler.DividerItemDecoration
 import jp.hazuki.yuzubrowser.ui.widget.recycler.LoadMoreListener
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @AndroidEntryPoint
-class DownloadListFragment : Fragment(), ActivityClient.ActivityClientListener, OnRecyclerMenuListener, ActionMode.Callback {
-
-    private var commandController: DownloadCommandController? = null
+class DownloadListFragment : Fragment(), OnRecyclerMenuListener, ActionMode.Callback {
     private lateinit var adapter: DownloadListAdapter
 
     private var actionMode: ActionMode? = null
 
     @Inject
     lateinit var downloadsDao: DownloadsDao
+
+    @Inject
+    lateinit var tracker: DownloadTracker
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.recycler_view, container, false)
@@ -87,6 +90,13 @@ class DownloadListFragment : Fragment(), ActivityClient.ActivityClientListener, 
         adapter.decoration = decoration
         recyclerView.addItemDecoration(decoration)
         recyclerView.adapter = adapter
+
+        // 動いているダウンロードの進み具合を、画面が見えている間だけ受け取る
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                tracker.downloads.collect { downloads -> downloads.values.forEach(adapter::update) }
+            }
+        }
 
         activity.onBackPressedDispatcher.addCallback(this) {
             return@addCallback if (adapter.isMultiSelectMode) {
@@ -149,12 +159,12 @@ class DownloadListFragment : Fragment(), ActivityClient.ActivityClientListener, 
             DownloadFileInfo.STATE_DOWNLOADING -> {
                 if (info.resumable) {
                     menu.add(R.string.pause_download).setOnMenuItemClickListener {
-                        commandController?.pauseDownload(info.id)
+                        tracker.pause(info.id)
                         false
                     }
                 }
                 menu.add(R.string.cancel_download).setOnMenuItemClickListener {
-                    commandController?.cancelDownload(info.id)
+                    tracker.cancel(info.id)
                     false
                 }
             }
@@ -289,22 +299,4 @@ class DownloadListFragment : Fragment(), ActivityClient.ActivityClientListener, 
     }
 
     override fun onPrepareActionMode(mode: ActionMode?, menu: Menu?) = false
-
-    override fun update(info: DownloadFileInfo) {
-        adapter.update(info)
-    }
-
-    override fun getDownloadInfo(list: List<DownloadFileInfo>) {
-        list.forEach(adapter::update)
-    }
-
-    override fun onAttach(context: Context) {
-        super.onAttach(context)
-        commandController = activity as? DownloadCommandController
-    }
-
-    override fun onDetach() {
-        super.onDetach()
-        commandController = null
-    }
 }

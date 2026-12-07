@@ -39,8 +39,7 @@ import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
 import jp.hazuki.yuzubrowser.download.core.utils.getNotificationString
 import jp.hazuki.yuzubrowser.download.databinding.FragmentDownloadListItemBinding
 import jp.hazuki.yuzubrowser.download.repository.DownloadsDao
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
+import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import java.util.*
 
@@ -64,7 +63,7 @@ class DownloadListAdapter(
         private set
 
     init {
-        GlobalScope.launch(Dispatchers.Main) {
+        lifecycleOwner.lifecycleScope.launch {
             items.addAll(dao.getList(0, 100))
             notifyDataSetChanged()
         }
@@ -218,7 +217,7 @@ class DownloadListAdapter(
     }
 
     fun reload() {
-        GlobalScope.launch(Dispatchers.Main) {
+        lifecycleOwner.lifecycleScope.launch {
             items.clear()
             notifyDataSetChanged()
             decoration?.clearHeaderCache()
@@ -228,7 +227,7 @@ class DownloadListAdapter(
     }
 
     fun loadMore() {
-        GlobalScope.launch(Dispatchers.Main) {
+        lifecycleOwner.lifecycleScope.launch {
             items.addAll(dao.getList(itemCount, 100))
             decoration?.clearHeaderCache()
             notifyDataSetChanged()

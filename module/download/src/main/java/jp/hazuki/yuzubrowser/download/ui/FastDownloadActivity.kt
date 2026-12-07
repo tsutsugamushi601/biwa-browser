@@ -80,7 +80,7 @@ class FastDownloadActivity : ThemeActivity() {
 
             val dialog = ProgressDialog(getString(R.string.now_downloading))
             dialog.show(supportFragmentManager, "dialog")
-            val uri = withContext(Dispatchers.Default) {
+            val uri = withContext(Dispatchers.IO) {
                 download(url,
                     intent.getStringExtra(EXTRA_FILE_REFERER),
                     intent.getStringExtra(EXTRA_USER_AGENT)!!,
@@ -109,7 +109,7 @@ class FastDownloadActivity : ThemeActivity() {
         }
     }
 
-    private fun download(url: String, referrer: String?, ua: String, defExt: String): Uri? {
+    private suspend fun download(url: String, referrer: String?, ua: String, defExt: String): Uri? {
         val root = applicationContext.getDownloadDocumentFile()
         val file = DownloadFile(url, null, DownloadRequest(referrer, ua, defExt))
         val meta = MetaData(applicationContext, okHttpClient, root, file.url, file.request)

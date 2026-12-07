@@ -116,6 +116,7 @@ object Libs {
 
     //Other
     const val okhttp = "com.squareup.okhttp3:okhttp:${Versions.okhttp}"
+    const val mockwebserver = "com.squareup.okhttp3:mockwebserver:${Versions.okhttp}"
     const val header_decor = "ca.barrenechea.header-decor:header-decor:${Versions.header_decor}"
     const val materialProgressBar = "me.zhanghai.android.materialprogressbar:library:${Versions.materialprogressbar}"
     // Rust コアの呼び出し（UniFFI が作る Kotlin コードが使う）。Android 用は aar

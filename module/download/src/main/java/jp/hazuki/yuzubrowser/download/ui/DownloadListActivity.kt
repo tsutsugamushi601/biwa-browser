@@ -22,9 +22,6 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import dagger.hilt.android.AndroidEntryPoint
 import jp.hazuki.yuzubrowser.download.R
-import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
-import jp.hazuki.yuzubrowser.download.service.connection.ActivityClient
-import jp.hazuki.yuzubrowser.download.service.connection.ServiceSocket
 import jp.hazuki.yuzubrowser.download.ui.fragment.DownloadListFragment
 import jp.hazuki.yuzubrowser.ui.INTENT_EXTRA_MODE_FULLSCREEN
 import jp.hazuki.yuzubrowser.ui.INTENT_EXTRA_MODE_ORIENTATION
@@ -32,9 +29,7 @@ import jp.hazuki.yuzubrowser.ui.app.ThemeActivity
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 
 @AndroidEntryPoint
-class DownloadListActivity : ThemeActivity(), ActivityClient.ActivityClientListener, DownloadCommandController {
-
-    private lateinit var downloadService: ServiceSocket
+class DownloadListActivity : ThemeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -57,45 +52,12 @@ class DownloadListActivity : ThemeActivity(), ActivityClient.ActivityClientListe
         }
         requestedOrientation = orientation
 
-        downloadService = ServiceSocket(this, this)
 
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
                     .replace(R.id.container, DownloadListFragment(), TAG)
                     .commit()
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        downloadService.bindService()
-    }
-
-    override fun onPause() {
-        super.onPause()
-        downloadService.unbindService()
-    }
-
-    override fun update(info: DownloadFileInfo) {
-        val fragment = supportFragmentManager.findFragmentByTag(TAG)
-        if (fragment is ActivityClient.ActivityClientListener) {
-            fragment.update(info)
-        }
-    }
-
-    override fun getDownloadInfo(list: List<DownloadFileInfo>) {
-        val fragment = supportFragmentManager.findFragmentByTag(TAG)
-        if (fragment is ActivityClient.ActivityClientListener) {
-            fragment.getDownloadInfo(list)
-        }
-    }
-
-    override fun cancelDownload(id: Long) {
-        downloadService.cancelDownload(id)
-    }
-
-    override fun pauseDownload(id: Long) {
-        downloadService.pauseDownload(id)
     }
 
     override fun onSupportNavigateUp(): Boolean {
