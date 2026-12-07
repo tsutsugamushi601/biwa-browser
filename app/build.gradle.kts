@@ -115,6 +115,15 @@ android {
     }
 }
 
+// 配る版（release）には x86_64 の .so を入れない。x86_64 はほぼエミュレーター用で、
+// libbiwa_core.so だけで約 14 MB ある。デバッグ版はエミュレーターの試験用に残す。
+// x86_64 の端末でも、ARM を訳して動かす仕組みがあれば arm の .so で動く。
+androidComponents {
+    onVariants(selector().withBuildType("release")) { variant ->
+        variant.packaging.jniLibs.excludes.add("**/x86_64/*.so")
+    }
+}
+
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
     testImplementation(Libs.junit)
