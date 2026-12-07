@@ -188,7 +188,7 @@ object AppPrefs {
     @JvmField
     val save_last_tabs = BooleanContainer("save_last_tabs", false)
     @JvmField
-    val save_closed_tab = BooleanContainer("save_closed_tab", false)
+    val save_closed_tab = BooleanContainer("save_closed_tab", true)
     @JvmField
     val userjs_enable = BooleanContainer("userjs_enable", false)
     @JvmField

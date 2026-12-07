@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.browser
 
+import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -126,6 +127,8 @@ class WebClient(
     /** マイニング対策（組み込みの一覧と照合は Rust コアの biwa-adblock の mining）。 */
     @Volatile
     private var miningProtect = false
+    /** 記録係用: タブ（WebView の番号）ごとの読み込み開始の時刻 */
+    private val pageStartNanos = java.util.concurrent.ConcurrentHashMap<Long, Long>()
     private val adblockStats = RequestCheckStats("adblock")
     private val miningStats = RequestCheckStats("mining")
     private var userScriptList: ArrayList<UserScript>? = null
@@ -379,6 +382,16 @@ class WebClient(
         }
 
         override fun onPageStarted(web: CustomWebView, url: String, favicon: Bitmap?) {
+            if (BiwaProbe.enabled) {
+                pageStartNanos[web.identityId] = System.nanoTime()
+                BiwaProbe.event("page_started", BiwaProbe.hostOf(url))
+                BiwaProbe.span("page.onStarted") { handlePageStarted(web, url, favicon) }
+            } else {
+                handlePageStarted(web, url, favicon)
+            }
+        }
+
+        private fun handlePageStarted(web: CustomWebView, url: String, favicon: Bitmap?) {
             // 戻る・進む（一番上のページの通信が来ない）や転送の後も、親ページの URL を今のページに合わせる
             web.mainFrameUrl = url
             val data = controller.getTabOrNull(web) ?: return
@@ -421,6 +434,16 @@ class WebClient(
         }
 
         override fun onPageFinished(web: CustomWebView, url: String) {
+            if (BiwaProbe.enabled) {
+                pageStartNanos.remove(web.identityId)?.let { BiwaProbe.record("page.load", System.nanoTime() - it) }
+                BiwaProbe.span("page.onFinished") { handlePageFinished(web, url) }
+                BiwaProbe.event("page_finished", BiwaProbe.hostOf(url))
+            } else {
+                handlePageFinished(web, url)
+            }
+        }
+
+        private fun handlePageFinished(web: CustomWebView, url: String) {
             controller.onPageFinished()
             RequestCheckStats.log(adblockStats, miningStats, AdBlockWebBridge.cosmeticRustStats,
                 AdBlockWebBridge.cosmeticAllStats, AdBlockWebBridge.dynamicUiStats, AdBlockWebBridge.dynamicRustStats, AdBlockWebBridge.dynamicAllStats)
@@ -563,6 +586,11 @@ class WebClient(
         }
 
         override fun shouldInterceptRequest(web: CustomWebView, request: WebResourceRequest): WebResourceResponse? {
+            if (!BiwaProbe.enabled) return interceptRequest(web, request)
+            return BiwaProbe.span("net.intercept") { interceptRequest(web, request) }
+        }
+
+        private fun interceptRequest(web: CustomWebView, request: WebResourceRequest): WebResourceResponse? {
             if ("biwa".equals(request.url.scheme, ignoreCase = true)) {
                 if (request.url.isHelpUrl()) {
                     return request.url.getHelpResponse(activity)
@@ -605,6 +633,7 @@ class WebClient(
                     val withMining = miningProtect && !request.isForMainFrame
                     val decision = adblockStats.measure { check(request, pageUrl, withMining) }
                     if (decision.blocked) {
+                        if (BiwaProbe.enabled) BiwaProbe.event("blocked", BiwaProbe.hostOf(request.url.toString()))
                         return if (request.isForMainFrame) {
                             createMainFrameDummy(activity, request.url, decision.matchedFilter ?: "")
                         } else {

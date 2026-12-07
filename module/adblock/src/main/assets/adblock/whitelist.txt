@@ -1,5 +1,4 @@
 .css
-google-analytics.com
 c twitter
 c facebook
 c apis.google

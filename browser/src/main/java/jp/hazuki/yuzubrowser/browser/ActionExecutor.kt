@@ -98,12 +98,30 @@ import jp.hazuki.yuzubrowser.webview.utility.getUserAgent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 
 class ActionExecutor(
     private val controller: BrowserController,
     private val faviconManager: FaviconManager
 ) : ActionController {
+    // 実機テスト・速度の調査用: どの操作が動いたかと、かかった時間を記録係に残す（ふだんは素通り）
     override fun run(action: SingleAction, target: ActionController.HitTestResultTargetInfo): Boolean {
+        if (!BiwaProbe.enabled) return runLongPress(action, target)
+        val name = actionName(action.id)
+        BiwaProbe.event("action", name)
+        if (BiwaProbe.interceptAction(name)) return true
+        return BiwaProbe.span("action:$name") { runLongPress(action, target) }
+    }
+
+    override fun run(action: SingleAction, target: ActionController.TargetInfo?, button: View?): Boolean {
+        if (!BiwaProbe.enabled) return runSingle(action, target, button)
+        val name = actionName(action.id)
+        BiwaProbe.event("action", name)
+        if (BiwaProbe.interceptAction(name)) return true
+        return BiwaProbe.span("action:$name") { runSingle(action, target, button) }
+    }
+
+    private fun runLongPress(action: SingleAction, target: ActionController.HitTestResultTargetInfo): Boolean {
         val result = target.webView.getHitTestResult() ?: return false
         val url = result.extra ?: return false
 
@@ -428,7 +446,7 @@ class ActionExecutor(
         return false
     }
 
-    override fun run(action: SingleAction, target: ActionController.TargetInfo?, button: View?): Boolean {
+    private fun runSingle(action: SingleAction, target: ActionController.TargetInfo?, button: View?): Boolean {
         val actionTarget = if (target != null && target.target >= 0) target.target else controller.tabManager.currentTabNo
 
         if (actionTarget < 0 || actionTarget >= controller.tabSize) {
@@ -928,7 +946,11 @@ class ActionExecutor(
                 vibrator.vibrate(VibrationEffect.createOneShot(
                         (action as VibrationSingleAction).time.toLong(), VibrationEffect.DEFAULT_AMPLITUDE))
             }
-            SingleAction.TOAST -> Toast.makeText(controller.applicationContextInfo, (action as ToastAction).text, Toast.LENGTH_SHORT).show()
+            SingleAction.TOAST -> {
+                // 文字を決めずに割り当てると、Toast が例外を出してアプリが落ちていた（実機テストで発見）
+                val text = (action as ToastAction).text
+                if (!text.isNullOrEmpty()) Toast.makeText(controller.applicationContextInfo, text, Toast.LENGTH_SHORT).show()
+            }
             SingleAction.PRIVATE -> {
                 val privateMode = !controller.isPrivateMode
                 controller.isPrivateMode = privateMode
@@ -1121,4 +1143,14 @@ internal fun isHomePageUrl(url: String?): Boolean {
     if (url == null) return false
     val home = AppPrefs.home_page.get().ifBlank { SPEED_DIAL }
     return url.trimEnd('/').equals(home.trimEnd('/'), ignoreCase = true)
+}
+
+/** 操作の番号を名前（SingleAction の定数名）にする。記録係の表示用。 */
+internal fun actionName(id: Int): String = actionNameMap[id] ?: "id$id"
+
+private val actionNameMap: Map<Int, String> by lazy {
+    SingleAction::class.java.declaredFields
+        .filter { java.lang.reflect.Modifier.isStatic(it.modifiers) && it.type == Int::class.javaPrimitiveType }
+        .mapNotNull { f -> runCatching { f.isAccessible = true; f.getInt(null) to f.name }.getOrNull() }
+        .toMap()
 }

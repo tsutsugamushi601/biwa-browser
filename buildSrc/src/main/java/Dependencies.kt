@@ -125,6 +125,15 @@ object Libs {
     const val datastorePreferences = "androidx.datastore:datastore-preferences:${Versions.datastore}"
 }
 
+/** 実機テスト（app/src/androidTest/java/org/biwa/devicetest）用 */
+object DeviceTest {
+    const val runner = "androidx.test:runner:1.6.2"
+    const val rules = "androidx.test:rules:1.6.1"
+    const val core = "androidx.test:core:1.6.1"
+    const val extJunit = "androidx.test.ext:junit:1.2.1"
+    const val uiautomator = "androidx.test.uiautomator:uiautomator:2.3.0"
+}
+
 object BuildPlugins {
     const val kotlin_plugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlin}"
 }

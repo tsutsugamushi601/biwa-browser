@@ -118,7 +118,13 @@ android {
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
     testImplementation(Libs.junit)
-    androidTestImplementation(Libs.espressoCore)
+    // 実機テスト一式（tools/devicetest/run_device_test.py から流す）
+    androidTestImplementation(DeviceTest.runner)
+    androidTestImplementation(DeviceTest.rules)
+    androidTestImplementation(DeviceTest.core)
+    androidTestImplementation(DeviceTest.extJunit)
+    androidTestImplementation(DeviceTest.uiautomator)
+    androidTestImplementation(Libs.mockwebserver)
 
     implementation(Libs.moshi)
     ksp(Libs.moshiCodeGen)

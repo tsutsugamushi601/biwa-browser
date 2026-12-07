@@ -34,6 +34,7 @@
     <string name="gesture_debug_flick_left">左フリック: 実行</string>
     <string name="gesture_debug_flick_right">右フリック: 実行</string>
     <string name="gesture_debug_scrolled">不成立: ページが横にスクロールした</string>
+    <string name="gesture_debug_inner_scroll">不成立: ページの中の部品が横に動いた</string>
     <string name="gesture_debug_vertical">不成立: 横より縦に大きく動いた</string>
     <string name="gesture_debug_too_slow">不成立: 速さが足りない（%1$d / 必要 %2$d px/秒）</string>
     <string name="gesture_debug_too_short">不成立: 距離が足りない（%1$d / 必要 %2$d px）</string>

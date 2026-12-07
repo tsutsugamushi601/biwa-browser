@@ -17,6 +17,7 @@
 package jp.hazuki.yuzubrowser.browser
 
 import android.os.Debug
+import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.util.Log
 import java.util.concurrent.atomic.AtomicLong
 
@@ -52,6 +53,7 @@ internal class RequestCheckStats(private val name: String) {
     }
 
     fun record(nanos: Long, cpu: Long) {
+        BiwaProbe.record("net.$name", nanos)
         count.incrementAndGet()
         cpuNanos.addAndGet(cpu)
         totalNanos.addAndGet(nanos)
@@ -74,11 +76,14 @@ internal class RequestCheckStats(private val name: String) {
         private const val TAG = "BiwaPerf"
 
         /** 起動したときに1回だけ見る（通信ごとに調べない）。 */
-        @JvmField
-        val enabled: Boolean = Log.isLoggable(TAG, Log.DEBUG)
+        private val logEnabled: Boolean = Log.isLoggable(TAG, Log.DEBUG)
+
+        /** logcat に出すか、記録係（実機テスト・計測）が動いているとき数える */
+        val enabled: Boolean
+            get() = logEnabled || BiwaProbe.enabled
 
         fun log(vararg stats: RequestCheckStats) {
-            if (!enabled) return
+            if (!logEnabled) return
             val parts = stats.mapNotNull { it.takeSummary() }
             if (parts.isNotEmpty()) Log.d(TAG, parts.joinToString(" | "))
         }

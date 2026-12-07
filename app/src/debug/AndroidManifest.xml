@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- デバッグ版だけに入る。PC（tools/devicetest）から記録係を動かす・書き出すための受け口 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <receiver
+            android:name="org.biwa.probe.ProbeReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="org.biwa.probe.START" />
+                <action android:name="org.biwa.probe.STOP" />
+                <action android:name="org.biwa.probe.RESET" />
+                <action android:name="org.biwa.probe.DUMP" />
+                <action android:name="org.biwa.probe.SCENARIO" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

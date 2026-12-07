@@ -19,6 +19,7 @@ package jp.hazuki.yuzubrowser.legacy.utils.view.pie
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.*
+import android.os.Build
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.SoundEffectConstants
@@ -399,10 +400,37 @@ class PieMenu @JvmOverloads constructor(
 
     fun setSlop(slop: Int) {
         this.slop = slop
+        updateGestureExclusion()
     }
 
     fun setPosition(position: Int) {
         this.position = position
+        updateGestureExclusion()
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        if (changed) updateGestureExclusion()
+    }
+
+    /**
+     * 画面の端からクイックコントロールを開くとき、端末の「戻る」ジェスチャーが同時に動かないよう、端の帯を除外する。
+     * Android が除外を認めるのは端ごとに縦 200dp までなので、親指の届きやすい中ほどより少し下に帯を置く。
+     */
+    private fun updateGestureExclusion() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        val w = width
+        val h = height
+        if (w == 0 || h == 0 || slop <= 0) {
+            systemGestureExclusionRects = emptyList()
+            return
+        }
+        val band = minOf(h, (EXCLUSION_HEIGHT_DP * resources.displayMetrics.density).toInt())
+        val top = (h * EXCLUSION_CENTER - band / 2f).toInt().coerceIn(0, h - band)
+        val rects = ArrayList<Rect>(2)
+        if (position != 2) rects += Rect(0, top, slop, top + band)
+        if (position != 1) rects += Rect(w - slop, top, w, top + band)
+        systemGestureExclusionRects = rects
     }
 
     fun setTouchOffset(touchOffset: Int) {
@@ -427,5 +455,11 @@ class PieMenu @JvmOverloads constructor(
     companion object {
 
         private const val MAX_LEVELS = 5
+
+        /** 端末が除外を認める高さの上限（端ごと） */
+        private const val EXCLUSION_HEIGHT_DP = 200
+
+        /** 除外の帯の中心（画面の上から何割の所か） */
+        private const val EXCLUSION_CENTER = 0.62f
     }
 }

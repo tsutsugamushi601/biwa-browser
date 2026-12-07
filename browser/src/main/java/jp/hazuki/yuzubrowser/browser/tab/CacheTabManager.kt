@@ -205,12 +205,8 @@ class CacheTabManager internal constructor(
     }
 
     override fun getIndexData(id: Long): TabIndexData? {
-        val index = mTabStorage.indexOf(id)
-        return if (index > -1) {
-            mTabStorage.getIndexData(index)
-        } else {
-            null
-        }
+        // 通信の判定のスレッドからも呼ばれる。番号で引くと、タブを閉じた瞬間に範囲の外を読んで落ちる
+        return mTabStorage.findIndexData(id)
     }
 
     override fun searchParentTabNo(id: Long): Int {

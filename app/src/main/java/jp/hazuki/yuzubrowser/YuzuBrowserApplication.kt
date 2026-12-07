@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser
 
+import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.app.Application
 import android.content.Context
 import android.content.ContextWrapper
@@ -59,6 +60,9 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
     lateinit var abpDatabase: AbpDatabase
 
     override fun onCreate() {
+        // 実機テスト・速度の調査用の記録係（デバッグ版で log.tag.BiwaProbe=DEBUG のときだけ）
+        BiwaProbe.startIfRequested(BuildConfig.DEBUG)
+        val probeStart = System.nanoTime()
         // 元の Yuzu の内部アドレス yuzu: を biwa: に移す（Room などがデータベースを開く前に）
         InternalUrlMigration.runIfNeeded(this)
         super.onCreate()
@@ -73,6 +77,7 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
         ErrorReportServer.setDetailedLog(AppPrefs.detailed_log.get())
         Logger.isDebug = BuildConfig.DEBUG
         startUpInBackground()
+        BiwaProbe.record("app.onCreate", System.nanoTime() - probeStart)
     }
 
     /**

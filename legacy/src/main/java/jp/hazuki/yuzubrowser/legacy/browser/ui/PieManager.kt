@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.legacy.browser.ui
 
+import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.content.Context
 import android.view.ViewGroup
 import jp.hazuki.yuzubrowser.core.utility.extensions.density
@@ -68,6 +69,7 @@ class PieManager(private val context: Context, private val actionController: Act
     }
 
     override fun onOpen(): Boolean {
+        BiwaProbe.event("gesture", "quick_control_open")
         pie.notifyChangeState()
         return true
     }

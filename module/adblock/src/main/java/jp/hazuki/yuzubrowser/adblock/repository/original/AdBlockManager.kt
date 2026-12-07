@@ -223,11 +223,11 @@ class AdBlockManager internal constructor(private val context: Context) {
         }
 
         override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-            db.execSQL("DROP TABLE IF EXISTS $DENY_TABLE_NAME")
-            db.execSQL("DROP TABLE IF EXISTS $ALLOW_TABLE_NAME")
-            db.execSQL("DROP TABLE IF EXISTS $ALLOW_PAGE_TABLE_NAME")
-            db.execSQL("DROP TABLE IF EXISTS $INFO_TABLE_NAME")
-            onCreate(db)
+            // 利用者が足した許可・拒否の一覧は消さずに、変えたい所だけ直す
+            if (oldVersion < 2) {
+                // 最初から入っていた許可リストの google-analytics.com を外し、計測の送信を止める（2026-12-07 決定）
+                db.delete(ALLOW_TABLE_NAME, "$COLUMN_MATCH = ?", arrayOf("google-analytics.com"))
+            }
         }
 
         companion object {
@@ -243,7 +243,7 @@ class AdBlockManager internal constructor(private val context: Context) {
 
     companion object {
         private const val DB_NAME = "adblock.db"
-        private const val DB_VERSION = 1
+        private const val DB_VERSION = 2
 
         internal const val DENY_TABLE_NAME = "black"
         internal const val ALLOW_TABLE_NAME = "white"

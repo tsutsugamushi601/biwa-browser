@@ -47,16 +47,32 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
     private val mTabIndexDataList: MutableList<TabIndexData> = loadIndexJson(File(tabPath, FILE_TAB_INDEX))
     private var listener: OnWebViewCreatedListener? = null
 
+    /**
+     * 通信の判定（WebView の通信用のスレッド）から読むための写し。一覧を変えるのは UI スレッドだけなので、
+     * 変えるたびに作り直す。元の一覧を別のスレッドから読むと、タブを閉じた瞬間に番号がずれて落ちる（実機テストで発見）。
+     */
+    @Volatile
+    private var snapshot: List<TabIndexData> = ArrayList(mTabIndexDataList)
+
+    private fun changed() {
+        snapshot = ArrayList(mTabIndexDataList)
+    }
+
+    /** どのスレッドから呼んでもよい。id のタブが無ければ null */
+    fun findIndexData(id: Long): TabIndexData? = snapshot.firstOrNull { it.id == id }
+
     init {
         loadThumbnails()
     }
 
     fun addIndexData(data: TabIndexData) {
         mTabIndexDataList.add(data)
+        changed()
     }
 
     fun addIndexData(index: Int, data: TabIndexData) {
         mTabIndexDataList.add(index, data)
+        changed()
     }
 
     fun getIndexData(index: Int): TabIndexData {
@@ -76,6 +92,7 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
 
     fun removeAndDelete(index: Int): TabIndexData {
         val data = mTabIndexDataList.removeAt(index)
+        changed()
         saveIndexData()
         deleteWebView(data)
         return data
@@ -93,6 +110,7 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
             }
             index++
         }
+        changed()
         saveIndexData()
     }
 
@@ -102,18 +120,21 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
 
     fun move(from: Int, to: Int) {
         ArrayUtils.move(mTabIndexDataList, from, to)
+        changed()
     }
 
     fun swap(i: Int, j: Int) {
         Collections.swap(mTabIndexDataList, i, j)
+        changed()
     }
 
     internal fun remove(index: Int): TabIndexData {
-        return mTabIndexDataList.removeAt(index)
+        return mTabIndexDataList.removeAt(index).also { changed() }
     }
 
     internal fun add(index: Int, tabIndexData: TabIndexData) {
         mTabIndexDataList.add(index, tabIndexData)
+        changed()
     }
 
     val tabIndexDataList: List<TabIndexData>

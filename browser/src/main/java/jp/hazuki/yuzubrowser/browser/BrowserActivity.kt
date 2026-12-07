@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.browser
 
+import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
@@ -434,6 +435,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     override fun onResume() {
         super.onResume()
         isResumed = true
+        BiwaProbe.watchFrames(this)
+        BiwaProbe.event("browser_resumed")
         // 「アクション一覧」で選んだ操作。結果は onStart の後・onResume の前に届くので、
         // onStart で見ていた時は、次にアプリを開き直すまで動かなかった
         delayAction?.let {
@@ -502,6 +505,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     override fun onDestroy() {
         Logger.d(TAG, "onDestroy()")
+        BiwaProbe.unwatchFrames(this)
         super.onDestroy()
         destroy()
     }
@@ -965,6 +969,12 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     override fun indexOf(id: Long): Int = tabManagerIn.indexOf(id)
 
     override fun setCurrentTab(target: Int) {
+        if (!BiwaProbe.enabled) return switchTab(target)
+        BiwaProbe.span("tab.switch") { switchTab(target) }
+        BiwaProbe.event("tab_switched", target.toString())
+    }
+
+    private fun switchTab(target: Int) {
         val oldTab = tabManagerIn.currentTabData
         val newTab = tabManagerIn[target]
 
@@ -1029,6 +1039,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun removeTab(target: Int, error: Boolean, destroy: Boolean): Boolean {
+        if (!BiwaProbe.enabled) return closeTab(target, error, destroy)
+        return BiwaProbe.span("tab.close") { closeTab(target, error, destroy) }.also { BiwaProbe.event("tab_closed", it.toString()) }
+    }
+
+    private fun closeTab(target: Int, error: Boolean, destroy: Boolean): Boolean {
         if (tabManagerIn.size() <= 1) { // Last tab
             return false
         }
@@ -1359,6 +1374,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     private fun addNewTab(@WebViewType cacheType: Int, @TabType type: Int): MainTabData {
+        if (!BiwaProbe.enabled) return createTab(cacheType, type)
+        return BiwaProbe.span("tab.new") { createTab(cacheType, type) }.also { BiwaProbe.event("tab_added") }
+    }
+
+    private fun createTab(@WebViewType cacheType: Int, @TabType type: Int): MainTabData {
         val web = makeWebView(cacheType)
         // TODO: Restore this when Google fixes the bug where the WebView is blank after calling onPause followed by onResume.
         //        if (AppPrefs.pause_web_tab_change.get())
@@ -1379,6 +1399,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun makeWebView(@WebViewType cacheType: Int): CustomWebView {
+        if (!BiwaProbe.enabled) return createWebView(cacheType)
+        return BiwaProbe.span("tab.webview_create") { createWebView(cacheType) }
+    }
+
+    private fun createWebView(@WebViewType cacheType: Int): CustomWebView {
         val web = webViewFactory.create(this, cacheType)
         web.view.id = View.generateViewId()
         web.webView.isFocusableInTouchMode = true

@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.browser.manager
 
+import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.content.Context
 import android.content.Intent
 import android.gesture.Gesture
@@ -95,6 +96,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
                 canCloseForPageTurn(web) -> SingleAction.CLOSE_TAB
                 else -> return
             }
+            BiwaProbe.event("gesture", if (back) "page_turn_back" else "page_turn_forward")
             controller.run(SingleAction.makeInstance(id))
         }
     })
@@ -274,7 +276,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
     }
 
     fun onVolumeKey(isUp: Boolean) =
-            controller.run(if (isUp) hardButton.volume_up.action else hardButton.volume_down.action)
+            BiwaProbe.event("key", if (isUp) "volume_up" else "volume_down").let { controller.run(if (isUp) hardButton.volume_up.action else hardButton.volume_down.action) }
 
     fun isVolumeActionNotEmpty(isUp: Boolean) =
             (if (isUp) hardButton.volume_up.action else hardButton.volume_down.action).isNotEmpty()
@@ -309,7 +311,9 @@ class UserActionManager(private val context: Context, private val browser: Brows
     }
 
     override fun onGesturePerformed(overlay: GestureOverlayView?, gesture: Gesture?) {
-        mWebGestureManager!!.recognize(gesture)?.let {
+        val recognized = mWebGestureManager!!.recognize(gesture)
+        BiwaProbe.event(if (recognized != null) "gesture" else "gesture_rejected", "stroke")
+        recognized?.let {
             controller.run(it)
         }
     }
@@ -319,6 +323,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
             multiFingerGestureManager?.run {
                 gestureItems.forEach {
                     if (info.match(it)) {
+                        BiwaProbe.event("gesture", "multi_finger")
                         controller.run(it.action)
                         return true
                     }
@@ -355,6 +360,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
     private inner class MyOnCreateContextMenuListener : CustomOnCreateContextMenuListener() {
         override fun onCreateContextMenu(menu: ContextMenu, webView: CustomWebView, menuInfo: ContextMenu.ContextMenuInfo?) {
             val result = webView.getHitTestResult() ?: return
+            BiwaProbe.event("context_menu", result.type.toString())
 
             val manager = LongPressActionManager.getInstance(browser.applicationContextInfo)
 
@@ -432,6 +438,9 @@ class UserActionManager(private val context: Context, private val browser: Brows
     }
 
     private inner class MyGestureListener : MultiTouchGestureDetector.OnMultiTouchGestureListener, MultiTouchGestureDetector.OnMultiTouchDoubleTapListener {
+        /** 指を置いた回数（フリックを少し待って決める間に、次の指が置かれたかを見る） */
+        private var touchCount = 0
+
         override fun onSingleTapUp(e: MotionEvent) = false
 
         override fun onShowPress(e: MotionEvent) {}
@@ -464,9 +473,29 @@ class UserActionManager(private val context: Context, private val browser: Brows
                     return false
 
                 val verdict = judgeFlick(e1, e2, velocityX, velocityY, tab.isMoved, tab.mWebView.view.width)
-                feedbackView.showResult(e1.rawX, e1.rawY, e2.rawX, e2.rawY, verdict.accepted, verdict.message)
-                if (verdict.accepted)
-                    runFlickAction(verdict.toLeft)
+                val x1 = e1.rawX
+                val y1 = e1.rawY
+                val x2 = e2.rawX
+                val y2 = e2.rawY
+                val web = tab.mWebView
+                if (verdict.accepted && AppPrefs.flick_disable_scroll.get() && web.horizontalOverScrollEdge == 0) {
+                    // ページの中の横に動く部品（カルーセルなど）が指の動きを使い切ると、WebView へ横の余りが回ってこない。
+                    // 余りは指を離した少し後に届くこともあるので、少し待ってから決める
+                    val touch = touchCount
+                    web.view.postDelayed({
+                        // 待つ間にタブが変わったら、別のタブで動かさない
+                        if (browser.currentTabData?.mWebView !== web) return@postDelayed
+                        when {
+                            web.horizontalOverScrollEdge != 0 -> finishFlick(x1, y1, x2, y2, verdict)
+                            // 待つ間に次の指が置かれると合図が消えるので、これまでどおり成立とする
+                            touchCount != touch -> finishFlick(x1, y1, x2, y2, verdict)
+                            else -> finishFlick(x1, y1, x2, y2, FlickVerdict(false, verdict.toLeft,
+                                    context.getString(R.string.gesture_debug_inner_scroll)))
+                        }
+                    }, FLICK_CONFIRM_DELAY)
+                } else {
+                    finishFlick(x1, y1, x2, y2, verdict)
+                }
             } else {
                 if (!AppPrefs.webswipe_enable.get())
                     return false
@@ -485,9 +514,9 @@ class UserActionManager(private val context: Context, private val browser: Brows
                     if (checkWebSwipe(senseSpeed, senseDist, velocityY, distY0, distY1))
                         return false
                     if (distX0 < 0)
-                        controller.run(manager.double_left.action)
+                        { BiwaProbe.event("gesture", "two_finger_left"); controller.run(manager.double_left.action) }
                     else
-                        controller.run(manager.double_right.action)
+                        { BiwaProbe.event("gesture", "two_finger_right"); controller.run(manager.double_right.action) }
                     return true
                 }
 
@@ -495,14 +524,22 @@ class UserActionManager(private val context: Context, private val browser: Brows
                     if (checkWebSwipe(senseSpeed, senseDist, velocityX, distX0, distX1))
                         return false
                     if (distY0 < 0)
-                        controller.run(manager.double_up.action)
+                        { BiwaProbe.event("gesture", "two_finger_up"); controller.run(manager.double_up.action) }
                     else
-                        controller.run(manager.double_down.action)
+                        { BiwaProbe.event("gesture", "two_finger_down"); controller.run(manager.double_down.action) }
                     return true
                 }
             }
 
             return false
+        }
+
+        private fun finishFlick(x1: Float, y1: Float, x2: Float, y2: Float, verdict: FlickVerdict) {
+            feedbackView.showResult(x1, y1, x2, y2, verdict.accepted, verdict.message)
+            if (verdict.accepted) BiwaProbe.event("gesture", if (verdict.toLeft) "flick_left" else "flick_right")
+            else BiwaProbe.event("gesture_rejected", "flick: ${verdict.message}")
+            if (verdict.accepted)
+                runFlickAction(verdict.toLeft)
         }
 
         /** 1本指の左右フリックが成立するかを、成立しない理由つきで決める。 */
@@ -548,6 +585,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
         }
 
         override fun onDown(e: MotionEvent): Boolean {
+            touchCount++
             browser.stopAutoScroll()
 
             val tabData = browser.currentTabData ?: return false
@@ -602,6 +640,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
                     if (Math.abs(distY) < AppPrefs.double_tap_flick_sensitivity_distance.get() * 10)
                         return false
 
+                    BiwaProbe.event("gesture", if (distY < 0) "double_tap_flick_up" else "double_tap_flick_down")
                     returnValue = if (distY < 0)
                         controller.run(manager.flick_up.action)
                     else
@@ -612,6 +651,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
                     if (Math.abs(distX) < AppPrefs.double_tap_flick_sensitivity_distance.get() * 10)
                         return false
 
+                    BiwaProbe.event("gesture", if (distX < 0) "double_tap_flick_left" else "double_tap_flick_right")
                     returnValue = if (distX < 0)
                         controller.run(manager.flick_left.action)
                     else
@@ -627,5 +667,8 @@ class UserActionManager(private val context: Context, private val browser: Brows
     private companion object {
         /** フリックとして数える、指を置いてから離すまでの長さの上限（ミリ秒） */
         const val FLICK_MAX_TIME = 300L
+
+        /** 横の余りが WebView に届くのを待つ時間（指を離した後） */
+        const val FLICK_CONFIRM_DELAY = 100L
     }
 }

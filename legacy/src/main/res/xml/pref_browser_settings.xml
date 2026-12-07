@@ -160,6 +160,7 @@
         app:iconSpaceReserved="false" />
     <SwitchPreference
         android:key="save_closed_tab"
+        android:defaultValue="true"
         android:title="@string/pref_save_closed_tab"
         app:iconSpaceReserved="false" />
     <SwitchPreference

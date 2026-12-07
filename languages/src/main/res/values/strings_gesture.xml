@@ -34,6 +34,7 @@
     <string name="gesture_debug_flick_left">Flick left: run</string>
     <string name="gesture_debug_flick_right">Flick right: run</string>
     <string name="gesture_debug_scrolled">Not run: the page scrolled sideways</string>
+    <string name="gesture_debug_inner_scroll">Not run: something inside the page moved sideways</string>
     <string name="gesture_debug_vertical">Not run: moved more up/down than sideways</string>
     <string name="gesture_debug_too_slow">Not run: too slow (%1$d of %2$d px/s)</string>
     <string name="gesture_debug_too_short">Not run: too short (%1$d of %2$d px)</string>
