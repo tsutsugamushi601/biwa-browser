@@ -38,6 +38,7 @@ import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
 import jp.hazuki.yuzubrowser.download.core.utils.checkFlag
 import jp.hazuki.yuzubrowser.download.core.utils.getFile
 import jp.hazuki.yuzubrowser.download.createFileOpenIntent
+import jp.hazuki.yuzubrowser.download.pdf.PdfViewer
 import jp.hazuki.yuzubrowser.download.reDownload
 import jp.hazuki.yuzubrowser.download.repository.DownloadsDao
 import jp.hazuki.yuzubrowser.download.service.DownloadTracker
@@ -113,6 +114,8 @@ class DownloadListFragment : Fragment(), OnRecyclerMenuListener, ActionMode.Call
         val info = adapter[position]
         if (info.state == DownloadFileInfo.STATE_DOWNLOADED) {
             info.getFile(activity)?.let {
+                // PDF はアプリの中のビューアで開く（長押しの「ファイルを開く」は今まで通りほかのアプリ）
+                if (PdfViewer.openDownloaded(activity, it.uri, info.name, info.mimeType)) return
                 try {
                     startActivity(createFileOpenIntent(activity, it.uri, info.mimeType, info.name))
                 } catch (e: ActivityNotFoundException) {

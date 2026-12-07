@@ -71,6 +71,13 @@
         android:title="@string/pref_download_action"
         app:iconSpaceReserved="false" />
 
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="pdf_viewer"
+        android:summary="@string/pref_pdf_viewer_summary"
+        android:title="@string/pref_pdf_viewer"
+        app:iconSpaceReserved="false" />
+
     <Preference
         android:key="download_folder"
         android:title="@string/pref_download_folder"

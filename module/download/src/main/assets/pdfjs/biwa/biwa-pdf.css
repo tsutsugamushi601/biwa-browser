@@ -1,0 +1,17 @@
+/* Copyright (C) 2026 Biwa Browser contributors
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Biwa の画面では使わないボタンを隠す（保存・共有・ほかのアプリで開くは Biwa のメニューにある）。
+ */
+#printButton,
+#secondaryPrint,
+#downloadButton,
+#secondaryDownload,
+#secondaryOpenFile,
+#presentationMode,
+#viewBookmark,
+#viewBookmarkSeparator,
+#viewsManagerAddFileButton,
+#editorModeButtons {
+  display: none !important;
+}

@@ -263,6 +263,8 @@
 
     <string name="permission_probrem">Insufficient permission</string>
     <string name="request_permission_storage_setting">Please tap [Permissions] and enable storage</string>
+    <string name="pdf_cannot_open">Cannot open this PDF</string>
+    <string name="pdf_webview_too_old">Update Android System WebView to view PDFs in Biwa. Opening in another app.</string>
     <string name="confirm_permission_storage">You need storage access to use this function</string>
     <string name="confirm_permission_storage_app">You need storage access to use this app</string>
     <string name="request_permission_location_setting">Please tap [Permissions] and enable location</string>

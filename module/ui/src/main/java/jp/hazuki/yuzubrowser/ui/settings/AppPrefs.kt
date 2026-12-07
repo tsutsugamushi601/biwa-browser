@@ -120,6 +120,8 @@ object AppPrefs {
     @JvmField
     val download_folder = StringContainer("download_folder", DEFAULT_DOWNLOAD_PATH)
     @JvmField
+    val pdf_viewer = BooleanContainer("pdf_viewer", true)
+    @JvmField
     val pause_web_background = BooleanContainer("pause_web_background", true)
     @JvmField
     val web_geolocation = BooleanContainer("web_geolocation", true)

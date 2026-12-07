@@ -208,6 +208,23 @@
         <activity
             android:name="jp.hazuki.yuzubrowser.download.ui.DownloadListActivity"
             android:label="@string/download"/>
+        <!-- PDF viewer (PDF.js). Not exported: other apps reach it only through the alias below,
+             which reads nothing but the intent's data. -->
+        <activity
+            android:name="jp.hazuki.yuzubrowser.download.pdf.PdfViewerActivity"
+            android:exported="false"
+            android:configChanges="screenLayout|smallestScreenSize|keyboardHidden|orientation|screenSize" />
+        <activity-alias
+            android:name="jp.hazuki.yuzubrowser.download.pdf.PdfViewerExternal"
+            android:exported="true"
+            android:targetActivity="jp.hazuki.yuzubrowser.download.pdf.PdfViewerActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/pdf" />
+            </intent-filter>
+        </activity-alias>
 
         <provider
             android:name="jp.hazuki.yuzubrowser.provider.DownloadFileProvider"

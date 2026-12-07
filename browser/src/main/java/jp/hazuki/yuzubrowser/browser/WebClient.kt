@@ -44,6 +44,7 @@ import jp.hazuki.yuzubrowser.download.*
 import jp.hazuki.yuzubrowser.download.core.data.DownloadFile
 import jp.hazuki.yuzubrowser.download.core.data.DownloadRequest
 import jp.hazuki.yuzubrowser.download.core.data.EncodedImage
+import jp.hazuki.yuzubrowser.download.pdf.PdfViewer
 import jp.hazuki.yuzubrowser.download.ui.DownloadListActivity
 import jp.hazuki.yuzubrowser.download.ui.FastDownloadActivity
 import jp.hazuki.yuzubrowser.download.ui.fragment.DownloadDialog
@@ -698,7 +699,9 @@ class WebClient(
             return
         }
 
-        when (AppPrefs.download_action.get()) {
+        if (PdfViewer.openRemote(activity, url, referrer, userAgent, contentDisposition, mimetype, contentLength)) {
+            // PDF はアプリの中のビューアで開いた（設定「PDF をアプリ内で開く」）
+        } else when (AppPrefs.download_action.get()) {
             PreferenceConstants.DOWNLOAD_DO_NOTHING -> {
             }
             PreferenceConstants.DOWNLOAD_AUTO -> if (WebDownloadUtils.shouldOpen(contentDisposition)) {
@@ -1177,6 +1180,8 @@ class WebClient(
     fun pauseWebViewTimers(tab: MainTabData?): Boolean {
         Logger.d(TAG, "pauseWebViewTimers")
         if (tab == null) return true
+        // PDF ビューアが前に出ている間は止めない（pauseTimers はアプリの中の全 WebView に効く）
+        if (PdfViewer.isOnScreen) return false
         if (!tab.isInPageLoad) {
             Logger.d(TAG, "pauseTimers")
             tab.mWebView.pauseTimers()
