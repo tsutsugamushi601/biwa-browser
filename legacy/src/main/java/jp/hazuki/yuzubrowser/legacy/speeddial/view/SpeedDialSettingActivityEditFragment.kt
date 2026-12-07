@@ -16,25 +16,24 @@
 
 package jp.hazuki.yuzubrowser.legacy.speeddial.view
 
-import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
 import android.os.Bundle
-import android.provider.MediaStore
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import jp.hazuki.yuzubrowser.core.utility.utils.ImageUtils
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.databinding.FragmentEditSpeeddialBinding
 import jp.hazuki.yuzubrowser.legacy.speeddial.SpeedDial
 import jp.hazuki.yuzubrowser.legacy.speeddial.WebIcon
-import jp.hazuki.yuzubrowser.ui.BrowserApplication
-import java.io.File
+import java.io.IOException
 
 class SpeedDialSettingActivityEditFragment : Fragment() {
 
@@ -46,6 +45,8 @@ class SpeedDialSettingActivityEditFragment : Fragment() {
 
     private val binding: FragmentEditSpeeddialBinding
         get() = viewBinding!!
+
+    private val pickIcon = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { onIconPicked(it) }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         viewBinding = FragmentEditSpeeddialBinding.inflate(layoutInflater, container, false)
@@ -77,9 +78,9 @@ class SpeedDialSettingActivityEditFragment : Fragment() {
             }
 
             icon.setOnClickListener {
-                val intent = Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-                intent.type = "image/*"
-                startActivityForResult(intent, REQUEST_PICK_IMAGE)
+                // The system photo picker needs no storage permission. The old
+                // "com.android.camera.action.CROP" step is gone: few phones still have it.
+                pickIcon.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             }
 
             okButton.setOnClickListener {
@@ -105,38 +106,36 @@ class SpeedDialSettingActivityEditFragment : Fragment() {
         }
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        when (requestCode) {
-            REQUEST_PICK_IMAGE -> if (resultCode == Activity.RESULT_OK && data != null) {
-                try {
-                    var uri = data.data ?: return
-                    val activity = activity ?: return
-                    if ("file" == uri.scheme) {
-                        val provider = (activity.applicationContext as BrowserApplication).providerManager.downloadFileProvider
-                        uri = provider.getUriForFile(File(uri.path!!))
-                    }
-                    val intent = Intent("com.android.camera.action.CROP").apply {
-                        this.data = uri
-                        putExtra("outputX", 200)
-                        putExtra("outputY", 200)
-                        putExtra("aspectX", 1)
-                        putExtra("aspectY", 1)
-                        putExtra("scale", true)
-                        putExtra("return-data", true)
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                    }
-                    startActivityForResult(intent, REQUEST_CROP_IMAGE)
-                } catch (e: ActivityNotFoundException) {
-                    Toast.makeText(activity, "Activity not found", Toast.LENGTH_SHORT).show()
-                }
-
+    /** Decodes the picked picture at a small size; WebIcon trims it to a 200px square. */
+    private fun decodeIcon(context: Context, uri: Uri): Bitmap? {
+        val resolver = context.contentResolver
+        return try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) }
+            var sample = 1
+            while (bounds.outWidth / (sample * 2) >= ICON_DECODE_SIZE && bounds.outHeight / (sample * 2) >= ICON_DECODE_SIZE) {
+                sample *= 2
             }
-            REQUEST_CROP_IMAGE -> if (resultCode == Activity.RESULT_OK && data != null && data.extras != null) {
-                val bitmap = data.extras!!.getParcelable<Bitmap>("data")
-                speedDial.icon = WebIcon.createIconOrNull(bitmap)
-                binding.icon.setImageBitmap(bitmap)
-            }
+            val options = BitmapFactory.Options().apply { inSampleSize = sample }
+            resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+        } catch (e: IOException) {
+            null
+        } catch (e: SecurityException) {
+            null
         }
+    }
+
+    private fun onIconPicked(uri: Uri?) {
+        uri ?: return
+        val context = context ?: return
+        val bitmap = decodeIcon(context, uri)
+        if (bitmap == null) {
+            Toast.makeText(context, R.string.failed, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val webIcon = WebIcon.createIcon(bitmap)
+        speedDial.icon = webIcon
+        viewBinding?.icon?.setImageBitmap(webIcon.bitmap)
     }
 
     override fun onAttach(context: Context) {
@@ -161,8 +160,7 @@ class SpeedDialSettingActivityEditFragment : Fragment() {
 
     companion object {
         private const val DATA = "dat"
-        private const val REQUEST_PICK_IMAGE = 100
-        private const val REQUEST_CROP_IMAGE = 101
+        private const val ICON_DECODE_SIZE = 400
 
         fun newInstance(speedDial: SpeedDial): androidx.fragment.app.Fragment {
             val fragment = SpeedDialSettingActivityEditFragment()

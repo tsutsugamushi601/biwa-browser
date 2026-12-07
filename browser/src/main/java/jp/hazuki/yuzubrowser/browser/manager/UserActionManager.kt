@@ -220,11 +220,8 @@ class UserActionManager(private val context: Context, private val browser: Brows
                 multiFingerGestureDetector!!.setShowName(AppPrefs.multi_finger_gesture_show_name.get())
                 multiFingerGestureDetector!!.setSensitivity(AppPrefs.multi_finger_gesture_sensitivity.get())
             } else {
-                if (multiFingerGestureManager == null)
-                    multiFingerGestureManager = null
-
-                if (multiFingerGestureDetector == null)
-                    multiFingerGestureDetector = null
+                multiFingerGestureManager = null
+                multiFingerGestureDetector = null
             }
         }
 

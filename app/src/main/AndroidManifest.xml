@@ -139,6 +139,8 @@
                 <data android:mimeType="text/*" />
             </intent-filter>
         </activity-alias>
+        <!-- Exported on purpose: the home-screen shortcut made through CreateSettingsShortCut
+             starts this activity directly from the launcher. -->
         <activity
             android:name="jp.hazuki.yuzubrowser.legacy.settings.activity.MainSettingsActivity"
             android:configChanges="keyboardHidden|orientation|screenSize"
@@ -210,7 +212,7 @@
         <provider
             android:name="jp.hazuki.yuzubrowser.provider.DownloadFileProvider"
             android:authorities="${applicationId}.downloadFileProvider"
-            android:exported="true"
+            android:exported="false"
             android:grantUriPermissions="true" />
 
         <activity

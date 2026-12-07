@@ -298,6 +298,16 @@ class YuzuWebSettings(private val origin: WebSettings) {
 
     @SuppressLint("RequiresFeature")
     private fun setWebTheme() {
+        // With targetSdk 33+ setForceDark does nothing; algorithmic darkening replaces it.
+        // It only takes effect while the app itself is shown in a dark theme.
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            val allowDarkening = when (webTheme) {
+                WEB_THEME_PREFER_WEB_OVER_FORCE_DARK, WEB_THEME_FORCE_DARK -> true
+                else -> false
+            }
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(origin, allowDarkening)
+            return
+        }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK) &&
             WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK_STRATEGY)) {
 

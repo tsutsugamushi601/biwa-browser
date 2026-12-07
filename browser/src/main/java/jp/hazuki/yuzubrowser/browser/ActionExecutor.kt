@@ -647,8 +647,11 @@ class ActionExecutor(
                         val intent = Intent(Intent.ACTION_SEND)
                         intent.type = "image/png"
                         intent.putExtra(Intent.EXTRA_STREAM, provider.getUriForFile(file))
+                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         try {
-                            controller.activity.startActivity(PackageUtils.createChooser(controller.activity, intent, null))
+                            // The standard chooser carries the read grant to the chosen app;
+                            // PackageUtils.createChooser builds per-app intents that lose it.
+                            controller.activity.startActivity(Intent.createChooser(intent, null))
                         } catch (e: ActivityNotFoundException) {
                             e.printStackTrace()
                         }

@@ -64,10 +64,9 @@ class BrowserHistoryManager private constructor(context: Context?) {
     }
 
     fun deleteWithSearch(query: String) {
-        val escaped = query.replace("%", "$%").replace("_", "\$_")
+        val escaped = escapeLike(query)
         val db = mOpenHelper.writableDatabase
-        db.delete(TABLE_NAME, "$COLUMN_TITLE LIKE '%' || ? || '%' OR $COLUMN_URL LIKE '%' || ? || '%' ESCAPE '$'",
-            arrayOf(escaped, escaped))
+        db.delete(TABLE_NAME, LIKE_TITLE_OR_URL, arrayOf(escaped, escaped))
     }
 
     fun deleteAll() {
@@ -107,11 +106,11 @@ class BrowserHistoryManager private constructor(context: Context?) {
     }
 
     fun search(query: String?, offset: Int, limit: Int): ArrayList<BrowserHistoryModel> {
-        val escaped = query!!.replace("%", "$%").replace("_", "\$_")
+        val escaped = escapeLike(query!!)
         val db = mOpenHelper.readableDatabase
         val histories = ArrayList<BrowserHistoryModel>()
         val c = db.query(TABLE_NAME, null,
-            "$COLUMN_TITLE LIKE '%' || ? || '%' OR $COLUMN_URL LIKE '%' || ? || '%' ESCAPE '$'",
+            LIKE_TITLE_OR_URL,
             arrayOf(escaped, escaped), null, null, "$COLUMN_TIME DESC", "$offset, $limit")
         while (c.moveToNext()) {
             histories.add(BrowserHistoryModel(
@@ -124,13 +123,16 @@ class BrowserHistoryManager private constructor(context: Context?) {
         return histories
     }
 
+    /** Escapes LIKE wildcards with '$' (the escape character itself too). */
+    private fun escapeLike(query: String): String =
+        query.replace("$", "$$").replace("%", "$%").replace("_", "\$_")
+
     fun trim(maxDay: Int, maxCount: Int) {
         if (maxDay == 0 && maxCount == 0) return
 
         val db = mOpenHelper.writableDatabase
         if (maxDay != 0)
-            // Int arithmetic, as in the original (it overflows for very large day counts).
-            db.delete(TABLE_NAME, COLUMN_TIME + " < " + (System.currentTimeMillis() - maxDay * 24 * 60 * 60 * 1000), null)
+            db.delete(TABLE_NAME, COLUMN_TIME + " < " + (System.currentTimeMillis() - maxDay * 24L * 60 * 60 * 1000), null)
         if (maxCount != 0)
             db.execSQL("DELETE FROM " + TABLE_NAME +
                 " WHERE " + COLUMN_ID + " IN" +
@@ -192,6 +194,10 @@ class BrowserHistoryManager private constructor(context: Context?) {
         private const val DB_NAME = "webhistory1.db"
         private const val DB_VERSION = 3
         private const val TABLE_NAME = "main_table1"
+
+        /** Both LIKE clauses need their own ESCAPE; it does not carry over across OR. */
+        private const val LIKE_TITLE_OR_URL =
+            "title LIKE '%' || ? || '%' ESCAPE '$' OR url LIKE '%' || ? || '%' ESCAPE '$'"
 
         const val COLUMN_ID = "_id"
         const val COLUMN_URL = "url"

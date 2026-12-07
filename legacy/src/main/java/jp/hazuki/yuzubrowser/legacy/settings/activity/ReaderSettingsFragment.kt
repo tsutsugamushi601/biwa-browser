@@ -78,6 +78,12 @@ class ReaderSettingsFragment : YuzuPreferenceFragment() {
                 if (file.exists()) file.delete()
 
                 val uri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    // Keep read access after a restart; without this the font cannot be opened later.
+                    try {
+                        context.contentResolver.takePersistableUriPermission(it, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    } catch (e: SecurityException) {
+                        // The picker did not offer a persistable grant; it still works until restart.
+                    }
                     it.toString()
                 } else {
                     var path = Uri.fromFile(file).toString()

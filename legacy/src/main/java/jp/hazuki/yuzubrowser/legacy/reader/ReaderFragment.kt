@@ -69,7 +69,14 @@ class ReaderFragment : Fragment() {
         if (fontPath.isNotEmpty()) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
                 && fontPath.startsWith("content")) {
-                val fd = requireContext().contentResolver.openFileDescriptor(Uri.parse(fontPath), "r")
+                // The grant can be gone (file deleted, or picked before the grant was kept).
+                val fd = try {
+                    requireContext().contentResolver.openFileDescriptor(Uri.parse(fontPath), "r")
+                } catch (e: SecurityException) {
+                    null
+                } catch (e: java.io.FileNotFoundException) {
+                    null
+                }
                 if (fd != null) {
                     // 読み込んだら閉じる（開きっぱなしにしない）
                     fd.use { bodyTextView.typeface = Typeface.Builder(it.fileDescriptor).build() }
@@ -86,7 +93,7 @@ class ReaderFragment : Fragment() {
                 val font = File(path)
                 if (font.exists() && font.isFile) {
                     try {
-                        bodyTextView.typeface = Typeface.createFromFile(fontPath)
+                        bodyTextView.typeface = Typeface.createFromFile(font)
                     } catch (e: RuntimeException) {
                         Toast.makeText(activity, R.string.font_error, Toast.LENGTH_SHORT).show()
                     }

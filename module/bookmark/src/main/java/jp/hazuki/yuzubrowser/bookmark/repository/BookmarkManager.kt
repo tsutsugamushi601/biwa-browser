@@ -177,7 +177,8 @@ class BookmarkManager private constructor(context: Context) : Serializable {
     fun search(query: String): List<BookmarkSite> {
         val list = mutableListOf<BookmarkSite>()
 
-        val pattern = Pattern.compile("[^a-zA-Z]\\Q$query\\E")
+        // Plain substring match, case-insensitive (the old pattern needed a non-letter before the hit).
+        val pattern = Pattern.compile(Pattern.quote(query), Pattern.CASE_INSENSITIVE or Pattern.UNICODE_CASE)
 
         search(list, root, pattern)
 
@@ -215,7 +216,7 @@ class BookmarkManager private constructor(context: Context) : Serializable {
                         return true
                     }
                     for (i in mid - 1 downTo 0) {
-                        val nowHash = siteIndex[i].hashCode()
+                        val nowHash = siteIndex[i].url.hashCode()
                         if (hash != nowHash) {
                             break
                         }
@@ -224,7 +225,7 @@ class BookmarkManager private constructor(context: Context) : Serializable {
                         }
                     }
                     for (i in mid + 1 until siteIndex.size) {
-                        val nowHash = siteIndex[i].hashCode()
+                        val nowHash = siteIndex[i].url.hashCode()
                         if (hash != nowHash) {
                             break
                         }
@@ -232,6 +233,8 @@ class BookmarkManager private constructor(context: Context) : Serializable {
                             return true
                         }
                     }
+                    // Same hash but a different URL: without this the loop never ends.
+                    return false
                 }
             }
         }
@@ -317,7 +320,7 @@ class BookmarkManager private constructor(context: Context) : Serializable {
                     break
                 }
                 if (siteIndex[i] == site) {
-                    siteIndex.removeAt(index)
+                    siteIndex.removeAt(i)
                     return
                 }
             }
@@ -327,7 +330,7 @@ class BookmarkManager private constructor(context: Context) : Serializable {
                     break
                 }
                 if (siteIndex[i] == site) {
-                    siteIndex.removeAt(index)
+                    siteIndex.removeAt(i)
                     return
                 }
             }

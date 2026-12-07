@@ -45,6 +45,10 @@ class DownloadFileProvider : ContentProvider() {
     @Throws(FileNotFoundException::class)
     override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor? {
         if (isUriMode(uri)) {
+            // Only read access is passed through, and only to content:// documents
+            // (never file:// or this provider itself), so a granted URI cannot reach
+            // Biwa's private files or be used to write through Biwa's permissions.
+            if (mode != "r") throw SecurityException("Read only")
             val fileUri = getUriFromUri(uri)
             return context!!.contentResolver.openFileDescriptor(fileUri, mode)
         }
@@ -93,8 +97,8 @@ class DownloadFileProvider : ContentProvider() {
     }
 
     override fun delete(uri: Uri, selection: String?, selectionArgs: Array<String>?): Int {
-        val file = getDocumentFile(uri) ?: return 0
-        return if (file.delete()) 1 else 0
+        // Other apps only ever get a URI to open a file; they must not delete it.
+        throw UnsupportedOperationException()
     }
 
     override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<String>?): Int {
@@ -106,7 +110,11 @@ class DownloadFileProvider : ContentProvider() {
     }
 
     private fun getUriFromUri(uri: Uri): Uri {
-        return Uri.parse(uri.getQueryParameter(URI_MODE_KEY))
+        val inner = Uri.parse(uri.getQueryParameter(URI_MODE_KEY) ?: throw FileNotFoundException())
+        if (inner.scheme != SCHEME || inner.authority == AUTHORITY) {
+            throw SecurityException("Unsupported uri")
+        }
+        return inner
     }
 
     private fun getDocumentFile(uri: Uri): DocumentFile? = if (isUriMode(uri)) {
@@ -149,10 +157,11 @@ class DownloadFileProvider : ContentProvider() {
 
     private fun File.checkPath(): Boolean {
         @Suppress("DEPRECATION")
-        return isFile &&
+        return isFile && (
             path.startsWith("/storage/") ||
-            path.startsWith(Environment.getExternalStorageDirectory().absolutePath) ||
-            path.startsWith("/mnt/")
+                path.startsWith(Environment.getExternalStorageDirectory().absolutePath) ||
+                path.startsWith("/mnt/")
+            )
     }
 
     companion object {
@@ -185,7 +194,10 @@ class DownloadFileProvider : ContentProvider() {
         }
 
         fun getUriFromUri(uri: Uri): Uri {
-            return if (uri.scheme == "file") {
+            return if (uri.authority == AUTHORITY) {
+                // Already one of ours: wrapping it again would be refused by openFile.
+                uri
+            } else if (uri.scheme == "file") {
                 getUriFromPath(uri.path!!)
             } else {
                 Uri.Builder()
