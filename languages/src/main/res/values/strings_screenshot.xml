@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">Image format</string>
+    <string name="action_screenshot_format_png">PNG (sharp, larger file)</string>
+    <string name="action_screenshot_format_jpeg">JPEG (smaller file)</string>
+    <string name="action_screenshot_preview">Show a preview to crop, save or share</string>
+
+    <string name="screenshot_capturing">Taking a screenshot…</string>
+    <string name="screenshot_saved">Saved to Pictures/BiwaBrowser</string>
+    <string name="screenshot_saved_parts">Saved as %d images in Pictures/BiwaBrowser</string>
+    <string name="screenshot_open">Open</string>
+    <string name="screenshot_failed">Could not take the screenshot</string>
+    <string name="screenshot_save_failed">Could not save the screenshot</string>
+    <string name="screenshot_truncated">The page is very long, so only the top part was taken</string>
+    <string name="screenshot_inner_scroll">This page scrolls inside a box, so only the visible part was taken</string>
+    <string name="screenshot_part">Image %1$d of %2$d</string>
+    <string name="screenshot_title">Screenshot</string>
+    <string name="screenshot_save">Save</string>
+    <string name="screenshot_share">Share</string>
+    <string name="screenshot_edit">Edit</string>
+    <string name="screenshot_discard">Discard</string>
+    <string name="screenshot_reset_crop">Reset</string>
+    <string name="screenshot_crop_hint">Drag the top and bottom lines to choose what to keep</string>
+    <string name="screenshot_no_editor">No app can edit images</string>
+    <string name="screenshot_working">Preparing…</string>
+</resources>

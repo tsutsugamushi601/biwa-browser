@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">画像の形式</string>
+    <string name="action_screenshot_format_png">PNG（きれい・ファイルが大きい）</string>
+    <string name="action_screenshot_format_jpeg">JPEG（ファイルが小さい）</string>
+    <string name="action_screenshot_preview">撮ったあとに確認画面を出す（切り抜き・保存・共有）</string>
+
+    <string name="screenshot_capturing">スクリーンショットを撮っています…</string>
+    <string name="screenshot_saved">写真の BiwaBrowser フォルダに保存しました</string>
+    <string name="screenshot_saved_parts">%d 枚に分けて、写真の BiwaBrowser フォルダに保存しました</string>
+    <string name="screenshot_open">開く</string>
+    <string name="screenshot_failed">スクリーンショットを撮れませんでした</string>
+    <string name="screenshot_save_failed">スクリーンショットを保存できませんでした</string>
+    <string name="screenshot_truncated">ページがとても長いため、上の方だけを撮りました</string>
+    <string name="screenshot_inner_scroll">このページは中の枠だけが動く作りのため、見えている範囲だけを撮りました</string>
+    <string name="screenshot_part">%2$d 枚中 %1$d 枚目</string>
+    <string name="screenshot_title">スクリーンショット</string>
+    <string name="screenshot_save">保存</string>
+    <string name="screenshot_share">共有</string>
+    <string name="screenshot_edit">編集</string>
+    <string name="screenshot_discard">やめる</string>
+    <string name="screenshot_reset_crop">元に戻す</string>
+    <string name="screenshot_crop_hint">上下の線を動かすと、残す範囲を決められます</string>
+    <string name="screenshot_no_editor">画像を編集できるアプリがありません</string>
+    <string name="screenshot_working">準備しています…</string>
+</resources>

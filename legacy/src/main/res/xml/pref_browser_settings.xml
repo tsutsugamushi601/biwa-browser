@@ -238,8 +238,4 @@
         app:seekMin="0"
         app:iconSpaceReserved="false" />
 
-    <jp.hazuki.yuzubrowser.legacy.settings.preference.SlowRenderingPreference
-        android:key="slow_rendering"
-        android:title="@string/pref_slow_rendering"
-        app:iconSpaceReserved="false" />
 </PreferenceScreen>

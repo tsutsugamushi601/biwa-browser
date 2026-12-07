@@ -1,36 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="24dp">
 
     <CheckBox
         android:id="@+id/captureAllCheckBox"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/action_screenshot_all"
-        android:enabled="false"/>
+        android:text="@string/action_screenshot_all" />
 
     <TextView
-        android:id="@+id/captureAllErrorTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/action_screenshot_full_error"/>
+        android:layout_marginTop="12dp"
+        android:text="@string/action_screenshot_format"
+        android:textAppearance="?android:attr/textAppearanceSmall" />
 
-    <com.google.android.material.textfield.TextInputLayout
-        style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+    <RadioGroup
+        android:id="@+id/formatRadioGroup"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-        <EditText
-            android:id="@+id/folderEditText"
-            android:layout_width="match_parent"
+        <RadioButton
+            android:id="@+id/formatPng"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:ems="10"
-            android:hint="@string/action_screenshot_path"
-            android:inputType="text" />
+            android:text="@string/action_screenshot_format_png" />
 
-    </com.google.android.material.textfield.TextInputLayout>
+        <RadioButton
+            android:id="@+id/formatJpeg"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/action_screenshot_format_jpeg" />
+    </RadioGroup>
 
+    <CheckBox
+        android:id="@+id/previewCheckBox"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/action_screenshot_preview" />
 
 </LinearLayout>

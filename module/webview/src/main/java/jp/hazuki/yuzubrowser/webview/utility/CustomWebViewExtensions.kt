@@ -16,9 +16,7 @@
 
 package jp.hazuki.yuzubrowser.webview.utility
 
-import android.graphics.Bitmap
 import android.webkit.WebSettings
-import jp.hazuki.yuzubrowser.core.utility.utils.savePictureAsPng
 import jp.hazuki.yuzubrowser.webview.CustomWebView
 
 fun CustomWebView.getUserAgent(): String {
@@ -27,31 +25,6 @@ fun CustomWebView.getUserAgent(): String {
         WebSettings.getDefaultUserAgent(view.context)
     } else {
         ua
-    }
-}
-
-fun CustomWebView.savePictureOverall(fileName: String): Boolean {
-    var bitmap: Bitmap? = null
-    return try {
-        bitmap = WebViewUtils.capturePictureOverall(this)
-        val resolver = webView.context.contentResolver
-        resolver.savePictureAsPng("$fileName.png", bitmap)
-    } catch (e: OutOfMemoryError) {
-        System.gc()
-        false
-    } finally {
-        bitmap?.recycle()
-    }
-}
-
-fun CustomWebView.savePicturePart(fileName: String): Boolean {
-    var bitmap: Bitmap? = null
-    return try {
-        bitmap = WebViewUtils.capturePicturePart(this.webView) ?: return false
-        val resolver = webView.context.contentResolver
-        resolver.savePictureAsPng("$fileName.png", bitmap)
-    } finally {
-        bitmap?.recycle()
     }
 }
 

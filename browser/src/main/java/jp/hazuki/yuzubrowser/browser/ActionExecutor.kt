@@ -36,6 +36,8 @@ import jp.hazuki.yuzubrowser.adblock.ui.original.AdBlockActivity
 import jp.hazuki.yuzubrowser.adblock.ui.original.AddAdBlockDialog
 import jp.hazuki.yuzubrowser.bookmark.view.BookmarkActivity
 import jp.hazuki.yuzubrowser.core.utility.extensions.clipboardText
+import jp.hazuki.yuzubrowser.browser.screenshot.ScreenshotFormat
+import jp.hazuki.yuzubrowser.browser.screenshot.ScreenshotTaker
 import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
 import jp.hazuki.yuzubrowser.core.utility.utils.ImageUtils
 import jp.hazuki.yuzubrowser.core.utility.utils.ui
@@ -84,7 +86,6 @@ import jp.hazuki.yuzubrowser.legacy.webencode.WebTextEncodeListActivity
 import jp.hazuki.yuzubrowser.legacy.webkit.TabType
 import jp.hazuki.yuzubrowser.legacy.webkit.handler.*
 import jp.hazuki.yuzubrowser.search.domain.makeGoogleImageSearch
-import jp.hazuki.yuzubrowser.ui.BrowserApplication
 import jp.hazuki.yuzubrowser.ui.dialog.SeekBarDialog
 import jp.hazuki.yuzubrowser.ui.extensions.decodePunyCodeUrl
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
@@ -93,14 +94,10 @@ import jp.hazuki.yuzubrowser.ui.utils.checkStoragePermission
 import jp.hazuki.yuzubrowser.ui.utils.makeUrlFromQuery
 import jp.hazuki.yuzubrowser.ui.widget.ContextMenuTitleView
 import jp.hazuki.yuzubrowser.webview.CustomWebView
-import jp.hazuki.yuzubrowser.webview.utility.WebViewUtils
 import jp.hazuki.yuzubrowser.webview.utility.getUserAgent
-import jp.hazuki.yuzubrowser.webview.utility.savePictureOverall
-import jp.hazuki.yuzubrowser.webview.utility.savePicturePart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.io.IOException
 
 class ActionExecutor(
     private val controller: BrowserController,
@@ -604,66 +601,14 @@ class ActionExecutor(
                 }
             }
             SingleAction.SAVE_SCREENSHOT -> {
-                val saveSsAction = action as SaveScreenshotSingleAction
-
-                val fileName = "ss_${System.currentTimeMillis()}"
-                val type = saveSsAction.type
-                try {
-                    when (type) {
-                        SaveScreenshotSingleAction.SS_TYPE_ALL -> {
-                            if (controller.getTab(actionTarget).mWebView.savePictureOverall(fileName))
-                                Toast.makeText(controller.applicationContextInfo, R.string.saved_file, Toast.LENGTH_SHORT).show()
-                            else
-                                Toast.makeText(controller.applicationContextInfo, R.string.failed, Toast.LENGTH_SHORT).show()
-                        }
-                        SaveScreenshotSingleAction.SS_TYPE_PART -> {
-                            if (controller.getTab(actionTarget).mWebView.savePicturePart(fileName))
-                                Toast.makeText(controller.applicationContextInfo, getString(R.string.saved_file), Toast.LENGTH_SHORT).show()
-                            else
-                                Toast.makeText(controller.applicationContextInfo, R.string.failed, Toast.LENGTH_SHORT).show()
-                        }
-                        else -> Toast.makeText(controller.applicationContextInfo, "Unknown screenshot type : $type", Toast.LENGTH_LONG).show()
-                    }
-                } catch (e: IOException) {
-                    ErrorReport.printAndWriteLog(e)
-                    Toast.makeText(controller.applicationContextInfo, "IOException : " + e.message, Toast.LENGTH_LONG).show()
-                }
-
+                val ssAction = action as SaveScreenshotSingleAction
+                takeScreenshot(actionTarget, ssAction.type == SaveScreenshotSingleAction.SS_TYPE_ALL,
+                    ssAction.format == SaveScreenshotSingleAction.FORMAT_JPEG, ssAction.showPreview, share = false)
             }
             SingleAction.SHARE_SCREENSHOT -> {
-                val file = File(controller.activity.externalCacheDir, "ss_" + System.currentTimeMillis() + ".png")
-                val type = (action as ShareScreenshotSingleAction).type
-                try {
-                    var result = false
-                    when (type) {
-                        ShareScreenshotSingleAction.SS_TYPE_ALL -> result = WebViewUtils.savePictureOverall(controller.getTab(actionTarget).mWebView, file)
-                        ShareScreenshotSingleAction.SS_TYPE_PART -> result = WebViewUtils.savePicturePart(controller.getTab(actionTarget).mWebView.webView, file)
-                        else -> Toast.makeText(controller.applicationContextInfo, "Unknown screenshot type : $type", Toast.LENGTH_LONG).show()
-                    }
-
-                    if (result) {
-                        val provider = (controller.activity.applicationContext as BrowserApplication)
-                                .providerManager.downloadFileProvider
-                        val intent = Intent(Intent.ACTION_SEND)
-                        intent.type = "image/png"
-                        intent.putExtra(Intent.EXTRA_STREAM, provider.getUriForFile(file))
-                        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        try {
-                            // The standard chooser carries the read grant to the chosen app;
-                            // PackageUtils.createChooser builds per-app intents that lose it.
-                            controller.activity.startActivity(Intent.createChooser(intent, null))
-                        } catch (e: ActivityNotFoundException) {
-                            e.printStackTrace()
-                        }
-
-                    } else {
-                        Toast.makeText(controller.applicationContextInfo, R.string.failed, Toast.LENGTH_SHORT).show()
-                    }
-                } catch (e: IOException) {
-                    ErrorReport.printAndWriteLog(e)
-                    Toast.makeText(controller.applicationContextInfo, "IOException : " + e.message, Toast.LENGTH_LONG).show()
-                }
-
+                val ssAction = action as ShareScreenshotSingleAction
+                takeScreenshot(actionTarget, ssAction.type == ShareScreenshotSingleAction.SS_TYPE_ALL,
+                    ssAction.format == ShareScreenshotSingleAction.FORMAT_JPEG, ssAction.showPreview, share = true)
             }
             SingleAction.SAVE_PAGE -> {
                 val tab = controller.getTab(actionTarget)
@@ -1141,6 +1086,12 @@ class ActionExecutor(
     private fun getString(id: Int): String = controller.activity.getString(id)
 
     private fun startActivity(intent: Intent) = controller.activity.startActivity(intent)
+
+    private fun takeScreenshot(target: Int, wholePage: Boolean, jpeg: Boolean, preview: Boolean, share: Boolean) {
+        val tab = controller.getTab(target)
+        ScreenshotTaker(controller.activity, tab.mWebView, tab.url)
+            .start(wholePage, if (jpeg) ScreenshotFormat.JPEG else ScreenshotFormat.PNG, preview, share)
+    }
 
     private fun createShortCut(tab: MainTabData, iconUrl: String) = ui {
         val originalUrl = tab.originalUrl

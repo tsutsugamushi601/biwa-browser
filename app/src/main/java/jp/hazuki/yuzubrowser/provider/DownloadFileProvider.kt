@@ -136,6 +136,8 @@ class DownloadFileProvider : ContentProvider() {
         val splitIndex = path!!.indexOf('/', 1)
         val tag = path.substring(1, splitIndex)
         path = Uri.decode(path.substring(splitIndex + 1))
+        // New URIs leave out the leading "/" of the file path (see getUriFromPath); old ones keep it.
+        if (!path.startsWith("/")) path = "/$path"
 
         if (PATH != tag) {
             throw IllegalArgumentException("No files supported by provider at $uri")
@@ -178,7 +180,9 @@ class DownloadFileProvider : ContentProvider() {
         private const val URI_MODE_KEY = "q"
 
         fun getUriFromPath(filePath: String): Uri {
-            val path = PATH + '/'.toString() + Uri.encode(filePath, "/")
+            // No "//" after the tag: receiving apps may normalize it to "/", and a URI grant
+            // only matches the exact string, so the read would be refused.
+            val path = PATH + '/'.toString() + Uri.encode(filePath.trimStart('/'), "/")
             return Uri.Builder().scheme(SCHEME).authority(AUTHORITY).encodedPath(path).build()
         }
 

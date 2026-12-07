@@ -21,7 +21,6 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.os.SystemClock
 import android.util.Log
-import android.webkit.WebView
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewStartUpConfig
@@ -72,11 +71,7 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
         ErrorReportServer.initialize(this)
         AppData.init(this, moshi, abpDatabase)
         ErrorReportServer.setDetailedLog(AppPrefs.detailed_log.get())
-        if (AppPrefs.slow_rendering.get()) {
-            WebView.enableSlowWholeDocumentDraw()
-        }
         Logger.isDebug = BuildConfig.DEBUG
-        // 上の enableSlowWholeDocumentDraw より後（WebView 本体の読み込みが始まる前に呼ぶ決まりのため）
         startUpInBackground()
     }
 

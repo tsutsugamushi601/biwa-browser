@@ -40,40 +40,72 @@ import java.nio.ByteOrder
 
 private const val DIRECTORY_NAME = "BiwaBrowser"
 
-fun ContentResolver.savePictureAsPng(fileName: String, bitmap: Bitmap): Boolean {
+/**
+ * Saves [bitmap] to the shared Pictures/BiwaBrowser folder and returns its MediaStore uri,
+ * or null when it could not be written. [mimeType] must match [format].
+ */
+fun ContentResolver.savePicture(
+    fileName: String,
+    bitmap: Bitmap,
+    format: CompressFormat = CompressFormat.PNG,
+    mimeType: String = "image/png",
+    quality: Int = 100,
+): android.net.Uri? {
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-        savePictureAsPngQ(fileName, bitmap)
+        savePictureQ(fileName, mimeType) { bitmap.compress(format, quality, it) }
     } else {
-        savePictureAsPngClassic(fileName, bitmap)
+        savePictureClassic(fileName, mimeType) { bitmap.compress(format, quality, it) }
     }
 }
 
-private fun ContentResolver.savePictureAsPngQ(fileName: String, bitmap: Bitmap): Boolean {
-    val values = createContentValues(fileName).apply {
+/** Copies an already encoded image file into Pictures/BiwaBrowser. */
+fun ContentResolver.savePictureFile(fileName: String, source: File, mimeType: String): android.net.Uri? {
+    val write: (java.io.OutputStream) -> Boolean = { out ->
+        source.inputStream().use { it.copyTo(out) }
+        true
+    }
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        savePictureQ(fileName, mimeType, write)
+    } else {
+        savePictureClassic(fileName, mimeType, write)
+    }
+}
+
+private fun ContentResolver.savePictureQ(
+    fileName: String,
+    mimeType: String,
+    write: (java.io.OutputStream) -> Boolean,
+): android.net.Uri? {
+    val values = createContentValues(fileName, mimeType).apply {
         put(MediaStore.Images.Media.IS_PENDING, 1)
         put(MediaStore.Images.Media.RELATIVE_PATH, "${Environment.DIRECTORY_PICTURES}/$DIRECTORY_NAME")
     }
 
-    val uri = insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return false
+    val uri = insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) ?: return null
 
     return try {
-        (openOutputStream(uri) ?: return false).use {
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
-        }
+        val written = (openOutputStream(uri) ?: throw IOException("no stream")).use(write)
+        if (!written) throw IOException("encode failed")
 
         values.apply {
             clear()
             put(MediaStore.Images.Media.IS_PENDING, 0)
         }
         update(uri, values, null, null)
-        true
+        uri
     } catch (e: IOException) {
-        false
+        // Do not leave a broken, pending entry in the user's gallery.
+        delete(uri, null, null)
+        null
     }
 }
 
 @Suppress("DEPRECATION")
-private fun ContentResolver.savePictureAsPngClassic(fileName: String, bitmap: Bitmap): Boolean {
+private fun ContentResolver.savePictureClassic(
+    fileName: String,
+    mimeType: String,
+    write: (java.io.OutputStream) -> Boolean,
+): android.net.Uri? {
     val picturesDirectory = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES)
     val directory = File(picturesDirectory, DIRECTORY_NAME)
 
@@ -82,24 +114,26 @@ private fun ContentResolver.savePictureAsPngClassic(fileName: String, bitmap: Bi
     val file = File(directory, fileName)
 
     return try {
-        file.outputStream().use {
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        val written = file.outputStream().use(write)
+        if (!written) {
+            file.delete()
+            return null
         }
 
-        val values = createContentValues(fileName).apply {
+        val values = createContentValues(fileName, mimeType).apply {
             put(MediaStore.Images.Media.DATA, file.absolutePath)
         }
 
-        insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values) != null
+        insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
     } catch (e: IOException) {
-        false
+        file.delete()
+        null
     }
-
 }
 
-private fun createContentValues(fileName: String) = ContentValues().apply {
+private fun createContentValues(fileName: String, mimeType: String) = ContentValues().apply {
     put(MediaStore.Images.Media.DISPLAY_NAME, fileName)
-    put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+    put(MediaStore.Images.Media.MIME_TYPE, mimeType)
 }
 
 object ImageUtils {

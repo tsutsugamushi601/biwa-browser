@@ -21,14 +21,26 @@ import android.os.Parcelable
 import com.squareup.moshi.JsonReader
 import com.squareup.moshi.JsonWriter
 import jp.hazuki.yuzubrowser.legacy.action.SingleAction
-import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
+import jp.hazuki.yuzubrowser.legacy.action.view.ActionActivity
+import jp.hazuki.yuzubrowser.ui.app.StartActivityInfo
 import java.io.IOException
 
 class SaveScreenshotSingleAction : SingleAction, Parcelable {
     private var mSsType = SS_TYPE_PART
+    private var mFormat = FORMAT_PNG
+    private var mPreview = true
 
+    /** [SS_TYPE_ALL] (whole page) or [SS_TYPE_PART] (visible screen). */
     val type: Int
-        get() = if (AppPrefs.slow_rendering.get()) mSsType else SS_TYPE_PART
+        get() = mSsType
+
+    /** [FORMAT_PNG] or [FORMAT_JPEG]. */
+    val format: Int
+        get() = mFormat
+
+    /** Show the preview screen (crop, save, share, edit) before the image leaves the browser. */
+    val showPreview: Boolean
+        get() = mPreview
 
     @Throws(IOException::class)
     constructor(id: Int, reader: JsonReader?) : super(id) {
@@ -38,15 +50,16 @@ class SaveScreenshotSingleAction : SingleAction, Parcelable {
             while (reader.hasNext()) {
                 if (reader.peek() != JsonReader.Token.NAME) return
                 when (reader.nextName()) {
-                    FIELD_NAME_SS_TYPE -> {
-                        if (reader.peek() != JsonReader.Token.NUMBER) return
-                        mSsType = reader.nextInt()
-                    }
+                    ScreenshotOptions.FIELD_TYPE ->
+                        ScreenshotOptions.readInt(reader)?.let { mSsType = it } ?: reader.skipValue()
                     FIELD_NAME_SAVE_FOLDER -> {
-                        if (reader.peek() != JsonReader.Token.STRING) return
                         // 保存先の指定は今は使わない（保存先は端末の写真フォルダ）。値を読み飛ばさないと、この後の設定が読めなくなる
                         reader.skipValue()
                     }
+                    ScreenshotOptions.FIELD_FORMAT ->
+                        ScreenshotOptions.readInt(reader)?.let { mFormat = it } ?: reader.skipValue()
+                    ScreenshotOptions.FIELD_PREVIEW ->
+                        ScreenshotOptions.readBoolean(reader)?.let { mPreview = it } ?: reader.skipValue()
                     else -> reader.skipValue()
                 }
             }
@@ -58,8 +71,7 @@ class SaveScreenshotSingleAction : SingleAction, Parcelable {
     override fun writeIdAndData(writer: JsonWriter) {
         writer.value(id)
         writer.beginObject()
-        writer.name(FIELD_NAME_SS_TYPE)
-        writer.value(mSsType)
+        ScreenshotOptions.write(writer, mSsType, mFormat, mPreview)
         writer.endObject()
     }
 
@@ -70,17 +82,31 @@ class SaveScreenshotSingleAction : SingleAction, Parcelable {
     override fun writeToParcel(dest: Parcel, flags: Int) {
         dest.writeInt(id)
         dest.writeInt(mSsType)
+        dest.writeInt(mFormat)
+        dest.writeInt(if (mPreview) 1 else 0)
     }
 
     private constructor(source: Parcel) : super(source.readInt()) {
         mSsType = source.readInt()
+        mFormat = source.readInt()
+        mPreview = source.readInt() != 0
+    }
+
+    override fun showSubPreference(context: ActionActivity): StartActivityInfo? {
+        ScreenshotOptions.showDialog(context, mSsType == SS_TYPE_ALL, mFormat == FORMAT_JPEG, mPreview) { all, jpeg, preview ->
+            mSsType = if (all) SS_TYPE_ALL else SS_TYPE_PART
+            mFormat = if (jpeg) FORMAT_JPEG else FORMAT_PNG
+            mPreview = preview
+        }
+        return null
     }
 
     companion object {
-        private const val FIELD_NAME_SS_TYPE = "0"
         private const val FIELD_NAME_SAVE_FOLDER = "1"
         const val SS_TYPE_ALL = 0
         const val SS_TYPE_PART = 1
+        const val FORMAT_PNG = 0
+        const val FORMAT_JPEG = 1
 
         @JvmField
         val CREATOR: Parcelable.Creator<SaveScreenshotSingleAction> = object : Parcelable.Creator<SaveScreenshotSingleAction> {

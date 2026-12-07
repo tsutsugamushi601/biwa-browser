@@ -18,7 +18,6 @@ package jp.hazuki.yuzubrowser.legacy.settings.activity
 
 import androidx.preference.Preference
 import jp.hazuki.yuzubrowser.legacy.settings.preference.NightModePreference
-import jp.hazuki.yuzubrowser.legacy.settings.preference.SlowRenderingPreference
 import jp.hazuki.yuzubrowser.legacy.settings.preference.WebTextSizePreference
 import jp.hazuki.yuzubrowser.search.presentation.settings.SearchUrlPreference
 import jp.hazuki.yuzubrowser.ui.preference.*
@@ -42,11 +41,6 @@ abstract class YuzuPreferenceFragment : YuzuBasePreferenceFragment() {
                 is SearchUrlPreference -> dialog = SearchUrlPreference.PreferenceDialog.newInstance(preference)
                 is NightModePreference -> dialog = NightModePreference.SettingDialog.newInstance(preference)
                 is WebTextSizePreference -> dialog = WebTextSizePreference.SizeDialog.newInstance(preference)
-                is SlowRenderingPreference -> {
-                    SlowRenderingPreference.WarningDialog.newInstance(preference)
-                        .show(childFragmentManager, "")
-                    return
-                }
                 is CustomDialogPreference -> {
                     preference.show(childFragmentManager)
                     return

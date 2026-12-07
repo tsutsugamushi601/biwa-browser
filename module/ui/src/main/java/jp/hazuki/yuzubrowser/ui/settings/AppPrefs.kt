@@ -288,8 +288,6 @@ object AppPrefs {
     @JvmField
     val font_size = FontSizeContainer()
     @JvmField
-    val slow_rendering = BooleanContainer("slow_rendering", false)
-    @JvmField
     val webRtc = BooleanContainer("webRtc", true)
     @JvmField
     val mining_protect = BooleanContainer("mining_protect", true)

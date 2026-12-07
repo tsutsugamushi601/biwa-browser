@@ -17,73 +17,10 @@
 package jp.hazuki.yuzubrowser.webview.utility
 
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.webkit.WebView
 import android.webkit.WebViewDatabase
-import jp.hazuki.yuzubrowser.core.utility.utils.ImageUtils
 import jp.hazuki.yuzubrowser.webview.CustomWebView
-import java.io.File
-import java.io.IOException
 
 object WebViewUtils {
-
-    @JvmStatic
-    fun capturePictureOverall(web: CustomWebView): Bitmap {
-        val bitmap = Bitmap.createBitmap(
-            maxOf(web.webView.width, web.computeHorizontalScrollRangeMethod()),
-            maxOf(web.webView.contentHeight, web.computeVerticalScrollRangeMethod()),
-            Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        web.webView.draw(canvas)
-        return bitmap
-    }
-
-    @JvmStatic
-    @Throws(IOException::class)
-    fun savePictureOverall(web: CustomWebView, file: File): Boolean {
-        var bitmap: Bitmap? = null
-        try {
-            bitmap = capturePictureOverall(web)
-            return ImageUtils.saveBitmap(bitmap, file)
-        } catch (e: OutOfMemoryError) {
-            System.gc()
-            return false
-        } finally {
-            bitmap?.recycle()
-        }
-    }
-
-    @JvmStatic
-    fun capturePicturePart(web: WebView): Bitmap? {
-        val width = web.width
-        val height = web.height
-        if (width == 0 || height == 0)
-            return null
-
-        val scrollY = web.scrollY
-        val scrollX = web.scrollX
-
-        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        canvas.translate(-scrollX.toFloat(), -scrollY.toFloat())
-
-        canvas.clipRect(scrollX, scrollY, width + scrollX, height + scrollY)
-        web.draw(canvas)
-        return bitmap
-    }
-
-    @JvmStatic
-    @Throws(IOException::class)
-    fun savePicturePart(web: WebView, file: File): Boolean {
-        var bitmap: Bitmap? = null
-        try {
-            bitmap = capturePicturePart(web)
-            return bitmap != null && ImageUtils.saveBitmap(bitmap, file)
-        } finally {
-            bitmap?.recycle()
-        }
-    }
 
     @JvmStatic
     @Suppress("DEPRECATION")
