@@ -231,7 +231,8 @@ class CacheTabManager internal constructor(
         if (!cleared) {
             synchronized(mTabCache) {
                 for (tabData in mTabCache.values) {
-                    mTabStorage.saveWebView(tabData)
+                    // The index (list JSON + thumbnails) is written once below, not once per tab.
+                    mTabStorage.saveWebView(tabData, saveIndex = false)
                 }
             }
             mTabStorage.saveIndexData()

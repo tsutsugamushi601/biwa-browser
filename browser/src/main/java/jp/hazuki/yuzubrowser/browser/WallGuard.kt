@@ -204,7 +204,7 @@ object WallGuard : PageScriptBridge {
     return s.slice(0, 3000);
   }
   function check() {
-    if (done || pending || !document.body) return;
+    if (done || pending || !document.body || document.hidden) return;
     var c = candidates();
     if (!c.length) return;
     var text = textOf(c);

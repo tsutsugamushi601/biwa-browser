@@ -151,9 +151,10 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
         return tab
     }
 
-    fun saveWebView(tabData: MainTabData): TabIndexData {
+    /** saveIndex = false when the caller writes the index once itself after saving several tabs. */
+    fun saveWebView(tabData: MainTabData, saveIndex: Boolean = true): TabIndexData {
         val data = tabData.tabIndexData
-        saveIndexData()
+        if (saveIndex) saveIndexData()
         val bundle = Bundle()
         tabData.mWebView.saveStateLimited(bundle, MAX_WEBVIEW_STATE_BYTES)
         saveBundle(File(tabPath, data.id.toString()), bundle, data.url)

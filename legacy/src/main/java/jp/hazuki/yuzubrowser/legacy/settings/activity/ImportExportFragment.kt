@@ -132,7 +132,11 @@ class ImportExportFragment : YuzuPreferenceFragment() {
                 val internalFile = manager.file
 
                 GlobalScope.launch(Dispatchers.Main) {
-                    val result = withContext(Dispatchers.IO) { uri.copyTo(internalFile) }
+                    val result = withContext(Dispatchers.IO) {
+                        // A save still being written would otherwise overwrite the imported file.
+                        manager.awaitPendingWrite()
+                        uri.copyTo(internalFile)
+                    }
                     if (result) {
                         manager.load()
                         manager.save()
@@ -154,7 +158,10 @@ class ImportExportFragment : YuzuPreferenceFragment() {
             val internalFile = manager.file
 
             GlobalScope.launch(Dispatchers.Main) {
-                val result = withContext(Dispatchers.IO) { internalFile.copyTo(uri) }
+                val result = withContext(Dispatchers.IO) {
+                    manager.awaitPendingWrite()
+                    internalFile.copyTo(uri)
+                }
                 requireContext().actionMessage(result)
             }
         } else {
@@ -230,7 +237,11 @@ class ImportExportFragment : YuzuPreferenceFragment() {
         GlobalScope.launch(Dispatchers.Main) {
             val context = requireContext()
             val manager = BackupManager(context)
-            val result = withContext(Dispatchers.IO) { manager.backup(context, uri) }
+            val result = withContext(Dispatchers.IO) {
+                // Let a bookmark save still being written finish, so the backup holds it whole.
+                BookmarkManager.getInstance(context).awaitPendingWrite()
+                manager.backup(context, uri)
+            }
             context.actionMessage(result)
         }
     }
@@ -248,7 +259,11 @@ class ImportExportFragment : YuzuPreferenceFragment() {
         GlobalScope.launch(Dispatchers.Main) {
             val context = requireContext()
             val manager = BackupManager(context)
-            val result = withContext(Dispatchers.IO) { manager.restore(context, uri) }
+            val result = withContext(Dispatchers.IO) {
+                // A bookmark save finishing after the restore would overwrite the restored file.
+                BookmarkManager.getInstance(context).awaitPendingWrite()
+                manager.restore(context, uri)
+            }
             context.actionMessage(result)
             if (result) {
                 startActivity(RestartActivity.createIntent(context))

@@ -83,8 +83,8 @@ class BrowserHistoryFragment : Fragment(), BrowserHistoryAdapter.OnHistoryRecycl
         recyclerView.layoutManager = layoutManager
         val listener = object : LoadMoreListener(layoutManager) {
             override fun onLoadMore(current_page: Int) {
-                adapter.loadMore()
-                recyclerView.post { adapter.notifyDataSetChanged() }
+                // Notify after the current scroll pass; changing the list during it is not allowed.
+                recyclerView.post { adapter.loadMore() }
             }
         }
         recyclerView.addOnScrollListener(listener)

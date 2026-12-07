@@ -105,14 +105,24 @@ constructor(
     override fun onBindViewHolder(holder: HistoryHolder, position: Int) {
         val item = historyModels[holder.adapterPosition]
         val url = item.url?.decodePunyCodeUrlHost()
-        val image = faviconManager[item.url!!]
+        val rawUrl = item.url!!
+        val button = holder.imageButton
+        button.tag = rawUrl
+        val image = faviconManager.getCached(rawUrl)
 
         if (image == null) {
-            holder.imageButton.setImageResource(R.drawable.ic_public_white_24dp)
-            holder.imageButton.colorFilter = defaultColorFilter
+            button.setImageResource(R.drawable.ic_public_white_24dp)
+            button.colorFilter = defaultColorFilter
+            // Read from disk off the UI thread; the row may have been reused by then.
+            faviconManager.loadAsync(rawUrl) { icon ->
+                if (icon != null && button.tag == rawUrl) {
+                    button.setImageBitmap(icon)
+                    button.colorFilter = faviconColorFilter
+                }
+            }
         } else {
-            holder.imageButton.setImageBitmap(image)
-            holder.imageButton.colorFilter = faviconColorFilter
+            button.setImageBitmap(image)
+            button.colorFilter = faviconColorFilter
         }
 
         if (isMultiSelectMode && isSelected(position)) {
@@ -167,13 +177,18 @@ constructor(
         return historyModels.removeAt(position)
     }
 
+    /** Appends the next page and tells the list only about the new rows (not a full redraw). */
     fun loadMore() {
-        if (mQuery == null) {
-            historyModels.addAll(manager.getList(itemCount, 100))
+        val start = itemCount
+        val added = if (mQuery == null) {
+            manager.getList(start, 100)
         } else {
-            historyModels.addAll(manager.search(mQuery, itemCount, 100))
+            manager.search(mQuery, start, 100)
         }
+        if (added.isEmpty()) return
+        historyModels.addAll(added)
         mDecoration!!.clearHeaderCache()
+        notifyItemRangeInserted(start, added.size)
     }
 
     fun reLoad() {

@@ -150,6 +150,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 handler.postDelayed(this, (delay * 1000).toLong())
         }
     }
+    private val saveAfterTabSwitch = Runnable { tabManagerIn.saveData() }
     private val takeCurrentTabScreen = Runnable {
         tabManagerIn.currentTabData?.run {
             if (isShotThumbnail) {
@@ -469,6 +470,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         super.onStop()
         tabListView?.closeSnackBar()
 
+        handler.removeCallbacks(saveAfterTabSwitch)
         tabManagerIn.saveData()
         handler.removeCallbacks(saveTabsRunnable)
         faviconManager.save()
@@ -509,6 +511,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
         userActionManager.resetPageTurn()
         handler.removeCallbacks(adjustAfterTouch)
+        handler.removeCallbacks(saveAfterTabSwitch)
         webCustomViewHandler?.run {
             hideCustomView(this@BrowserActivity)
             webCustomViewHandler = null
@@ -965,7 +968,9 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         val newTab = tabManagerIn[target]
 
         tabManagerIn.setCurrentTab(target, oldTab, newTab!!)
-        tabManagerIn.saveData()
+        // Save after the switch has been drawn, and only once when tabs are flipped quickly.
+        handler.removeCallbacks(saveAfterTabSwitch)
+        handler.postDelayed(saveAfterTabSwitch, SAVE_AFTER_TAB_SWITCH_DELAY_MS)
 
         webViewFindDialog?.run {
             if (isVisible)
@@ -1334,6 +1339,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         }
 
         handler.removeCallbacks(saveTabsRunnable)
+        handler.removeCallbacks(saveAfterTabSwitch)
         if (AppPrefs.save_last_tabs.get() && finish_clear and 0x1000 == 0) {
             tabManagerIn.saveData()
         } else if (AppPrefs.save_pinned_tabs.get()) {
@@ -1857,6 +1863,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     companion object {
+        private const val SAVE_AFTER_TAB_SWITCH_DELAY_MS = 500L
         private const val TAG = "BrowserActivity"
 
         /** 指を離してから、ページの大きさ（余白）を直すまでの待ち時間（ミリ秒） */

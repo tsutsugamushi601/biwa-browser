@@ -26,6 +26,8 @@ class BrowserHistoryAsyncManager(context: Context) {
 
     init {
         thread.start()
+        // Trimming old history (and the first open of the database) used to run on the UI thread at startup.
+        thread.sendMessage(MyMessage(TRIM, null))
     }
 
     fun destroy() {
@@ -69,6 +71,7 @@ class BrowserHistoryAsyncManager(context: Context) {
             when (msg.what) {
                 ADD_URL -> mHistoryManager.add(msg.url)
                 UPDATE_TITLE -> mHistoryManager.update(msg.url, msg.obj as String?)
+                TRIM -> mHistoryManager.trimBySettings()
             }
         }
 
@@ -80,5 +83,6 @@ class BrowserHistoryAsyncManager(context: Context) {
     companion object {
         private const val ADD_URL = 1
         private const val UPDATE_TITLE = 2
+        private const val TRIM = 3
     }
 }

@@ -32,6 +32,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
 import javax.inject.Inject
 
 @HiltViewModel
@@ -68,9 +69,14 @@ internal class SearchViewModel @Inject constructor(
 
     private fun updateSuggest() {
         queryJob?.cancel()
+        val query = query
         queryJob = ui {
-            val search = async(Dispatchers.Default) { useCase.getSearchQuery(query) }
-            val histories = if (AppPrefs.searchSuggestHistories.get()) async { useCase.getHistoryQuery(query) } else null
+            // Wait until typing pauses so a fast typist does not send a request per letter.
+            if (query.isNotEmpty()) delay(SUGGEST_DEBOUNCE_MS)
+            val search = async(Dispatchers.IO) { useCase.getSearchQuery(query) }
+            // History is an SQLite query: keep it off the UI thread. Bookmarks stay on the UI thread,
+            // because BookmarkManager is not thread-safe and is changed there.
+            val histories = if (AppPrefs.searchSuggestHistories.get()) async(Dispatchers.IO) { useCase.getHistoryQuery(query) } else null
             val bookmarks = if (AppPrefs.searchSuggestBookmarks.get()) async { useCase.getBookmarkQuery(query) } else null
 
             val suggestions = mutableListOf<SearchSuggestModel>()
@@ -110,6 +116,7 @@ internal class SearchViewModel @Inject constructor(
         const val SEARCH_MODE_AUTO = 0
         const val SEARCH_MODE_URL = 1
         const val SEARCH_MODE_WORD = 2
+        private const val SUGGEST_DEBOUNCE_MS = 150L
     }
 
     class FinishResult(val query: String, val url: String)

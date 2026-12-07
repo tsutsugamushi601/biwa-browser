@@ -382,13 +382,19 @@ object AppPrefs {
         return editor.commit()
     }
 
+    /**
+     * Saves a few settings without waiting for the disk (these calls come from the UI thread;
+     * no caller uses the result). Saving all settings above stays synchronous because it runs
+     * before restores and restarts, where the write must be finished.
+     */
     @JvmStatic
     fun commit(context: Context?, vararg prefs: Containable): Boolean {
         val editor = getPreference(context!!).edit()
         for (pref in prefs) {
             pref.write(editor)
         }
-        return editor.commit()
+        editor.apply()
+        return true
     }
 
     @JvmStatic

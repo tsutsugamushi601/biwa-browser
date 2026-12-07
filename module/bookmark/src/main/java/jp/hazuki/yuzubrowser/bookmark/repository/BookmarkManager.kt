@@ -23,12 +23,14 @@ import jp.hazuki.yuzubrowser.bookmark.item.BookmarkFolder
 import jp.hazuki.yuzubrowser.bookmark.item.BookmarkItem
 import jp.hazuki.yuzubrowser.bookmark.item.BookmarkSite
 import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
+import okio.Buffer
 import okio.buffer
-import okio.sink
 import okio.source
 import java.io.File
 import java.io.IOException
 import java.io.Serializable
+import java.util.concurrent.Executors
+import java.util.concurrent.Future
 import java.util.regex.Pattern
 
 class BookmarkManager private constructor(context: Context) : Serializable {
@@ -41,8 +43,15 @@ class BookmarkManager private constructor(context: Context) : Serializable {
         load()
     }
 
+    @Transient
+    @Volatile
+    private var pendingWrite: Future<*>? = null
+
     companion object {
         private var instance: BookmarkManager? = null
+
+        /** One writer for the bookmark file, so saves reach the disk in order. */
+        private val writer = Executors.newSingleThreadExecutor()
 
         @JvmStatic
         fun getInstance(context: Context): BookmarkManager {
@@ -72,21 +81,45 @@ class BookmarkManager private constructor(context: Context) : Serializable {
         return false
     }
 
+    /**
+     * Serializes the tree in memory (fast, and on the caller's thread so the tree is not read
+     * while it changes), then writes the file on a background thread. The write goes to a
+     * temporary file first, so a crash mid-write never leaves a broken bookmark file.
+     */
     fun save(): Boolean {
+        val bytes = try {
+            val buffer = Buffer()
+            JsonWriter.of(buffer).use { root.writeForRoot(it) }
+            buffer.readByteArray()
+        } catch (e: IOException) {
+            ErrorReport.printAndWriteLog(e)
+            return false
+        }
+        pendingWrite = writer.submit { writeAtomically(bytes) }
+        return true
+    }
+
+    /** Waits until a save handed to the background has reached the disk. Call off the UI thread. */
+    fun awaitPendingWrite() {
+        try {
+            pendingWrite?.get()
+        } catch (e: Exception) {
+            ErrorReport.printAndWriteLog(e)
+        }
+    }
+
+    private fun writeAtomically(bytes: ByteArray) {
         file.parentFile?.apply {
             if (!exists()) mkdirs()
         }
-
+        val tmp = File(file.path + ".tmp")
         try {
-            JsonWriter.of(file.sink().buffer()).use {
-                root.writeForRoot(it)
-                return true
-            }
+            tmp.writeBytes(bytes)
+            if (!tmp.renameTo(file)) throw IOException("Cannot replace ${file.name}")
         } catch (e: IOException) {
             ErrorReport.printAndWriteLog(e)
+            tmp.delete()
         }
-
-        return false
     }
 
     fun addFirst(folder: BookmarkFolder, item: BookmarkItem) {

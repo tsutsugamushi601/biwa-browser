@@ -27,7 +27,8 @@ class BrowserHistoryManager private constructor(context: Context?) {
 
     private val mOpenHelper = MyOpenHelper(context)
 
-    init {
+    /** Deletes history past the limits in the settings. BrowserHistoryAsyncManager runs it off the UI thread. */
+    fun trimBySettings() {
         trim(AppPrefs.history_max_day.get(), AppPrefs.history_max_count.get())
     }
 

@@ -20,6 +20,8 @@ import android.content.Context
 import android.database.sqlite.SQLiteException
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.os.Handler
+import android.os.Looper
 import android.text.TextUtils
 import jp.hazuki.yuzubrowser.core.android.utils.calcImageHash
 import jp.hazuki.yuzubrowser.core.cache.DiskLruCache
@@ -29,6 +31,7 @@ import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.OutputStream
 import java.util.*
+import java.util.concurrent.Executors
 
 class FaviconManager(context: Context) : FaviconCache.OnIconCacheOverFlowListener, DiskLruCache.OnTrimCacheListener {
 
@@ -36,6 +39,8 @@ class FaviconManager(context: Context) : FaviconCache.OnIconCacheOverFlowListene
     private val diskCacheIndex = FaviconCacheIndex(context.applicationContext, CACHE_FOLDER)
     private val ramCache = FaviconCache(RAM_CACHE_SIZE, this)
     private val ramCacheIndex: MutableMap<String, Long> = HashMap()
+    private val diskReader = Executors.newSingleThreadExecutor()
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     init {
         diskCache.setOnTrimCacheListener(this)
@@ -48,10 +53,16 @@ class FaviconManager(context: Context) : FaviconCache.OnIconCacheOverFlowListene
 
         val vec = icon.calcImageHash()
         val hash = formatHashString(vec)
-        if (!ramCache.containsKey(vec)) {
-            ramCache[vec] = icon
-            addToDiskCache(hash, icon)
+        // ramCache is an access-ordered map (even get() changes it): touch it only under the lock.
+        val isNew = synchronized(ramCacheIndex) {
+            if (ramCache.containsKey(vec)) {
+                false
+            } else {
+                ramCache[vec] = icon
+                true
+            }
         }
+        if (isNew) addToDiskCache(hash, icon)
 
         diskCacheIndex.add(normalizedUrl, vec)
 
@@ -76,8 +87,8 @@ class FaviconManager(context: Context) : FaviconCache.OnIconCacheOverFlowListene
         if (result.exists) {
             val icon = getFromDiskCache(formatHashString(result.hash))
             if (icon != null) {
-                ramCache[result.hash] = icon
                 synchronized(ramCacheIndex) {
+                    ramCache[result.hash] = icon
                     ramCacheIndex.put(normalizedUrl, result.hash)
                 }
             } else {
@@ -92,6 +103,50 @@ class FaviconManager(context: Context) : FaviconCache.OnIconCacheOverFlowListene
         }
 
         return null
+    }
+
+    /** Memory only: never reads the disk, so it is cheap enough for binding list rows. */
+    fun getCached(url: String): Bitmap? {
+        if (TextUtils.isEmpty(url)) return null
+        val normalizedUrl = getNormalUrl(url)
+        synchronized(ramCacheIndex) {
+            val icon = ramCacheIndex[normalizedUrl] ?: return null
+            return ramCache[icon]
+        }
+    }
+
+    /**
+     * Reads the icon from the disk cache on a background thread and calls [callback] on the
+     * main thread (with null when there is none). Lists use this so scrolling never waits on
+     * SQLite or PNG decoding.
+     */
+    fun loadAsync(url: String, callback: (Bitmap?) -> Unit) {
+        if (TextUtils.isEmpty(url)) {
+            callback(null)
+            return
+        }
+        val normalizedUrl = getNormalUrl(url)
+        diskReader.execute {
+            var hash = 0L
+            val icon = try {
+                val result = diskCacheIndex[normalizedUrl]
+                hash = result.hash
+                if (result.exists) getFromDiskCache(formatHashString(result.hash)) else null
+            } catch (e: SQLiteException) {
+                null
+            } catch (e: IllegalStateException) {
+                null // the cache was closed meanwhile
+            }
+            mainHandler.post {
+                if (icon != null) {
+                    synchronized(ramCacheIndex) {
+                        ramCache[hash] = icon
+                        ramCacheIndex[normalizedUrl] = hash
+                    }
+                }
+                callback(icon)
+            }
+        }
     }
 
     fun getFaviconBytes(url: String): ByteArray? {
@@ -126,13 +181,17 @@ class FaviconManager(context: Context) : FaviconCache.OnIconCacheOverFlowListene
     fun clear() {
         diskCacheIndex.clear()
         diskCache.clear()
-        ramCacheIndex.clear()
-        ramCache.clear()
+        synchronized(ramCacheIndex) {
+            ramCacheIndex.clear()
+            ramCache.clear()
+        }
     }
 
     fun destroy() {
-        ramCache.clear()
-        ramCacheIndex.clear()
+        synchronized(ramCacheIndex) {
+            ramCache.clear()
+            ramCacheIndex.clear()
+        }
         try {
             diskCache.close()
         } catch (e: IOException) {

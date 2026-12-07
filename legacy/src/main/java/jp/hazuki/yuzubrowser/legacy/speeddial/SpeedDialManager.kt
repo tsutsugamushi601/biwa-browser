@@ -148,8 +148,11 @@ class SpeedDialManager(val context: Context) {
             updateListTime()
     }
 
+    /** Called after every finished page: most pages are not on the speed dial, so answer those from memory. */
     @Synchronized
     fun isNeedUpdate(url: String): Boolean {
+        val urls = faviconUrls ?: loadFaviconUrls().also { faviconUrls = it }
+        if (url !in urls) return false
         val db = mOpenHelper.readableDatabase
         val time = System.currentTimeMillis() - 24 * 60 * 60 * 1000
         db.query(TABLE_NAME, null, COLUMN_FAVICON + " = 1 AND " + COLUMN_URL + " = ? AND " +
@@ -207,7 +210,17 @@ class SpeedDialManager(val context: Context) {
         updateListTime()
     }
 
+    private fun loadFaviconUrls(): Set<String> {
+        val db = mOpenHelper.readableDatabase
+        val urls = HashSet<String>()
+        db.query(TABLE_NAME, arrayOf(COLUMN_URL), "$COLUMN_FAVICON = 1", null, null, null, null).use { c ->
+            while (c.moveToNext()) c.getString(0)?.let { urls.add(it) }
+        }
+        return urls
+    }
+
     private fun updateListTime() {
+        faviconUrls = null // every change to the list passes through here
         val db = mOpenHelper.writableDatabase
         val values = ContentValues().apply { put(INFO_COLUMN_LAST_TIME, System.currentTimeMillis()) }
         db.update(INFO_TABLE_NAME, values, "$INFO_COLUMN_NAME = ?", arrayOf(TABLE_NAME))
@@ -297,6 +310,10 @@ class SpeedDialManager(val context: Context) {
     }
 
     companion object {
+        /** URLs of speed dials that use the site icon; shared by every SpeedDialManager. */
+        @Volatile
+        private var faviconUrls: Set<String>? = null
+
         const val DB_NAME = "speeddial1.db"
         private const val DB_VERSION = 3
         private const val TABLE_NAME = "main_table"
@@ -325,6 +342,7 @@ class SpeedDialManager(val context: Context) {
         private const val COLUMN_FAVICON_HASH_INDEX = 7
 
         fun closeAll() {
+            faviconUrls = null // the database may be replaced (restore) after this
             MyOpenHelper.getInstance()?.close()
         }
     }

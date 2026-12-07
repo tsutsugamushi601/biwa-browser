@@ -1131,14 +1131,22 @@ class WebClient(
         }
     }
 
+    private var lastSiteInjection: Pair<String, org.biwa.core.ffi.SiteInjectionJs>? = null
+
     /** AI のカスタマイズで足したサイト別の見た目・スクリプト（検査と JS の組み立ては Rust）。 */
     private fun applySiteRules(web: CustomWebView, url: String, atStart: Boolean) {
         if (!url.startsWith("http://") && !url.startsWith("https://")) return
-        val injection = try {
-            org.biwa.core.BiwaCore.get(activity).siteInjection(url)
-        } catch (e: Exception) {
-            android.util.Log.w("WebClient", "site rules", e)
-            return
+        // One call into Rust per page: the answer from the page start is reused at DOMContentLoaded.
+        val cached = lastSiteInjection
+        val injection = if (!atStart && cached != null && cached.first == url) {
+            cached.second
+        } else {
+            try {
+                org.biwa.core.BiwaCore.get(activity).siteInjection(url)
+            } catch (e: Exception) {
+                android.util.Log.w("WebClient", "site rules", e)
+                return
+            }.also { lastSiteInjection = url to it }
         }
         for (js in if (atStart) injection.startJs else injection.endJs) {
             web.evaluateJavascript(js, null)

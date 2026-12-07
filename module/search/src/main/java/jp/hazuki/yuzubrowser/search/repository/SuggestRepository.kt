@@ -72,6 +72,7 @@ class SuggestRepository(
                 3 -> suggestProvider.uriNone
                 else -> suggestProvider.uriNormal
             }
+            cachedType = suggestType
         }
     }
 }

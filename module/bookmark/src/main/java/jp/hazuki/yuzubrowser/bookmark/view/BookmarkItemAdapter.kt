@@ -79,13 +79,23 @@ open class BookmarkItemAdapter(
                 holder.imageButton.isClickable = true
             }
 
-            val bitmap = faviconManager[item.url]
+            val button = holder.imageButton
+            val url = item.url
+            button.tag = url
+            val bitmap = faviconManager.getCached(url)
             if (bitmap != null) {
-                holder.imageButton.setImageBitmap(bitmap)
-                holder.imageButton.clearColorFilter()
+                button.setImageBitmap(bitmap)
+                button.clearColorFilter()
             } else {
-                holder.imageButton.setImageResource(R.drawable.ic_bookmark_white_24dp)
-                holder.imageButton.colorFilter = defaultColorFilter
+                button.setImageResource(R.drawable.ic_bookmark_white_24dp)
+                button.colorFilter = defaultColorFilter
+                // Read from disk off the UI thread; the row may have been reused by then.
+                faviconManager.loadAsync(url) { icon ->
+                    if (icon != null && button.tag == url) {
+                        button.setImageBitmap(icon)
+                        button.clearColorFilter()
+                    }
+                }
             }
         }
 
