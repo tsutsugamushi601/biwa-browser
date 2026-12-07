@@ -106,9 +106,11 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
             if (!data.isPinning) {
                 itr.remove()
                 deleteWebView(data)
+                // 消した時点の番号を知らせる。消したら後ろのタブが詰まるので、番号は進めない
                 listener.onRemove(index, data.id)
+            } else {
+                index++
             }
-            index++
         }
         changed()
         saveIndexData()
