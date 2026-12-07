@@ -853,6 +853,8 @@ class WebClient(
                 controller.startActivity(Intent.createChooser(webUploadHandler!!.onShowFileChooser(filePathCallback, fileChooserParams), getString(R.string.select_file)), BrowserController.REQUEST_WEB_UPLOAD)
             } catch (e: ActivityNotFoundException) {
                 e.printStackTrace()
+                // 返事をしないと、そのページのファイル欄がずっと反応しなくなる
+                webUploadHandler!!.destroy()
                 Toast.makeText(activity.applicationContext, R.string.app_notfound, Toast.LENGTH_SHORT).show()
             }
 

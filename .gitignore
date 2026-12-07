@@ -78,3 +78,4 @@ keystore.properties
 # 手元の作業用の置き場（git に入れない）
 _review/
 _staging/
+__pycache__/

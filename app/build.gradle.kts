@@ -125,6 +125,7 @@ dependencies {
     androidTestImplementation(DeviceTest.extJunit)
     androidTestImplementation(DeviceTest.uiautomator)
     androidTestImplementation(Libs.mockwebserver)
+    androidTestImplementation(Libs.kotlin_coroutines)
 
     implementation(Libs.moshi)
     ksp(Libs.moshiCodeGen)
