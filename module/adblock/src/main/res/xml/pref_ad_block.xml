@@ -48,8 +48,10 @@
         android:summary="@string/mining_protect_summary" />
 
     <SwitchPreferenceCompat
+        android:defaultValue="true"
         android:key="abpUseElementHide"
-        android:title="@string/pref_ad_block_disable_cosmetic_filtering" />
+        android:summary="@string/pref_ad_block_use_cosmetic_filtering_summary"
+        android:title="@string/pref_ad_block_use_cosmetic_filtering" />
 
     <SwitchPreferenceCompat
         android:key="abpUpdateWifiOnly"

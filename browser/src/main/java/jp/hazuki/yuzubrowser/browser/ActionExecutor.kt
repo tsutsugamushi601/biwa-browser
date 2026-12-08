@@ -430,9 +430,27 @@ class ActionExecutor(
                         return true
                     }
                     SingleAction.LPRESS_ADD_WHITE_LIST -> {
+                        // リンク先を許可リストへ（画像の方は LPRESS_ADD_IMAGE_WHITE_LIST）
                         target.webView.requestFocusNodeHref(WebSrcImageWhiteListHandler(controller.activity).obtainMessage())
-                        AddAdBlockDialog.addWhiteListInstance(url)
-                            .show(controller.activity.supportFragmentManager, "add white")
+                        return true
+                    }
+                    SingleAction.LPRESS_SAVE_PAGE -> {
+                        // リンク先をそのまま保存（「名前を付けて保存」は LPRESS_SAVE_PAGE_AS）
+                        val webView = target.webView
+                        val userAgent = webView.webSettings.userAgentString
+                        webView.requestFocusNodeHref(object : WebSrcImageHandler() {
+                            override fun handleUrl(url: String) {
+                                if (url.startsWith("blob:")) {
+                                    webView.saveBlob(url, 2)
+                                } else {
+                                    DownloadFile(url, null, DownloadRequest(null, userAgent, null)).download()
+                                }
+                            }
+                        }.obtainMessage())
+                        return true
+                    }
+                    SingleAction.LPRESS_COPY_LINK_TEXT -> {
+                        target.webView.requestFocusNodeHref(WebSrcLinkCopyHandler(controller.activity).obtainMessage())
                         return true
                     }
                     SingleAction.LPRESS_ADD_IMAGE_WHITE_LIST -> {

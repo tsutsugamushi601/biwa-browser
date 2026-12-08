@@ -227,6 +227,7 @@
         android:defaultValue="true"
         app:iconSpaceReserved="false" />
     <SwitchPreference
+        android:defaultValue="true"
         android:key="pause_web_background"
         android:title="@string/pref_pause_web_background"
         app:iconSpaceReserved="false" />

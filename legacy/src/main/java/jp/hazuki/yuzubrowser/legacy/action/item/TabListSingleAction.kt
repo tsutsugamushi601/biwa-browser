@@ -88,11 +88,13 @@ class TabListSingleAction : SingleAction, Parcelable {
     override fun writeToParcel(dest: Parcel, flags: Int) {
         dest.writeInt(id)
         dest.writeInt(mode)
+        dest.writeInt(if (isLeftButton) 1 else 0) // 書き忘れていて、設定画面を行き来すると「左のボタン」が消えていた
         dest.writeInt(lastTabMode)
     }
 
     private constructor(source: Parcel) : super(source.readInt()) {
         mode = source.readInt()
+        isLeftButton = source.readInt() != 0
         lastTabMode = source.readInt()
     }
 

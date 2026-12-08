@@ -96,10 +96,6 @@
         android:key="pull_to_refresh"
         android:title="@string/pref_pull_to_refresh"
         app:iconSpaceReserved="false" />
-    <!--<CheckBoxPreference-->
-    <!--android:enabled="false"-->
-    <!--android:key="force_scalable"-->
-    <!--android:title="@string/pref_force_scalable" />-->
     <jp.hazuki.yuzubrowser.ui.preference.StrToIntListPreference
         android:entries="@array/pref_rendering_list"
         android:entryValues="@array/pref_rendering_values"
@@ -125,12 +121,6 @@
         android:title="@string/pref_text_size"
         app:iconSpaceReserved="false" />
 
-    <!--<jp.hazuki.yuzubrowser.ui.preference.StrToIntListPreference-->
-    <!--android:enabled="false"-->
-    <!--android:entries="@array/pref_wifi_depend_bool_list"-->
-    <!--android:entryValues="@array/pref_wifi_depend_bool_values"-->
-    <!--android:key="link_prefetch"-->
-    <!--android:title="@string/pref_link_prefetch" />-->
 
     <ListPreference
         android:entries="@array/pref_layout_algorithm_list"
