@@ -16,41 +16,50 @@
 
 package jp.hazuki.yuzubrowser.legacy.reader
 
-import android.graphics.Typeface
+import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
-import android.text.Spanned
-import android.text.style.ImageSpan
+import android.text.TextUtils
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
-import android.widget.Toast
-import androidx.fragment.app.DialogFragment
+import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import androidx.annotation.AttrRes
 import androidx.fragment.app.Fragment
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
 import dagger.hilt.android.AndroidEntryPoint
-import jp.hazuki.yuzubrowser.core.utility.extensions.convertDpToPx
-import jp.hazuki.yuzubrowser.core.utility.extensions.isInstanceOf
 import jp.hazuki.yuzubrowser.core.utility.utils.ui
+import jp.hazuki.yuzubrowser.legacy.Constants
 import jp.hazuki.yuzubrowser.legacy.R
-import jp.hazuki.yuzubrowser.ui.dialog.ProgressDialog
+import jp.hazuki.yuzubrowser.legacy.localsearch.PageHtmlHolder
 import jp.hazuki.yuzubrowser.ui.extensions.decodePunyCodeUrlHost
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
-import jp.hazuki.yuzubrowser.ui.utils.checkStoragePermission
-import jp.hazuki.yuzubrowser.legacy.localsearch.PageHtmlHolder
 import okhttp3.OkHttpClient
 import java.io.File
+import java.io.FileInputStream
+import java.io.InputStream
 import javax.inject.Inject
 
+/**
+ * リーダー。Rust で取り出した本文を、読みやすい組み方の WebView で見せる。
+ *
+ * 前は本文を文字の欄（Html.fromHtml）に流していたので、表・コード・引用が崩れ、写真を全部読み終えるまで何も出なかった。
+ * 今は WebView に任せるので、そのままの形で出て、写真は見えたところから読む。
+ * 本文は信用しない物として扱う: JavaScript は切り、元のサイトではない仮の場所（biwa-reader.invalid）で開き、
+ * CSP で写真・動画と文字の組み方の他は読ませない。リンクを押したらブラウザで開く。
+ */
 @AndroidEntryPoint
 class ReaderFragment : Fragment() {
 
-    private lateinit var titleTextView: TextView
-    private lateinit var bodyTextView: TextView
-
     @Inject
     internal lateinit var okHttp: OkHttpClient
+
+    private var webView: WebView? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_reader, container, false)
@@ -60,140 +69,183 @@ class ReaderFragment : Fragment() {
         val activity = activity ?: return
         val arguments = arguments ?: throw IllegalArgumentException()
 
-        titleTextView = view.findViewById(R.id.titleTextView)
-        bodyTextView = view.findViewById(R.id.bodyTextView)
-
-        bodyTextView.textSize = AppPrefs.reader_text_size.get().toFloat()
-
-        val fontPath = AppPrefs.reader_text_font.get()
-        if (fontPath.isNotEmpty()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
-                && fontPath.startsWith("content")) {
-                // The grant can be gone (file deleted, or picked before the grant was kept).
-                val fd = try {
-                    requireContext().contentResolver.openFileDescriptor(Uri.parse(fontPath), "r")
-                } catch (e: SecurityException) {
-                    null
-                } catch (e: java.io.FileNotFoundException) {
-                    null
-                }
-                if (fd != null) {
-                    // 読み込んだら閉じる（開きっぱなしにしない）
-                    fd.use { bodyTextView.typeface = Typeface.Builder(it.fileDescriptor).build() }
-                } else {
-                    Toast.makeText(activity, R.string.font_not_found, Toast.LENGTH_SHORT).show()
-                }
-            } else {
-                if (!activity.checkStoragePermission()) {
-                    Toast.makeText(activity, R.string.font_not_found, Toast.LENGTH_SHORT).show()
-                    return
-                }
-                val isPath = fontPath.startsWith('/')
-                val path = if (isPath) fontPath else Uri.parse(fontPath).path!!
-                val font = File(path)
-                if (font.exists() && font.isFile) {
-                    try {
-                        bodyTextView.typeface = Typeface.createFromFile(font)
-                    } catch (e: RuntimeException) {
-                        Toast.makeText(activity, R.string.font_error, Toast.LENGTH_SHORT).show()
-                    }
-                } else {
-                    Toast.makeText(activity, R.string.font_not_found, Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-
-        bodyTextView.viewTreeObserver.addOnGlobalLayoutListener {
-            val sequence = bodyTextView.text
-            if (sequence is Spanned) {
-                setImages(sequence)
-                bodyTextView.text = sequence
-            }
-        }
+        val web = view.findViewById<WebView>(R.id.readerWebView)
+        val progress = view.findViewById<View>(R.id.readerProgress)
+        webView = web
+        setUpWebView(web)
 
         val url = arguments.getString(ARG_URL)
         if (url.isNullOrBlank()) {
-            setFailedText()
+            progress.visibility = View.GONE
+            showFailed(web, null)
             return
         }
 
         activity.title = url.decodePunyCodeUrlHost()
 
-        parentFragmentManager.findFragmentByTag("loading").isInstanceOf<DialogFragment> {
-            it.dismiss()
-        }
-        val dialog = ProgressDialog(activity.getString(R.string.now_loading), cancelable = true, cancelOnTouchOutside = false).also {
-            it.show(childFragmentManager, "loading")
-        }
-
         // 表示中のページの HTML（ブラウザ画面から預かった物）。無ければ通信で取り直す
         val html = PageHtmlHolder.take(arguments.getString(ARG_HTML_TOKEN))
         ui {
             val result = okHttp.loadReaderData(activity.applicationContext, url, arguments.getString(ARG_UA), html)
-            if (isAdded) {
-                if (isResumed) {
-                    dialog.dismiss()
-                }
-                when (result) {
-                    is ReaderResult.Success -> setText(result.data.title, result.data.body)
-                    is ReaderResult.Failure -> setFailedText(result.message)
-                }
+            if (!isAdded || webView == null) return@ui
+            progress.visibility = View.GONE
+            when (result) {
+                is ReaderResult.Success -> show(web, result.data)
+                is ReaderResult.Failure -> showFailed(web, result.message)
             }
         }
     }
 
-    private fun setFailedText(message: String? = null) {
-        setText(getString(R.string.untitled), message ?: getString(R.string.loading_failed))
+    override fun onDestroyView() {
+        webView?.destroy()
+        webView = null
+        super.onDestroyView()
     }
 
-    private fun setText(title: String, body: CharSequence) {
-        titleTextView.text = title
-
-        if (body is Spanned) {
-            setImages(body)
+    private fun setUpWebView(web: WebView) {
+        web.settings.apply {
+            javaScriptEnabled = false
+            allowFileAccess = false
+            allowContentAccess = false
+            domStorageEnabled = false
+            builtInZoomControls = true
+            displayZoomControls = false
+            // 文字の大きさは CSS で決める（端末の文字の大きさの設定は下で掛ける）
+            textZoom = 100
+            mediaPlaybackRequiresUserGesture = true
         }
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
+            // 色は自分で決めるので、WebView に暗くさせない
+            WebSettingsCompat.setAlgorithmicDarkeningAllowed(web.settings, false)
+        }
+        web.setBackgroundColor(themeColor(android.R.attr.colorBackground))
+        web.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                openInBrowser(request.url)
+                return true
+            }
 
-        bodyTextView.text = body
+            override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
+                if (request.url.toString() != FONT_URL) return null
+                val stream = openFont() ?: return WebResourceResponse("text/plain", null, 404, "Not Found", null, null)
+                return WebResourceResponse("font/ttf", null, stream)
+            }
+        }
     }
 
-    private fun setImages(spanned: Spanned) {
+    private fun show(web: WebView, data: ReaderData) {
+        val body = buildString {
+            append("<h1 class=\"biwa-title\">").append(TextUtils.htmlEncode(data.title)).append("</h1>")
+            if (!data.subtitle.isNullOrEmpty()) {
+                append("<p class=\"biwa-sub\">").append(TextUtils.htmlEncode(data.subtitle)).append("</p>")
+            }
+            // 写真は画面に近づいてから読む
+            append(data.html.replace("<img ", "<img loading=\"lazy\" "))
+        }
+        web.loadDataWithBaseURL(BASE_URL, page(body), "text/html", "utf-8", null)
+    }
+
+    private fun showFailed(web: WebView, message: String?) {
+        val body = "<h1 class=\"biwa-title\">" + TextUtils.htmlEncode(getString(R.string.untitled)) + "</h1><p>" +
+            TextUtils.htmlEncode(message ?: getString(R.string.loading_failed)) + "</p>"
+        web.loadDataWithBaseURL(BASE_URL, page(body), "text/html", "utf-8", null)
+    }
+
+    private fun page(body: String): String {
+        val fontScale = resources.configuration.fontScale
+        val size = AppPrefs.reader_text_size.get() * fontScale
+        val fg = css(themeColor(android.R.attr.textColorPrimary))
+        val sub = css(themeColor(android.R.attr.textColorSecondary))
+        val bg = css(themeColor(android.R.attr.colorBackground))
+        val link = css(themeColor(android.R.attr.colorAccent))
+        val dark = isDark(themeColor(android.R.attr.colorBackground))
+        val customFont = AppPrefs.reader_text_font.get().isNotEmpty()
+        val fontFace = if (customFont) "@font-face{font-family:'biwa-reader';src:url('$FONT_URL')}" else ""
+        val family = if (customFont) "'biwa-reader',sans-serif" else "sans-serif"
+        return """<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src http: https: data:; media-src http: https:; style-src 'unsafe-inline'; font-src $BASE_URL">
+<style>
+$fontFace
+:root{color-scheme:${if (dark) "dark" else "light"}}
+body{margin:0;padding:16px 20px 64px;background:$bg;color:$fg;font-family:$family;font-size:${size}px;line-height:1.75;overflow-wrap:break-word}
+body>*{max-width:40em;margin-left:auto;margin-right:auto}
+.biwa-title{font-size:1.45em;line-height:1.35;margin-top:.3em;margin-bottom:.3em}
+.biwa-sub{color:$sub;font-size:.85em;margin-top:0;margin-bottom:1.6em}
+a{color:$link}
+img,video,svg,figure{max-width:100%;height:auto}
+figure{margin:1.2em auto}
+figcaption{color:$sub;font-size:.85em}
+pre{overflow-x:auto;padding:.8em;border-radius:6px;background:rgba(127,127,127,.15);font-size:.85em;line-height:1.5}
+code{font-family:monospace;font-size:.92em}
+blockquote{margin:1em 0;padding-left:1em;border-left:3px solid $sub;color:$sub}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}
+td,th{border:1px solid rgba(127,127,127,.4);padding:.3em .6em}
+hr{border:0;border-top:1px solid rgba(127,127,127,.4)}
+</style></head><body>$body</body></html>"""
+    }
+
+    /** 設定のフォント（端末の中のファイル）を開く。WebView の裏のスレッドから呼ばれる */
+    private fun openFont(): InputStream? {
+        val path = AppPrefs.reader_text_font.get()
+        if (path.isEmpty()) return null
+        val context = context?.applicationContext ?: return null
+        return try {
+            when {
+                path.startsWith("content") -> context.contentResolver.openInputStream(Uri.parse(path))
+                path.startsWith('/') -> FileInputStream(File(path))
+                else -> Uri.parse(path).path?.let { FileInputStream(File(it)) }
+            }
+        } catch (e: Exception) {
+            // 消えたファイル・許可が切れた物は、ふつうの字で出す
+            null
+        }
+    }
+
+    private fun openInBrowser(uri: Uri) {
+        val scheme = uri.scheme?.lowercase()
+        if (scheme != "http" && scheme != "https") return
         val activity = activity ?: return
+        startActivity(Intent().apply {
+            setClassName(activity, Constants.activity.MAIN_BROWSER)
+            action = Constants.intent.ACTION_OPEN_DEFAULT
+            data = uri
+        })
+    }
 
-        val imageSpans = spanned.getSpans(0, spanned.length, ImageSpan::class.java)
-
-        var width = bodyTextView.width
-
-        if (width == 0) {
-            return
-        }
-
-        val maxWidth = activity.convertDpToPx(360)
-        var padding = 0
-
-        if (width > maxWidth) {
-            padding = (width - maxWidth) / 2
-            width = maxWidth
-        }
-        for (span in imageSpans) {
-            val drawable = span.drawable
-
-            val w = drawable.intrinsicWidth
-            val h = drawable.intrinsicHeight
-
-            if (w <= 0 || h <= 0) {
-                drawable.setBounds(0, 0, 0, 0)
-                return
+    private fun themeColor(@AttrRes attr: Int): Int {
+        val value = TypedValue()
+        val theme = requireContext().theme
+        if (!theme.resolveAttribute(attr, value, true)) return 0
+        return if (value.resourceId != 0) {
+            try {
+                requireContext().getColorStateList(value.resourceId).defaultColor
+            } catch (e: Exception) {
+                value.data
             }
-
-            val scale = width / w.toDouble()
-            drawable.setBounds(padding, 0, (w * scale).toInt() + padding, (h * scale).toInt())
+        } else {
+            value.data
         }
+    }
+
+    private fun css(color: Int): String =
+        "rgba(${(color shr 16) and 0xff},${(color shr 8) and 0xff},${color and 0xff},${((color ushr 24) and 0xff) / 255f})"
+
+    private fun isDark(color: Int): Boolean {
+        val r = (color shr 16) and 0xff
+        val g = (color shr 8) and 0xff
+        val b = color and 0xff
+        return (r * 299 + g * 587 + b * 114) / 1000 < 128
     }
 
     companion object {
         private const val ARG_URL = "url"
         private const val ARG_UA = "ua"
         private const val ARG_HTML_TOKEN = "html_token"
+
+        /** 本文を開く仮の場所（どのサイトの持ち主にもならない） */
+        private const val BASE_URL = "https://biwa-reader.invalid/"
+        private const val FONT_URL = BASE_URL + "font"
 
         operator fun invoke(url: String?, userAgent: String?, htmlToken: String? = null): ReaderFragment {
             return ReaderFragment().apply {

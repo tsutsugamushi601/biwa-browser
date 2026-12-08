@@ -18,13 +18,7 @@
 package jp.hazuki.yuzubrowser.legacy.reader
 
 import android.content.Context
-import android.graphics.drawable.ColorDrawable
-import android.graphics.drawable.Drawable
-import android.text.Html
 import android.webkit.WebSettings
-import jp.hazuki.yuzubrowser.core.utility.log.Logger
-import jp.hazuki.yuzubrowser.core.utility.utils.ImageUtils
-import jp.hazuki.yuzubrowser.download.getImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
@@ -61,17 +55,9 @@ suspend fun OkHttpClient.loadReaderData(
     } catch (e: CoreException) {
         return ReaderResult.Failure(null)
     }
-    // 画像の読み込み（通信）を伴うので IO で
-    val body = withContext(Dispatchers.IO) {
-        try {
-            Html.fromHtml(view.html, Html.FROM_HTML_MODE_LEGACY, { getImage(context, it, url, userAgent) }, null)
-        } catch (e: OutOfMemoryError) {
-            Logger.w("reader", e, "Out of memory")
-            null
-        }
-    } ?: return ReaderResult.Failure(null)
     val title = view.title.ifEmpty { url }
-    return ReaderResult.Success(ReaderData(title, body))
+    val subtitle = listOfNotNull(view.byline, view.siteName).filter { it.isNotBlank() }.distinct().joinToString(" · ")
+    return ReaderResult.Success(ReaderData(title, subtitle.ifEmpty { null }, view.html))
 }
 
 private fun OkHttpClient.fetchHtml(context: Context, url: String, userAgent: String?): String? {
@@ -98,9 +84,4 @@ private fun OkHttpClient.fetchHtml(context: Context, url: String, userAgent: Str
     } catch (e: IOException) {
         null
     }
-}
-
-private fun OkHttpClient.getImage(context: Context, imageUrl: String, url: String, userAgent: String?): Drawable {
-    val drawable = ImageUtils.getDrawable(context, getImage(imageUrl, userAgent, url))
-    return drawable ?: ColorDrawable(0)
 }

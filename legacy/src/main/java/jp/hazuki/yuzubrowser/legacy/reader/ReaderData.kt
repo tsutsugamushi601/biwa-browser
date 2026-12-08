@@ -16,4 +16,5 @@
 
 package jp.hazuki.yuzubrowser.legacy.reader
 
-class ReaderData(val title: String, val body: CharSequence)
+/** リーダーで見せる本文。html は Rust で浄化済み（script なし・相対 URL は絶対 URL に直してある） */
+class ReaderData(val title: String, val subtitle: String?, val html: String)
