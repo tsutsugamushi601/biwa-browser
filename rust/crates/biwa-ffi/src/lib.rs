@@ -693,6 +693,23 @@ impl BiwaRustCore {
         .await
     }
 
+    /// 接続先が今使えるモデル名の一覧（会話に使える物だけ）。`provider` は "gemini" などの種類名。
+    /// 設定を保存する前に呼べるよう、接続先の中身と鍵をそのまま受け取る。
+    pub async fn ai_list_models(
+        &self,
+        provider: String,
+        endpoint: String,
+        api_key: Option<String>,
+    ) -> Result<Vec<String>, CoreError> {
+        let provider = biwa_ai::config::Provider::parse(&provider)
+            .ok_or_else(|| biwa_ai::AiError::NotConfigured(format!("provider {provider}")))?;
+        let http = self.http.clone();
+        run_on_runtime(async move {
+            Ok(biwa_ai::llm::list_models(http.reqwest(), provider, &endpoint, api_key.as_deref()).await?)
+        })
+        .await
+    }
+
     /// 接続テストで使う鍵の参照名。
     pub fn ai_llm_secret_refs(&self, profile_id: String) -> Vec<String> {
         self.ai.llm_secret_refs(&profile_id)

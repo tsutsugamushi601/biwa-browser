@@ -140,6 +140,123 @@ pub async fn stream_chat(
     Ok(full)
 }
 
+/// 接続先が今使えるモデル名の一覧（設定画面の「一覧から選ぶ」用）。
+/// 会話に使えない物（埋め込み・画像・音声など）は省く。モデル名は各社がよく入れ替えるので、
+/// 埋め込みの名前ではなく、その場で窓口に聞く。
+pub async fn list_models(
+    http: &reqwest::Client,
+    provider: Provider,
+    endpoint: &str,
+    key: Option<&str>,
+) -> Result<Vec<String>, AiError> {
+    const LABEL: &str = "モデル一覧";
+    let key = key.map(str::trim).filter(|k| !k.is_empty());
+    if provider == Provider::Sample {
+        return Ok(Vec::new());
+    }
+    if provider.requires_key() && key.is_none() {
+        return Err(AiError::MissingKey(LABEL.to_owned()));
+    }
+    let endpoint = match endpoint.trim() {
+        "" => match provider {
+            Provider::Openai => "https://api.openai.com/v1",
+            Provider::Anthropic => "https://api.anthropic.com/v1",
+            Provider::Gemini => "https://generativelanguage.googleapis.com/v1beta",
+            _ => return Err(AiError::NotConfigured(LABEL.to_owned())),
+        },
+        e => e,
+    };
+    if let Some(problem) = crate::config::endpoint_problem(endpoint) {
+        // Blocked は外部ツール用の決まった文になるので、アドレスの理由がそのまま出る InvalidConfig で返す
+        return Err(AiError::InvalidConfig(crate::config::ConfigIssues(vec![problem])));
+    }
+    let req = match provider {
+        Provider::Gemini => {
+            let r = http.get(format!("{}models?pageSize=1000", base_url(endpoint)));
+            r.header("x-goog-api-key", key.unwrap_or_default())
+        }
+        Provider::Anthropic => http
+            .get(format!("{}models?limit=1000", base_url(endpoint)))
+            .header("x-api-key", key.unwrap_or_default())
+            .header("anthropic-version", "2023-06-01"),
+        Provider::Ollama => http.get(format!("{}api/tags", ollama_base(endpoint))),
+        Provider::OpenaiCompatible | Provider::Openai => {
+            let r = http.get(format!("{}models", base_url(endpoint)));
+            match key {
+                Some(k) => r.bearer_auth(k),
+                None => r,
+            }
+        }
+        Provider::Sample => unreachable!("handled above"),
+    };
+    let res = req.timeout(Duration::from_secs(20)).send().await.map_err(net_error)?;
+    let status = res.status().as_u16();
+    let body = res.bytes().await.map_err(net_error)?;
+    if body.len() > MAX_REPLY_BYTES * 16 {
+        return Err(AiError::Model(format!("{LABEL}: response too large")));
+    }
+    let text = String::from_utf8_lossy(&body);
+    if !(200..300).contains(&status) {
+        return Err(match status {
+            401 | 403 => AiError::AuthFailed(LABEL.to_owned()),
+            400 if text.contains("API_KEY_INVALID") => AiError::AuthFailed(LABEL.to_owned()),
+            429 => AiError::RateLimited,
+            408 | 504 => AiError::Timeout,
+            _ => AiError::Service { label: LABEL.to_owned(), status, reason: service_reason(&text, key) },
+        });
+    }
+    let json: serde_json::Value =
+        serde_json::from_str(&text).map_err(|e| AiError::Model(format!("{LABEL}: {}", short(&e.to_string(), 200))))?;
+    Ok(model_names(provider, &json))
+}
+
+/// 窓口の返事（JSON）からモデル名を抜き出す。会話に使えない物は省き、重なりを除く。
+fn model_names(provider: Provider, json: &serde_json::Value) -> Vec<String> {
+    let items = |field: &str| json.get(field).and_then(|v| v.as_array()).cloned().unwrap_or_default();
+    let mut names: Vec<String> = match provider {
+        Provider::Gemini => items("models")
+            .iter()
+            .filter(|m| {
+                m.get("supportedGenerationMethods")
+                    .and_then(|v| v.as_array())
+                    .is_some_and(|a| a.iter().any(|x| x.as_str() == Some("generateContent")))
+            })
+            .filter_map(|m| m.get("name").and_then(|v| v.as_str()))
+            .map(|n| n.strip_prefix("models/").unwrap_or(n).to_owned())
+            .collect(),
+        Provider::Ollama => items("models")
+            .iter()
+            .filter_map(|m| m.get("name").and_then(|v| v.as_str()).map(str::to_owned))
+            .collect(),
+        _ => items("data")
+            .iter()
+            .filter_map(|m| m.get("id").and_then(|v| v.as_str()).map(str::to_owned))
+            .collect(),
+    };
+    names.retain(|n| {
+        let l = n.to_ascii_lowercase();
+        !n.trim().is_empty() && !NOT_FOR_CHAT.iter().any(|w| l.contains(w))
+    });
+    // Anthropic は新しい順に返すのでそのまま。ほかは名前の逆順（数字の大きい新しい物が上に来やすい）。
+    if provider != Provider::Anthropic {
+        names.sort_by(|a, b| b.cmp(a));
+    }
+    let mut seen = std::collections::HashSet::new();
+    names.retain(|n| seen.insert(n.clone()));
+    names.truncate(300);
+    names
+}
+
+/// 名前にこれが入るモデルは会話に使えない（埋め込み・画像・音声・読み上げ・審査など）。
+const NOT_FOR_CHAT: &[&str] = &[
+    "embed", "tts", "whisper", "dall-e", "imagen", "image", "audio", "realtime", "moderation", "transcribe", "veo",
+    "-live",
+];
+
+fn net_error(e: reqwest::Error) -> AiError {
+    if e.is_timeout() { AiError::Timeout } else { AiError::Network(short(&e.to_string(), 200)) }
+}
+
 /// genai は base の後ろに "chat/completions" などを足すので、末尾を / にそろえる。
 fn base_url(endpoint: &str) -> String {
     let e = endpoint.trim();
@@ -263,6 +380,31 @@ async fn sample_reply(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn model_lists() {
+        let gemini = serde_json::json!({"models": [
+            {"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": ["generateContent", "countTokens"]},
+            {"name": "models/gemini-embedding-2", "supportedGenerationMethods": ["embedContent"]},
+            {"name": "models/gemini-3.8-flash-tts", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]},
+        ]});
+        assert_eq!(model_names(Provider::Gemini, &gemini), ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]);
+
+        let openai = serde_json::json!({"data": [
+            {"id": "gpt-5.5"}, {"id": "text-embedding-3-small"}, {"id": "gpt-5.6-sol"}, {"id": "gpt-5.5"},
+        ]});
+        assert_eq!(model_names(Provider::Openai, &openai), ["gpt-5.6-sol", "gpt-5.5"]);
+
+        // Anthropic は返ってきた順（新しい順）のまま
+        let anthropic = serde_json::json!({"data": [{"id": "claude-sonnet-5-5"}, {"id": "claude-opus-5-5"}]});
+        assert_eq!(model_names(Provider::Anthropic, &anthropic), ["claude-sonnet-5-5", "claude-opus-5-5"]);
+
+        let ollama = serde_json::json!({"models": [{"name": "llama3.2:latest"}, {"name": "nomic-embed-text:latest"}]});
+        assert_eq!(model_names(Provider::Ollama, &ollama), ["llama3.2:latest"]);
+
+        assert!(model_names(Provider::Gemini, &serde_json::json!({})).is_empty());
+    }
 
     #[test]
     fn bases() {

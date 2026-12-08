@@ -22,6 +22,7 @@ import android.util.Log
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -57,10 +58,30 @@ internal object AiSetup {
         else -> ""
     }
 
-    private fun defaultModel(provider: String): String = when (provider) {
-        "ollama" -> "llama3.2"
-        else -> ""
+    /**
+     * 組み込みのおすすめ（2026-12 時点）。名前と、どんな時に向くか。
+     * 各社がモデルをよく入れ替えるので、「一覧から選ぶ」では窓口から取った一覧を優先し、
+     * ここに挙げた物はその一覧に残っている時だけ上に並べる（取れない時だけこのまま見せる）。
+     */
+    private fun recommendedModels(provider: String): List<Pair<String, Int>> = when (provider) {
+        "gemini" -> listOf(
+            "gemini-4-hydrogen" to R.string.ai_model_tag_general,
+            "gemini-3.5-flash-lite" to R.string.ai_model_tag_cheap,
+        )
+        "openai" -> listOf(
+            "gpt-5.6-sol" to R.string.ai_model_tag_general,
+            "gpt-5.5" to R.string.ai_model_tag_previous,
+        )
+        "anthropic" -> listOf(
+            "claude-sonnet-5-5" to R.string.ai_model_tag_general,
+            "claude-haiku-5-5" to R.string.ai_model_tag_cheap,
+            "claude-opus-5-5" to R.string.ai_model_tag_smart,
+        )
+        "ollama" -> listOf("llama3.2" to R.string.ai_model_tag_general)
+        else -> emptyList()
     }
+
+    private fun defaultModel(provider: String): String = recommendedModels(provider).firstOrNull()?.first ?: ""
 
     fun providerLabel(context: Context, provider: String): String {
         val i = PROVIDERS.indexOf(provider)
@@ -161,7 +182,26 @@ internal object AiSetup {
             }
         }
         refreshFields(startProvider)
+        form.action(modelEdit, R.string.ai_models_pick) {
+            val provider = PROVIDERS[providerSpinner.selectedItemPosition]
+            val endpoint = endpointEdit.text.toString().trim()
+            val problem = core.aiEndpointProblem(endpoint)
+            if (problem != null) {
+                endpointEdit.error = problem
+                return@action
+            }
+            val typedKey = keyEdit.text.toString().trim()
+            // 保存済みの鍵は、種類もアドレスも保存した時のままのときだけ使う（別の会社・別のサーバーへ鍵を送らない）
+            val savedKeyRef = secretRef.takeIf {
+                typedKey.isEmpty() && old?.provider == provider && old?.endpoint?.trim() == endpoint
+            }
+            pickModel(activity, provider, endpoint, typedKey, savedKeyRef) { chosen ->
+                modelEdit.setText(chosen)
+                modelEdit.error = null
+            }
+        }
         var firstSelect = true
+        var lastProvider = startProvider
         providerSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 val p = PROVIDERS[position]
@@ -171,7 +211,13 @@ internal object AiSetup {
                     return
                 }
                 endpointEdit.setText(defaultEndpoint(p))
-                if (modelEdit.text.isBlank()) modelEdit.setText(defaultModel(p))
+                // 空か、前の種類のおすすめのままなら、新しい種類のおすすめに替える（手で入れた名前は残す）
+                val current = modelEdit.text.toString().trim()
+                // Ollama は "llama3.2:latest" の形もあるので、":" の前で比べる
+                if (current.isEmpty() || recommendedModels(lastProvider).any { it.first == current.substringBefore(':') }) {
+                    modelEdit.setText(defaultModel(p))
+                }
+                lastProvider = p
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) = Unit
@@ -225,6 +271,67 @@ internal object AiSetup {
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener { save(test = true) }
         }
         dialog.show()
+    }
+
+    /**
+     * 接続先から使えるモデルの一覧を取って選ばせる。おすすめが一覧にあれば ★ を付けて上に並べる。
+     * 取れなかったときは理由を見せ、組み込みのおすすめから選ばせる。
+     */
+    private fun pickModel(
+        activity: AppCompatActivity,
+        provider: String,
+        endpoint: String,
+        typedKey: String,
+        savedKeyRef: String?,
+        onChosen: (String) -> Unit,
+    ) {
+        if (provider == "sample") return
+        val core = BiwaCore.get(activity)
+        val waiting = AlertDialog.Builder(activity)
+            .setTitle(R.string.ai_models_loading)
+            .setCancelable(false)
+            .show()
+        activity.lifecycleScope.launch {
+            val result = try {
+                val key = typedKey.ifEmpty {
+                    savedKeyRef?.let { loadSecrets(activity, listOf(it))[it] }.orEmpty()
+                }
+                Result.success(core.aiListModels(provider, endpoint, key.ifEmpty { null }))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Result.failure(e)
+            } finally {
+                runCatching { waiting.dismiss() }
+            }
+            // 調べている間に画面が閉じたら、何も出さない
+            if (activity.isFinishing || activity.isDestroyed) return@launch
+            val recommended = recommendedModels(provider)
+            fun tagged(name: String, tag: Int) = "★ $name（${activity.getString(tag)}）"
+            val live = result.getOrNull().orEmpty()
+            val (names, labels, title) = if (live.isNotEmpty()) {
+                // Ollama は "llama3.2:latest" の形で返すので、":" の前で比べる
+                val top = recommended.mapNotNull { (rec, tag) ->
+                    live.firstOrNull { it == rec || it.substringBefore(':') == rec }?.let { it to tag }
+                }
+                val rest = live.filter { n -> top.none { it.first == n } }
+                Triple(
+                    top.map { it.first } + rest,
+                    top.map { tagged(it.first, it.second) } + rest,
+                    R.string.ai_models_choose,
+                )
+            } else {
+                result.exceptionOrNull()?.let { toast(activity, it) }
+                    ?: Toast.makeText(activity, R.string.ai_models_empty, Toast.LENGTH_LONG).show()
+                if (recommended.isEmpty()) return@launch
+                Triple(recommended.map { it.first }, recommended.map { tagged(it.first, it.second) }, R.string.ai_models_builtin)
+            }
+            AlertDialog.Builder(activity)
+                .setTitle(title)
+                .setItems(labels.toTypedArray()) { _, which -> onChosen(names[which]) }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
     }
 
     /** 短い質問を1つ送って返事が来るか確かめる。 */
@@ -411,6 +518,19 @@ internal object AiSetup {
             }
             row(labelRes, sp)
             return sp
+        }
+
+        /** 入力欄の下に小さなボタンを足す（その欄を隠すと一緒に隠れる）。 */
+        fun action(field: View, textRes: Int, onClick: () -> Unit) {
+            val row = rows[field] as? LinearLayout ?: return
+            row.addView(Button(context, null, android.R.attr.borderlessButtonStyle).apply {
+                setText(textRes)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { gravity = android.view.Gravity.END }
+                setOnClickListener { onClick() }
+            })
         }
 
         fun note(textRes: Int) {

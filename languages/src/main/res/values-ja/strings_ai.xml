@@ -81,6 +81,15 @@
     <string name="ai_field_name">名前（なくても可）</string>
     <string name="ai_field_endpoint">アドレス</string>
     <string name="ai_field_model">モデル名</string>
+    <string name="ai_models_pick">一覧から選ぶ</string>
+    <string name="ai_models_loading">使えるモデルを調べています…</string>
+    <string name="ai_models_choose">モデルを選ぶ（★はおすすめ）</string>
+    <string name="ai_models_builtin">おすすめ（組み込み・古いことがあります）</string>
+    <string name="ai_models_empty">使えるモデルが見つかりませんでした</string>
+    <string name="ai_model_tag_general">ふだん使い</string>
+    <string name="ai_model_tag_cheap">安い・速い</string>
+    <string name="ai_model_tag_smart">いちばん賢い・高め</string>
+    <string name="ai_model_tag_previous">ひとつ前の世代</string>
     <string name="ai_field_api_key">API キー</string>
     <string name="ai_field_token">トークン</string>
     <string name="ai_field_api_key_hint">空なら保存済みの物をそのまま使います</string>
