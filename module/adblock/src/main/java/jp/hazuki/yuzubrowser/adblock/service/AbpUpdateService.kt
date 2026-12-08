@@ -268,7 +268,15 @@ object AbpUpdateService {
 /** 定期の更新。期限が来ている一覧だけを取りに行く（来ていなければすぐ終わる） */
 class AbpUpdateWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     override suspend fun doWork(): Result {
-        AbpUpdateService.runScheduled(applicationContext)
-        return Result.success()
+        return try {
+            AbpUpdateService.runScheduled(applicationContext)
+            Result.success()
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // 思わぬ失敗（データベースなど）。少し置いてやり直す
+            android.util.Log.w("AbpUpdateWorker", "scheduled update failed", e)
+            Result.retry()
+        }
     }
 }

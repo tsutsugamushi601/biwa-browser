@@ -22,7 +22,6 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import jp.hazuki.yuzubrowser.webview.WebViewRenderingManager.Companion.RENDERING_INVERT
 import jp.hazuki.yuzubrowser.webview.WebViewRenderingManager.Companion.RENDERING_INVERT_GRAY
-import java.util.WeakHashMap
 
 /**
  * 色の反転を、ページの CSS で行う。
@@ -48,24 +47,27 @@ object PageColorFilter {
             "$MEDIA{filter:invert(1)!important}" +
             "picture img,picture video{filter:none!important}"
 
-    /** UI スレッドからだけ触る */
-    private val handlers = WeakHashMap<WebView, ScriptHandler>()
-
     private fun cssFor(mode: Int): String? = when (mode) {
         RENDERING_INVERT -> INVERT_CSS
         RENDERING_INVERT_GRAY -> INVERT_GRAY_CSS
         else -> null
     }
 
-    /** 表示の色モードが変わったとき。次に開く文書と、今の文書の両方に効かせる */
-    fun onModeChanged(webView: WebView, oldMode: Int, newMode: Int) {
+    /**
+     * 表示の色モードが変わったとき。次に開く文書と、今の文書の両方に効かせる。
+     * 前に入れたスクリプトの持ち札 [installed] を渡し、新しい持ち札を返す（WebView が自分で持つ）。
+     */
+    fun onModeChanged(webView: WebView, oldMode: Int, newMode: Int, installed: ScriptHandler?): ScriptHandler? {
         val css = cssFor(newMode)
-        if (css == cssFor(oldMode)) return
-        handlers.remove(webView)?.remove()
-        if (css != null && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
-            handlers[webView] = WebViewCompat.addDocumentStartJavaScript(webView, script(css), setOf("*"))
+        if (css == cssFor(oldMode)) return installed
+        installed?.remove()
+        val handler = if (css != null && WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)) {
+            WebViewCompat.addDocumentStartJavaScript(webView, script(css), setOf("*"))
+        } else {
+            null
         }
         webView.evaluateJavascript(script(css), null)
+        return handler
     }
 
     /**
@@ -85,6 +87,9 @@ object PageColorFilter {
             "if(css===null){if(s)s.remove();return;}" +
             "if(!s){s=document.createElement('style');s.id=id;(document.head||document.documentElement).appendChild(s);}" +
             "if(s.textContent!==css)s.textContent=css;}" +
-            "if(document.documentElement)run();else document.addEventListener('readystatechange',run,{once:true});})();"
+            "if(document.documentElement){run();return;}" +
+            // まだ html の要素が無ければ、できた瞬間に入れる（読み込み中に白く光らないように）
+            "var o=new MutationObserver(function(){if(document.documentElement){o.disconnect();run();}});" +
+            "o.observe(document,{childList:true});})();"
     }
 }

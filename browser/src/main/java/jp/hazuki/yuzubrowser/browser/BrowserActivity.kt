@@ -18,7 +18,7 @@ package jp.hazuki.yuzubrowser.browser
 
 import jp.hazuki.yuzubrowser.browser.security.PageInfoDialog
 import android.text.format.DateUtils
-import jp.hazuki.yuzubrowser.legacy.tab.manager.ClosedTabStore
+import jp.hazuki.yuzubrowser.core.tab.ClosedTabStore
 import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.Manifest
 import android.annotation.SuppressLint
@@ -1884,6 +1884,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
             field = isPrivate
             val noPrivate = !isPrivate
+            if (noPrivate) closedTabStore.clearMemoryOnly()
             val enableCookie = if (isPrivate)
                 AppPrefs.accept_cookie.get() && AppPrefs.accept_cookie_private.get()
             else

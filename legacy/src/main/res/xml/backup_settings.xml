@@ -19,6 +19,10 @@
     <exclude
         domain="root"
         path="app_favicon" />
+    <!-- 閉じたタブの控え（見たページの URL と戻る履歴） -->
+    <exclude
+        domain="root"
+        path="app_closed_tabs" />
 
     <!-- 秘密の保管庫（SecretVault）: 鍵は Android Keystore にあり端末の外へ出ないので、
          鍵束・暗号文・Rust コアのデータはバックアップしない（data_extraction_rules.xml と同じ） -->

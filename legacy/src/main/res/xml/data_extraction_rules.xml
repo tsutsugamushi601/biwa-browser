@@ -12,6 +12,7 @@
         <exclude domain="root" path="appcache" />
         <exclude domain="root" path="app_tabs" />
         <exclude domain="root" path="app_favicon" />
+        <exclude domain="root" path="app_closed_tabs" />
         <!-- 秘密の保管庫（SecretVault）。鍵は Keystore にあり端末の外へ出ないので写さない -->
         <exclude domain="sharedpref" path="biwa_vault_keyset.xml" />
         <exclude domain="file" path="datastore/biwa_secrets.preferences_pb" />
@@ -23,6 +24,7 @@
         <exclude domain="root" path="appcache" />
         <exclude domain="root" path="app_tabs" />
         <exclude domain="root" path="app_favicon" />
+        <exclude domain="root" path="app_closed_tabs" />
         <!-- 秘密の保管庫（SecretVault）。鍵は Keystore にあり端末の外へ出ないので写さない -->
         <exclude domain="sharedpref" path="biwa_vault_keyset.xml" />
         <exclude domain="file" path="datastore/biwa_secrets.preferences_pb" />

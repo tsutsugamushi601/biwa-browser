@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.legacy.tab.manager
+package jp.hazuki.yuzubrowser.core.tab
 
 import android.content.Context
 import android.os.Bundle
@@ -106,6 +106,21 @@ class ClosedTabStore private constructor(context: Context) {
             remove(it)
             if (!it.memoryOnly) saveIndexLater()
         }
+    }
+
+    /** 時刻 [fromMillis] 以降に閉じた物を消す（履歴を期間で消したとき） */
+    fun removeSince(fromMillis: Long) {
+        ensureLoaded()
+        val targets = entries.filter { it.closedAt >= fromMillis }
+        if (targets.isEmpty()) return
+        targets.forEach { remove(it) }
+        if (targets.any { !it.memoryOnly }) saveIndexLater()
+    }
+
+    /** プライベートモードを抜けたとき。その間に閉じたタブは、ふつうのモードの一覧に出さない */
+    fun clearMemoryOnly() {
+        ensureLoaded()
+        entries.filter { it.memoryOnly }.forEach { remove(it) }
     }
 
     fun clear() {

@@ -149,12 +149,15 @@ internal class NormalWebView @JvmOverloads constructor(
     override var isScrollable: Boolean = false
         private set
     override var isToolbarShowing: Boolean = false
+    /** 色の反転のために文書の始めへ入れたスクリプト */
+    private var colorFilterScript: androidx.webkit.ScriptHandler? = null
+
     override var renderingMode = 0
         set(value) {
             val old = field
             field = value
             // 反転はページの CSS で行う（写真や動画は元の色のまま）
-            PageColorFilter.onModeChanged(this, old, value)
+            colorFilterScript = PageColorFilter.onModeChanged(this, old, value, colorFilterScript)
         }
 
     @Volatile

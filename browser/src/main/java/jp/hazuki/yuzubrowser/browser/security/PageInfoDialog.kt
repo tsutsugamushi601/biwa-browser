@@ -118,7 +118,10 @@ object PageInfoDialog {
 
         // このサイトの許可（Web のサイトだけ）
         if (host != null && (scheme == "https" || scheme == "http")) {
-            val origin = "$scheme://${uri.authority}"
+            // WebView が覚えている形（小文字の名前・既定でない番号だけ付ける）に合わせる
+            val port = uri.port
+            val defaultPort = if (scheme == "https") 443 else 80
+            val origin = "$scheme://${host.lowercase()}" + if (port > 0 && port != defaultPort) ":$port" else ""
             activity.lifecycleScope.launch {
                 val saved = dao.get(host)
                 val location = locationState(origin)
@@ -188,7 +191,7 @@ object PageInfoDialog {
     private suspend fun locationState(origin: String): PermissionState = suspendCancellableCoroutine { cont ->
         val geo = GeolocationPermissions.getInstance()
         geo.getOrigins { origins ->
-            val known = origins?.any { it.toString().trimEnd('/') == origin } == true
+            val known = origins?.any { it.toString().trimEnd('/').lowercase() == origin } == true
             if (!known) {
                 cont.resume(PermissionState.UNCONFIGURED)
             } else {

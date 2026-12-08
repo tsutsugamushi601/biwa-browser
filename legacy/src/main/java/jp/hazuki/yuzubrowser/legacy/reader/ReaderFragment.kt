@@ -16,6 +16,8 @@
 
 package jp.hazuki.yuzubrowser.legacy.reader
 
+import android.webkit.WebSettings
+import android.webkit.CookieManager
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -97,7 +99,10 @@ class ReaderFragment : Fragment() {
     }
 
     override fun onDestroyView() {
-        webView?.destroy()
+        webView?.let {
+            (it.parent as? ViewGroup)?.removeView(it)
+            it.destroy()
+        }
         webView = null
         super.onDestroyView()
     }
@@ -113,7 +118,11 @@ class ReaderFragment : Fragment() {
             // 文字の大きさは CSS で決める（端末の文字の大きさの設定は下で掛ける）
             textZoom = 100
             mediaPlaybackRequiresUserGesture = true
+            // プライベートモードでは、読んだ記事の写真を通信の保存（キャッシュ）に残さない
+            if (AppPrefs.private_mode.get()) cacheMode = WebSettings.LOAD_NO_CACHE
         }
+        // 写真はどれも本文の外のサイトの物。Cookie を送らない（追跡されない・ログイン情報を出さない）
+        CookieManager.getInstance().setAcceptThirdPartyCookies(web, false)
         if (WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)) {
             // 色は自分で決めるので、WebView に暗くさせない
             WebSettingsCompat.setAlgorithmicDarkeningAllowed(web.settings, false)

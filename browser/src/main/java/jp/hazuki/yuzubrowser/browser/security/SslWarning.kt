@@ -49,7 +49,8 @@ class SslWarning(private val activity: Activity) {
     fun show(error: SslError, handler: SslErrorHandler, details: String) {
         val errorHost = Uri.parse(error.url).host.orEmpty()
         if (dialog != null) {
-            if (errorHost == host) handlers.add(handler) else handler.cancel()
+            // 名前の取れない物は同じサイトとみなさない（別の警告をまとめて「進む」にしない）
+            if (errorHost.isNotEmpty() && errorHost == host) handlers.add(handler) else handler.cancel()
             return
         }
         if (activity.isFinishing || activity.isDestroyed) {

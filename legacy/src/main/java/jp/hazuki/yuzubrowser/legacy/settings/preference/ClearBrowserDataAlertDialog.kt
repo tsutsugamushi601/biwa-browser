@@ -15,7 +15,7 @@
  */
 package jp.hazuki.yuzubrowser.legacy.settings.preference
 
-import jp.hazuki.yuzubrowser.legacy.tab.manager.ClosedTabStore
+import jp.hazuki.yuzubrowser.core.tab.ClosedTabStore
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Context

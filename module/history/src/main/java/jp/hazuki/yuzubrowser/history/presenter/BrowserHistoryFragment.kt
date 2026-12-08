@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.history.presenter
 
+import jp.hazuki.yuzubrowser.core.tab.ClosedTabStore
 import android.widget.Toast
 import android.app.Activity.RESULT_OK
 import android.app.AlertDialog
@@ -318,11 +319,16 @@ class BrowserHistoryFragment : Fragment(), BrowserHistoryAdapter.OnHistoryRecycl
             .setSingleChoiceItems(labels, selected) { _, which -> selected = which }
             .setPositiveButton(R.string.delete) { _, _ ->
                 val range = ranges[selected]
+                // 閉じたタブの控えも見たページの記録なので、同じ期間を一緒に消す
+                val closedTabs = ClosedTabStore.get(activity)
                 if (range < 0) {
                     manager.deleteAll()
+                    closedTabs.clear()
                     adapter.reLoad()
                 } else {
-                    val count = manager.deleteSince(System.currentTimeMillis() - range)
+                    val from = System.currentTimeMillis() - range
+                    val count = manager.deleteSince(from)
+                    closedTabs.removeSince(from)
                     adapter.reLoad()
                     Toast.makeText(activity, getString(R.string.delete_history_range_done, count), Toast.LENGTH_SHORT).show()
                 }
