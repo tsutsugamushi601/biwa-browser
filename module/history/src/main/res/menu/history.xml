@@ -28,7 +28,7 @@
 
     <item
         android:id="@+id/delete_all_histories"
-        android:title="@string/delete_all_history"
+        android:title="@string/delete_history_range"
         app:showAsAction="never"/>
 
     <item

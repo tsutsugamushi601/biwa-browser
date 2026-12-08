@@ -66,6 +66,7 @@
     <string name="action_close_right_tab">Close all right tab</string>
     <string name="action_restore_tab">Restore tab</string>
     <string name="action_replicate_tab">Replicate tab</string>
+    <string name="action_closed_tab_list">Recently closed tabs</string>
     <string name="action_show_search">Show search box</string>
     <string name="action_paste_to_search">Paste to search box</string>
     <string name="action_paste_url">Paste URL</string>

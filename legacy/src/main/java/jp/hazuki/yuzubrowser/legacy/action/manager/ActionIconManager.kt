@@ -146,6 +146,7 @@ class ActionIconManager(val info: BrowserInfo) {
             SingleAction.CLOSE_ALL_LEFT -> return info.resourcesByInfo.getDrawable(R.drawable.ic_skip_previous_white_24dp, info.themeByInfo)
             SingleAction.CLOSE_ALL_RIGHT -> return info.resourcesByInfo.getDrawable(R.drawable.ic_skip_next_white_24dp, info.themeByInfo)
             SingleAction.RESTORE_TAB -> return info.resourcesByInfo.getDrawable(R.drawable.ic_redo_white_24dp, info.themeByInfo)
+            SingleAction.CLOSED_TAB_LIST -> return info.resourcesByInfo.getDrawable(R.drawable.ic_history_white_24dp, info.themeByInfo)
             SingleAction.REPLICATE_TAB -> return info.resourcesByInfo.getDrawable(R.drawable.ic_content_copy_white_24dp, info.themeByInfo)
             SingleAction.SHOW_SEARCHBOX -> return info.resourcesByInfo.getDrawable(R.drawable.ic_search_white_24dp, info.themeByInfo)
             SingleAction.PASTE_SEARCHBOX -> return info.resourcesByInfo.getDrawable(R.drawable.ic_content_paste_white_24dp, info.themeByInfo)

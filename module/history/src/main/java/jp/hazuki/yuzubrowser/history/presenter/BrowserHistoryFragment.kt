@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.history.presenter
 
+import android.widget.Toast
 import android.app.Activity.RESULT_OK
 import android.app.AlertDialog
 import android.content.Intent
@@ -275,16 +276,7 @@ class BrowserHistoryFragment : Fragment(), BrowserHistoryAdapter.OnHistoryRecycl
                 return true
             }
             R.id.delete_all_histories -> {
-                AlertDialog.Builder(activity)
-                    .setTitle(R.string.confirm)
-                    .setMessage(R.string.confirm_delete_all_history)
-                    .setPositiveButton(android.R.string.ok) { _, _ ->
-                        manager.deleteAll()
-
-                        adapter.reLoad()
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
+                showDeleteRangeDialog(activity)
                 return true
             }
             R.id.delete_all_displayed_item -> {
@@ -307,6 +299,36 @@ class BrowserHistoryFragment : Fragment(), BrowserHistoryAdapter.OnHistoryRecycl
             }
         }
         return super.onOptionsItemSelected(item)
+    }
+
+    /** 期間を選んで消す（過去1時間・24時間・7日間・4週間・全期間） */
+    private fun showDeleteRangeDialog(activity: android.app.Activity) {
+        val hour = 60L * 60 * 1000
+        val ranges = longArrayOf(hour, 24 * hour, 7 * 24 * hour, 28 * 24 * hour, -1)
+        val labels = arrayOf(
+            getString(R.string.delete_history_range_hour),
+            getString(R.string.delete_history_range_day),
+            getString(R.string.delete_history_range_week),
+            getString(R.string.delete_history_range_month),
+            getString(R.string.delete_history_range_all),
+        )
+        var selected = 0
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.delete_history_range_title)
+            .setSingleChoiceItems(labels, selected) { _, which -> selected = which }
+            .setPositiveButton(R.string.delete) { _, _ ->
+                val range = ranges[selected]
+                if (range < 0) {
+                    manager.deleteAll()
+                    adapter.reLoad()
+                } else {
+                    val count = manager.deleteSince(System.currentTimeMillis() - range)
+                    adapter.reLoad()
+                    Toast.makeText(activity, getString(R.string.delete_history_range_done, count), Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     override fun onCancelMultiSelectMode() {

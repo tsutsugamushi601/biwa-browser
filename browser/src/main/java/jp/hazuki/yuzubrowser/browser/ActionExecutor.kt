@@ -738,6 +738,7 @@ class ActionExecutor(
                 controller.removeTab(i, false)
             }
             SingleAction.RESTORE_TAB -> controller.restoreTab()
+            SingleAction.CLOSED_TAB_LIST -> controller.showClosedTabs()
             SingleAction.REPLICATE_TAB -> controller.openInNewTab(controller.getTab(actionTarget))
             SingleAction.SHOW_SEARCHBOX -> controller.showSearchBox(
                 controller.getTab(actionTarget).url ?: "",

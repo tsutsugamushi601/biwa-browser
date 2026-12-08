@@ -181,6 +181,17 @@
     <string name="tab_restored_succeed">タブを復元しました</string>
     <string name="tab_renderer_gone_reloaded">ページの表示が止まったため、読み込み直しました</string>
     <string name="tab_restored_failed">復元できるタブがありません</string>
+    <string name="closed_tabs">最近閉じたタブ</string>
+    <string name="closed_tabs_clear">一覧を消す</string>
+    <string name="closed_tab_just_now">たった今</string>
+    <string name="delete_history_range">履歴を消す…</string>
+    <string name="delete_history_range_title">消す期間</string>
+    <string name="delete_history_range_hour">過去1時間</string>
+    <string name="delete_history_range_day">過去24時間</string>
+    <string name="delete_history_range_week">過去7日間</string>
+    <string name="delete_history_range_month">過去4週間</string>
+    <string name="delete_history_range_all">全期間</string>
+    <string name="delete_history_range_done">履歴を %d 件消しました</string>
     <string name="tab_restored_setting_error">[ブラウザ設定]-[閉じたタブを保存]をオンにしてください</string>
     <string name="toggle_enable">オンにしました</string>
     <string name="toggle_disable">オフにしました</string>

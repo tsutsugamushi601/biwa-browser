@@ -16,6 +16,8 @@
 
 package jp.hazuki.yuzubrowser.browser
 
+import android.text.format.DateUtils
+import jp.hazuki.yuzubrowser.legacy.tab.manager.ClosedTabStore
 import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.Manifest
 import android.annotation.SuppressLint
@@ -245,7 +247,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     override var isActivityPaused: Boolean = true
         private set
 
-    private var closedTabs: ArrayDeque<Bundle>? = null
+    private val closedTabStore by lazy { ClosedTabStore.get(this) }
     private var webViewFindDialog: WebViewFindDialog? = null
     private var webViewPageFastScroller: WebViewPageFastScroller? = null
     private var webViewAutoScrollManager: WebViewAutoScrollManager? = null
@@ -1074,7 +1076,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     private fun addTab(index: Int, tab: MainTabData) {
         tabManager.addTab(index, tab)
         if (AppPrefs.save_closed_tab.get()) {
-            closedTabs?.poll()
+            closedTabStore.dropNewest()
         }
     }
 
@@ -1106,10 +1108,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             val outState = Bundle()
             oldWeb.saveStateLimited(outState, CLOSED_TAB_STATE_LIMIT)
             outState.putInt(TAB_TYPE, oldData.tabType)
-            val tabs = closedTabs ?: ArrayDeque<Bundle>().also { closedTabs = it }
-            tabs.push(outState)
-            // メモリに置く分なので、古いものから捨てる
-            while (tabs.size > MAX_CLOSED_TABS) tabs.pollLast()
+            // アプリを閉じても残す（プライベートモード中はファイルに書かない）
+            closedTabStore.push(outState, oldData.url ?: oldData.originalUrl, oldData.title, oldData.tabType, isPrivateMode)
         }
 
         oldWeb.setEmbeddedTitleBarMethod(null)
@@ -1257,16 +1257,79 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun restoreTab() {
-        val bundle = closedTabs?.poll()
-        if (bundle == null) {
-            if (AppPrefs.save_closed_tab.get())
-                Toast.makeText(applicationContext, R.string.tab_restored_failed, Toast.LENGTH_SHORT).show()
-            else
-                Toast.makeText(applicationContext, R.string.tab_restored_setting_error, Toast.LENGTH_LONG).show()
+        val closed = closedTabStore.pollNewest()
+        if (closed == null) {
+            showNoClosedTab()
         } else {
-            openInNewTab(bundle)
-            Toast.makeText(applicationContext, R.string.tab_restored_succeed, Toast.LENGTH_SHORT).show()
+            reopenClosedTab(closed.first, closed.second)
         }
+    }
+
+    override fun showClosedTabs() {
+        val entries = closedTabStore.list
+        if (entries.isEmpty()) {
+            showNoClosedTab()
+            return
+        }
+
+        val adapter = object : ArrayAdapter<ClosedTabStore.Entry>(this, 0, entries) {
+            override fun getView(position: Int, view: View?, parent: ViewGroup): View {
+                val v = view ?: layoutInflater.inflate(R.layout.tab_history_list_item, parent, false)
+                val item = getItem(position) ?: return v
+                val now = System.currentTimeMillis()
+                val ago = if (now - item.closedAt < DateUtils.MINUTE_IN_MILLIS) getString(R.string.closed_tab_just_now)
+                    else DateUtils.getRelativeTimeSpanString(item.closedAt, now, DateUtils.MINUTE_IN_MILLIS)
+                v.findViewById<TextView>(R.id.siteTitleText).text = if (item.title.isNullOrEmpty()) item.url else item.title
+                v.findViewById<TextView>(R.id.siteUrlText).text = getString(R.string.closed_tab_item_detail, ago, item.url)
+                val icon = v.findViewById<ImageView>(R.id.siteIconImageView)
+                icon.setImageBitmap(faviconManager.getCached(item.url))
+                icon.tag = item.url
+                if (icon.drawable == null) {
+                    faviconManager.loadAsync(item.url) { bitmap ->
+                        if (icon.tag == item.url) icon.setImageBitmap(bitmap)
+                    }
+                }
+                return v
+            }
+        }
+
+        val listView = ListView(this).also { it.adapter = adapter }
+
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.closed_tabs)
+            .setView(listView)
+            .setNeutralButton(R.string.closed_tabs_clear) { _, _ -> closedTabStore.clear() }
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+
+        listView.setOnItemClickListener { _, _, position, _ ->
+            dialog.dismiss()
+            val entry = adapter.getItem(position) ?: return@setOnItemClickListener
+            val closed = closedTabStore.take(entry.id) ?: return@setOnItemClickListener
+            reopenClosedTab(closed.first, closed.second)
+        }
+
+        dialog.show()
+    }
+
+    private fun showNoClosedTab() {
+        if (AppPrefs.save_closed_tab.get())
+            Toast.makeText(applicationContext, R.string.tab_restored_failed, Toast.LENGTH_SHORT).show()
+        else
+            Toast.makeText(applicationContext, R.string.tab_restored_setting_error, Toast.LENGTH_LONG).show()
+    }
+
+    /** 戻る履歴つきで開く。状態が読めないとき（別の版の WebView が書いた物など）は URL から開き直す */
+    private fun reopenClosedTab(entry: ClosedTabStore.Entry, state: Bundle?) {
+        when {
+            state != null && !state.isEmpty -> openInNewTab(state)
+            entry.url.isNotEmpty() -> openInNewTab(entry.url, entry.tabType)
+            else -> {
+                Toast.makeText(applicationContext, R.string.tab_restored_failed, Toast.LENGTH_SHORT).show()
+                return
+            }
+        }
+        Toast.makeText(applicationContext, R.string.tab_restored_succeed, Toast.LENGTH_SHORT).show()
     }
 
     override fun showSearchBox(query: String, target: Int, openTabType: Int, reverse: Boolean) {
@@ -1504,6 +1567,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (finish_clear and 0x20 != 0) {
             val manager = BrowserHistoryManager.getInstance(this)
             manager.deleteAll()
+            closedTabStore.clear()
         }
         if (finish_clear and 0x40 != 0) {
             contentResolver.delete((applicationContext as BrowserApplication).providerManager.suggestProvider.uriLocal, null, null)
@@ -2053,7 +2117,6 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         private const val TAB_TYPE = "tabType"
         /** 閉じたタブ1つ分の状態の上限（メモリに置く）。 */
         private const val CLOSED_TAB_STATE_LIMIT = 256 * 1024
-        private const val MAX_CLOSED_TABS = 10
         private const val EXTRA_DATA_TARGET = "BrowserActivity.target"
         const val EXTRA_WINDOW_MODE = "window_mode"
         const val EXTRA_SHOULD_OPEN_IN_NEW_TAB = "shouldOpenInNewTab"

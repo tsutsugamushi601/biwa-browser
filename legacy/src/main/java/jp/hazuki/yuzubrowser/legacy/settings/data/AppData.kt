@@ -55,7 +55,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 
 object AppData {
-    private const val PREF_VERSION = 6
+    private const val PREF_VERSION = 7
     private const val TAG = "AppData"
 
     @JvmStatic
@@ -104,6 +104,7 @@ object AppData {
                 list.add(SingleAction.makeInstance(SingleAction.GO_HOME))
                 list.add(SingleAction.makeInstance(SingleAction.SHOW_BOOKMARK))
                 list.add(SingleAction.makeInstance(SingleAction.SHOW_HISTORY))
+                list.add(SingleAction.makeInstance(SingleAction.CLOSED_TAB_LIST))
                 list.add(SingleAction.makeInstance(SingleAction.SHOW_DOWNLOADS))
                 list.add(SingleAction.makeInstance(SingleAction.SHARE_WEB))
                 list.add(SingleAction.makeInstance(SingleAction.FIND_ON_PAGE))
@@ -265,6 +266,10 @@ object AppData {
                 }
             }
 
+            if (prefVersionCode < 7) {
+                addClosedTabListToMenu(context)
+            }
+
             AppPrefs.lastLaunchPrefVersion.set(PREF_VERSION)
             modified = true
         }
@@ -289,6 +294,17 @@ object AppData {
 
     private fun String.toCurrentGoogleSearchUrl(): String =
         OLD_GOOGLE_SEARCH.matchEntire(this)?.let { "https://${it.groupValues[1]}/search?q=%s" } ?: this
+
+    /** 今までの端末のメニューにも「閉じたタブの一覧」を足す（「履歴」の次。無ければ末尾の手前） */
+    private fun addClosedTabListToMenu(context: Context) {
+        val manager = MenuActionManager.getInstance(context)
+        val list = manager.browser_activity.list
+        if (list.any { action -> action.any { it.id == SingleAction.CLOSED_TAB_LIST } }) return
+        val history = list.indexOfFirst { action -> action.any { it.id == SingleAction.SHOW_HISTORY } }
+        val item = jp.hazuki.yuzubrowser.legacy.action.Action(SingleAction.makeInstance(SingleAction.CLOSED_TAB_LIST))
+        if (history >= 0) list.add(history + 1, item) else list.add(item)
+        manager.save(context)
+    }
 
     /** 保存済みの検索 URL のうち、Google の古い入口を今の `/search?q=` に直す。 */
     private fun fixGoogleSearchUrls(context: Context, moshi: Moshi) {

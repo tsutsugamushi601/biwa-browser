@@ -66,6 +66,7 @@
     <string name="action_close_right_tab">右のタブをすべて閉じる</string>
     <string name="action_restore_tab">タブの復元</string>
     <string name="action_replicate_tab">タブの複製</string>
+    <string name="action_closed_tab_list">最近閉じたタブ</string>
     <string name="action_show_search">検索バーの表示</string>
     <string name="action_paste_to_search">検索バーへ貼り付け</string>
     <string name="action_paste_url">クリップボードのテキストを開く</string>

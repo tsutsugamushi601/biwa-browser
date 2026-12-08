@@ -67,6 +67,7 @@
         <item>@string/action_close_right_tab</item>
         <item>@string/action_restore_tab</item>
         <item>@string/action_replicate_tab</item>
+        <item>@string/action_closed_tab_list</item>
         <item>@string/action_show_search</item>
         <item>@string/action_paste_to_search</item>
         <item>@string/action_paste_url</item>

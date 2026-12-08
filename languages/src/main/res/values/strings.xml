@@ -183,6 +183,18 @@
     <string name="tab_restored_succeed">Tab restored!</string>
     <string name="tab_renderer_gone_reloaded">The page stopped responding, so it was reloaded.</string>
     <string name="tab_restored_failed">No closed tab</string>
+    <string name="closed_tabs">Recently closed tabs</string>
+    <string name="closed_tabs_clear">Clear list</string>
+    <string name="closed_tab_just_now">Just now</string>
+    <string name="closed_tab_item_detail" translatable="false">%1$s · %2$s</string>
+    <string name="delete_history_range">Delete history…</string>
+    <string name="delete_history_range_title">Delete history from</string>
+    <string name="delete_history_range_hour">Last hour</string>
+    <string name="delete_history_range_day">Last 24 hours</string>
+    <string name="delete_history_range_week">Last 7 days</string>
+    <string name="delete_history_range_month">Last 4 weeks</string>
+    <string name="delete_history_range_all">All time</string>
+    <string name="delete_history_range_done">Deleted %d pages from history</string>
     <string name="tab_restored_setting_error">Please turn on [Browser settings]-[Save closed tabs]</string>
     <string name="toggle_enable">Enabled!</string>
     <string name="toggle_disable">Disabled!</string>

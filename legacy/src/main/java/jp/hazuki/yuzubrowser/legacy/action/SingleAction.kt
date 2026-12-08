@@ -128,6 +128,7 @@ open class SingleAction : Parcelable {
         const val CLOSE_ALL_RIGHT = 10016
         const val RESTORE_TAB = 10020
         const val REPLICATE_TAB = 10021
+        const val CLOSED_TAB_LIST = 10022
         const val SHOW_SEARCHBOX = 35000
         const val PASTE_SEARCHBOX = 35001
         const val PASTE_GO = 35002

@@ -75,6 +75,12 @@ class BrowserHistoryManager private constructor(context: Context?) {
         db.delete(TABLE_NAME, null, null)
     }
 
+    /** 時刻 [fromMillis] 以降に見たページを消す。消した件数を返す */
+    fun deleteSince(fromMillis: Long): Int {
+        val db = mOpenHelper.writableDatabase
+        return db.delete(TABLE_NAME, "$COLUMN_TIME >= ?", arrayOf(fromMillis.toString()))
+    }
+
     fun getHistoryArray(limit: Int): Array<String> {
         val db = mOpenHelper.readableDatabase
         val histories = ArrayList<String>()

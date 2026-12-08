@@ -15,6 +15,7 @@
  */
 package jp.hazuki.yuzubrowser.legacy.settings.preference
 
+import jp.hazuki.yuzubrowser.legacy.tab.manager.ClosedTabStore
 import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Context
@@ -100,7 +101,11 @@ class ClearBrowserDataAlertDialog @JvmOverloads constructor(context: Context, at
                 3 -> WebViewDatabase.getInstance(con).clearFormData()
                 4 -> BrowserManager.clearWebDatabase()
                 5 -> BrowserManager.clearGeolocation()
-                6 -> BrowserHistoryManager.getInstance(con.applicationContext).deleteAll()
+                6 -> {
+                    BrowserHistoryManager.getInstance(con.applicationContext).deleteAll()
+                    // 閉じたタブの控えも見たページの記録なので、一緒に消す
+                    ClosedTabStore.get(con).clear()
+                }
                 7 -> con.applicationContext.contentResolver.delete(
                     (con.applicationContext as BrowserApplication).providerManager.suggestProvider.uriLocal, null, null)
                 8 -> faviconManager.clear()
