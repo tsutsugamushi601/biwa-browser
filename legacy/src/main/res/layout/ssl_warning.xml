@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 証明書エラーの全画面の警告。安全な方（戻る）を大きく、進む方は「詳細」を開いた奥に置く -->
+<!-- 証明書エラーの全画面の警告。落ち着いた地の色にし、安全な方（戻る）を大きく、進む方は「詳細」を開いた奥に置く -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#8C1D18"
+    android:background="@color/ssl_warning_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -16,9 +16,11 @@
         android:paddingBottom="32dp">
 
         <ImageView
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:background="@drawable/ssl_warning_icon_background"
             android:contentDescription="@null"
+            android:padding="16dp"
             android:src="@drawable/ic_ssl_warning_24dp" />
 
         <TextView
@@ -27,8 +29,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="@string/ssl_warning_title"
-            android:textColor="#FFFFFF"
-            android:textSize="24sp"
+            android:textColor="@color/ssl_warning_title"
+            android:textSize="22sp"
             android:textStyle="bold" />
 
         <TextView
@@ -37,7 +39,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:lineSpacingMultiplier="1.2"
-            android:textColor="#F2FFFFFF"
+            android:textColor="@color/ssl_warning_text"
             android:textSize="16sp" />
 
         <Button
@@ -45,13 +47,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
-            android:backgroundTint="#FFFFFF"
+            android:backgroundTint="@color/ssl_warning_button"
             android:minHeight="48dp"
             android:paddingStart="24dp"
             android:paddingEnd="24dp"
             android:text="@string/ssl_warning_back"
             android:textAllCaps="false"
-            android:textColor="#8C1D18"
+            android:textColor="@color/ssl_warning_button_text"
             android:textSize="16sp" />
 
         <TextView
@@ -62,7 +64,7 @@
             android:background="?android:attr/selectableItemBackground"
             android:gravity="center_vertical"
             android:text="@string/ssl_warning_details"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/ssl_warning_subtext"
             android:textSize="15sp" />
 
         <LinearLayout
@@ -77,7 +79,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="#E6FFFFFF"
+                android:textColor="@color/ssl_warning_subtext"
                 android:textIsSelectable="true"
                 android:textSize="14sp" />
 
@@ -89,7 +91,7 @@
                 android:background="?android:attr/selectableItemBackground"
                 android:minHeight="48dp"
                 android:gravity="center_vertical"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/ssl_warning_subtext"
                 android:textSize="15sp" />
         </LinearLayout>
     </LinearLayout>

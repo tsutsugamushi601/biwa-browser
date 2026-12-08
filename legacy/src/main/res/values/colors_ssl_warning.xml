@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 証明書の警告画面の色。怖がらせすぎないよう、ふだんの画面に近い地の色に控えめな黄色の印 -->
+<resources>
+    <color name="ssl_warning_background">#FAFAF7</color>
+    <color name="ssl_warning_title">#1F1F1F</color>
+    <color name="ssl_warning_text">#44474E</color>
+    <color name="ssl_warning_subtext">#5F6368</color>
+    <color name="ssl_warning_accent">#B26A00</color>
+    <color name="ssl_warning_icon_background">#FFF1D6</color>
+    <color name="ssl_warning_button">#3C5A8A</color>
+    <color name="ssl_warning_button_text">#FFFFFF</color>
+</resources>

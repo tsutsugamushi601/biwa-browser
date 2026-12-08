@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ssl_warning_background">#1E1F22</color>
+    <color name="ssl_warning_title">#E8EAED</color>
+    <color name="ssl_warning_text">#C4C7C5</color>
+    <color name="ssl_warning_subtext">#9AA0A6</color>
+    <color name="ssl_warning_accent">#F2B84B</color>
+    <color name="ssl_warning_icon_background">#3A3222</color>
+    <color name="ssl_warning_button">#A8C7FA</color>
+    <color name="ssl_warning_button_text">#0B2A55</color>
+</resources>

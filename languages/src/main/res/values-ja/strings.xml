@@ -184,11 +184,11 @@
     <string name="closed_tabs">最近閉じたタブ</string>
     <string name="closed_tabs_clear">一覧を消す</string>
     <string name="closed_tab_just_now">たった今</string>
-    <string name="ssl_warning_title">この接続ではプライバシーが守られません</string>
-    <string name="ssl_warning_message">%1$s の証明書に問題があります。パスワード・メッセージ・カード番号などを盗もうとしている人がいるおそれがあります。</string>
-    <string name="ssl_warning_back">安全なところに戻る</string>
-    <string name="ssl_warning_details">詳細</string>
-    <string name="ssl_warning_proceed">危険を承知で %1$s へ進む</string>
+    <string name="ssl_warning_title">このページの安全を確かめられませんでした</string>
+    <string name="ssl_warning_message">%1$s の証明書（サイトの身分証のようなもの）に問題があるため、表示を止めています。本物のサイトではないかもしれないので、パスワードやカード番号などは入力しないでください。</string>
+    <string name="ssl_warning_back">前のページに戻る</string>
+    <string name="ssl_warning_details">くわしく見る</string>
+    <string name="ssl_warning_proceed">内容を分かったうえで %1$s を開く</string>
     <string name="page_info_secure">接続は保護されています</string>
     <string name="page_info_secure_detail">このサイトに送る情報（パスワードやカード番号など）は暗号化されて届きます。</string>
     <string name="page_info_insecure">接続は保護されていません</string>

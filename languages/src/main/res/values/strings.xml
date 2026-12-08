@@ -186,11 +186,11 @@
     <string name="closed_tabs">Recently closed tabs</string>
     <string name="closed_tabs_clear">Clear list</string>
     <string name="closed_tab_just_now">Just now</string>
-    <string name="ssl_warning_title">Your connection is not private</string>
-    <string name="ssl_warning_message">The certificate of %1$s has a problem. Someone may be trying to steal your information, such as passwords, messages or card numbers.</string>
-    <string name="ssl_warning_back">Back to safety</string>
+    <string name="ssl_warning_title">This page could not be verified as safe</string>
+    <string name="ssl_warning_message">The certificate of %1$s has a problem, so the page has been held back. It may not be the real site, so please do not enter passwords or card numbers.</string>
+    <string name="ssl_warning_back">Go back</string>
     <string name="ssl_warning_details">Details</string>
-    <string name="ssl_warning_proceed">Proceed to %1$s (unsafe)</string>
+    <string name="ssl_warning_proceed">Open %1$s anyway</string>
     <string name="page_info_secure">Connection is secure</string>
     <string name="page_info_secure_detail">Information you send to this site, such as passwords or card numbers, is encrypted on the way.</string>
     <string name="page_info_insecure">Connection is not secure</string>

@@ -18,6 +18,7 @@ package jp.hazuki.yuzubrowser.browser.security
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.res.Configuration
 import android.graphics.Paint
 import android.net.Uri
 import android.net.http.SslError
@@ -25,7 +26,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.webkit.SslErrorHandler
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import jp.hazuki.yuzubrowser.legacy.R
@@ -33,6 +36,7 @@ import jp.hazuki.yuzubrowser.legacy.R
 /**
  * 証明書に問題があるときの全画面の警告。
  *
+ * 怖がらせすぎないよう、ふだんの画面に近い地の色に控えめな黄色の印にする。
  * 安全な方（戻る）を大きなボタンにし、進む方は「詳細」を開いた奥に小さく置く。
  * 同じサイトの警告が続けて来たら1枚にまとめ、選んだ答えをすべてに返す。
  * 別のサイトの警告が重なったら、そちらは安全側（止める）で返す。
@@ -83,8 +87,25 @@ class SslWarning(private val activity: Activity) {
             insets
         }
 
-        val d = Dialog(activity, android.R.style.Theme_Material_NoActionBar)
+        // 地の色はふだんの画面に合わせる（夜の表示なら暗く）。上下の帯も同じ色にする
+        val night = (activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        val d = Dialog(
+            activity,
+            if (night) android.R.style.Theme_Material_NoActionBar else android.R.style.Theme_Material_Light_NoActionBar,
+        )
         d.setContentView(view)
+        d.window?.let { w ->
+            val bg = ContextCompat.getColor(activity, R.color.ssl_warning_background)
+            @Suppress("DEPRECATION")
+            w.statusBarColor = bg
+            @Suppress("DEPRECATION")
+            w.navigationBarColor = bg
+            WindowCompat.getInsetsController(w, w.decorView).apply {
+                isAppearanceLightStatusBars = !night
+                isAppearanceLightNavigationBars = !night
+            }
+        }
         d.setOnDismissListener { decide(false) }
         view.findViewById<View>(R.id.sslWarningBack).setOnClickListener {
             decide(false)
