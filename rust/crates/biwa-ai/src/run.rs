@@ -414,7 +414,7 @@ impl Slot {
 fn simple_source(k: SimpleSource, input: &RunInput) -> Option<String> {
     let s = match k {
         SimpleSource::Selection => input.selection.as_deref().unwrap_or(""),
-        SimpleSource::CurrentPageMd => &input.page_markdown,
+        SimpleSource::CurrentPageMd => &text::strip_md_link_urls(&input.page_markdown),
     };
     let s = s.trim();
     (!s.is_empty()).then(|| s.to_owned())
@@ -461,7 +461,8 @@ async fn build_context(
                     .take(*max_tabs as usize)
                     .enumerate()
                 {
-                    out.push_str(&format!("## [{}] {}\nURL: {}\n\n{}\n\n", i + 1, t.title, t.url, t.markdown.trim()));
+                    let body = text::strip_md_link_urls(&t.markdown);
+                    out.push_str(&format!("## [{}] {}\nURL: {}\n\n{}\n\n", i + 1, t.title, t.url, body.trim()));
                     tab_count += 1;
                 }
                 if !out.is_empty() {

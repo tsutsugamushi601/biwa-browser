@@ -132,9 +132,15 @@ internal fun markdownToSpanned(md: String): Spanned {
     return out
 }
 
+/**
+ * `[文字](URL "題")` を探す。URL の中の括弧（Lake_Biwa_(album) など）は1段まで、題は出さない。
+ * 画像（`![…](…)`）は Rust 側で文字に直してから届く。
+ */
+private val MD_LINK = Regex("!?\\[([^\\]\\n]*)]\\(((?:[^()\\s]|\\([^()\\s]*\\))+)(?:\\s+\"[^\"\\n]*\")?\\)")
+
 /** `**太字**` だけを太字にし、`[文字](URL)` は「文字（URL）」にする。 */
 private fun appendInline(out: SpannableStringBuilder, text: String) {
-    val t = text.replace(Regex("!?\\[([^\\]]*)]\\(([^)]*)\\)")) { m ->
+    val t = text.replace(MD_LINK) { m ->
         val label = m.groupValues[1]
         val url = m.groupValues[2]
         if (label.isBlank()) url else "$label（$url）"
@@ -145,11 +151,16 @@ private fun appendInline(out: SpannableStringBuilder, text: String) {
         if (s < 0) break
         val e = rest.indexOf("**", s + 2)
         if (e < 0) break
-        out.append(rest.substring(0, s))
+        out.append(unescapeMd(rest.substring(0, s)))
         val b = out.length
-        out.append(rest.substring(s + 2, e))
+        out.append(unescapeMd(rest.substring(s + 2, e)))
         out.setSpan(StyleSpan(Typeface.BOLD), b, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         rest = rest.substring(e + 2)
     }
-    out.append(rest)
+    out.append(unescapeMd(rest))
 }
+
+/** Markdown の「\」で文字に戻した記号（`\[1\]`・`\*` など）から「\」を外す。 */
+private val MD_ESCAPE = Regex("""\\([\\`*_{}\[\]()#+\-.!|<>~])""")
+
+private fun unescapeMd(s: String): String = if ('\\' in s) s.replace(MD_ESCAPE, "$1") else s

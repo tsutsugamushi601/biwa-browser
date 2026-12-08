@@ -189,6 +189,73 @@ pub fn neutralize_md_images(s: &str) -> String {
     out.replace("![", "！[")
 }
 
+/// AI に送るページの本文から、リンクと画像の URL を落として文字だけにする。
+///
+/// `[文字](URL "題")` → `文字`、`![説明](URL)` → `説明`（説明が無ければ消す）、`[![説明](画像)](URL)` → `説明`。
+/// 本文に URL が並ぶと、AI が訳文・要約にそのまま写して読みにくくなる。送る量（料金）も減る。
+/// ページの URL は別の欄（page.url）で渡すので、リンクの先が要る頼みごとはそちらを使う。
+pub fn strip_md_link_urls(md: &str) -> String {
+    let b = md.as_bytes();
+    let mut out = String::with_capacity(md.len());
+    let mut i = 0;
+    let mut copied = 0;
+    while i < b.len() {
+        let image = b[i] == b'!' && b.get(i + 1) == Some(&b'[');
+        let open = if image { i + 1 } else { i };
+        if b[open] == b'['
+            && !(open > 0 && b[open - 1] == b'\\')
+            && let Some(close) = matching(b, open, b'[', b']')
+            && b.get(close + 1) == Some(&b'(')
+            && let Some(end) = matching(b, close + 1, b'(', b')')
+        {
+            out.push_str(&md[copied..i]);
+            let inner = strip_md_link_urls(md[open + 1..close].trim());
+            // 注の番号へのリンク（[1]・\[1\]）は本文の役に立たないので消す
+            if !is_footnote_ref(&inner) {
+                out.push_str(&inner);
+            }
+            i = end + 1;
+            copied = i;
+            continue;
+        }
+        i += 1;
+    }
+    out.push_str(&md[copied..]);
+    out
+}
+
+/// `[12]`・`\[12\]`・`[注 3]` のような注の番号か。
+fn is_footnote_ref(s: &str) -> bool {
+    let t = s.replace('\\', "");
+    let Some(inner) = t.strip_prefix('[').and_then(|x| x.strip_suffix(']')) else { return false };
+    let inner = inner.trim();
+    let digits = inner.trim_start_matches(|c: char| !c.is_ascii_digit());
+    !inner.is_empty() && inner.chars().count() <= 8 && !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit())
+}
+
+/// `b[start]` の括弧に対応する閉じ括弧の位置（入れ子は数える。`\` の後の括弧は数えない。
+/// 改行をまたぐ物・2000 バイトより長い物は無しとする）。
+fn matching(b: &[u8], start: usize, open: u8, close: u8) -> Option<usize> {
+    let mut depth = 0usize;
+    let mut i = start;
+    while i < b.len() && i - start <= 2000 {
+        match b[i] {
+            b'\\' => i += 1,
+            b'\n' => return None,
+            c if c == open => depth += 1,
+            c if c == close => {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(i);
+                }
+            }
+            _ => {}
+        }
+        i += 1;
+    }
+    None
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -261,5 +328,29 @@ f]: https://evil.example/x".to_owned(),
         let r = redact_pii("連絡は taro@example.com か 090-1234-5678、カード 4111 1111 1111 1111。番号 1234567890123 は別。");
         assert!(r.contains("[メールアドレス]") && r.contains("[電話番号]") && r.contains("[カード番号]"), "{r}");
         assert!(r.contains("1234567890123"), "{r}");
+    }
+
+    #[test]
+    fn strips_link_and_image_urls() {
+        let cases = [
+            ("[滋賀県](https://ja.wikipedia.org/wiki/滋賀県 \"滋賀県\")にある", "滋賀県にある"),
+            ("![地図](https://upload.example/map.png)", "地図"),
+            ("前![](https://x/y.png)後", "前後"),
+            // URL に括弧がある・題に括弧がある
+            ("[Lake Biwa (album)](https://en.wikipedia.org/wiki/Lake_Biwa_(album) \"Lake Biwa (album)\")", "Lake Biwa (album)"),
+            // 画像のリンク・注の番号
+            ("[![写真](https://x/p.jpg)](https://x/page)", "写真"),
+            (r"湖である。[\[1\]](#cite_note-1)", "湖である。"),
+            (r"[[注 3]](#n3)と[[12]](#c12)", "と"),
+            ("[第2章](#s2)", "第2章"),
+            ("**太字**と[a](u)と[b](v)", "**太字**とaとb"),
+        ];
+        for (md, want) in cases {
+            assert_eq!(strip_md_link_urls(md), want, "{md}");
+        }
+        // リンクでない角括弧・閉じていない物・改行をまたぐ物・\[ で始まる物はそのまま
+        for keep in ["配列 a[0] と (注)", "[閉じない](https://x", "[改行\nあり](https://x)", r"\[x](y)"] {
+            assert_eq!(strip_md_link_urls(keep), keep);
+        }
     }
 }
