@@ -31,8 +31,10 @@ open class ThemeActivity : AppCompatActivity() {
 
     override fun attachBaseContext(newBase: Context) {
         val application = newBase.applicationContext
-        if (!ThemeData.isLoaded()) {
-            ThemeData.createInstance(application, PrefPool.getSharedPref(application).getString(theme_setting, ThemeData.THEME_LIGHT))
+        val themeSetting = PrefPool.getSharedPref(application).getString(theme_setting, ThemeData.THEME_SYSTEM)
+        // 「端末に合わせる」なら、端末のダークモードが変わって画面が作り直されたときに読み直す
+        if (!ThemeData.isLoaded() || ThemeData.isStale(themeSetting)) {
+            ThemeData.createInstance(application, themeSetting)
         }
 
         val isLightMode = isLightMode()

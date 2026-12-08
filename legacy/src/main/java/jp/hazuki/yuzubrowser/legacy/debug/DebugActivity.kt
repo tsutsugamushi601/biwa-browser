@@ -40,7 +40,7 @@ class DebugActivity : ThemeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.fragment_base)
-        title = "Debug mode"
+        title = getString(R.string.debug_menu)
 
         supportFragmentManager.beginTransaction()
             .replace(R.id.container, DebugFragment())
@@ -82,11 +82,6 @@ class DebugActivity : ThemeActivity() {
 
             findPreference<Preference>("core_self_check")!!.setOnPreferenceClickListener {
                 runCoreSelfCheck()
-                true
-            }
-
-            findPreference<Preference>("language")!!.setOnPreferenceClickListener {
-                LanguageFragment().show(childFragmentManager, "language")
                 true
             }
 
@@ -140,25 +135,6 @@ class DebugActivity : ThemeActivity() {
                 }
                 .setNegativeButton(android.R.string.cancel, null)
             return builder.create()
-        }
-    }
-
-    class LanguageFragment : DialogFragment() {
-        override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-            val activity = activity ?: throw IllegalStateException()
-            val names = activity.resources.getStringArray(R.array.language_list)
-            val values = activity.resources.getStringArray(R.array.language_value)
-            val checked = values.indexOf(AppPrefs.language.get())
-
-            return AlertDialog.Builder(activity)
-                .setTitle("Language")
-                .setSingleChoiceItems(names, checked) { dialog, which ->
-                    AppPrefs.language.set(values[which])
-                    AppPrefs.commit(activity, AppPrefs.language)
-                    dialog.dismiss()
-                }
-                .setNegativeButton(android.R.string.cancel, null)
-                .create()
         }
     }
 }

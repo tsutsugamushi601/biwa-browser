@@ -20,6 +20,7 @@ import android.app.AlertDialog
 import android.app.Dialog
 import android.os.Bundle
 import android.webkit.WebView
+import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import androidx.preference.Preference
 import jp.hazuki.yuzubrowser.core.utility.extensions.getVersionName
@@ -28,6 +29,7 @@ import jp.hazuki.yuzubrowser.legacy.licenses.LicensesActivity
 import jp.hazuki.yuzubrowser.legacy.utils.AppUtils
 import jp.hazuki.yuzubrowser.legacy.utils.extensions.setClipboardWithToast
 import jp.hazuki.yuzubrowser.ui.extensions.intentFor
+import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 
 class AboutFragment : YuzuPreferenceFragment() {
 
@@ -42,7 +44,19 @@ class AboutFragment : YuzuPreferenceFragment() {
             summary = activity.getVersionName()
         }
 
-        findPreference<Preference>("build")!!.summary = activity.getString(R.string.package_build)
+        findPreference<Preference>("build")!!.run {
+            summary = activity.getString(R.string.package_build)
+            var taps = 0
+            setOnPreferenceClickListener {
+                if (AppPrefs.debug_menu.get()) return@setOnPreferenceClickListener true
+                if (++taps >= DEBUG_UNLOCK_TAPS) {
+                    AppPrefs.debug_menu.set(true)
+                    AppPrefs.commit(activity, AppPrefs.debug_menu)
+                    Toast.makeText(activity, R.string.debug_menu_unlocked, Toast.LENGTH_SHORT).show()
+                }
+                true
+            }
+        }
         findPreference<Preference>("build_time")!!.summary = activity.getString(R.string.package_build_time)
 
         findPreference<Preference>("osl")!!.setOnPreferenceClickListener {
@@ -63,6 +77,10 @@ class AboutFragment : YuzuPreferenceFragment() {
                 .show()
             true
         }
+    }
+
+    companion object {
+        private const val DEBUG_UNLOCK_TAPS = 7
     }
 
     class TranslationDialog : DialogFragment() {

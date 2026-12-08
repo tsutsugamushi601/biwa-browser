@@ -58,7 +58,9 @@ class ThemePreference(context: Context, attrs: AttributeSet) : ListPreference(co
         val themeList = ArrayList<String>()
         val valueList = ArrayList<String>()
 
-        //Add default
+        // 入っているテーマ
+        themeList.add(context.getString(R.string.pref_system_theme))
+        valueList.add(ThemeData.THEME_SYSTEM)
         themeList.add(context.getString(R.string.pref_dark_theme))
         valueList.add("")
         themeList.add(context.getString(R.string.pref_light_theme))

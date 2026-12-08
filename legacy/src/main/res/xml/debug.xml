@@ -43,11 +43,6 @@
         android:title="Core self-check"
         app:iconSpaceReserved="false" />
 
-    <Preference
-        android:key="language"
-        android:title="Language"
-        app:iconSpaceReserved="false" />
-
 
     <PreferenceCategory
         android:title="@string/pref_log"

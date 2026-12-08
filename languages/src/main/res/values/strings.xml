@@ -389,4 +389,6 @@
     <string name="media_pause">Pause</string>
     <string name="media_close">Close</string>
     <string name="video_player_error">Cannot play this video here. Opening it in another app</string>
+    <string name="debug_menu">Debug screen</string>
+    <string name="debug_menu_unlocked">The debug screen is now in the settings menu</string>
 </resources>

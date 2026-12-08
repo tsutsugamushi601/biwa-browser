@@ -16,6 +16,9 @@
 
 package jp.hazuki.yuzubrowser.legacy.settings.data
 
+import android.app.LocaleManager
+import android.os.Build
+import android.os.LocaleList
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.ActivityInfo
@@ -52,7 +55,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 
 object AppData {
-    private const val PREF_VERSION = 5
+    private const val PREF_VERSION = 6
     private const val TAG = "AppData"
 
     @JvmStatic
@@ -249,6 +252,16 @@ object AppData {
                 // （昔の作りは初期値も書き込んでいたので、初期値を変えるだけでは今までの端末に効かない）
                 if (AppPrefs.web_customview_oritentation.get() == ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE) {
                     AppPrefs.web_customview_oritentation.set(WebCustomViewHandler.ORIENTATION_MATCH_VIDEO)
+                }
+            }
+
+            if (prefVersionCode < 6) {
+                // アプリの中で選んだ言語は、Android 13 以降なら端末の「アプリの言語」へ移す
+                // （アプリの中の設定が残っていると、端末の設定アプリで選び直しても効かない）
+                val language = AppPrefs.language.get()
+                if (!language.isNullOrEmpty() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    context.getSystemService(LocaleManager::class.java)?.applicationLocales = LocaleList.forLanguageTags(language)
+                    AppPrefs.language.set("")
                 }
             }
 

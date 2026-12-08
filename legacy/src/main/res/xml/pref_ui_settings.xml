@@ -31,6 +31,11 @@
         app:iconSpaceReserved="false" />
 
     <Preference
+        android:key="app_language"
+        android:title="@string/pref_app_language"
+        app:iconSpaceReserved="false" />
+
+    <Preference
         android:key="theme_management"
         android:title="@string/theme_management"
         app:iconSpaceReserved="false" />

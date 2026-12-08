@@ -17,6 +17,8 @@
 package jp.hazuki.yuzubrowser.ui.theme
 
 import android.content.Context
+import android.content.res.Resources
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -252,6 +254,8 @@ class ThemeData private constructor() {
 
     companion object {
         const val THEME_LIGHT = "theme://internal/light"
+        /** 端末のダークモードに合わせて、ライトとダークを切り替える */
+        const val THEME_SYSTEM = "theme://internal/system"
 
         private var sInstance: ThemeData? = null
 
@@ -268,7 +272,7 @@ class ThemeData private constructor() {
 
         @JvmStatic
         fun createInstanceIfNeed(context: Context, folder: String?): ThemeData? {
-            return if (!sIsLoaded || folder != sLoadedTheme) {
+            return if (!sIsLoaded || folder != sLoadedTheme || isStale(folder)) {
                 createInstance(context, folder)
             } else {
                 sInstance
@@ -284,6 +288,11 @@ class ThemeData private constructor() {
             } else if (THEME_LIGHT == folder) {
                 sInstance = createLightTheme(context)
                 sLoadedTheme = folder
+            } else if (THEME_SYSTEM == folder) {
+                val night = isSystemNight()
+                sInstance = if (night) null else createLightTheme(context) // null はダーク（標準）
+                sLoadedTheme = folder
+                sLoadedNight = night
             } else {
                 val file = File(context.getExternalFilesDir("theme"), folder!!)
                 if (!file.exists() || !file.isDirectory) {
@@ -305,6 +314,17 @@ class ThemeData private constructor() {
 
         @JvmStatic
         fun isLoaded(): Boolean = sIsLoaded
+
+        /** 端末に合わせるテーマで、読み込んだ後に端末のダークモードが切り替わった */
+        @JvmStatic
+        fun isStale(folder: String?): Boolean =
+            folder == THEME_SYSTEM && (sLoadedTheme != THEME_SYSTEM || sLoadedNight != isSystemNight())
+
+        /** 端末（アプリではなく）がダークモードか */
+        private fun isSystemNight(): Boolean =
+            Resources.getSystem().configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+        private var sLoadedNight: Boolean? = null
 
         @JvmStatic
         fun getLoadedTheme(): String? = sLoadedTheme

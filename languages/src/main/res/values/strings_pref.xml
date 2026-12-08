@@ -323,6 +323,7 @@
     <string name="pref_search_suggest_engine">Search suggest engine</string>
 
     <string name="pref_number_of_tab_to_cache">Number of tabs to cache</string>
+    <string name="pref_system_theme">Follow the device</string>
     <string name="pref_dark_theme">Dark theme</string>
     <string name="pref_light_theme">Light theme</string>
     <string name="pref_web_theme_mode">Web theme</string>
@@ -484,4 +485,5 @@
     <string name="pref_ad_block_use_cosmetic_filtering_summary">Also hide the empty frames left by blocked ads (element hiding filters)</string>
     <string name="pref_send_usage">Send usage statistics</string>
     <string name="pref_send_usage_summary">Disable to stop sending anonymous usage data and crash reports</string>
+    <string name="pref_app_language">Language</string>
 </resources>

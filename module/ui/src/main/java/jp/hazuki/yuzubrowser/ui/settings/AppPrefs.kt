@@ -220,7 +220,7 @@ object AppPrefs {
     @JvmField
     val detailed_log = BooleanContainer("detailed_log", false)
     @JvmField
-    val theme_setting = StringContainer("theme_setting", ThemeData.THEME_LIGHT)
+    val theme_setting = StringContainer("theme_setting", ThemeData.THEME_SYSTEM)
     @JvmField
     val resblock_enable = BooleanContainer("resblock_enable", false)
     @JvmField
@@ -313,6 +313,9 @@ object AppPrefs {
     val menu_icon = BooleanContainer("menu_icon", true)
     @JvmField
     val language = StringContainer("language", "")
+    /** 設定の右上に「デバッグ用の画面」を出す（「ビルド」を7回たたくと入る。デバッグ版はいつも出す） */
+    @JvmField
+    val debug_menu = BooleanContainer("debug_menu", false)
     @JvmField
     val whiteBackground = BooleanContainer("white_background", true)
     //UI

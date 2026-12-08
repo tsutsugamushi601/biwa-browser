@@ -323,6 +323,7 @@
     <string name="pref_search_suggest_engine">検索サジェストエンジン</string>
 
     <string name="pref_number_of_tab_to_cache">メモリに保持するタブ数</string>
+    <string name="pref_system_theme">端末に合わせる</string>
     <string name="pref_dark_theme">ダークテーマ</string>
     <string name="pref_light_theme">ライトテーマ</string>
     <string name="pref_web_theme_mode">Webテーマ</string>
@@ -483,4 +484,5 @@
     <string name="pref_ad_block_use_cosmetic_filtering_summary">止めた広告の跡に残る空の枠も隠します（要素隠蔽フィルタ）</string>
     <string name="pref_send_usage">使用統計情報の送信</string>
     <string name="pref_send_usage_summary">匿名の使用統計情報とクラッシュログの送信を停止するには無効にしてください</string>
+    <string name="pref_app_language">言語</string>
 </resources>

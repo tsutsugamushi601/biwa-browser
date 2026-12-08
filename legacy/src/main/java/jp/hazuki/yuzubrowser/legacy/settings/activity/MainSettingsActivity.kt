@@ -28,6 +28,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import jp.hazuki.yuzubrowser.core.utility.extensions.getResColor
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.debug.DebugActivity
+import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.app.ThemeActivity
 
 @AndroidEntryPoint
@@ -67,7 +68,10 @@ class MainSettingsActivity : ThemeActivity(), PreferenceFragmentCompat.OnPrefere
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add("Debug mode").intent = Intent(this, DebugActivity::class.java)
+        // ふつうの人には出さない（デバッグ版か、「このアプリについて」の「ビルド」を7回たたいたときだけ）
+        if (resources.getBoolean(R.bool.package_debug) || AppPrefs.debug_menu.get()) {
+            menu.add(R.string.debug_menu).intent = Intent(this, DebugActivity::class.java)
+        }
         return super.onCreateOptionsMenu(menu)
     }
 
