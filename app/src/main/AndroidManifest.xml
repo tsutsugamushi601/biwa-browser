@@ -61,6 +61,7 @@
             android:alwaysRetainTaskState="true"
             android:configChanges="screenLayout|smallestScreenSize|keyboardHidden|orientation|screenSize"
             android:launchMode="singleInstance"
+            android:supportsPictureInPicture="true"
             android:theme="@style/BrowserThemeDayNight.Browser">
             <meta-data
                 android:name="android.app.shortcuts"

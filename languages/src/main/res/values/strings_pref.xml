@@ -94,6 +94,9 @@
     <string name="pref_oritentation_portrait">Portrait</string>
     <string name="pref_oritentation_sensor">Sensor</string>
     <string name="pref_oritentation_no_sensor">No sensor</string>
+    <string name="pref_oritentation_match_video">Match the video</string>
+    <string name="pref_web_video_pip">Picture-in-picture for full screen video</string>
+    <string name="pref_web_video_pip_summary">Keep playing in a small window when you go home while watching a full screen video</string>
     <string name="pref_search_url">Search engine URL settings</string>
     <string name="pref_search_url_error">%s not found</string>
     <string name="pref_lpress_settings">Long press settings</string>

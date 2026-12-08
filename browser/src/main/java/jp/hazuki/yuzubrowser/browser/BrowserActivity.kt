@@ -20,8 +20,11 @@ import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.AlertDialog
+import android.app.PictureInPictureParams
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
 import android.content.res.AssetManager
 import android.content.res.Configuration
 import android.content.res.Resources
@@ -32,11 +35,13 @@ import android.os.*
 import android.print.PrintManager
 import android.text.TextUtils
 import android.util.Log
+import android.util.Rational
 import android.view.*
 import android.webkit.*
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.lifecycle.Lifecycle
 import androidx.core.app.ActivityCompat
 import androidx.documentfile.provider.DocumentFile
 import androidx.webkit.WebViewCompat
@@ -540,6 +545,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     private fun getScreenState(): SystemUiController.State {
+        // 全画面の動画を見ている間は、ブラウザの全画面の設定にかかわらずバーを全部隠す
+        if (webCustomViewHandler?.isCustomViewShowing == true) return SystemUiController.State.HIDE_ALL_BAR
         return if (isFullscreenMode) {
             when (AppPrefs.fullscreen_hide_mode.get()) {
                 1 -> SystemUiController.State.HIDE_NAVIGATION_BAR
@@ -611,7 +618,10 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         // currentTabData は使わない。今のタブを捨てた後に別のタブの知らせが来ると、
         // currentTabData がその場で WebView を作り直し、落ちたプロセスにつながってしまう
         val isCurrent = tabManagerIn.indexOf(tab.id) == tabManagerIn.currentTabNo
-        if (isCurrent) detachWebView(tab, pause = false)
+        if (isCurrent) {
+            closeCustomView() // 全画面の動画は落ちたページの物
+            detachWebView(tab, pause = false)
+        }
         tabManagerIn.discardWebView(tab)
         if (isCurrent && !isActivityDestroyed) {
             // 最後に保存した状態（無ければ URL）から作り直して表示する。
@@ -785,7 +795,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (menuWindow.isShowing) {
             menuWindow.dismiss()
         } else if (webCustomViewHandler?.isCustomViewShowing == true) {
-            webCustomViewHandler!!.hideCustomView(this)
+            closeCustomView()
         } else if (subGestureView != null) {
             binding.superFrameLayout.removeView(subGestureView)
             subGestureView = null
@@ -983,6 +993,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     private fun switchTab(target: Int) {
+        // 全画面の動画（小窓を含む）はそのタブの物。タブが替わるならやめる（外のアプリからリンクを開いた時など）
+        closeCustomView()
         val oldTab = tabManagerIn.currentTabData
         val newTab = tabManagerIn[target]
 
@@ -1288,14 +1300,126 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun showCustomView(view: View, callback: WebChromeClient.CustomViewCallback) {
-        if (webCustomViewHandler == null) {
-            webCustomViewHandler = WebCustomViewHandler(binding.fullscreenLayout)
-        }
-        webCustomViewHandler!!.showCustomView(this, view, AppPrefs.web_customview_oritentation.get(), callback)
+        val custom = webCustomViewHandler
+            ?: WebCustomViewHandler(binding.fullscreenLayout).also { webCustomViewHandler = it }
+        val orientation = AppPrefs.web_customview_oritentation.get()
+        if (!custom.showCustomView(this, view, orientation, callback)) return
+        fullscreenVideoSession++
+        setFullscreenIfEnable() // 画面のバーを全部隠す（getScreenState）
+        measureFullscreenVideo(orientation == WebCustomViewHandler.ORIENTATION_MATCH_VIDEO)
+        updatePictureInPictureParams()
     }
 
     override fun hideCustomView() {
-        webCustomViewHandler?.hideCustomView(this)
+        closeCustomView()
+    }
+
+    /** 全画面の動画をやめて、画面のバーと小窓の設定を元に戻す */
+    private fun closeCustomView() {
+        val custom = webCustomViewHandler ?: return
+        if (!custom.isCustomViewShowing) return
+        fullscreenVideoSession++ // 聞き直しの途中の答えを捨てる
+        custom.hideCustomView(this)
+        setFullscreenIfEnable()
+        updatePictureInPictureParams()
+    }
+
+    /**
+     * 全画面の動画の大きさをページに聞いて、向き（設定が「動画に合わせる」のとき）と小窓の形を決める。
+     * ページ側の全画面がまだ決まっていない・読み込み前で大きさが 0 のときは、少しずつ待って聞き直す。
+     * わからなければ（別のサイトの枠の中の動画など）今までどおり横にする
+     */
+    private fun measureFullscreenVideo(
+        matchOrientation: Boolean,
+        attempt: Int = 0,
+        session: Int = fullscreenVideoSession,
+    ) {
+        if (session != fullscreenVideoSession) return
+        val web = tabManagerIn.currentTabData?.mWebView
+        if (web == null) {
+            if (matchOrientation) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            return
+        }
+        web.evaluateJavascript(WebCustomViewHandler.VIDEO_SIZE_SCRIPT) { result ->
+            val custom = webCustomViewHandler
+            if (isActivityDestroyed || custom == null || !custom.isCustomViewShowing) return@evaluateJavascript
+            if (session != fullscreenVideoSession) return@evaluateJavascript // もう別の全画面になった
+            val size = result?.let { VIDEO_SIZE_RESULT.find(it) }
+            val w = size?.groupValues?.get(1)?.toIntOrNull() ?: 0
+            val h = size?.groupValues?.get(2)?.toIntOrNull() ?: 0
+            val notYet = result == "\"wait\"" || (size != null && (w == 0 || h == 0))
+            when {
+                w > 0 && h > 0 -> {
+                    custom.applyVideoSize(this, w, h, matchOrientation)
+                    updatePictureInPictureParams()
+                }
+                notYet && attempt < VIDEO_SIZE_MAX_ATTEMPTS -> handler.postDelayed({
+                    measureFullscreenVideo(matchOrientation, attempt + 1, session)
+                }, VIDEO_SIZE_RETRY_MS)
+                matchOrientation -> requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+            }
+        }
+    }
+
+    /** 全画面の動画を出すたび・やめるたびに増やす。遅れて届いた答えが別の全画面に効かないように */
+    private var fullscreenVideoSession = 0
+
+    private val canPictureInPicture: Boolean by lazy {
+        packageManager.hasSystemFeature(PackageManager.FEATURE_PICTURE_IN_PICTURE)
+    }
+
+    /** 全画面の動画を見ているときだけ、ホームに戻ると小窓で続ける */
+    private val wantsPictureInPicture: Boolean
+        get() = canPictureInPicture && AppPrefs.web_video_pip.get() &&
+            webCustomViewHandler?.isCustomViewShowing == true
+
+    private fun buildPictureInPictureParams(): PictureInPictureParams {
+        val builder = PictureInPictureParams.Builder()
+        webCustomViewHandler?.videoAspect?.let { aspect ->
+            // 小窓の縦横比は 1:2.39〜2.39:1 まで（外れると例外になる）
+            val ratio = aspect.toFloat()
+            builder.setAspectRatio(when {
+                ratio > 2.39f -> Rational(239, 100)
+                ratio < 1 / 2.39f -> Rational(100, 239)
+                else -> aspect
+            })
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            builder.setAutoEnterEnabled(wantsPictureInPicture)
+            builder.setSeamlessResizeEnabled(false) // 動画は形を変えるとき一度消した方がきれい
+        }
+        return builder.build()
+    }
+
+    private fun updatePictureInPictureParams() {
+        if (!canPictureInPicture) return
+        try {
+            setPictureInPictureParams(buildPictureInPictureParams())
+        } catch (e: IllegalArgumentException) {
+            Logger.w(TAG, "PiP params: ${e.message}")
+        } catch (e: IllegalStateException) {
+            Logger.w(TAG, "PiP params: ${e.message}")
+        }
+    }
+
+    override fun onUserLeaveHint() {
+        super.onUserLeaveHint()
+        // Android 12 以降は setAutoEnterEnabled で自動で小窓になる
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && wantsPictureInPicture) {
+            try {
+                enterPictureInPictureMode(buildPictureInPictureParams())
+            } catch (e: IllegalStateException) {
+                Logger.w(TAG, "PiP: ${e.message}")
+            }
+        }
+    }
+
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        // 小窓を閉じた（×か、下へ払った）ときは止まった状態で知らせが来る。全画面もやめてページに戻しておく
+        if (!isInPictureInPictureMode && lifecycle.currentState == Lifecycle.State.CREATED) {
+            closeCustomView()
+        }
     }
 
     override fun requestAdjustWebView() {
@@ -1653,11 +1777,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
             toolbar.onFullscreenChanged(enable)
 
-            if (enable) {
-                uiController.barState = getScreenState()
-            } else {
-                uiController.barState = SystemUiController.State.NORMAL
-            }
+            uiController.barState = getScreenState()
             uiController.updateConfigureIfNeed()
         }
 
@@ -1898,6 +2018,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     companion object {
         private const val SAVE_AFTER_TAB_SWITCH_DELAY_MS = 500L
         private const val TAG = "BrowserActivity"
+        /** VIDEO_SIZE_SCRIPT の答え（[幅,高さ]）を読む */
+        private val VIDEO_SIZE_RESULT = Regex("""\[\s*(\d+)\s*,\s*(\d+)\s*]""")
+        /** 全画面の動画の大きさを聞き直す間隔と回数（合わせて約2秒） */
+        private const val VIDEO_SIZE_RETRY_MS = 150L
+        private const val VIDEO_SIZE_MAX_ATTEMPTS = 12
 
         /** 指を離してから、ページの大きさ（余白）を直すまでの待ち時間（ミリ秒） */
         private const val ADJUST_AFTER_TOUCH_DELAY = 500L

@@ -367,10 +367,16 @@
         android:title="@string/pref_oritentation"
         app:iconSpaceReserved="false" />
     <jp.hazuki.yuzubrowser.ui.preference.StrToIntListPreference
-        android:entries="@array/pref_oritentation_list"
-        android:entryValues="@array/pref_oritentation_values"
+        android:entries="@array/pref_video_oritentation_list"
+        android:entryValues="@array/pref_video_oritentation_values"
         android:key="web_customview_oritentation"
         android:title="@string/pref_web_customview_oritentation"
+        app:iconSpaceReserved="false" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="web_video_pip"
+        android:summary="@string/pref_web_video_pip_summary"
+        android:title="@string/pref_web_video_pip"
         app:iconSpaceReserved="false" />
 
     <SwitchPreference

@@ -97,8 +97,12 @@ object AppPrefs {
     val load_overview = BooleanContainer("load_overview", true)
     @JvmField
     val web_wideview = BooleanContainer("web_wideview", true)
+    /** 100 は「動画に合わせる」（WebCustomViewHandler.ORIENTATION_MATCH_VIDEO） */
     @JvmField
-    val web_customview_oritentation = IntContainer("web_customview_oritentation", ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)
+    val web_customview_oritentation = IntContainer("web_customview_oritentation", 100)
+    /** 全画面の動画を見ているときにホームへ戻ると、小窓（ピクチャー・イン・ピクチャー）で続ける */
+    @JvmField
+    val web_video_pip = BooleanContainer("web_video_pip", true)
     @JvmField
     val tab_action_sensitivity = IntContainer("tab_action_sensitivity", 150)
     @JvmField

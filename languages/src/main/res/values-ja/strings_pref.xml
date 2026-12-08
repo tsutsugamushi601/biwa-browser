@@ -94,6 +94,9 @@
     <string name="pref_oritentation_portrait">縦向き</string>
     <string name="pref_oritentation_sensor">センサー</string>
     <string name="pref_oritentation_no_sensor">センサーに従わない</string>
+    <string name="pref_oritentation_match_video">動画に合わせる</string>
+    <string name="pref_web_video_pip">全画面の動画を小窓で続ける</string>
+    <string name="pref_web_video_pip_summary">全画面で動画を見ているときにホームへ戻ると、小さな窓で再生を続けます</string>
     <string name="pref_search_url">検索エンジンのURL設定</string>
     <string name="pref_search_url_error">%sがありません</string>
     <string name="pref_lpress_settings">ロングタップ設定</string>

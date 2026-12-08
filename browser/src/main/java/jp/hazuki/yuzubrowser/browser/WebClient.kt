@@ -23,7 +23,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.net.http.SslError
 import android.os.Message
@@ -960,9 +959,11 @@ class WebClient(
             }
         }
 
-        override fun getDefaultVideoPoster(): Bitmap? {
-            return BitmapFactory.decodeResource(controller.resourcesByInfo, R.drawable.ic_movie_play_white)
-        }
+        /**
+         * 再生前の動画に出す絵。透明な1点にして、Chrome と同じく黒地に再生ボタンだけを出す
+         * （null だと WebView の灰色の絵が出る。前は図形データを写真として読んで毎回 null だった）
+         */
+        override fun getDefaultVideoPoster(): Bitmap = emptyVideoPoster
     }
 
     private fun checkUrl(data: MainTabData, url: String, uri: Uri): Boolean {
@@ -1308,5 +1309,8 @@ class WebClient(
 
     companion object {
         private const val TAG = "WebClient"
+
+        /** 動画の仮画像（透明な1点）。全部の動画で使い回す */
+        private val emptyVideoPoster: Bitmap by lazy { Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888) }
     }
 }

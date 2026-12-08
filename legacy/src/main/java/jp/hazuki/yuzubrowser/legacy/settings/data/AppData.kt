@@ -18,6 +18,7 @@ package jp.hazuki.yuzubrowser.legacy.settings.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.pm.ActivityInfo
 import android.os.Environment
 import com.squareup.moshi.Moshi
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDatabase
@@ -42,6 +43,7 @@ import jp.hazuki.yuzubrowser.legacy.useragent.init
 import jp.hazuki.yuzubrowser.legacy.useragent.upgrade
 import jp.hazuki.yuzubrowser.legacy.webencode.WebTextEncode
 import jp.hazuki.yuzubrowser.legacy.webencode.WebTextEncodeList
+import jp.hazuki.yuzubrowser.legacy.webkit.WebCustomViewHandler
 import jp.hazuki.yuzubrowser.search.model.provider.SearchSuggestProviders
 import jp.hazuki.yuzubrowser.search.model.provider.SearchUrl
 import jp.hazuki.yuzubrowser.search.repository.SearchUrlManager
@@ -50,7 +52,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 
 object AppData {
-    private const val PREF_VERSION = 4
+    private const val PREF_VERSION = 5
     private const val TAG = "AppData"
 
     @JvmStatic
@@ -240,6 +242,14 @@ object AppData {
 
             if (prefVersionCode < 4) {
                 renameBuiltinFilterList(abpDatabase)
+            }
+
+            if (prefVersionCode < 5) {
+                // 全画面の動画の向き: 昔の初期値「横」のままなら、新しい初期値「動画に合わせる」へ
+                // （昔の作りは初期値も書き込んでいたので、初期値を変えるだけでは今までの端末に効かない）
+                if (AppPrefs.web_customview_oritentation.get() == ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE) {
+                    AppPrefs.web_customview_oritentation.set(WebCustomViewHandler.ORIENTATION_MATCH_VIDEO)
+                }
             }
 
             AppPrefs.lastLaunchPrefVersion.set(PREF_VERSION)
