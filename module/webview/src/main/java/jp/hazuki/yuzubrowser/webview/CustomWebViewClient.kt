@@ -167,8 +167,20 @@ open class CustomWebViewClient : WebViewClient() {
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
         if (view !is CustomWebView) return false
         if (request.isForMainFrame && shouldOpenExternally(view, request.url)) return true
+        if (request.isForMainFrame) {
+            rewriteMainFrameUrl(view, request.url.toString())?.let {
+                view.loadUrl(it)
+                return true
+            }
+        }
         return shouldOverrideUrlLoading(view, request.url.toString(), request.url)
     }
+
+    /**
+     * ページ全体の移動の URL を書き換えるなら、その URL を返す（この WebView で開き直す）。iframe の中では呼ばれない。
+     * 書き換えた URL でまた呼ばれるので、同じ URL を返し続けないこと。
+     */
+    open fun rewriteMainFrameUrl(web: CustomWebView, url: String): String? = null
 
     /**
      * ページ全体の移動（リダイレクトを含む）のうち、この WebView では開かずに外のブラウザへ渡す物なら、

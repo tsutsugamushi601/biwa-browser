@@ -18,9 +18,7 @@
 package org.biwa.core
 
 import android.content.Context
-import android.util.Log
 import org.biwa.core.ffi.BiwaRustCore
-import org.biwa.core.ffi.NativeLogSink
 import java.io.File
 
 /**
@@ -30,8 +28,6 @@ import java.io.File
  * できれば裏のスレッドで先に呼んでおく）。
  */
 object BiwaCore {
-    private const val TAG = "BiwaCore"
-
     /** 作り済みならそれを、まだなら null（ここでは作らない）。 */
     @JvmStatic
     fun peek(): BiwaRustCore? = core
@@ -49,24 +45,10 @@ object BiwaCore {
 
     private fun create(app: Context): BiwaRustCore {
         BiwaNative.initPlatformVerifier(app)
+        // 広告ブロックが「よそのサイトか」を見分ける一覧。コア（広告ブロックの Engine）を作る前に渡す
+        FastAdblock.loadPublicSuffixes()
         val dataDir = File(app.noBackupFilesDir, "biwa_core")
         val cacheDir = File(app.cacheDir, "biwa_core")
-        return BiwaRustCore(dataDir.absolutePath, cacheDir.absolutePath, LogcatSink)
-    }
-
-    /** Rust のログを logcat へ。 */
-    private object LogcatSink : NativeLogSink {
-        override fun onLog(level: String, target: String, message: String) {
-            val priority = when (level) {
-                "ERROR" -> Log.ERROR
-                "WARN" -> Log.WARN
-                "INFO" -> Log.INFO
-                "DEBUG" -> Log.DEBUG
-                else -> Log.VERBOSE
-            }
-            if (Log.isLoggable(TAG, priority) || priority >= Log.INFO) {
-                Log.println(priority, TAG, "[$target] $message")
-            }
-        }
+        return BiwaRustCore(dataDir.absolutePath, cacheDir.absolutePath)
     }
 }

@@ -83,6 +83,9 @@ open class CustomWebViewClientWrapper(private val customWebView: CustomWebView) 
     override fun shouldOpenExternally(web: CustomWebView, uri: Uri): Boolean =
             webViewClient?.shouldOpenExternally(customWebView, uri) ?: false
 
+    override fun rewriteMainFrameUrl(web: CustomWebView, url: String): String? =
+            webViewClient?.rewriteMainFrameUrl(customWebView, url)
+
     override fun onPageCommitVisible(web: CustomWebView, url: String) {
         webViewClient?.onPageCommitVisible(customWebView, url)
     }

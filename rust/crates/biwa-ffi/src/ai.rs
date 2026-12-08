@@ -13,7 +13,7 @@ use crate::content::EmbeddingSettings;
 use crate::error::{CoreError, UserFriendlyErrorCode as C};
 use crate::{StreamEventSink, AgentActionRisk};
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiActionInfo {
     pub id: String,
     pub label: String,
@@ -58,7 +58,7 @@ impl From<biwa_ai::ActionInfo> for AiActionInfo {
     }
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiPresetInfo {
     pub id: String,
     pub name: String,
@@ -75,7 +75,7 @@ pub struct AiPresetInfo {
 }
 
 /// AI の接続先（鍵は持たず参照名だけ）。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiLlmProfile {
     pub id: String,
     pub name: Option<String>,
@@ -90,7 +90,7 @@ pub struct AiLlmProfile {
     pub configured: bool,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiMcpServer {
     pub id: String,
     pub name: Option<String>,
@@ -102,7 +102,7 @@ pub struct AiMcpServer {
 }
 
 /// ボタン・ジェスチャーへの割り当て（Kotlin が Yuzu の設定へ写す）。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiTriggerLayout {
     /// クイックコントロールの1〜3段目。
     pub qc_columns: Vec<Vec<String>>,
@@ -112,7 +112,7 @@ pub struct AiTriggerLayout {
     pub button_swipes: HashMap<String, String>,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiConfigSummary {
     pub active_preset_id: String,
     pub default_llm_profile_id: Option<String>,
@@ -125,7 +125,7 @@ pub struct AiConfigSummary {
     pub grant_count: u32,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiImportReport {
     pub added: u32,
     pub replaced: u32,
@@ -136,14 +136,14 @@ pub struct AiImportReport {
     pub summary: AiConfigSummary,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiTabInput {
     pub title: String,
     pub url: String,
     pub markdown: String,
 }
 
-#[derive(Clone, uniffi::Record)]
+#[derive(Clone)]
 pub struct AiRunInput {
     pub action_id: String,
     pub page_url: String,
@@ -157,7 +157,7 @@ pub struct AiRunInput {
     pub embedding: Option<EmbeddingSettings>,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiRunResult {
     pub text: String,
     pub output_mode: String,
@@ -165,7 +165,7 @@ pub struct AiRunResult {
     pub followup_ready: bool,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiApprovalRequest {
     pub request_id: String,
     pub action_id: String,
@@ -191,7 +191,7 @@ impl From<&ApprovalRequest> for AiApprovalRequest {
     }
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AiApprovalDecision {
     /// 許可（次から聞かない）。
     Allow,
@@ -210,7 +210,7 @@ impl From<AiApprovalDecision> for biwa_ai::Decision {
 }
 
 /// エージェントを始めたときの情報。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AgentSessionInfo {
     pub session_id: String,
     /// 固定したサイト（scheme://host[:port]）。
@@ -223,7 +223,7 @@ pub struct AgentSessionInfo {
 }
 
 /// エージェントの1手。`status` が "execute" のときだけ操作を実行し、`agent_report` で結果を返す。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AgentStepResult {
     pub step_index: u32,
     pub max_steps: u32,
@@ -289,7 +289,7 @@ impl From<biwa_ai::AgentStep> for AgentStepResult {
     }
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AiMcpTool {
     pub name: String,
     pub title: String,
@@ -583,7 +583,7 @@ impl From<AiError> for CoreError {
 // ---- AI によるカスタマイズ ----
 
 /// 承認画面に見せる中身（CSS・スクリプト・AI への指示文）。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct CustomizeCode {
     pub title: String,
     /// "json" / "css" / "javascript"
@@ -592,7 +592,7 @@ pub struct CustomizeCode {
 }
 
 /// カスタマイズ案の承認画面。`changes`・`reasons` はブラウザが調べて書いた物、`summary_ja` は AI の説明。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct CustomizePreview {
     pub proposal_id: String,
     pub summary_ja: String,
@@ -629,13 +629,13 @@ impl From<biwa_ai::customize::Preview> for CustomizePreview {
 }
 
 /// AI への指示文（ほかの AI のチャットへ貼るとき用）。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct CustomizePromptText {
     pub system: String,
     pub user: String,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct CustomizeHistoryItem {
     pub id: String,
     pub summary_ja: String,
@@ -645,7 +645,7 @@ pub struct CustomizeHistoryItem {
 }
 
 /// サイト別の見た目・スクリプト（一覧画面用）。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct SiteRuleInfo {
     pub id: String,
     pub label: String,
@@ -684,7 +684,7 @@ pub fn site_rule_infos(r: &biwa_ai::customize::SiteRules) -> Vec<SiteRuleInfo> {
 }
 
 /// ページへ差し込む JS。`start_js` は読み込みの始め、`end_js` は終わりに evaluateJavascript で動かす。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct SiteInjectionJs {
     pub start_js: Vec<String>,
     pub end_js: Vec<String>,

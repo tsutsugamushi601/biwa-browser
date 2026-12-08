@@ -24,7 +24,7 @@ import jp.hazuki.yuzubrowser.legacy.pattern.PatternChecker
 import jp.hazuki.yuzubrowser.legacy.utils.WebUtils
 import java.io.IOException
 import java.util.regex.PatternSyntaxException
-import org.biwa.core.ffi.UrlPattern
+import org.biwa.core.UrlPattern
 
 class PatternUrlChecker : PatternChecker {
     var patternUrl: String? = null

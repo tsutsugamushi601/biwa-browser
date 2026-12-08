@@ -54,6 +54,10 @@ class SearchActivity : ThemeActivity(), SearchButton.Callback, SearchSuggestAdap
     private var appData: Bundle? = null
     private var openNewTab: Int = 0
 
+    private val preconnector by lazy(LazyThreadSafetyMode.NONE) {
+        Preconnector(applicationContext) { viewModel.query }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = DataBindingUtil.setContentView(this, R.layout.search_activity)
@@ -89,6 +93,11 @@ class SearchActivity : ThemeActivity(), SearchButton.Callback, SearchSuggestAdap
             barBinding.searchUrlSpinner.adapter = SearchUrlSpinnerAdapter(
                 this, it.suggestProviders.urls, faviconManager)
             it.providerSelection.set(it.suggestProviders.getSelectedIndex())
+            // 開きそうな相手へ通信の準備だけ先に済ませる（検索サイト・候補の先頭のページ）
+            it.suggestProviders.urls.getOrNull(it.providerSelection.get())?.let { url ->
+                preconnector.searchProvider(url.url)
+            }
+            it.suggestModels.observe(this) { list -> preconnector.suggestions(list) }
         }
 
         if (!AppPrefs.searchUrlShowIcon.get()) {
@@ -210,6 +219,11 @@ class SearchActivity : ThemeActivity(), SearchButton.Callback, SearchSuggestAdap
     override fun onPause() {
         super.onPause()
         viewModel.providerSelection.removeOnPropertyChangedCallback(callback)
+    }
+
+    override fun onStop() {
+        preconnector.close()
+        super.onStop()
     }
 
     override fun forceOpenUrl() {

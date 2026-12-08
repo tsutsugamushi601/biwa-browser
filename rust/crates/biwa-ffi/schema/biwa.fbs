@@ -1,0 +1,407 @@
+// Copyright (C) 2026 Biwa Browser contributors
+// SPDX-License-Identifier: Apache-2.0
+//
+// Kotlin と Rust のあいだで「まとまったデータ」を1回で受け渡す形（FlatBuffers）。
+// 1つずつ JNI で渡すと往復が増えるので、一覧・入れ子の物はこの形にして byte[] で渡す。
+// 変えたら tools/gen_flatbuffers.ps1 を流し、作られた Rust と Java のコードも一緒に入れる。
+// 足すときは末尾に足す（途中に挟むと古いコードと番号がずれる）。
+
+namespace fb;
+
+/// 文字の一覧。
+table StringList {
+  items:[string];
+}
+
+/// ユーザースクリプトの動かす時機。
+enum RunAt : byte { Start = 0, End = 1, Idle = 2 }
+
+/// ユーザースクリプトの見出し（`// ==UserScript==` の中身）。
+table UserScriptHeader {
+  name:string;
+  version:string;
+  author:string;
+  description:string;
+  unwrap:bool;
+  run_at:RunAt;
+  include:[string];
+  exclude:[string];
+  warnings:[string];
+}
+
+/// ブックマーク1件（親の番号つきの平らな一覧で受け渡す。親が先）。
+table Bookmark {
+  /// 親フォルダの番号（一番上なら -1）。
+  parent:int = -1;
+  title:string;
+  /// 無ければフォルダ。
+  url:string;
+  /// 足した日時（Unix 秒）。
+  add_date:long;
+  /// アイコンの画像（PNG など）。
+  icon:[ubyte];
+}
+
+table BookmarkList {
+  items:[Bookmark];
+}
+
+// ---- core: gen_core_bridge.py が作る（ここから下は手で直さない）----
+
+/// 名前と値の組（文字→文字の対応表の1件）。
+table TextPair {
+  name:string;
+  value:string;
+}
+
+table TextMap {
+  items:[TextPair];
+}
+
+/// 文字の表（一覧の一覧）。
+table StringGrid {
+  rows:[StringList];
+}
+
+table FloatList {
+  items:[float];
+}
+
+/// エージェントの操作の危険度（kind: 0 安全・1 人の確認が要る・2 決まりで止めた）。
+table AgentActionRisk {
+  kind:byte;
+  reason:string;
+  target_origin:string;
+}
+
+table AiActionInfo {
+  id:string;
+  label:string;
+  icon:string;
+  kind:string;
+  output_mode:string;
+  initial_state:string;
+  allow_followup:bool;
+  success_text:string;
+  requires_selection:bool;
+  uses_selection:bool;
+  uses_page:bool;
+  tabs_max:uint;
+  uses_local_rag:bool;
+  confirms:bool;
+  enabled:bool;
+  ready:bool;
+}
+
+table AiPresetInfo {
+  id:string;
+  name:string;
+  description:string;
+  ui_mode:string;
+  enabled_action_ids:[string];
+  gesture_sensitivity:float;
+  quick_control:bool;
+  has_quick_control:bool;
+  flick:bool;
+  has_flick:bool;
+  multi_finger_gesture:bool;
+  has_multi_finger_gesture:bool;
+  toolbar_bottom:bool;
+  has_toolbar_bottom:bool;
+}
+
+table AiLlmProfile {
+  id:string;
+  name:string;
+  provider:string;
+  endpoint:string;
+  model:string;
+  secret_ref:string;
+  fallback_profile_id:string;
+  timeout_ms:uint;
+  configured:bool;
+}
+
+table AiMcpServer {
+  id:string;
+  name:string;
+  endpoint:string;
+  secret_ref:string;
+  allowed_tools:[string];
+  timeout_ms:uint;
+  configured:bool;
+}
+
+table AiTriggerLayout {
+  qc_columns:[StringList];
+  button_tap:string;
+  button_long_press:string;
+  button_swipes:[TextPair];
+}
+
+table AiConfigSummary {
+  active_preset_id:string;
+  default_llm_profile_id:string;
+  presets:[AiPresetInfo];
+  actions:[AiActionInfo];
+  llm_profiles:[AiLlmProfile];
+  mcp_servers:[AiMcpServer];
+  triggers:AiTriggerLayout;
+  grant_count:uint;
+}
+
+table AiImportReport {
+  added:uint;
+  replaced:uint;
+  skipped:uint;
+  warnings:[string];
+  secret_refs:[string];
+  summary:AiConfigSummary;
+}
+
+table AiTabInput {
+  title:string;
+  url:string;
+  markdown:string;
+}
+
+table AiRunInput {
+  action_id:string;
+  page_url:string;
+  page_title:string;
+  selection:string;
+  page_markdown:string;
+  tabs:[AiTabInput];
+  secrets:[TextPair];
+  embedding:EmbeddingSettings;
+}
+
+table AiRunResult {
+  text:string;
+  output_mode:string;
+  success_text:string;
+  followup_ready:bool;
+}
+
+table AiApprovalRequest {
+  request_id:string;
+  action_id:string;
+  title:string;
+  message:string;
+  target:string;
+  details:string;
+  risk:string;
+}
+
+table AgentSessionInfo {
+  session_id:string;
+  origin:string;
+  max_steps:uint;
+  sample:bool;
+  secret_refs:[string];
+}
+
+table AgentStepResult {
+  step_index:uint;
+  max_steps:uint;
+  status:string;
+  kind:string;
+  element_id:uint;
+  has_element_id:bool;
+  text:string;
+  enter:bool;
+  scroll_down:bool;
+  url:string;
+  tool_name:string;
+  tool_args_json:string;
+  thought:string;
+  description:string;
+  message:string;
+  approved_risk:string;
+}
+
+table AiMcpTool {
+  name:string;
+  title:string;
+  description:string;
+  read_only:bool;
+  allowed:bool;
+}
+
+table CustomizeCode {
+  title:string;
+  language:string;
+  code:string;
+}
+
+table CustomizePreview {
+  proposal_id:string;
+  summary_ja:string;
+  risk:string;
+  risk_label:string;
+  needs_double_check:bool;
+  reasons:[string];
+  changes:[string];
+  warnings:[string];
+  code:[CustomizeCode];
+}
+
+table CustomizePromptText {
+  system:string;
+  user:string;
+}
+
+table CustomizeHistoryItem {
+  id:string;
+  summary_ja:string;
+  applied_at:ulong;
+  risk:string;
+}
+
+table SiteRuleInfo {
+  id:string;
+  label:string;
+  kind:string;
+  matches:[string];
+  run_at:string;
+  enabled:bool;
+  code:string;
+  added_at:ulong;
+}
+
+table SiteInjectionJs {
+  start_js:[string];
+  end_js:[string];
+}
+
+table ExtractedArticle {
+  title:string;
+  byline:string;
+  site_name:string;
+  excerpt:string;
+  lang:string;
+  markdown:string;
+  total_chars:ulong;
+  truncated:bool;
+  next_offset:ulong;
+  has_next_offset:bool;
+}
+
+table ReaderView {
+  title:string;
+  byline:string;
+  site_name:string;
+  html:string;
+}
+
+table EmbeddingSettings {
+  endpoint:string;
+  model:string;
+  dimensions:uint;
+  api_key:string;
+  query_prefix:string;
+  document_prefix:string;
+}
+
+table RagIndexReport {
+  doc_id:string;
+  title:string;
+  chunks:uint;
+  unchanged:bool;
+  embedded:uint;
+  embedding_notice:string;
+}
+
+table SearchHit {
+  doc_id:string;
+  url:string;
+  title:string;
+  heading:string;
+  snippet:string;
+  chunk_text:string;
+  score:double;
+  keyword_rank:uint;
+  has_keyword_rank:bool;
+  vector_rank:uint;
+  has_vector_rank:bool;
+}
+
+table RagSearchResult {
+  hits:[SearchHit];
+  used_vector:bool;
+  notice:string;
+}
+
+table RagStats {
+  documents:ulong;
+  chunks:ulong;
+  embedded_chunks:ulong;
+  vector_model:string;
+}
+
+table NetworkCheckInput {
+  url:string;
+  source_url:string;
+  request_type:string;
+  sec_fetch_dest:string;
+  accept:string;
+  is_main_frame:bool;
+  check_mining:bool;
+}
+
+table NetworkCheckDecision {
+  blocked:bool;
+  mining_blocked:bool;
+  redirect_mime:string;
+  redirect_body:[ubyte];
+  rewritten_url:string;
+  matched_filter:string;
+  request_type:string;
+}
+
+table CosmeticInjection {
+  hide_selectors:[string];
+  injected_script:string;
+  generic_exceptions:[string];
+  generichide:bool;
+}
+
+table FilterListInfo {
+  key:string;
+  url:string;
+  title:string;
+  homepage:string;
+  expires_hours:uint;
+  has_expires_hours:bool;
+  last_modified:string;
+  fetched_at_ms:ulong;
+  bytes:ulong;
+  changed:bool;
+}
+
+table AdblockBuildReport {
+  unchanged:bool;
+  from_cache:bool;
+  missing_keys:[string];
+  list_count:uint;
+  elapsed_ms:ulong;
+}
+
+table ConnectionCheck {
+  status:ushort;
+  http_version:string;
+  body_bytes:ulong;
+  elapsed_ms:ulong;
+}
+
+table AiMcpToolList {
+  items:[AiMcpTool];
+}
+
+table CustomizeHistoryItemList {
+  items:[CustomizeHistoryItem];
+}
+
+table SiteRuleInfoList {
+  items:[SiteRuleInfo];
+}

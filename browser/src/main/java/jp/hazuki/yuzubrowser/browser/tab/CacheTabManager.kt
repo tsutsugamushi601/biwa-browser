@@ -22,6 +22,7 @@ import android.content.res.Resources
 import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
@@ -363,6 +364,13 @@ class CacheTabManager internal constructor(
         synchronized(mTabCache) {
             mTabCache.remove(tab.id)
         }
+        // 表示のプロセスが落ちても、行き来の記録はアプリ側に残っている。作り直したときに
+        // 古い保存（前にタブを切り替えた時点など）ではなく、落ちた時点のページに戻れるよう書いておく
+        try {
+            mTabStorage.saveWebView(tab)
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "save before discard failed", e)
+        }
         tab.mWebView.setEmbeddedTitleBarMethod(null)
         tab.mWebView.destroy()
         val index = mTabStorage.indexOf(tab.id)
@@ -398,17 +406,33 @@ class CacheTabManager internal constructor(
     }
 
     companion object {
-        private const val LOW_RAM_LIVE_TABS = 3
+        private const val TAG = "CacheTabManager"
+        private const val LOW_RAM_LIVE_TABS = 2
 
         /**
-         * 同時に生かしておく WebView の数。設定（tab_cache_number）のまま。
-         * ただしメモリの少ない端末では 3 までにする（WebView 1つで数十〜数百 MB 使うため）。
+         * 同時に生かしておく WebView の数（今のタブ＝Active と、裏で生きたまま待つタブ＝Warm の合計）。
+         * これを超えたタブは状態をファイルに書いて WebView を捨てる（Cold。開くときに作り直す）。
+         * 設定（tab_cache_number）を上限に、端末のメモリの量でさらに絞る（WebView 1つで数十〜数百 MB 使うため）。
          */
-        private fun liveTabLimit(context: Context): Int {
-            var size = maxOf(1, AppPrefs.tabs_cache_number.get())
-            val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager?
-            if (am != null && am.isLowRamDevice) size = minOf(size, LOW_RAM_LIVE_TABS)
-            return size
+        internal fun liveTabLimit(context: Context): Int {
+            val size = maxOf(1, AppPrefs.tabs_cache_number.get())
+            val am = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager? ?: return size
+            if (am.isLowRamDevice) return minOf(size, LOW_RAM_LIVE_TABS)
+            val info = ActivityManager.MemoryInfo()
+            am.getMemoryInfo(info)
+            return minOf(size, ramLiveTabs(info.totalMem))
+        }
+
+        /** 端末のメモリの量（バイト）から、生かしておける WebView の数。 */
+        internal fun ramLiveTabs(totalMem: Long): Int {
+            val gb = totalMem / (1L shl 30).toDouble()
+            return when {
+                gb < 3.5 -> 2
+                gb < 5.5 -> 3
+                gb < 7.5 -> 4
+                gb < 11.5 -> 6
+                else -> 8
+            }
         }
     }
 }

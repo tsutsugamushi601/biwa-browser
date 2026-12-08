@@ -17,6 +17,7 @@
 package jp.hazuki.yuzubrowser.legacy.localsearch
 
 import jp.hazuki.yuzubrowser.webview.CustomWebView
+import jp.hazuki.yuzubrowser.webview.PageHtmlBridge
 import kotlinx.coroutines.suspendCancellableCoroutine
 import org.json.JSONException
 import org.json.JSONTokener
@@ -30,9 +31,19 @@ private const val OUTER_HTML_JS =
 
 /**
  * いま表示しているページの HTML（スクリプトで組み立てた後の DOM。ログイン後のページもそのまま）を取り出す。
- * メインスレッドから呼ぶ。取れなければ null。
+ * メインスレッドから呼ぶ。取れなければ null。答えもメインスレッドで返す。
+ *
+ * 使えれば ArrayBuffer の口（[PageHtmlBridge]。JSON の書き直しなし・文字に戻すのは裏のスレッド）で受け取る。
+ * 口がない・答えがないときは、これまでどおり evaluateJavascript（JSON の文字列）で受け取る。
  */
 fun CustomWebView.readOuterHtml(callback: (String?) -> Unit) {
+    if (PageHtmlBridge.request(webView, MAX_HTML_CHARS) { html ->
+            if (html != null) callback(html.takeIf { it.isNotBlank() }) else readOuterHtmlByScript(callback)
+        }) return
+    readOuterHtmlByScript(callback)
+}
+
+private fun CustomWebView.readOuterHtmlByScript(callback: (String?) -> Unit) {
     try {
         evaluateJavascript(OUTER_HTML_JS) { result -> callback(decodeJsString(result)) }
     } catch (e: RuntimeException) {

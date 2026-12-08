@@ -9,7 +9,6 @@ members = [
     "crates/biwa-rag",
     "crates/biwa-ai",
     "crates/biwa-url",
-    "tools/uniffi-bindgen",
     "tools/biwa-devtools",
 ]
 
@@ -27,7 +26,6 @@ biwa-rag = { path = "crates/biwa-rag" }
 biwa-ai = { path = "crates/biwa-ai" }
 biwa-url = { path = "crates/biwa-url" }
 
-uniffi = "0.33"
 tokio = { version = "1.54", features = ["rt-multi-thread", "sync", "time", "macros"] }
 tokio-util = "0.7"
 thiserror = "2"
@@ -41,10 +39,22 @@ rustls-platform-verifier = "0.7"
 # 利用者が書く正規表現（Java の書き方に近い。先読み・後方参照も読める。暴走は backtrack_limit で止まる）
 fancy-regex = "0.21"
 url = "2.5"
+# Kotlin との「まとまったデータ」の受け渡し。adblock-rust と同じ版（2つ入らないように）。
+# Java の flatbuffers-java は 25.2.10 が最新なので、コードは flatc 25.2.10 で作る（データの形は同じ）。
+flatbuffers = "25.12.19"
+jni = "0.22"
 
+# 配る .so の設定（設計資料「Kotlin・Rust 高効率連携」「WebView・Kotlin・Rust 高速化」2026-12 に合わせた）
+# - panic = "unwind": FFI の入口（jni の native_method! の error_policy）が panic を受け止めて Kotlin へエラーで返せる。
+#   "abort" だと受け止めが効かず、Rust の小さな不具合1つでブラウザごと落ちる。
+# - strip = "none" + debug = "line-tables-only": 削るのは AGP に任せる（APK に入る .so は AGP が削る）。
+#   ここで削ると、落ちたときの場所の復元（Play Console・simpleperf）に要る情報が消える。
+# - opt-level: 資料は「"s" と "z" を実測で比べて決める」。2026-12-08 の実測（arm64・削った後・panic=unwind）で
+#   "z" 14.1 MB / "s" 15.3 MB。"z" のままにする（"abort" のときは 12.4 MB。unwind で +1.8 MB）。
 [profile.release]
 opt-level = "z"
-lto = true
+lto = "fat"
 codegen-units = 1
-strip = true
-panic = "abort"
+strip = "none"
+debug = "line-tables-only"
+panic = "unwind"

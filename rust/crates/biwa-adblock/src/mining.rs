@@ -74,6 +74,7 @@ const HOST_PATH_PREFIXES: &[&str] = &[
 /// `url` の通信を止めるか。`page_url` はその通信を出したページ（分からなければ空。別のサイト扱い）。
 pub fn should_block(url: &str, page_url: &str) -> bool {
     let source = if page_url.is_empty() { url } else { page_url };
+    crate::domains::install();
     let Ok(request) = Request::new(url, source, "other", "GET") else {
         return false;
     };

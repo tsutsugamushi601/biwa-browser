@@ -48,9 +48,9 @@ import org.biwa.core.ffi.AiApprovalRequest
 import org.biwa.core.ffi.AiRunInput
 import org.biwa.core.ffi.AiRunResult
 import org.biwa.core.ffi.AiTabInput
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 import org.biwa.core.ffi.StreamEventSink
-import org.biwa.core.ffi.UserFriendlyErrorCode
+import org.biwa.core.UserFriendlyErrorCode
 import java.util.WeakHashMap
 import kotlin.coroutines.resume
 

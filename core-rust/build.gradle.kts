@@ -17,9 +17,9 @@
 // Rust コア（rust/ の biwa-ffi → libbiwa_core.so）を Android ライブラリとして包むモジュール。
 //
 // ビルドの流れ:
-//   1. cargoNdkBuild   : cargo-ndk で各 CPU 向けの libbiwa_core.so を作る（16 KB 整列は rust/.cargo/config.toml）
-//   2. uniffiBindings  : PC 向けにも1回組み、そこから Kotlin の呼び出しコードを uniffi-bindgen で作る
-//                        （Android 向けの .so は strip 済みで UniFFI の目印が残らないため）
+//   cargoNdkBuild : cargo-ndk で各 CPU 向けの libbiwa_core.so を作る（16 KB 整列は rust/.cargo/config.toml）
+// Kotlin との受け渡しは手書きの JNI（JNI_OnLoad で RegisterNatives）と FlatBuffers。
+// 決まった形の部分は rust/crates/biwa-ffi/tools/gen_core_bridge.py と gen_flatbuffers.ps1 で作り、作った物もリポジトリに入れる。
 // 必要な道具: rustup の Android ターゲット 3つ、cargo-ndk（cargo install cargo-ndk）
 
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
@@ -95,44 +95,6 @@ abstract class CargoNdkBuild @Inject constructor(private val execOps: ExecOperat
     }
 }
 
-abstract class UniffiBindgen @Inject constructor(private val execOps: ExecOperations) : DefaultTask() {
-    @get:InputFiles
-    @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sources: ConfigurableFileCollection
-
-    @get:Input abstract val cargo: Property<String>
-    @get:Internal abstract val rustDir: DirectoryProperty
-    @get:OutputDirectory abstract val outputDir: DirectoryProperty
-
-    @TaskAction
-    fun generate() {
-        val root = rustDir.get().asFile
-        val out = outputDir.get().asFile
-        out.deleteRecursively()
-        out.mkdirs()
-        execOps.exec {
-            workingDir = root
-            executable = cargo.get()
-            args("build", "-p", "biwa-ffi", "--locked")
-        }
-        val os = System.getProperty("os.name")
-        val libName = when {
-            os.startsWith("Windows") -> "biwa_core.dll"
-            os.startsWith("Mac") -> "libbiwa_core.dylib"
-            else -> "libbiwa_core.so"
-        }
-        execOps.exec {
-            workingDir = root
-            executable = cargo.get()
-            args(
-                "run", "-q", "-p", "uniffi-bindgen", "--locked", "--",
-                "generate", "--library", File(root, "target/debug/$libName").absolutePath,
-                "--language", "kotlin", "--no-format", "--out-dir", out.absolutePath,
-            )
-        }
-    }
-}
-
 val androidComponents = extensions.getByType(LibraryAndroidComponentsExtension::class.java)
 
 val cargoNdkBuild = tasks.register<CargoNdkBuild>("cargoNdkBuild") {
@@ -147,18 +109,8 @@ val cargoNdkBuild = tasks.register<CargoNdkBuild>("cargoNdkBuild") {
     outputDir.set(layout.buildDirectory.dir("rust/jniLibs"))
 }
 
-val uniffiBindings = tasks.register<UniffiBindgen>("uniffiBindings") {
-    group = "rust"
-    description = "Rust コアの Kotlin 呼び出しコードを作る"
-    sources.from(rustSources)
-    cargo.set(cargoExe)
-    rustDir.set(rustRoot)
-    outputDir.set(layout.buildDirectory.dir("generated/source/uniffi"))
-}
-
 androidComponents.onVariants { variant ->
     variant.sources.jniLibs?.addGeneratedSourceDirectory(cargoNdkBuild, CargoNdkBuild::outputDir)
-    variant.sources.kotlin?.addGeneratedSourceDirectory(uniffiBindings, UniffiBindgen::outputDir)
 }
 
 // ---- rustls-platform-verifier の Kotlin 部品（版は Cargo.lock の rustls-platform-verifier-android に合わせる）----
@@ -173,7 +125,7 @@ val rustlsPlatformVerifierVersion: Provider<String> =
     }
 
 dependencies {
-    api(Libs.jna)
+    implementation(Libs.flatbuffers)
     implementation(Libs.kotlin_coroutines)
     implementation(Libs.kotlin_coroutines_android)
     implementation(Libs.tink)

@@ -1,7 +1,14 @@
-# Android 向けの .so を 16 KB ページに揃える（NDK r28 以上は既定でそうなるが、念のため明示する）
+# Android 向けの .so のリンクの設定。
+# - 16 KB ページに揃える（NDK r28 以上は既定でそうなるが、念のため明示する。32 ビットも揃えておく）
+# - Build ID を sha1 で付ける（NDK のリンカーは Rust のリンク時に付けない。無指定の --build-id は
+#   8 バイトになり Android Studio の LLDB や simpleperf がシンボルを結び付けられない）
+# 注意: 環境変数 RUSTFLAGS を設定すると、ここの rustflags は黙って無視される。CI でも設定しないこと。
+# 公開シンボルは rustc が cdylib 用に絞る（Rust の #[no_mangle] だけ。C の依存は隠れる）。
+# Kotlin との窓口は JNI_OnLoad（RegisterNatives）だけなので、出るのも JNI_OnLoad だけになる。
+# 余計な物が出ていないかは tools/check_symbols.py が確かめる（実機テストの組み立ての後にも流れる）。
 [target.aarch64-linux-android]
-rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
-[target.armv7-linux-androideabi]
-rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1"]
 [target.x86_64-linux-android]
-rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1"]
+[target.armv7-linux-androideabi]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1"]

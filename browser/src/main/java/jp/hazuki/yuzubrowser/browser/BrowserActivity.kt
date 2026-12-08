@@ -46,9 +46,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.lifecycle.Lifecycle
 import androidx.core.app.ActivityCompat
+import androidx.core.view.OneShotPreDrawListener
 import androidx.documentfile.provider.DocumentFile
-import androidx.webkit.WebViewCompat
-import androidx.webkit.WebViewFeature
 import com.google.android.material.appbar.AppBarLayout
 import com.squareup.moshi.Moshi
 import dagger.hilt.android.AndroidEntryPoint
@@ -125,6 +124,8 @@ import jp.hazuki.yuzubrowser.webview.CustomWebHistoryItem
 import jp.hazuki.yuzubrowser.webview.CustomWebView
 import jp.hazuki.yuzubrowser.webview.WebViewFactory
 import jp.hazuki.yuzubrowser.webview.WebViewType
+import jp.hazuki.yuzubrowser.webview.Speculation
+import jp.hazuki.yuzubrowser.webview.WebViewWarmup
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollChangedListener
 import jp.hazuki.yuzubrowser.webview.listener.OnScrollableChangeListener
 import kotlinx.coroutines.Dispatchers
@@ -141,6 +142,10 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     private lateinit var asyncPermissions: AsyncPermissions
     private val handler = Handler(Looper.getMainLooper())
+
+    /** タブごとの、表示のプロセスが落ちた時刻（[RENDERER_CRASH_WINDOW_MS] より古い物は捨てる）。 */
+    private val rendererCrashes = HashMap<Long, ArrayDeque<Long>>()
+    private val speculationTab: () -> WebView? = { tabManagerIn.currentTabData?.mWebView?.webView }
     private lateinit var actionController: ActionExecutor
     private val iconManager = ActionIconManager(this)
     private val connectionStateMonitor = ConnectionStateMonitor { isAvailable ->
@@ -302,10 +307,17 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             browserState.isNeedLoad = false
         }
 
-        if (AppPrefs.safe_browsing.get() &&
-            WebViewFeature.isFeatureSupported(WebViewFeature.START_SAFE_BROWSING)) {
-            WebViewCompat.startSafeBrowsing(applicationContext, null)
+        // WebView の読み込みの残り（画面のスレッドの仕事）は最初の画面を描いた後に流す。
+        // セーフブラウジングは各 WebView の設定（safeBrowsingEnabled）が受け持つので、
+        // 起動の途中で startSafeBrowsing（非推奨・画面のスレッドを止める）は呼ばない。
+        OneShotPreDrawListener.add(binding.root) {
+            binding.root.post {
+                WebViewWarmup.afterFirstFrame(applicationContext)
+                Speculation.configure(applicationContext)
+            }
         }
+        // 検索画面が「いちばん有力な候補」を今のタブの裏で描いておけるように
+        Speculation.attach(speculationTab)
 
         userActionManager = UserActionManager(this, this, actionController, iconManager)
         tabManagerIn = BrowserTabManager(TabManagerFactory.newInstance(this, webViewFactory, faviconManager), this)
@@ -529,6 +541,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     override fun onDestroy() {
         Logger.d(TAG, "onDestroy()")
         BiwaProbe.unwatchFrames(this)
+        Speculation.detach(speculationTab)
         super.onDestroy()
         destroy()
     }
@@ -637,6 +650,13 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         // currentTabData は使わない。今のタブを捨てた後に別のタブの知らせが来ると、
         // currentTabData がその場で WebView を作り直し、落ちたプロセスにつながってしまう
         val isCurrent = tabManagerIn.indexOf(tab.id) == tabManagerIn.currentTabNo
+        // 同じタブが短い間に何度も落ちるなら、読み込み直してもまた落ちる。作り直した後は
+        // ページを開かず「止まりました」の案内だけ出す（読み込み直しの繰り返しで電池と通信を使わない）
+        val now = SystemClock.elapsedRealtime()
+        val times = rendererCrashes.getOrPut(tab.id) { ArrayDeque() }
+        while (times.isNotEmpty() && now - times.first() > RENDERER_CRASH_WINDOW_MS) times.removeFirst()
+        times.addLast(now)
+        val repeated = times.size >= RENDERER_CRASH_LIMIT
         if (isCurrent) {
             closeCustomView() // 全画面の動画は落ちたページの物
             detachWebView(tab, pause = false)
@@ -658,20 +678,50 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 attachWebView(newTab)
                 toolbar.changeCurrentTab(no, null, newTab)
                 adjustBrowserPadding(newTab)
-                Toast.makeText(applicationContext, R.string.tab_renderer_gone_reloaded, Toast.LENGTH_SHORT).show()
+                if (repeated && newTab.id == tab.id) {
+                    showRendererStoppedPage(newTab.mWebView, tab.url)
+                    Toast.makeText(applicationContext, R.string.tab_renderer_gone_repeated, Toast.LENGTH_LONG).show()
+                } else {
+                    Toast.makeText(applicationContext, R.string.tab_renderer_gone_reloaded, Toast.LENGTH_SHORT).show()
+                }
             }
         }
+    }
+
+    /** 何度も落ちたページの代わりに出す案内。もう一度開くリンクだけ置く（スクリプトなし）。 */
+    private fun showRendererStoppedPage(web: CustomWebView, url: String?) {
+        web.stopLoading()
+        val link = url?.takeIf { it.startsWith("http://") || it.startsWith("https://") }
+        val html = buildString {
+            append("<!DOCTYPE html><meta charset=utf-8><meta name=viewport content='width=device-width'>")
+            append("<body style='font-family:sans-serif;padding:24px;line-height:1.6'>")
+            append("<h2>").append(TextUtils.htmlEncode(getString(R.string.tab_renderer_gone_page_title))).append("</h2>")
+            append("<p>").append(TextUtils.htmlEncode(getString(R.string.tab_renderer_gone_page_text))).append("</p>")
+            if (link != null) {
+                append("<p><a href=\"").append(TextUtils.htmlEncode(link)).append("\">")
+                append(TextUtils.htmlEncode(getString(R.string.tab_renderer_gone_page_retry))).append("</a></p>")
+                append("<p style='color:#777;word-break:break-all'>").append(TextUtils.htmlEncode(link)).append("</p>")
+            }
+            append("</body>")
+        }
+        web.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         when (requestCode) {
             BrowserController.REQUEST_WEB_UPLOAD -> webClient.webUploadResult(resultCode, data)
             BrowserController.REQUEST_SEARCHBOX -> {
-                if (resultCode != RESULT_OK || data == null) return
+                if (resultCode != RESULT_OK || data == null) {
+                    Speculation.settle(null)
+                    return
+                }
                 val query = data.getStringExtra(SearchActivity.EXTRA_QUERY)!!
                 val searchUrl = data.getStringExtra(SearchActivity.EXTRA_SEARCH_URL)!!
 
-                if (TextUtils.isEmpty(query)) return
+                if (TextUtils.isEmpty(query)) {
+                    Speculation.settle(null)
+                    return
+                }
 
                 val url = when (data.getIntExtra(SearchActivity.EXTRA_SEARCH_MODE, SearchActivity.SEARCH_MODE_AUTO)) {
                     SearchActivity.SEARCH_MODE_URL -> query.makeUrl()
@@ -681,10 +731,15 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 val appdata = data.getBundleExtra(SearchActivity.EXTRA_APP_DATA)!!
                 val target = appdata.getInt(EXTRA_DATA_TARGET, -1)
                 val tab = tabManagerIn.get(target)
+                val openMode = data.getIntExtra(SearchActivity.EXTRA_OPEN_NEW_TAB, 0)
+                // 裏で描いておいたページは、今のタブで同じページを開くときだけ使われる
+                Speculation.settle(url.takeIf {
+                    tab != null && tab === tabManagerIn.currentTabData && openMode == SearchActivity.TAB_TYPE_CURRENT
+                })
                 if (tab == null) {
                     openInNewTab(url, TabType.DEFAULT)
                 } else {
-                    when (data.getIntExtra(SearchActivity.EXTRA_OPEN_NEW_TAB, 0)) {
+                    when (openMode) {
                         SearchActivity.TAB_TYPE_CURRENT -> loadUrl(tab, url)
                         SearchActivity.TAB_TYPE_NEW_TAB -> openInNewTab(url, TabType.DEFAULT)
                         SearchActivity.TAB_TYPE_NEW_RIGHT_TAB -> openInRightNewTab(url, TabType.WINDOW)
@@ -2114,6 +2169,9 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     companion object {
+        /** この時間の中で [RENDERER_CRASH_LIMIT] 回落ちたタブは、作り直した後にページを開かない */
+        private const val RENDERER_CRASH_WINDOW_MS = 60_000L
+        private const val RENDERER_CRASH_LIMIT = 2
         private const val SAVE_AFTER_TAB_SWITCH_DELAY_MS = 500L
         private const val TAG = "BrowserActivity"
         /** VIDEO_SIZE_SCRIPT の答え（[幅,高さ]）を読む */

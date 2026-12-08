@@ -25,7 +25,7 @@ import android.webkit.WebView
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.ui.widget.toast
 import jp.hazuki.yuzubrowser.webview.PageScriptBridge
-import org.biwa.core.ffi.adblockIsWallText
+import org.biwa.core.adblockIsWallText
 import org.json.JSONException
 import org.json.JSONObject
 import java.util.concurrent.ConcurrentHashMap

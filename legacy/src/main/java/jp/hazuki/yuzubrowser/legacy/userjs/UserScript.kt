@@ -19,8 +19,8 @@ package jp.hazuki.yuzubrowser.legacy.userjs
 import android.os.Parcel
 import android.os.Parcelable
 import jp.hazuki.yuzubrowser.core.utility.log.Logger
-import org.biwa.core.ffi.UserScriptMeta
-import org.biwa.core.ffi.UserScriptRunAt
+import org.biwa.core.UserScriptMeta
+import org.biwa.core.UserScriptRunAt
 
 /**
  * ユーザースクリプト1本。見出し（`// ==UserScript==`）の読み取りと、どのページで動かすかの判定は
@@ -110,7 +110,6 @@ class UserScript : Parcelable {
     fun matches(url: String): Boolean = meta?.matches(url) == true
 
     private fun loadHeaderData() {
-        meta?.close()
         val m = UserScriptMeta.parse(info.data)
         meta = m
         name = m.name()

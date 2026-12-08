@@ -182,6 +182,10 @@
     <string name="tab_history">Tab history</string>
     <string name="tab_restored_succeed">Tab restored!</string>
     <string name="tab_renderer_gone_reloaded">The page stopped responding, so it was reloaded.</string>
+    <string name="tab_renderer_gone_repeated">This page kept stopping, so it was not reloaded.</string>
+    <string name="tab_renderer_gone_page_title">This page could not be shown</string>
+    <string name="tab_renderer_gone_page_text">The page stopped several times in a short while. The device may be low on memory, or the page may have a problem.</string>
+    <string name="tab_renderer_gone_page_retry">Open again</string>
     <string name="tab_restored_failed">No closed tab</string>
     <string name="closed_tabs">Recently closed tabs</string>
     <string name="closed_tabs_clear">Clear list</string>

@@ -24,6 +24,8 @@ plugins {
     id("com.android.legacy-kapt")
     id("com.google.devtools.ksp")
     id("dagger.hilt.android.plugin")
+    // 起動の下ごしらえ（Baseline Profile・Startup Profile）。:benchmark が実機で作った物を release に入れる
+    id("androidx.baselineprofile")
 }
 
 val gitHash: String = runCatching {
@@ -43,6 +45,8 @@ android {
     // コード上のパッケージ（R・BuildConfig の置き場所）は元のまま。端末上のアプリ ID だけ独自にする。
     namespace = "jp.hazuki.yuzubrowser"
     compileSdk = Build.compile_sdk_version
+    // APK に入れる .so を AGP が削る（strip）のに NDK が要る。無いと黙って削らずに入れる（Rust の .so は Cargo で削らない）
+    ndkVersion = Build.ndk_version
 
     defaultConfig {
         applicationId = "org.biwa.browser"
@@ -85,6 +89,9 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.findByName("release")
+            // AAB に Rust の .so のデバッグ情報（行番号まで）を付け、Play Console で落ちた場所を読めるようにする。
+            // APK に入る .so は AGP が削る（Cargo 側では削らない。rust/Cargo.toml の profile.release）
+            ndk { debugSymbolLevel = "FULL" }
         }
         debug {
             applicationIdSuffix = ".debug"
@@ -163,4 +170,25 @@ dependencies {
 
     implementation(Dagger.hilt)
     ksp(Dagger.hiltCompiler)
+
+    // Play 以外から入れたときも、入れた直後に起動の下ごしらえを効かせる
+    implementation(Bench.profileinstaller)
+    "baselineProfile"(project(":benchmark"))
+}
+
+// 速さの測定用の版（:benchmark が作る benchmarkRelease・nonMinifiedRelease）は別のアプリ ID にする。
+// 端末にふだん使いの org.biwa.browser が入っていても、上書き・データ消去をしないため。
+androidComponents {
+    finalizeDsl { ext ->
+        for (name in listOf("benchmarkRelease", "nonMinifiedRelease")) {
+            ext.buildTypes.findByName(name)?.applicationIdSuffix = ".bench"
+        }
+    }
+}
+
+baselineProfile {
+    // 作り直しは手で（tools/devicetest/run_device_test.py --suite bench-profile）。ふだんのビルドでは実機を使わない
+    automaticGenerationDuringBuild = false
+    // 起動に要るクラスを classes.dex の先頭に寄せる（Startup Profile）
+    dexLayoutOptimization = true
 }

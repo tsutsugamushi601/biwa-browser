@@ -9,6 +9,7 @@
 //! - エンジンは作り終えてから丸ごと差し替える（照合中のスレッドは古いほうを最後まで使える）。
 
 mod cache;
+pub mod domains;
 pub mod legacy;
 mod lists;
 pub mod mining;
@@ -120,6 +121,7 @@ pub struct Adblock {
 impl Adblock {
     /// `<data_dir>/adblock` を使う。中身はまだ空（`apply_config` で読み込む）。
     pub fn open(data_dir: &Path) -> Result<Self, AdblockError> {
+        domains::install();
         let dir = data_dir.join("adblock");
         std::fs::create_dir_all(dir.join("lists"))?;
         cache::remove_stale_tmp(&dir);
@@ -303,6 +305,7 @@ impl Adblock {
 }
 
 fn new_engine() -> Engine {
+    domains::install();
     let mut engine = Engine::default();
     engine.use_resources(resources::builtin());
     engine

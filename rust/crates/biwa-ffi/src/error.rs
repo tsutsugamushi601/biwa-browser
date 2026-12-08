@@ -6,7 +6,7 @@
 use biwa_net::NetError;
 
 /// 画面での案内の出し分けに使う種類。
-#[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UserFriendlyErrorCode {
     MissingApiKey,
     NetworkOffline,
@@ -25,7 +25,7 @@ pub enum UserFriendlyErrorCode {
     InternalError,
 }
 
-#[derive(Debug, thiserror::Error, uniffi::Error)]
+#[derive(Debug, thiserror::Error)]
 pub enum CoreError {
     /// 項目名を `message` にすると Kotlin の Exception.message と衝突するので `user_message`。
     #[error("{user_message}")]
@@ -102,15 +102,9 @@ impl From<NetError> for CoreError {
     }
 }
 
-/// Kotlin 側のコールバックが例外を投げたとき用。これが無いと例外が Rust のパニック（＝アプリ終了）になる。
-#[derive(Debug, thiserror::Error, uniffi::Error)]
+/// Kotlin 側のコールバック（StreamEventSink）が失敗したとき。Rust の作業は止めず、記録して続ける。
+#[derive(Debug, thiserror::Error)]
 pub enum CallbackError {
     #[error("callback failed: {reason}")]
     Failed { reason: String },
-}
-
-impl From<uniffi::UnexpectedUniFFICallbackError> for CallbackError {
-    fn from(e: uniffi::UnexpectedUniFFICallbackError) -> Self {
-        Self::Failed { reason: e.reason }
-    }
 }

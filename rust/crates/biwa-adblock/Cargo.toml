@@ -10,7 +10,10 @@ publish.workspace = true
 biwa-net.workspace = true
 # MPL-2.0。ソースは写さず、依存として使うだけ。
 # 既定の single-thread を外す（Engine を Send + Sync にして、どのスレッドからも引けるようにする）。
-adblock = { version = "0.13.6", default-features = false, features = ["embedded-domain-resolver", "full-regex-handling"] }
+# embedded-domain-resolver も外す（psl の一覧が .so で約 490 KB。代わりに OkHttp の一覧を src/domains.rs で使う）。
+adblock = { version = "0.13.6", default-features = false, features = ["full-regex-handling"] }
+# 国際化ドメイン（xn--）を Unicode に戻して一覧を引く（url が既に使っているので増えない）
+idna = "1.1"
 arc-swap = "1.9"
 fancy-regex.workspace = true
 url.workspace = true

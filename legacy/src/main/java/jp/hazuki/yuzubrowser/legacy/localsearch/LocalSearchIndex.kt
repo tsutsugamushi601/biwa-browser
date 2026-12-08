@@ -26,7 +26,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import org.biwa.core.BiwaCore
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 
 /**
  * 「後で読む」と端末内メモ検索（Rust の端末内検索）をつなぐ。

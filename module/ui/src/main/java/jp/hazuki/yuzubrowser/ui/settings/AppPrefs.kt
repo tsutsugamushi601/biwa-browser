@@ -291,6 +291,8 @@ object AppPrefs {
     val speeddial_layout = IntContainer("speeddial_layout", 0)
     @JvmField
     val safe_browsing = BooleanContainer("safe_browsing", true)
+    /** リンクを開くとき、追跡用の引数（utm_source・fbclid など）を外す */
+    val strip_tracking_params = BooleanContainer("strip_tracking_params", true)
     @JvmField
     val save_tabs_for_crash = BooleanContainer("save_tabs_for_crash", false)
     @JvmField

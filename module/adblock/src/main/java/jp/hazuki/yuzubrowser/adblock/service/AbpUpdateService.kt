@@ -57,7 +57,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.biwa.core.BiwaCore
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit

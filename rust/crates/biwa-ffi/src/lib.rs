@@ -4,20 +4,17 @@
 //! Kotlin から呼ぶ唯一の窓口（libbiwa_core.so）。
 //!
 //! 決まり:
-//! - FFI 境界を越えてパニックさせない。公開関数は Result で返す（リリースは panic = "abort"）。
+//! - FFI 境界を越えてパニックさせない。公開関数は Result で返す（万一の panic は入口で受け止める。リリースも panic = "unwind"）。
 //! - 重い作業・通信は共有の tokio ランタイムで動かす（Kotlin では suspend fun になる）。
-
-uniffi::setup_scaffolding!("biwa_core");
 
 mod adblock;
 mod ai;
-#[cfg(target_os = "android")]
-mod android;
-mod browse;
+mod bridge;
 mod content;
 mod error;
 mod logging;
 mod tasks;
+mod trace;
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
@@ -86,7 +83,7 @@ fn open_rag(data_dir: &Path) -> Result<biwa_rag::RagStore, CoreError> {
 
 /// エージェントの操作の危険度（`StreamEventSink::on_tool_call` で、安全ゲートの判定を知らせる）。
 /// `reason` は確認の種類（"submit" / "purchase" / "publish" / "delete" / "cross_origin" / "page_tool"）。
-#[derive(Debug, Clone, PartialEq, Eq, uniffi::Enum)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AgentActionRisk {
     SafeAuto,
     RequiresHumanApproval {
@@ -99,7 +96,6 @@ pub enum AgentActionRisk {
 }
 
 /// 少しずつ届く結果（AI の文章など）の受け口。Kotlin 側で実装する。
-#[uniffi::export(callback_interface)]
 pub trait StreamEventSink: Send + Sync {
     fn on_token(&self, task_id: String, delta: String) -> Result<(), CallbackError>;
     fn on_tool_call(
@@ -123,7 +119,7 @@ pub trait StreamEventSink: Send + Sync {
 }
 
 /// 接続確認の結果。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct ConnectionCheck {
     pub status: u16,
     pub http_version: String,
@@ -131,7 +127,6 @@ pub struct ConnectionCheck {
     pub elapsed_ms: u64,
 }
 
-#[derive(uniffi::Object)]
 pub struct BiwaRustCore {
     data_dir: PathBuf,
     cache_dir: PathBuf,
@@ -144,16 +139,15 @@ pub struct BiwaRustCore {
     ai_notices: std::sync::Mutex<Vec<String>>,
 }
 
-#[uniffi::export]
 impl BiwaRustCore {
     /// 初期化。`data_dir`・`cache_dir` は無ければ作る。Android では先に
     /// `BiwaNative.initPlatformVerifier(context)` を呼んでおくこと（HTTPS に要る）。
-    #[uniffi::constructor]
     pub fn new(
         data_dir: String,
         cache_dir: String,
         log_sink: Box<dyn NativeLogSink>,
     ) -> Result<Arc<Self>, CoreError> {
+        let _t = crate::trace::section(c"biwa.core.new");
         logging::install(log_sink);
         let data_dir = PathBuf::from(data_dir);
         let cache_dir = PathBuf::from(cache_dir);
@@ -166,8 +160,7 @@ impl BiwaRustCore {
             biwa_net::HttpClient::new()?
         };
         let adblock = Arc::new(biwa_adblock::Adblock::open(&data_dir)?);
-        #[cfg(target_os = "android")]
-        android::register_adblock(&adblock);
+        bridge::register_adblock(&adblock);
         let rag = Arc::new(open_rag(&data_dir)?);
         let (ai, ai_notices) = biwa_ai::AiEngine::open(&data_dir)?;
         tracing::info!("BiwaRustCore {} ready", env!("CARGO_PKG_VERSION"));
@@ -210,6 +203,7 @@ impl BiwaRustCore {
 
     /// `url` へ GET して、つながるか・安全な接続かを確かめる（本文は捨てる）。
     pub async fn check_connection(&self, url: String) -> Result<ConnectionCheck, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.check_connection");
         let http = self.http.clone();
         run_on_runtime(async move {
             let r = http.probe(&url).await?;
@@ -269,6 +263,7 @@ impl BiwaRustCore {
         list_keys: Vec<String>,
         user_rules: String,
     ) -> Result<AdblockBuildReport, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.adblock_apply_config");
         let ab = Arc::clone(&self.adblock);
         run_on_runtime(async move {
             let config = biwa_adblock::AdblockConfig {
@@ -292,6 +287,7 @@ impl BiwaRustCore {
         url: String,
         force: bool,
     ) -> Result<FilterListInfo, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.adblock_fetch_list");
         let ab = Arc::clone(&self.adblock);
         let http = self.http.clone();
         run_on_runtime(async move {
@@ -304,6 +300,7 @@ impl BiwaRustCore {
 
     /// 一覧の本文を直接置く（アプリ内の一覧・端末のファイル）。裏のスレッドから呼ぶこと。
     pub fn adblock_put_list(&self, key: String, text: String) -> Result<FilterListInfo, CoreError> {
+        let _t = crate::trace::section(c"biwa.core.adblock_put_list");
         Ok(self.adblock.put_list(&key, &text)?.into())
     }
 
@@ -317,6 +314,7 @@ impl BiwaRustCore {
 
     /// Yuzu の書式の利用者リスト（ブロック・許可）を ABP の書式へ直す。
     pub fn adblock_legacy_rules(&self, deny: Vec<String>, allow: Vec<String>) -> String {
+        let _t = crate::trace::section(c"biwa.core.adblock_legacy_rules");
         biwa_adblock::legacy::rules_text(
             deny.iter().map(String::as_str),
             allow.iter().map(String::as_str),
@@ -325,6 +323,7 @@ impl BiwaRustCore {
 
     /// 通信を止めるか決める。どのスレッドからでも呼べる（速い）。
     pub fn check_network_request(&self, input: NetworkCheckInput) -> NetworkCheckDecision {
+        let _t = crate::trace::section(c"biwa.core.check_network_request");
         self.adblock
             .check(&biwa_adblock::NetworkQuery {
                 url: &input.url,
@@ -340,6 +339,7 @@ impl BiwaRustCore {
 
     /// ページを開くときに隠す要素とスクリプトレット。
     pub fn get_cosmetic_resources(&self, url: String) -> CosmeticInjection {
+        let _t = crate::trace::section(c"biwa.core.get_cosmetic_resources");
         self.adblock.cosmetic(&url).into()
     }
 
@@ -350,6 +350,7 @@ impl BiwaRustCore {
         ids: Vec<String>,
         exceptions: Vec<String>,
     ) -> Vec<String> {
+        let _t = crate::trace::section(c"biwa.core.resolve_dynamic_selectors");
         self.adblock.hidden_selectors(&classes, &ids, &exceptions)
     }
 
@@ -364,6 +365,7 @@ impl BiwaRustCore {
         max_chars: u64,
         offset: u64,
     ) -> Result<ExtractedArticle, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.extract_article_markdown");
         run_on_runtime(async move {
             let a = blocking(move || Ok(biwa_content::extract_article(&raw_html, &base_url)?)).await?;
             let p = biwa_content::page_chars(&a.markdown, offset, max_chars);
@@ -388,6 +390,7 @@ impl BiwaRustCore {
         raw_html: String,
         base_url: String,
     ) -> Result<ReaderView, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.extract_reader_view");
         run_on_runtime(async move {
             let a = blocking(move || Ok(biwa_content::extract_article(&raw_html, &base_url)?)).await?;
             Ok(ReaderView {
@@ -403,6 +406,7 @@ impl BiwaRustCore {
     /// AI のエージェントへ渡す前に、見えない要素・コメント・見えない文字を取り除く。
     /// 裏のスレッドから呼ぶこと。
     pub fn sanitize_dom_for_agent(&self, raw_html: String) -> Result<String, CoreError> {
+        let _t = crate::trace::section(c"biwa.core.sanitize_dom_for_agent");
         Ok(biwa_content::sanitize_html(&raw_html)?)
     }
 
@@ -417,6 +421,7 @@ impl BiwaRustCore {
         markdown: String,
         embedding: Option<EmbeddingSettings>,
     ) -> Result<RagIndexReport, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.rag_index_document");
         let (rag, http) = (Arc::clone(&self.rag), self.http.clone());
         run_on_runtime(async move {
             let doc = biwa_rag::DocumentInput { doc_id, url, title, markdown };
@@ -434,6 +439,7 @@ impl BiwaRustCore {
         fallback_title: String,
         embedding: Option<EmbeddingSettings>,
     ) -> Result<RagIndexReport, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.rag_index_html");
         let (rag, http) = (Arc::clone(&self.rag), self.http.clone());
         run_on_runtime(async move {
             let base = url.clone();
@@ -456,6 +462,7 @@ impl BiwaRustCore {
         top_k: u32,
         rrf_k: f32,
     ) -> Result<RagSearchResult, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.hybrid_search");
         let (rag, http) = (Arc::clone(&self.rag), self.http.clone());
         run_on_runtime(async move {
             let cfg = embedding.map(biwa_rag::EmbeddingConfig::from);
@@ -479,6 +486,7 @@ impl BiwaRustCore {
         embedding: EmbeddingSettings,
         limit: u32,
     ) -> Result<u32, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.rag_embed_missing");
         let (rag, http) = (Arc::clone(&self.rag), self.http.clone());
         run_on_runtime(async move {
             let cfg = biwa_rag::EmbeddingConfig::from(embedding);
@@ -624,6 +632,7 @@ impl BiwaRustCore {
         input: AiRunInput,
         sink: Box<dyn StreamEventSink>,
     ) -> Result<AiRunResult, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.run_action_stream");
         let guard = self.tasks.register(&task_id);
         let (engine, http, rag) = (Arc::clone(&self.ai), self.http.clone(), Arc::clone(&self.rag));
         run_on_runtime(async move {
@@ -665,6 +674,7 @@ impl BiwaRustCore {
         secrets: std::collections::HashMap<String, String>,
         sink: Box<dyn StreamEventSink>,
     ) -> Result<String, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.run_followup_stream");
         let guard = self.tasks.register(&task_id);
         let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
         run_on_runtime(async move {
@@ -685,6 +695,7 @@ impl BiwaRustCore {
         profile_id: String,
         secrets: std::collections::HashMap<String, String>,
     ) -> Result<String, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.ai_test_llm_profile");
         let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
         run_on_runtime(async move {
             let token = tokio_util::sync::CancellationToken::new();
@@ -701,6 +712,7 @@ impl BiwaRustCore {
         endpoint: String,
         api_key: Option<String>,
     ) -> Result<Vec<String>, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.ai_list_models");
         let provider = biwa_ai::config::Provider::parse(&provider)
             .ok_or_else(|| biwa_ai::AiError::NotConfigured(format!("provider {provider}")))?;
         let http = self.http.clone();
@@ -719,6 +731,7 @@ impl BiwaRustCore {
 
     /// エージェントを始める。`start_url` のサイトに固定する（http・https だけ）。
     pub fn agent_start(&self, goal: String, start_url: String) -> Result<AgentSessionInfo, CoreError> {
+        let _t = crate::trace::section(c"biwa.core.agent_start");
         let s = self.ai.agent_start(&goal, &start_url)?;
         Ok(AgentSessionInfo {
             session_id: s.session_id,
@@ -740,6 +753,7 @@ impl BiwaRustCore {
         secrets: std::collections::HashMap<String, String>,
         sink: Box<dyn StreamEventSink>,
     ) -> Result<AgentStepResult, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.agent_step");
         let guard = self.tasks.register(&task_id);
         let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
         run_on_runtime(async move {
@@ -789,6 +803,7 @@ impl BiwaRustCore {
         secrets: std::collections::HashMap<String, String>,
         sink: Box<dyn StreamEventSink>,
     ) -> Result<ai::CustomizePreview, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.customize_propose");
         let guard = self.tasks.register(&task_id);
         let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
         run_on_runtime(async move {
@@ -859,12 +874,14 @@ impl BiwaRustCore {
 
     /// `url` のページへ差し込む JS。ページの読み込みごとに呼ぶ（速い）。
     pub fn site_injection(&self, url: String) -> ai::SiteInjectionJs {
+        let _t = crate::trace::section(c"biwa.core.site_injection");
         let i = self.ai.site_injection(&url);
         ai::SiteInjectionJs { start_js: i.start_js, end_js: i.end_js }
     }
 
     /// AI の答えの画像を、読み込まれない文字に置き換える（コピー・共有の前に）。
     pub fn ai_neutralize_images(&self, text: String) -> String {
+        let _t = crate::trace::section(c"biwa.core.ai_neutralize_images");
         biwa_ai::text::neutralize_md_images(&text)
     }
 
@@ -874,6 +891,7 @@ impl BiwaRustCore {
         server_id: String,
         secrets: std::collections::HashMap<String, String>,
     ) -> Result<Vec<AiMcpTool>, CoreError> {
+        let _t = crate::trace::async_section(c"biwa.core.list_mcp_tools");
         let (engine, http) = (Arc::clone(&self.ai), self.http.clone());
         run_on_runtime(async move {
             let token = tokio_util::sync::CancellationToken::new();

@@ -16,8 +16,10 @@
 
 package org.biwa.core
 
+import android.util.Log
+
 /**
- * 広告ブロックの判定の近道（JNI で Rust を直接呼ぶ。UniFFI の JNA を通さない）。
+ * 広告ブロックの判定の近道（手書きの JNI。Rust 側は biwa-ffi/src/bridge/adblock.rs）。
  *
  * 通信のたびに呼ばれるので、UniFFI を通すと受け渡しの手間が判定そのものの何倍もかかる。
  * ここでは「止めるか」だけをビットの数字で受け取り、詳しい情報（置き換えの中身・一致したフィルタ）が
@@ -31,7 +33,7 @@ object FastAdblock {
     const val HAS_REDIRECT = 1 shl 2
     const val IS_IMAGE = 1 shl 3
 
-    /** 使えない（コアがまだ無い・文字を読めない）。UniFFI の判定に切り替える。 */
+    /** 使えない（コアがまだ無い・文字を読めない）。コアの `checkNetworkRequest` に切り替える。 */
     const val UNAVAILABLE = -1
 
     init {
@@ -52,8 +54,35 @@ object FastAdblock {
 
     /**
      * ページに現れた class・id から隠すセレクタを引く。名前はそれぞれ改行で区切った1本の文字で渡し、
-     * 答えも改行区切り（無ければ空）。使えないときは null（UniFFI の `resolveDynamicSelectors` に切り替える）。
+     * 答えも改行区切り（無ければ空）。使えないときは null（コアの `resolveDynamicSelectors` に切り替える）。
      */
     @JvmStatic
     external fun hiddenSelectors(classes: String, ids: String, exceptions: String): String?
+
+    /** 登録できるドメインの一覧（OkHttp の publicsuffixes.gz を解いた中身）を渡す。読めた規則の数（だめなら -1）。 */
+    @JvmStatic
+    external fun setPublicSuffixes(data: ByteArray): Int
+
+    private const val SUFFIX_RESOURCE = "okhttp3/internal/publicsuffix/publicsuffixes.gz"
+
+    /**
+     * アプリに入っている OkHttp の一覧を読んで Rust に渡す（Rust の .so に同じ一覧を持たないため）。
+     * コアを作る前に1回。読めなくても広告ブロックは動く（よそのサイトの見分けが粗くなるだけ）。
+     */
+    @JvmStatic
+    fun loadPublicSuffixes(): Int = try {
+        val stream = FastAdblock::class.java.classLoader?.getResourceAsStream(SUFFIX_RESOURCE)
+        if (stream == null) {
+            Log.w(TAG, "public suffix list missing: $SUFFIX_RESOURCE")
+            -1
+        } else {
+            val data = java.util.zip.GZIPInputStream(stream).use { it.readBytes() }
+            setPublicSuffixes(data).also { Log.i(TAG, "public suffix rules: $it") }
+        }
+    } catch (e: java.io.IOException) {
+        Log.w(TAG, "public suffix list unreadable", e)
+        -1
+    }
+
+    private const val TAG = "FastAdblock"
 }

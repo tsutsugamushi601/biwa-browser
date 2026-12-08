@@ -99,7 +99,8 @@ import jp.hazuki.yuzubrowser.webview.utility.getUserAgent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import org.biwa.core.ffi.miningShouldBlock
+import org.biwa.core.miningShouldBlock
+import org.biwa.core.urlStripTracking
 import java.net.URISyntaxException
 import java.text.DateFormat
 import java.util.*
@@ -342,8 +343,18 @@ class WebClient(
         return true
     }
 
+    /** 設定が入っていれば、追跡用の引数を外した URL（外す物が無ければ null）。 */
+    private fun stripTracking(url: String): String? {
+        if (!AppPrefs.strip_tracking_params.get()) return null
+        return try {
+            urlStripTracking(url)?.also { BiwaProbe.event("tracking_stripped", BiwaProbe.hostOf(url)) }
+        } catch (e: RuntimeException) {
+            null
+        }
+    }
+
     fun loadUrl(tab: MainTabData, rawUrl: String, target: Int, type: Int) {
-        val url = rawUrl.toCurrentInternalUrl()
+        val url = rawUrl.toCurrentInternalUrl().let { stripTracking(it) ?: it }
         if (!checkNewTabLinkUser(target, tab, url, type))
             loadUrl(tab, url, target == BrowserManager.LOAD_URL_TAB_CURRENT_FORCE)
     }
@@ -362,6 +373,9 @@ class WebClient(
         // Google はこの種類のブラウザでのログインを禁止しているので、ログイン画面は別のブラウザへ渡す（仕様 2-5）
         override fun shouldOpenExternally(web: CustomWebView, uri: Uri): Boolean =
             handOffGoogleSignIn(controller.getTabOrNull(web), uri)
+
+        // リンクを開くとき、追跡用の引数（utm_source・fbclid など）を外して開き直す
+        override fun rewriteMainFrameUrl(web: CustomWebView, url: String): String? = stripTracking(url)
 
         override fun shouldOverrideUrlLoading(web: CustomWebView, url: String, uri: Uri): Boolean {
             val data = controller.getTabOrNull(web) ?: return true
@@ -571,7 +585,7 @@ class WebClient(
         }
 
         override fun shouldInterceptRequest(web: CustomWebView, request: WebResourceRequest): WebResourceResponse? {
-            if (!BiwaProbe.enabled) return interceptRequest(web, request)
+            // span は記録を止めているときも、Perfetto で記録中なら区間だけ出す（:benchmark が読む）
             return BiwaProbe.span("net.intercept") { interceptRequest(web, request) }
         }
 

@@ -22,7 +22,7 @@ import android.webkit.WebResourceResponse
 import jp.hazuki.yuzubrowser.core.utility.extensions.getNoCacheResponse
 import jp.hazuki.yuzubrowser.core.utility.log.ErrorReport
 import jp.hazuki.yuzubrowser.core.utility.utils.getMimeType
-import org.biwa.core.ffi.helpLocalizeHtml
+import org.biwa.core.helpLocalizeHtml
 import java.io.IOException
 
 fun Uri.isHelpUrl(): Boolean {

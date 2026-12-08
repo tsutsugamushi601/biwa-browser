@@ -61,7 +61,9 @@ object Versions {
     const val media3 = "1.11.1"
     const val work = "2.12.0"
     const val browser = "1.9.0"
-    const val jna = "5.19.1"
+    const val flatbuffers = "25.2.10"
+    const val benchmark = "1.5.0"
+    const val profileinstaller = "1.4.1"
     const val tink = "1.24.0"
     const val datastore = "1.3.0"
 }
@@ -124,10 +126,18 @@ object Libs {
     const val mockwebserver = "com.squareup.okhttp3:mockwebserver:${Versions.okhttp}"
     const val header_decor = "ca.barrenechea.header-decor:header-decor:${Versions.header_decor}"
     const val materialProgressBar = "me.zhanghai.android.materialprogressbar:library:${Versions.materialprogressbar}"
-    // Rust コアの呼び出し（UniFFI が作る Kotlin コードが使う）。Android 用は aar
-    const val jna = "net.java.dev.jna:jna:${Versions.jna}@aar"
+    // Rust コアとの「まとまったデータ」の受け渡し（rust の flatbuffers・flatc と同じ版。作ったコードは core-rust の org.biwa.core.fb）
+    const val flatbuffers = "com.google.flatbuffers:flatbuffers-java:${Versions.flatbuffers}"
     const val tink = "com.google.crypto.tink:tink-android:${Versions.tink}"
     const val datastorePreferences = "androidx.datastore:datastore-preferences:${Versions.datastore}"
+}
+
+/** 速さの測定と起動の下ごしらえ（:benchmark）用 */
+object Bench {
+    const val macro = "androidx.benchmark:benchmark-macro-junit4:${Versions.benchmark}"
+    const val profileinstaller = "androidx.profileinstaller:profileinstaller:${Versions.profileinstaller}"
+    const val extJunit = "androidx.test.ext:junit:1.3.0"
+    const val uiautomator = "androidx.test.uiautomator:uiautomator:2.3.0"
 }
 
 /** 実機テスト（app/src/androidTest/java/org/biwa/devicetest）用 */
@@ -141,6 +151,8 @@ object DeviceTest {
 
 object BuildPlugins {
     const val kotlin_plugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlin}"
+    // 起動の下ごしらえ（Baseline Profile・Startup Profile）を :benchmark で作って app に入れる
+    const val baselineprofile_plugin = "androidx.benchmark:benchmark-baseline-profile-gradle-plugin:${Versions.benchmark}"
 }
 
 object Dagger {

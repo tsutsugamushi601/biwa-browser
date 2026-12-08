@@ -25,18 +25,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import org.biwa.core.ffi.AgentActionRisk
 import org.biwa.core.ffi.AiApprovalRequest
-import org.biwa.core.ffi.CoreException
-import org.biwa.core.ffi.LegacyUrlMatcher
-import org.biwa.core.ffi.NetscapeBookmark
+import org.biwa.core.CoreException
 import org.biwa.core.ffi.NetworkCheckInput
 import org.biwa.core.ffi.StreamEventSink
-import org.biwa.core.ffi.UserFriendlyErrorCode
-import org.biwa.core.ffi.UserScriptMeta
-import org.biwa.core.ffi.bookmarkParseNetscape
-import org.biwa.core.ffi.bookmarkWriteNetscape
-import org.biwa.core.ffi.miningShouldBlock
-import org.biwa.core.ffi.urlHostForDisplay
-import org.biwa.core.ffi.urlPatternCompile
+import org.biwa.core.UserFriendlyErrorCode
 import java.util.Collections
 
 /**

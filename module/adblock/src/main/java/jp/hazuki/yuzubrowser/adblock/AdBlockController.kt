@@ -38,7 +38,7 @@ import kotlinx.coroutines.launch
 import org.biwa.core.BiwaCore
 import org.biwa.core.FastAdblock
 import org.biwa.core.ffi.CosmeticInjection
-import org.biwa.core.ffi.LegacyUrlMatcher
+import org.biwa.core.LegacyUrlMatcher
 import org.biwa.core.ffi.NetworkCheckDecision
 import org.biwa.core.ffi.NetworkCheckInput
 import java.io.ByteArrayInputStream

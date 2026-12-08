@@ -32,7 +32,8 @@ object AiOnboarding {
 
     /** まだなら始める。`reload` はブラウザ側の設定を読み直す処理。 */
     fun startIfNeeded(activity: AppCompatActivity, reload: () -> Unit) {
-        if (AiPrefs.isOnboarded(activity)) {
+        // 測る版（.bench）は初回の案内を出さない（ダイアログがページの上に乗ると測れない）
+        if (AiPrefs.isOnboarded(activity) || activity.packageName.endsWith(".bench")) {
             showNotices(activity)
             return
         }

@@ -20,12 +20,11 @@ import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import android.app.Application
 import android.content.Context
 import android.content.ContextWrapper
-import android.os.SystemClock
 import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.webkit.ProcessGlobalConfig
 import androidx.webkit.WebViewCompat
-import androidx.webkit.WebViewStartUpConfig
-import androidx.webkit.WebViewStartUpResult
+import androidx.webkit.WebViewFeature
 import com.squareup.moshi.Moshi
 import dagger.hilt.android.HiltAndroidApp
 import jp.hazuki.yuzubrowser.adblock.registerAdBlockNotification
@@ -39,6 +38,7 @@ import jp.hazuki.yuzubrowser.provider.ProviderManager
 import jp.hazuki.yuzubrowser.ui.BrowserApplication
 import jp.hazuki.yuzubrowser.ui.app.EdgeToEdgeSupport
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
+import jp.hazuki.yuzubrowser.webview.WebViewWarmup
 import org.biwa.core.BiwaCore
 import java.util.concurrent.Executors
 import javax.inject.Inject
@@ -63,6 +63,11 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
         // 実機テスト・速度の調査用の記録係（デバッグ版で log.tag.BiwaProbe=DEBUG のときだけ）
         BiwaProbe.startIfRequested(BuildConfig.DEBUG)
         val probeStart = System.nanoTime()
+        // WebView の API を1つでも呼ぶ前に（ここより前に WebView に触らないこと）
+        configureWebViewProcess()
+        // WebView の読み込みの1回目（画面のスレッドを使わない分）。最初のタブが WebView を作る前に
+        // 終わっていてほしいので、ほかの準備より先に裏で始める。残りは BrowserActivity が最初の画面の後に流す
+        WebViewWarmup.beforeFirstFrame(this)
         // 元の Yuzu の内部アドレス yuzu: を biwa: に移す（Room などがデータベースを開く前に）
         InternalUrlMigration.runIfNeeded(this)
         super.onCreate()
@@ -81,11 +86,29 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
     }
 
     /**
-     * 最初の画面を出すまでの待ちを減らすため、重い準備を裏のスレッドで先に始める。
-     * - Rust コア（広告ブロックのエンジンの読み込みを含む）
-     * - WebView 本体の読み込み（androidx.webkit の startUpWebView。最初のタブを作るときに待たされにくくなる）
+     * WebView の初期化のうち画面のスレッドで要る分を、1つの長い塊ではなく短い塊に分けて流してもらう
+     * （設計資料「WebView・Kotlin・Rust 高速化」5.1。画面が固まる時間と ANR の恐れを減らす。
+     * 全体の時間はわずかに延びるが、[startUpInBackground] で裏で先に始めて隠す）。
+     * 対応していない WebView・すでに WebView が読み込まれた後では何もしない。
      */
     @OptIn(WebViewCompat.ExperimentalAsyncStartUp::class)
+    private fun configureWebViewProcess() {
+        try {
+            if (!WebViewFeature.isStartupFeatureSupported(
+                    this, WebViewFeature.STARTUP_FEATURE_SET_UI_THREAD_STARTUP_MODE_V2)) return
+            ProcessGlobalConfig.apply(ProcessGlobalConfig().setUiThreadStartupModeV2(
+                this, ProcessGlobalConfig.UI_THREAD_STARTUP_MODE_ASYNC_WITHOUT_MULTI_PROCESS_STARTUP))
+        } catch (e: RuntimeException) {
+            // 2回目の呼び出し・読み込み済みなど。ふつうの起動のまま続ける
+            Log.w(TAG, "WebView startup mode not applied", e)
+        }
+    }
+
+    /**
+     * 最初の画面を出すまでの待ちを減らすため、重い準備を裏のスレッドで先に始める。
+     * - Rust コア（広告ブロックのエンジンの読み込みを含む）
+     * （WebView 本体の読み込みは onCreate の始めに [WebViewWarmup] が別に始める）
+     */
     private fun startUpInBackground() {
         val executor = Executors.newSingleThreadExecutor { Thread(it, "biwa-startup") }
         executor.execute {
@@ -95,15 +118,7 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
                 Log.e(TAG, "core warm-up failed", e)
             }
         }
-        val started = SystemClock.elapsedRealtime()
-        WebViewCompat.startUpWebView(this, WebViewStartUpConfig.Builder(executor).build(),
-            object : WebViewCompat.WebViewStartUpCallback {
-                override fun onSuccess(result: WebViewStartUpResult) {
-                    Log.i(TAG, "WebView ready in ${SystemClock.elapsedRealtime() - started}ms " +
-                        "(UI thread ${result.totalTimeInUiThreadMillis}ms)")
-                    executor.shutdown()
-                }
-            })
+        executor.shutdown()
     }
 
     override fun attachBaseContext(base: Context) {

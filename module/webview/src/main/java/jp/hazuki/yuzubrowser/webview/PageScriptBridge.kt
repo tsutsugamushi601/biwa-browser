@@ -18,6 +18,7 @@ package jp.hazuki.yuzubrowser.webview
 
 import android.net.Uri
 import android.webkit.WebView
+import androidx.webkit.WebMessageCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import java.security.SecureRandom
@@ -27,7 +28,11 @@ import java.security.SecureRandom
  * （広告ブロックの見た目の非表示などで使う。@JavascriptInterface は使わない）
  *
  * スクリプトの中の `__BRIDGE__` は、ページの中で受け口を指す名前（WebView ごとではなくプロセスで1つの乱数）に置き換わる。
- * 受け口は文字列のメッセージしか受けない。返事は [reply] で文字列を返す。
+ * 受け口は文字列のメッセージを [onMessage] に、ArrayBuffer（大きな受け渡し用）を [onBinary] に渡す。返事は reply で文字列を返す。
+ *
+ * スクリプトの書き方の決まり（設計資料「WebView・Kotlin・Rust 高速化」の WebMessageListener の欠陥への備え）:
+ * 受け口は最初に `var o = window.__BRIDGE__;` で手元に取り、すぐ `delete window.__BRIDGE__` する。
+ * 以後は `o.postMessage(...)` と `o.onmessage = ...` だけを使い、文字列に足す・await する・JSON にする などはしない。
  */
 interface PageScriptBridge {
     /** 区別用の名前（同じ名前は1つしか入らない）。 */
@@ -42,6 +47,12 @@ interface PageScriptBridge {
      * @param sourceOrigin 送ったフレームのオリジン（ページの自己申告ではない）
      */
     fun onMessage(view: WebView, data: String, sourceOrigin: Uri, isMainFrame: Boolean, reply: (String) -> Unit)
+
+    /** ページから ArrayBuffer で届いたメッセージ（UI スレッドで呼ばれる。重い処理はほかのスレッドへ）。 */
+    fun onBinary(view: WebView, data: ByteArray, sourceOrigin: Uri, isMainFrame: Boolean) = Unit
+
+    /** false なら WebView に入れない（[WebViewInfo.bridgeSafe] でない端末で、アプリの中身を渡す口を出さないため）。 */
+    val enabled: Boolean get() = true
 
     companion object {
         private val bridges = LinkedHashMap<String, Pair<String, PageScriptBridge>>()
@@ -64,9 +75,15 @@ interface PageScriptBridge {
         /** WebView に入れる。文書の始めに入れられない古い WebView なら false（ページごとに [manualScripts] を流す）。 */
         internal fun install(webView: WebView): Boolean {
             if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) return true
+            register(PageHtmlBridge)
             val documentStart = WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT)
             for ((name, bridge) in snapshot()) {
+                if (!bridge.enabled) continue
                 WebViewCompat.addWebMessageListener(webView, name, ALL_ORIGINS) { view, message, origin, isMainFrame, replyProxy ->
+                    if (message.type == WebMessageCompat.TYPE_ARRAY_BUFFER) {
+                        bridge.onBinary(view, message.arrayBuffer, origin, isMainFrame)
+                        return@addWebMessageListener
+                    }
                     val data = message.data ?: return@addWebMessageListener
                     bridge.onMessage(view, data, origin, isMainFrame) { replyProxy.postMessage(it) }
                 }
@@ -78,6 +95,6 @@ interface PageScriptBridge {
         }
 
         internal fun manualScripts(): List<String> =
-            snapshot().map { (name, bridge) -> bridge.script.replace("__BRIDGE__", name) }
+            snapshot().filter { it.second.enabled }.map { (name, bridge) -> bridge.script.replace("__BRIDGE__", name) }
     }
 }

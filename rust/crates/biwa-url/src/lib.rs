@@ -12,6 +12,7 @@
 
 pub mod display;
 pub mod pattern;
+pub mod tracking;
 pub mod userscript;
 
 /// 利用者が書いたパターンが読めなかった。

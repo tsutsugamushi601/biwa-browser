@@ -28,6 +28,7 @@ import android.webkit.CookieManager
 import android.webkit.WebView
 import androidx.core.view.NestedScrollingChildHelper
 import androidx.core.view.ViewCompat
+import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import jp.hazuki.yuzubrowser.core.utility.common.listener.OnTouchEventListener
@@ -123,6 +124,16 @@ internal class NormalWebView @JvmOverloads constructor(
         webViewCallback.install(this)
         bridgesNeedManualInject = !PageScriptBridge.install(this)
         ScopedDocumentStartScript.refresh(this)
+        // 見えている間だけページの処理（レンダラー）を大事にしてもらい、裏に回ったら OS がメモリを
+        // 取り戻しやすくする（設計資料「WebView・Kotlin・Rust 高速化」4.3）。全タブで1つのレンダラーを
+        // 共有するので、見えているタブが1つでもあれば優先度は保たれる。
+        setRendererPriorityPolicy(RENDERER_PRIORITY_IMPORTANT, true)
+        // 戻る・進むでページを読み直さず、そのまま出す（BFCache。同 3.3）
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.BACK_FORWARD_CACHE)) {
+            WebSettingsCompat.setBackForwardCacheEnabled(settings, true)
+        }
+        // ページの表示の速さ（FCP・LCP）を記録する（同 5.1・6）
+        PageMetrics.install(this)
     }
 
     override val isBackForwardListEmpty: Boolean
@@ -382,6 +393,7 @@ internal class NormalWebView @JvmOverloads constructor(
     }
 
     override fun destroy() {
+        PageHtmlBridge.forget(this)
         setDownloadListener(null)
         setEmbeddedTitleBarMethod(null)
         setWebViewTouchDetector(null)

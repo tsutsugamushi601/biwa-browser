@@ -485,4 +485,6 @@
     <string name="pref_send_usage">使用統計情報の送信</string>
     <string name="pref_send_usage_summary">匿名の使用統計情報とクラッシュログの送信を停止するには無効にしてください</string>
     <string name="pref_app_language">言語</string>
+    <string name="pref_strip_tracking_params">追跡用の付け足しを外す</string>
+    <string name="pref_strip_tracking_params_summary">リンクを開くとき、URL の utm_source・fbclid など（どこから来たかを相手に伝えるための部分）を外します</string>
 </resources>

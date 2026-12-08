@@ -18,9 +18,9 @@ package jp.hazuki.yuzubrowser.ui.extensions
 
 import android.net.Uri
 import android.text.TextPaint
-import org.biwa.core.ffi.urlForDisplay
-import org.biwa.core.ffi.urlHostForDisplay
-import org.biwa.core.ffi.urlToAscii
+import org.biwa.core.urlForDisplay
+import org.biwa.core.urlHostForDisplay
+import org.biwa.core.urlToAscii
 
 // URL の表示用の戻し方・保存用の直し方は Rust コア（biwa-url）。なりすましに使われやすい
 // 国際化ドメインは xn-- のまま出し、%XX を戻すと制御文字・向きを変える文字になる部分は戻さない。

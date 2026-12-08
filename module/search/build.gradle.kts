@@ -71,6 +71,7 @@ dependencies {
     implementation(AndroidX.KTX)
     implementation(AndroidX.fragmentKtx)
     implementation(AndroidX.lifecycle)
+    implementation(AndroidX.webkit)
 
     implementation(Libs.okio)
     implementation(Libs.moshi)
@@ -83,6 +84,7 @@ dependencies {
     implementation(project(":module:connecter"))
     implementation(project(":module:bookmark"))
     implementation(project(":module:history"))
+    implementation(project(":module:webview"))
     implementation(project(":libraries:colorpicker"))
 
     implementation(Libs.kotlin_stdlib)

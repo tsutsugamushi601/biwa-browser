@@ -16,7 +16,7 @@
 
 package jp.hazuki.yuzubrowser.adblock.repository.original
 
-import org.biwa.core.ffi.adblockDecodeLines
+import org.biwa.core.adblockDecodeLines
 import java.io.Serializable
 
 data class AdBlock(var id: Int, var match: String, var isEnable: Boolean) : Serializable {

@@ -180,6 +180,10 @@
     <string name="tab_history">タブ内履歴</string>
     <string name="tab_restored_succeed">タブを復元しました</string>
     <string name="tab_renderer_gone_reloaded">ページの表示が止まったため、読み込み直しました</string>
+    <string name="tab_renderer_gone_repeated">このページは何度も止まったため、読み込み直しをやめました</string>
+    <string name="tab_renderer_gone_page_title">このページは表示できませんでした</string>
+    <string name="tab_renderer_gone_page_text">ページの表示が短い間に何度も止まりました。メモリが足りないか、ページに問題がある可能性があります。</string>
+    <string name="tab_renderer_gone_page_retry">もう一度開く</string>
     <string name="tab_restored_failed">復元できるタブがありません</string>
     <string name="closed_tabs">最近閉じたタブ</string>
     <string name="closed_tabs_clear">一覧を消す</string>

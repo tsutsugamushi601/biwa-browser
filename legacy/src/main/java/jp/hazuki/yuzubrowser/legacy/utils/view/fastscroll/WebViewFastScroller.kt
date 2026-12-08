@@ -25,6 +25,7 @@ import android.content.Context
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.InsetDrawable
 import android.graphics.drawable.StateListDrawable
+import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.Gravity
 import android.view.MotionEvent
@@ -153,7 +154,23 @@ class WebViewFastScroller @JvmOverloads constructor(context: Context, attrs: Att
         }
 
 
+    /** 最後にページが動いた時刻（[mHide] はここから [hideDelay] 経つまで隠さない）。 */
+    private var mLastShowAt = 0L
+    private var mHidePosted = false
+    private var mShowPosted = false
+
     private val mHide: Runnable = Runnable {
+        mHidePosted = false
+        // 動くたびに隠す予定を取り消して入れ直すと、スクロールの1コマごとに予定を2つ動かすことになる。
+        // 予定は1つだけにして、まだ動いて間もなければ残りの時間で入れ直す
+        val rest = mLastShowAt + hideDelay - SystemClock.uptimeMillis()
+        if (rest > 0) {
+            mWebView?.view?.let {
+                mHidePosted = true
+                it.postDelayed(mHide, rest)
+            }
+            return@Runnable
+        }
         if (!mHandle.isPressed) {
             mAnimator?.run {
                 if (isStarted) {
@@ -326,6 +343,7 @@ class WebViewFastScroller @JvmOverloads constructor(context: Context, attrs: Att
             view.removeCallbacks(mHide)
             webView.isVerticalScrollBarEnabled = true
         }
+        mHidePosted = false
         mWebView = null
     }
 
@@ -334,13 +352,9 @@ class WebViewFastScroller @JvmOverloads constructor(context: Context, attrs: Att
         mAppBarLayout = appBarLayout
 
         appBarLayout.addOnOffsetChangedListener(AppBarLayout.OnOffsetChangedListener { _, verticalOffset ->
-            show(true)
-
-            val layoutParams = layoutParams as ViewGroup.MarginLayoutParams
-
+            // 並べ直し（setLayoutParams）はしない。つまみの位置だけ動かす
             mAppBarLayoutOffset = -verticalOffset
-
-            setLayoutParams(layoutParams)
+            show(true)
         })
     }
 
@@ -358,9 +372,15 @@ class WebViewFastScroller @JvmOverloads constructor(context: Context, attrs: Att
      * @param animate whether to animate showing the scroller
      */
     fun show(animate: Boolean) {
-        requestLayout()
+        // スクロールの1コマごとに呼ばれる。requestLayout は画面全体の並べ直しになる（隠れていても親へ伝わる）ので、
+        // つまみだけ直接置き直す。出す処理は1コマに1回にまとめる
+        positionHandle()
+        mLastShowAt = SystemClock.uptimeMillis()
+        if (mShowPosted) return
+        mShowPosted = true
 
         post(Runnable {
+            mShowPosted = false
             if (mHideOverride) {
                 return@Runnable
             }
@@ -397,15 +417,21 @@ class WebViewFastScroller @JvmOverloads constructor(context: Context, attrs: Att
 
     internal fun postAutoHide() {
         val webView = mWebView
-        if (webView != null && mHidingEnabled) {
-            webView.view.removeCallbacks(mHide)
+        if (webView != null && mHidingEnabled && !mHidePosted) {
+            mHidePosted = true
             webView.view.postDelayed(mHide, hideDelay.toLong())
         }
     }
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
         super.onLayout(changed, left, top, right, bottom)
+        positionHandle()
+    }
+
+    /** ページの位置に合わせてつまみを置く（並べ直しの外からも呼べる。つまみ1つを置き直すだけ）。 */
+    private fun positionHandle() {
         val webView = mWebView ?: return
+        if (!isLaidOut) return
 
         val appBarScrollRange = mAppBarLayout?.totalScrollRange ?: 0
         val scrollOffset = webView.computeVerticalScrollOffsetMethod() + mAppBarLayoutOffset

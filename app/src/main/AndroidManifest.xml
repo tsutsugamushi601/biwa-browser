@@ -52,6 +52,10 @@
         android:theme="@style/BrowserThemeDayNight"
         tools:ignore="UnusedAttribute">
 
+        <!-- 配る版でも PC から adb で速さを測れるようにする（simpleperf・Perfetto。端末の中の他のアプリからは見えない）。
+             設計資料「Kotlin・Rust 高効率連携」の計測の流れ -->
+        <profileable android:shell="true" tools:targetApi="29" />
+
         <meta-data
             android:name="android.webkit.WebView.EnableSafeBrowsing"
             android:value="true" />

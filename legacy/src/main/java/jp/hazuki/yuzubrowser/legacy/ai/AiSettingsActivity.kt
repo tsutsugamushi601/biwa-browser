@@ -342,7 +342,7 @@ class AiSettingsActivity : ThemeActivity() {
             // 1MB の検査と読み解きは画面のスレッドの外で
             val report = try {
                 withContext(Dispatchers.Default) { core.aiImportConfig(text) }
-            } catch (e: org.biwa.core.ffi.CoreException) {
+            } catch (e: org.biwa.core.CoreException) {
                 // 何が悪いか（行・項目・秘密が入っている など）を見せる。今の設定はそのまま
                 val msg = e.toProblem()?.message ?: getString(R.string.ai_error_generic)
                 AlertDialog.Builder(this@AiSettingsActivity)

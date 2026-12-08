@@ -14,7 +14,6 @@ use tracing_subscriber::layer::{Context, Layer, SubscriberExt};
 use crate::error::CallbackError;
 
 /// Kotlin 側で実装するログの受け口。
-#[uniffi::export(callback_interface)]
 pub trait NativeLogSink: Send + Sync {
     fn on_log(&self, level: String, target: String, message: String) -> Result<(), CallbackError>;
 }

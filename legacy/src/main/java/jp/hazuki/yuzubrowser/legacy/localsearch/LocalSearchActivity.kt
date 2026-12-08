@@ -45,7 +45,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.biwa.core.BiwaCore
 import org.biwa.core.SecretVault
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 import org.biwa.core.ffi.SearchHit
 
 /** 端末内メモ検索: 「後で読む」で保存したページを、言葉（と設定があれば意味）で探す。 */

@@ -58,6 +58,7 @@ pub(crate) fn load(path: &Path, fingerprint: u64) -> Option<Engine> {
     if version != FORMAT_VERSION || fp != fingerprint || data.len() - HEADER_LEN != len {
         return None;
     }
+    crate::domains::install();
     let mut engine = Engine::default();
     if let Err(e) = engine.deserialize(&data[HEADER_LEN..]) {
         tracing::warn!("adblock cache unreadable, rebuilding: {e:?}");

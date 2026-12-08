@@ -274,6 +274,22 @@ object AdBlockWebBridge : PageScriptBridge {
     var list = root.querySelectorAll('[id],[class]');
     for (var i = 0; i < list.length && budget > 0; i++) collect(list[i]);
   }
+  // 変わった所は溜めておき、手の空いた時にまとめて調べる（ページが要素を足している最中・スクロール中に
+  // querySelectorAll を走らせない）。溜めすぎたら古い分から捨てる（隠しが少し漏れるだけ）。
+  var pendingNodes = [], pendingTargets = [], drainScheduled = false;
+  function drain() {
+    drainScheduled = false;
+    var nodes = pendingNodes, targets = pendingTargets;
+    pendingNodes = []; pendingTargets = [];
+    for (var i = 0; i < targets.length && budget > 0; i++) collect(targets[i]);
+    for (var j = 0; j < nodes.length && budget > 0; j++) if (nodes[j].isConnected) scan(nodes[j]);
+  }
+  function scheduleDrain() {
+    if (drainScheduled) return;
+    drainScheduled = true;
+    if (window.requestIdleCallback) requestIdleCallback(drain, { timeout: 300 });
+    else setTimeout(drain, 100);
+  }
   function observe() {
     whenRoot(function () {
       scan(document.documentElement);
@@ -281,9 +297,15 @@ object AdBlockWebBridge : PageScriptBridge {
         if (budget <= 0) return;
         for (var i = 0; i < muts.length; i++) {
           var m = muts[i];
-          if (m.type === 'attributes') collect(m.target);
-          else for (var j = 0; j < m.addedNodes.length; j++) scan(m.addedNodes[j]);
+          if (m.type === 'attributes') pendingTargets.push(m.target);
+          else for (var j = 0; j < m.addedNodes.length; j++) {
+            var n = m.addedNodes[j];
+            if (n.nodeType === 1) pendingNodes.push(n);
+          }
         }
+        if (pendingNodes.length > 500) pendingNodes.splice(0, pendingNodes.length - 500);
+        if (pendingTargets.length > 500) pendingTargets.splice(0, pendingTargets.length - 500);
+        scheduleDrain();
       }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'id'] });
     });
   }

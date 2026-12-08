@@ -74,9 +74,9 @@ import org.biwa.core.ffi.AgentActionRisk
 import org.biwa.core.ffi.AgentStepResult
 import org.biwa.core.ffi.AiApprovalDecision
 import org.biwa.core.ffi.AiApprovalRequest
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 import org.biwa.core.ffi.StreamEventSink
-import org.biwa.core.ffi.UserFriendlyErrorCode
+import org.biwa.core.UserFriendlyErrorCode
 import org.json.JSONException
 import org.json.JSONObject
 import org.json.JSONTokener

@@ -56,11 +56,11 @@ import org.biwa.core.BiwaCore
 import org.biwa.core.ffi.AgentActionRisk
 import org.biwa.core.ffi.AiApprovalDecision
 import org.biwa.core.ffi.AiApprovalRequest
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 import org.biwa.core.ffi.CustomizePreview
 import org.biwa.core.ffi.SiteRuleInfo
 import org.biwa.core.ffi.StreamEventSink
-import org.biwa.core.ffi.UserFriendlyErrorCode
+import org.biwa.core.UserFriendlyErrorCode
 
 /**
  * AI によるカスタマイズ。言葉で頼むと AI が「案」を作り、ブラウザ（Rust）が中身を調べて

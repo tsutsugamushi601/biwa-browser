@@ -8,7 +8,7 @@ use biwa_adblock::{AdblockError, BuildReport, CosmeticResult, ListInfo, NetworkV
 use crate::error::{CoreError, UserFriendlyErrorCode};
 
 /// 通信1件の問い合わせ（WebView の shouldInterceptRequest / Service Worker から）。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct NetworkCheckInput {
     pub url: String,
     /// その通信を出したページ。分からなければ空文字。
@@ -21,11 +21,10 @@ pub struct NetworkCheckInput {
     pub accept: Option<String>,
     pub is_main_frame: bool,
     /// マイニング対策も同じ呼び出しで調べる（Rust を呼ぶ回数と URL の読み解きを1回にするため）。
-    #[uniffi(default = false)]
     pub check_mining: bool,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct NetworkCheckDecision {
     pub blocked: bool,
     /// マイニング対策で止める通信か（`check_mining` のときだけ調べる）。
@@ -57,7 +56,7 @@ impl From<NetworkVerdict> for NetworkCheckDecision {
     }
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct CosmeticInjection {
     pub hide_selectors: Vec<String>,
     pub injected_script: String,
@@ -77,7 +76,7 @@ impl From<CosmeticResult> for CosmeticInjection {
     }
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct FilterListInfo {
     pub key: String,
     pub url: Option<String>,
@@ -107,7 +106,7 @@ impl From<ListInfo> for FilterListInfo {
     }
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct AdblockBuildReport {
     pub unchanged: bool,
     pub from_cache: bool,

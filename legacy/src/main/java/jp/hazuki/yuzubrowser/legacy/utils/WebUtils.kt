@@ -26,10 +26,10 @@ import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 import java.util.Locale
 import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
-import org.biwa.core.ffi.CoreException
-import org.biwa.core.ffi.UrlPattern
-import org.biwa.core.ffi.urlHasScheme
-import org.biwa.core.ffi.urlPatternCompile
+import org.biwa.core.CoreException
+import org.biwa.core.UrlPattern
+import org.biwa.core.urlHasScheme
+import org.biwa.core.urlPatternCompile
 
 object WebUtils {
     private val URL_EXTRACTION = Pattern.compile("((?:http|https|file|market)://|(?:inline|data|about|content|javascript|mailto|view-source|yuzu|blob):)(\\S*)", Pattern.CASE_INSENSITIVE)

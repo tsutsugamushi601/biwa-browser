@@ -24,7 +24,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.biwa.core.BiwaCore
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 import java.io.IOException
 import java.util.Locale
 

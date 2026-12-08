@@ -75,6 +75,13 @@
         app:iconSpaceReserved="false" />
 
     <SwitchPreference
+        android:key="strip_tracking_params"
+        android:defaultValue="true"
+        android:title="@string/pref_strip_tracking_params"
+        android:summary="@string/pref_strip_tracking_params_summary"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreference
         android:key="webRtc"
         android:title="@string/pref_enable_web_rtc"
         app:iconSpaceReserved="false" />

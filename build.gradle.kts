@@ -29,6 +29,7 @@ buildscript {
         // Hilt・Room・Moshi のコード生成は KSP（kapt はデータバインディング専用に残す）
         classpath("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.15")
         classpath(BuildPlugins.kotlin_plugin)
+        classpath(BuildPlugins.baselineprofile_plugin)
         classpath(Dagger.hiltPlugin)
 
         // NOTE: Do not place your application dependencies here; they belong

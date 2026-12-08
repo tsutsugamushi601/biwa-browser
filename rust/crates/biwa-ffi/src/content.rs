@@ -10,7 +10,7 @@ use biwa_rag::RagError;
 use crate::error::{CoreError, UserFriendlyErrorCode};
 
 /// AI・端末内検索に渡す本文（文字数で区切って少しずつ受け取れる）。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct ExtractedArticle {
     pub title: String,
     pub byline: Option<String>,
@@ -27,7 +27,7 @@ pub struct ExtractedArticle {
 }
 
 /// リーダーモードで表示する本文。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct ReaderView {
     pub title: String,
     pub byline: Option<String>,
@@ -37,7 +37,7 @@ pub struct ReaderView {
 }
 
 /// 意味の検索に使う、外部の埋め込み API の設定（OpenAI 互換）。保存は Kotlin 側、鍵は SecretVault。
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct EmbeddingSettings {
     pub endpoint: String,
     pub model: String,
@@ -60,7 +60,7 @@ impl From<EmbeddingSettings> for biwa_rag::EmbeddingConfig {
     }
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct RagIndexReport {
     pub doc_id: String,
     /// 保存した題名（HTML から取り出したとき）。
@@ -72,7 +72,7 @@ pub struct RagIndexReport {
     pub embedding_notice: Option<String>,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct SearchHit {
     pub doc_id: String,
     pub url: String,
@@ -101,7 +101,7 @@ impl From<biwa_rag::SearchHit> for SearchHit {
     }
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct RagSearchResult {
     pub hits: Vec<SearchHit>,
     pub used_vector: bool,
@@ -109,7 +109,7 @@ pub struct RagSearchResult {
     pub notice: Option<String>,
 }
 
-#[derive(Debug, Clone, uniffi::Record)]
+#[derive(Debug, Clone)]
 pub struct RagStats {
     pub documents: u64,
     pub chunks: u64,

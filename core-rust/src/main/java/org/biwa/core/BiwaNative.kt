@@ -20,8 +20,8 @@ package org.biwa.core
 import android.content.Context
 
 /**
- * UniFFI（JNA）を通さず JNI で直接呼ぶ入口。
- * Rust 側は rust/crates/biwa-ffi/src/android.rs。
+ * 手書きの JNI の入口（UniFFI・JNA を通さない）。
+ * Rust 側は rust/crates/biwa-ffi/src/bridge/platform.rs（JNI_OnLoad でまとめて登録される）。
  */
 internal object BiwaNative {
     init {

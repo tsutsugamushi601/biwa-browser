@@ -13,7 +13,6 @@ crate-type = ["cdylib", "lib"]
 [dependencies]
 biwa-net.workspace = true
 biwa-adblock.workspace = true
-uniffi.workspace = true
 tokio.workspace = true
 tokio-util.workspace = true
 thiserror.workspace = true
@@ -23,7 +22,9 @@ biwa-content.workspace = true
 biwa-rag.workspace = true
 biwa-ai.workspace = true
 biwa-url.workspace = true
+# 手書きの JNI（JNI_OnLoad でまとめて登録）。PC でも組めるので、PC のテストで型の誤りが分かる。
+jni.workspace = true
+flatbuffers.workspace = true
 
 [target.'cfg(target_os = "android")'.dependencies]
-jni = "0.22"
 rustls-platform-verifier.workspace = true

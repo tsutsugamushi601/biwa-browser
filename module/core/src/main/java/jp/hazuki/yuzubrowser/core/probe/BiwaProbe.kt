@@ -17,6 +17,7 @@
 package jp.hazuki.yuzubrowser.core.probe
 
 import android.app.Activity
+import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
@@ -203,7 +204,16 @@ object BiwaProbe {
 
     /** 処理の時間を測る。止めているときは block を呼ぶだけ。 */
     inline fun <T> span(name: String, block: () -> T): T {
-        if (!enabled) return block()
+        if (!enabled) {
+            // 記録はしないが、Perfetto で記録しているとき（リリース版の速さの測定など）は区間だけ出す
+            if (Build.VERSION.SDK_INT < 29 || !Trace.isEnabled()) return block()
+            Trace.beginSection(name.take(120))
+            try {
+                return block()
+            } finally {
+                Trace.endSection()
+            }
+        }
         val start = System.nanoTime()
         Trace.beginSection(name.take(120))
         try {

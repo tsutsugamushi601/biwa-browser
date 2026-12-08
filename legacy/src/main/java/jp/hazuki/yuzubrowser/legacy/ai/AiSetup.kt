@@ -40,7 +40,7 @@ import org.biwa.core.SecretVault
 import org.biwa.core.ffi.AiConfigSummary
 import org.biwa.core.ffi.AiLlmProfile
 import org.biwa.core.ffi.AiMcpServer
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 
 /**
  * 初回セットアップと AI 設定画面で共通のダイアログ。

@@ -29,7 +29,7 @@ import jp.hazuki.yuzubrowser.legacy.action.item.AiSingleAction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.biwa.core.SecretVault
-import org.biwa.core.ffi.CoreException
+import org.biwa.core.CoreException
 
 internal const val AI_TAG = "BiwaAi"
 

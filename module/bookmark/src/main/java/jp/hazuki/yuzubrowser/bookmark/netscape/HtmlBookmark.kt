@@ -27,10 +27,10 @@ import jp.hazuki.yuzubrowser.bookmark.util.BookmarkIdGenerator
 import jp.hazuki.yuzubrowser.favicon.FaviconManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import org.biwa.core.ffi.CoreException
-import org.biwa.core.ffi.NetscapeBookmark
-import org.biwa.core.ffi.bookmarkParseNetscape
-import org.biwa.core.ffi.bookmarkWriteNetscape
+import org.biwa.core.CoreException
+import org.biwa.core.NetscapeBookmark
+import org.biwa.core.bookmarkParseNetscape
+import org.biwa.core.bookmarkWriteNetscape
 import java.io.IOException
 
 // ブックマークの HTML（Netscape 形式）の読み書き。HTML の読み取り・書き出しは Rust コア（biwa-content の bookmark）。
