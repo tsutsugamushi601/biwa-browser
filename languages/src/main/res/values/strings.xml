@@ -186,6 +186,26 @@
     <string name="closed_tabs">Recently closed tabs</string>
     <string name="closed_tabs_clear">Clear list</string>
     <string name="closed_tab_just_now">Just now</string>
+    <string name="ssl_warning_title">Your connection is not private</string>
+    <string name="ssl_warning_message">The certificate of %1$s has a problem. Someone may be trying to steal your information, such as passwords, messages or card numbers.</string>
+    <string name="ssl_warning_back">Back to safety</string>
+    <string name="ssl_warning_details">Details</string>
+    <string name="ssl_warning_proceed">Proceed to %1$s (unsafe)</string>
+    <string name="page_info_secure">Connection is secure</string>
+    <string name="page_info_secure_detail">Information you send to this site, such as passwords or card numbers, is encrypted on the way.</string>
+    <string name="page_info_insecure">Connection is not secure</string>
+    <string name="page_info_insecure_detail">Do not enter passwords or card numbers on this site. Others on the network may be able to read them.</string>
+    <string name="page_info_cert_error">Certificate is not valid</string>
+    <string name="page_info_cert_error_detail">You chose to open this site despite a certificate warning. Do not enter important information.</string>
+    <string name="page_info_local">This page is in the app or on this device</string>
+    <string name="page_info_cert_issued_to">Issued to</string>
+    <string name="page_info_cert_issued_by">Issued by</string>
+    <string name="page_info_cert_valid_until">Valid until</string>
+    <string name="page_info_permissions">Permissions for this site</string>
+    <string name="page_info_location">Location</string>
+    <string name="page_info_no_permissions">Nothing allowed or blocked yet</string>
+    <string name="page_info_reset_permissions">Reset permissions</string>
+    <string name="page_info_permissions_reset">Reset the permissions for this site</string>
     <string name="closed_tab_item_detail" translatable="false">%1$s · %2$s</string>
     <string name="delete_history_range">Delete history…</string>
     <string name="delete_history_range_title">Delete history from</string>

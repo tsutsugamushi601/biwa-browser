@@ -588,27 +588,7 @@ class ActionExecutor(
                 tab.invalidateView(actionTarget == controller.currentTabNo, controller.resourcesByInfo, controller.themeByInfo)
                 controller.notifyChangeWebState()//icon change
             }
-            SingleAction.PAGE_INFO -> {
-                val tab = controller.getTab(actionTarget)
-
-                val v = View.inflate(controller.activity, R.layout.page_info_dialog, null)
-                val titleTextView: TextView = v.findViewById(R.id.titleTextView)
-                val urlTextView: TextView = v.findViewById(R.id.urlTextView)
-
-                titleTextView.text = tab.title
-                val url = tab.url
-                urlTextView.text = url.decodePunyCodeUrl()
-                urlTextView.setOnLongClickListener {
-                    controller.applicationContextInfo.setClipboardWithToast(url)
-                    true
-                }
-
-                AlertDialog.Builder(controller.activity)
-                        .setTitle(R.string.page_info)
-                        .setView(v)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show()
-            }
+            SingleAction.PAGE_INFO -> controller.showPageInfo(actionTarget)
             SingleAction.COPY_URL -> controller.applicationContextInfo.setClipboardWithToast(controller.getTab(actionTarget).url)
             SingleAction.COPY_TITLE -> controller.applicationContextInfo.setClipboardWithToast(controller.getTab(actionTarget).title)
             SingleAction.COPY_TITLE_URL -> {

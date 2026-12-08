@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.browser
 
+import jp.hazuki.yuzubrowser.browser.security.SslWarning
 import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
 import jp.hazuki.yuzubrowser.browser.media.MediaBridge
 import android.app.AlertDialog
@@ -180,11 +181,15 @@ class WebClient(
             adBlockController = if (value) AdBlockController(activity, abpDatabase.abpDao()) else null
         }
 
+    /** 証明書エラーの警告（進むを選んだサイトも覚えておき、ページ情報で使う） */
+    val sslWarning by lazy { SslWarning(activity) }
+
     fun updateAdBlockList() {
         adBlockController?.update()
     }
 
     fun destroy() {
+        sslWarning.dismiss()
         if (AdBlockWebBridge.controller === adBlockController) AdBlockWebBridge.controller = null
         browserHistoryManager?.destroy()
         browserHistoryManager = null
@@ -564,25 +569,8 @@ class WebClient(
                 return
             }
 
-            if (!activity.isFinishing) {
-                val view = View.inflate(activity, R.layout.dialog_ssl_error, null)
-                view.findViewById<TextView>(R.id.urlTextView).apply {
-                    text = error.url
-                    setOnLongClickListener {
-                        activity.setClipboardWithToast(text.toString())
-                        true
-                    }
-                }
-                view.findViewById<TextView>(R.id.messageTextView).text = activity.getString(R.string.ssl_error_mes, error.getErrorMessages(activity))
-
-                AlertDialog.Builder(activity)
-                    .setTitle(R.string.ssl_error_title)
-                    .setView(view)
-                    .setPositiveButton(android.R.string.ok) { _, _ -> handler.proceed() }
-                    .setNegativeButton(android.R.string.cancel) { _, _ -> handler.cancel() }
-                    .setOnCancelListener { handler.cancel() }
-                    .show()
-            }
+            // 今のブラウザと同じく全画面で止める。進むのは「詳細」の奥から
+            sslWarning.show(error, handler, error.getErrorMessages(activity))
         }
 
         override fun onRenderProcessGone(web: CustomWebView, didCrash: Boolean): Boolean {

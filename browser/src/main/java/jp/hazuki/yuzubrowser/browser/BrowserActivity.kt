@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.browser
 
+import jp.hazuki.yuzubrowser.browser.security.PageInfoDialog
 import android.text.format.DateUtils
 import jp.hazuki.yuzubrowser.legacy.tab.manager.ClosedTabStore
 import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
@@ -1310,6 +1311,12 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         }
 
         dialog.show()
+    }
+
+    override fun showPageInfo(target: Int) {
+        val tab = tabManagerIn[target] ?: return
+        PageInfoDialog.show(this, tab.title, tab.url, tab.mWebView.webView.certificate,
+            webClient.sslWarning.bypassedHosts, webPermissionsDao)
     }
 
     private fun showNoClosedTab() {
