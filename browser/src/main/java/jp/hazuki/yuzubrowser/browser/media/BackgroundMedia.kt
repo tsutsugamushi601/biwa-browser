@@ -45,6 +45,8 @@ class BackgroundMedia(
      * アプリの裏へ回ったとページが知るのは onStop より先なので、裏へ回ってからでは間に合わない
      */
     private var keptVisible = false
+    /** 鳴らしているフレームの目印（同じタブの別の枠から来た知らせと分ける） */
+    private var frame: String? = null
     private val listener: (WebView, PageMedia, (String) -> Unit) -> Unit = ::onPageMedia
 
     fun attach() {
@@ -54,8 +56,13 @@ class BackgroundMedia(
 
     fun detach() {
         if (MediaBridge.listener === listener) MediaBridge.listener = null
-        if (MediaPlaybackService.controls === this) MediaPlaybackService.controls = null
-        stop(pause = false)
+        if (MediaPlaybackService.controls === this) {
+            MediaPlaybackService.controls = null
+            stop(pause = false)
+        } else {
+            // 作り直した新しい画面が通知を受け持っている。そちらの通知は消さない
+            forget()
+        }
     }
 
     private fun onPageMedia(view: WebView, page: PageMedia, r: (String) -> Unit) {
@@ -63,7 +70,13 @@ class BackgroundMedia(
         val worth = page.audible && (page.durationSec < 0 || page.durationSec >= MIN_SECONDS)
         if (page.playing && worth) {
             if (!AppPrefs.web_media_background.get()) return
+            if (keptVisible && (frame != page.frame || web?.get() !== view)) {
+                // 別の枠に乗り換えた: 前の枠には「見えている」をやめさせる
+                send(MediaBridge.CMD_BACKGROUND_OFF)
+                keptVisible = false
+            }
             web = WeakReference(view)
+            frame = page.frame
             reply = r
             media = page
             showing = true
@@ -74,7 +87,8 @@ class BackgroundMedia(
             MediaPlaybackService.update(context, page)
             return
         }
-        if (web?.get() !== view || !showing) return
+        // 止まった知らせは、鳴らしていた枠からの物だけ聞く（別の枠の消音の動画などは関係ない）
+        if (web?.get() !== view || frame != page.frame || !showing) return
         // 鳴っていた物が止まった・消音になった
         reply = r
         val paused = page.copy(playing = false)
@@ -117,12 +131,17 @@ class BackgroundMedia(
     private fun stop(pause: Boolean) {
         if (pause) send(MediaBridge.CMD_PAUSE)
         if (keptVisible) send(MediaBridge.CMD_BACKGROUND_OFF)
+        forget()
+        MediaPlaybackService.stop(context)
+    }
+
+    private fun forget() {
         keptVisible = false
         showing = false
         media = null
         reply = null
         web = null
-        MediaPlaybackService.stop(context)
+        frame = null
     }
 
     private fun send(command: String) {

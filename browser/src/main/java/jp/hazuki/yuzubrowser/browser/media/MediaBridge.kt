@@ -24,6 +24,8 @@ import org.json.JSONObject
 
 /** ページで鳴っている動画・音声のようす（[MediaBridge] がページから受け取る） */
 data class PageMedia(
+    /** 送ってきたフレームの目印（フレームごとにページ側で決めた乱数） */
+    val frame: String,
     val playing: Boolean,
     /** 消音でなく、音量が 0 でない */
     val audible: Boolean,
@@ -60,6 +62,7 @@ object MediaBridge : PageScriptBridge {
         }
         if (msg.optString("t") != "m") return
         val media = PageMedia(
+            frame = msg.optString("f").take(32),
             playing = msg.optInt("p") == 1,
             audible = msg.optInt("a") == 1,
             title = msg.optString("ti").trim().take(MAX_TEXT),
@@ -90,7 +93,10 @@ object MediaBridge : PageScriptBridge {
   var o = window.__BRIDGE__;
   try { delete window.__BRIDGE__; } catch (e) {}
   if (!o || !/^https?:${'$'}/.test(location.protocol)) return;
-  var active = null, bg = false;
+  var active = null, bg = false, frame = Math.random().toString(36).slice(2);
+  // 通知に出す値打ちのある音（消音でなく、5秒以上かライブ）
+  function worth(m) { return !m.muted && m.volume > 0 && (!isFinite(m.duration) || m.duration >= 5); }
+  function busy(m) { return m && !m.paused && !m.ended && worth(m); }
   function keepVisible(name, value) {
     var d = Object.getOwnPropertyDescriptor(Document.prototype, name);
     if (!d || !d.get) return;
@@ -109,7 +115,7 @@ object MediaBridge : PageScriptBridge {
     var md = null;
     try { md = navigator.mediaSession && navigator.mediaSession.metadata; } catch (e) {}
     o.postMessage(JSON.stringify({
-      t: 'm', p: !m.paused && !m.ended ? 1 : 0, a: !m.muted && m.volume > 0 ? 1 : 0,
+      t: 'm', f: frame, p: !m.paused && !m.ended ? 1 : 0, a: !m.muted && m.volume > 0 ? 1 : 0,
       ti: (md && md.title) || document.title || '', ar: (md && md.artist) || location.hostname,
       d: isFinite(m.duration) ? m.duration : -1, c: m.currentTime || 0, r: m.playbackRate || 1
     }));
@@ -117,6 +123,8 @@ object MediaBridge : PageScriptBridge {
   function onPlay(e) {
     var m = e.target;
     if (!(m instanceof HTMLMediaElement)) return;
+    // 音のある物が鳴っている間は、消音の背景動画や短い効果音に乗り換えない
+    if (m !== active && busy(active) && !worth(m)) return;
     active = m;
     send(m);
   }

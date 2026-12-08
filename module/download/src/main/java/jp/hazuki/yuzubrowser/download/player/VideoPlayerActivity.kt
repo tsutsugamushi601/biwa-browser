@@ -27,6 +27,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.PowerManager
 import android.util.Rational
 import android.view.WindowManager
 import android.widget.Toast
@@ -118,6 +119,8 @@ class VideoPlayerActivity : ComponentActivity() {
                 updatePictureInPictureParams() // 止めている間はホームへ戻っても小窓にしない
             }
 
+            override fun onPlaybackStateChanged(playbackState: Int) = updatePictureInPictureParams()
+
             override fun onPlayerError(error: PlaybackException) = handOff()
         })
         player = exo
@@ -180,6 +183,13 @@ class VideoPlayerActivity : ComponentActivity() {
         finish()
     }
 
+    /** 再生中（読み込み待ちを含む）だけ小窓にする。見終わった・止めた後は小窓にしない */
+    private val wantsPictureInPicture: Boolean
+        get() {
+            val p = player ?: return false
+            return p.playWhenReady && p.playbackState != Player.STATE_ENDED && p.playbackState != Player.STATE_IDLE
+        }
+
     private fun buildPictureInPictureParams(): PictureInPictureParams {
         val builder = PictureInPictureParams.Builder()
         aspect?.let {
@@ -191,7 +201,7 @@ class VideoPlayerActivity : ComponentActivity() {
             })
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            builder.setAutoEnterEnabled(player?.isPlaying == true || player?.playWhenReady == true)
+            builder.setAutoEnterEnabled(wantsPictureInPicture)
             builder.setSeamlessResizeEnabled(false)
         }
         return builder.build()
@@ -209,7 +219,7 @@ class VideoPlayerActivity : ComponentActivity() {
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
         // Android 12 以降は setAutoEnterEnabled で自動で小窓になる
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && canPictureInPicture && player?.playWhenReady == true) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && canPictureInPicture && wantsPictureInPicture) {
             try {
                 enterPictureInPictureMode(buildPictureInPictureParams())
             } catch (e: RuntimeException) {
@@ -230,7 +240,9 @@ class VideoPlayerActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        if (!isInPictureInPictureMode) player?.pause()
+        // 小窓のままでも、画面を消したら止める（このプレーヤーにはロック画面の操作がない）
+        val screenOn = getSystemService(PowerManager::class.java)?.isInteractive != false
+        if (!isInPictureInPictureMode || !screenOn) player?.pause()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

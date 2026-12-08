@@ -99,9 +99,8 @@ class MediaPlaybackService : Service() {
 
     override fun onDestroy() {
         handler.removeCallbacks(closeIdle)
-        // 前面にできずにふつうの通知で出していたときも消す
+        handler.removeCallbacks(showPending)
         stopForeground(STOP_FOREGROUND_REMOVE)
-        getSystemService(NotificationManager::class.java)?.cancel(NOTIFICATION_ID)
         session.isActive = false
         session.release()
         if (instance === this) instance = null
@@ -135,6 +134,7 @@ class MediaPlaybackService : Service() {
                 ACTION_CLOSE, getString(R.string.media_close), android.R.drawable.ic_menu_close_clear_cancel).build())
             .build())
 
+        shownPlaying = media.playing
         val notification = buildNotification(media)
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -143,13 +143,28 @@ class MediaPlaybackService : Service() {
                 startForeground(NOTIFICATION_ID, notification)
             }
         } catch (e: RuntimeException) {
-            // Android 12 以降で裏から前面にできないとき（ForegroundServiceStartNotAllowedException）
+            // Android 12 以降で裏から前面にできないとき（ForegroundServiceStartNotAllowedException）。
+            // 前面になれないまま残すと落とされるので、ここで終える
             Logger.w(TAG, "startForeground: ${e.message}")
-            getSystemService(NotificationManager::class.java)?.notify(NOTIFICATION_ID, notification)
+            current = null
+            stopSelf()
+            return
         }
 
         handler.removeCallbacks(closeIdle)
         if (!media.playing) handler.postDelayed(closeIdle, IDLE_CLOSE_MS)
+    }
+
+    private var shownPlaying: Boolean? = null
+    private val showPending = Runnable { current?.let { show(it) } }
+
+    /**
+     * 再生・一時停止が変わったときはすぐ、位置や音量だけの変化はまとめて出し直す
+     * （ページが知らせを連打しても通知の書き換えが詰まらないように）
+     */
+    private fun showSoon(media: PageMedia) {
+        handler.removeCallbacks(showPending)
+        if (shownPlaying != media.playing) show(media) else handler.postDelayed(showPending, COALESCE_MS)
     }
 
     private fun buildNotification(media: PageMedia): Notification {
@@ -195,7 +210,8 @@ class MediaPlaybackService : Service() {
         private const val ACTION_CLOSE = "jp.hazuki.yuzubrowser.media.CLOSE"
         /** 止まったままこれだけ経ったら通知を閉じる */
         private const val IDLE_CLOSE_MS = 10 * 60 * 1000L
-        private val PLACEHOLDER = PageMedia(false, false, "", "", -1.0, 0.0, 1f)
+        private const val COALESCE_MS = 400L
+        private val PLACEHOLDER = PageMedia("", false, false, "", "", -1.0, 0.0, 1f)
 
         /** 操作の受け先（UI スレッドだけで読み書きする） */
         var controls: Controls? = null
@@ -208,7 +224,7 @@ class MediaPlaybackService : Service() {
             current = media
             val running = instance
             if (running != null) {
-                running.show(media)
+                running.showSoon(media)
                 return
             }
             if (!media.playing) return
