@@ -119,6 +119,7 @@ pub fn user_message(cfg: &BiwaConfig, rules: &SiteRules, instruction: &str, page
     }
     if !layout.full {
         s.push_str("（シンプルでは、はらう動き・クイックコントロールは使っていません。頼みごとに合う場所がここに無ければ、近い場所を選ぶか割り当てをせず、summary_ja でプリセットを「フルカスタマイズ」にすると使えると伝えてください）\n");
+        s.push_str("（シンプルでは、下のバーの AI ボタンを「押す」と AI メニューが開き、作ったボタンは割り当てなくてもそこに並びます。summary_ja で使い方を書くときは「AI ボタンを押して出るメニューから選ぶ」と書いてください。長押しは上の tap の割り当てが動くだけで、メニューは出ません）\n");
     }
 
     s.push_str("\n【今の割り当て】\n");
