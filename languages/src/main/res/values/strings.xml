@@ -384,4 +384,8 @@
     <string name="video_gesture_seek_unavailable">Cannot skip in this video</string>
     <string name="video_gesture_brightness">Brightness %d%%</string>
     <string name="video_gesture_volume">Volume %d%%</string>
+    <string name="media_channel">Media playback</string>
+    <string name="media_play">Play</string>
+    <string name="media_pause">Pause</string>
+    <string name="media_close">Close</string>
 </resources>

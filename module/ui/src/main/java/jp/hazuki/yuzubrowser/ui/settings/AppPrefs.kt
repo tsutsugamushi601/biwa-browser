@@ -106,6 +106,9 @@ object AppPrefs {
     /** 全画面の動画で、2回タップで送る・なぞって明るさと音量を変える */
     @JvmField
     val web_video_gesture = BooleanContainer("web_video_gesture", true)
+    /** 今のタブで音が鳴っていれば、アプリを閉じても止めずに続ける（通知から操作） */
+    @JvmField
+    val web_media_background = BooleanContainer("web_media_background", true)
     @JvmField
     val tab_action_sensitivity = IntContainer("tab_action_sensitivity", 150)
     @JvmField

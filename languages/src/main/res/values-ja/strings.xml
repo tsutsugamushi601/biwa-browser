@@ -382,4 +382,8 @@
     <string name="video_gesture_seek_unavailable">この動画では送れません</string>
     <string name="video_gesture_brightness">明るさ %d%%</string>
     <string name="video_gesture_volume">音量 %d%%</string>
+    <string name="media_channel">再生中の音声</string>
+    <string name="media_play">再生</string>
+    <string name="media_pause">一時停止</string>
+    <string name="media_close">閉じる</string>
 </resources>

@@ -99,6 +99,8 @@
     <string name="pref_web_video_pip_summary">Keep playing in a small window when you go home while watching a full screen video</string>
     <string name="pref_web_video_gesture">Touch controls for full screen video</string>
     <string name="pref_web_video_gesture_summary">Double tap the left or right side to skip 10 seconds. Swipe up or down on the left for brightness, on the right for volume</string>
+    <string name="pref_web_media_background">Keep playing when the app is closed</string>
+    <string name="pref_web_media_background_summary">Keep the sound of the current tab going after you leave the app, with controls in the notification</string>
     <string name="pref_search_url">Search engine URL settings</string>
     <string name="pref_search_url_error">%s not found</string>
     <string name="pref_lpress_settings">Long press settings</string>

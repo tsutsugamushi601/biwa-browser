@@ -17,6 +17,7 @@
 package jp.hazuki.yuzubrowser.browser
 
 import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
+import jp.hazuki.yuzubrowser.browser.media.MediaBridge
 import android.app.AlertDialog
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -146,6 +147,8 @@ class WebClient(
         AdShieldGuard.init(activity)
         // 「広告ブロックを切ってください」の幕を、聞いてから消す
         WallGuard.install(activity)
+        // ページの動画・音声の再生をアプリへ知らせる（アプリを閉じても音を続けるため）
+        MediaBridge.install()
     }
 
     var isEnableHistory

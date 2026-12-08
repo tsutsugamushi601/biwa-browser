@@ -205,6 +205,11 @@
             android:name="jp.hazuki.yuzubrowser.download.service.DownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+        <!-- アプリを閉じてもページの音を続ける間の通知 -->
+        <service
+            android:name="jp.hazuki.yuzubrowser.browser.media.MediaPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <activity
             android:name="jp.hazuki.yuzubrowser.download.ui.FastDownloadActivity"

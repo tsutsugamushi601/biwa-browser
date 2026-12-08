@@ -62,6 +62,7 @@ import jp.hazuki.yuzubrowser.browser.behavior.WebViewBehavior
 import jp.hazuki.yuzubrowser.browser.connecter.openable.BrowserOpenable
 import jp.hazuki.yuzubrowser.browser.connecter.openable.forEach
 import jp.hazuki.yuzubrowser.browser.databinding.BrowserActivityBinding
+import jp.hazuki.yuzubrowser.browser.media.BackgroundMedia
 import jp.hazuki.yuzubrowser.browser.manager.UserActionManager
 import jp.hazuki.yuzubrowser.browser.tab.TabManagerFactory
 import jp.hazuki.yuzubrowser.browser.view.Toolbar
@@ -230,6 +231,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     private lateinit var webViewBehavior: WebViewBehavior
     private lateinit var bottomBarBehavior: BottomBarBehavior
     private lateinit var webClient: WebClient
+
+    /** アプリを閉じても今のタブの音を続ける（通知から操作） */
+    private val backgroundMedia by lazy {
+        BackgroundMedia(this, { tabManagerIn.currentTabData?.mWebView?.view as? WebView }, ::pauseCurrentTabInBackground)
+    }
     private lateinit var menuWindow: MenuWindow
     private lateinit var uiController: SystemUiController
     private var scrollSlop: Int = 0
@@ -301,6 +307,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         userActionManager = UserActionManager(this, this, actionController, iconManager)
         tabManagerIn = BrowserTabManager(TabManagerFactory.newInstance(this, webViewFactory, faviconManager), this)
         webClient = WebClient(this, this, abpDatabase, webPermissionsDao, faviconManager)
+        backgroundMedia.attach()
 
         toolbar = Toolbar(this, binding, this, actionController, iconManager)
         toolbar.addToolbarView(resources)
@@ -408,6 +415,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (AppPrefs.auto_tab_save_delay.get() > 0)
             handler.post(saveTabsRunnable)
 
+        backgroundMedia.onActivityStart()
         if (isActivityPaused) {
             isActivityPaused = false
             tabManagerIn.currentTabData?.let {
@@ -493,19 +501,24 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             return
         }
 
+        // 音を続けるなら、今のタブは止めない（通知の×で閉じたときに止める）
+        val keepMedia = backgroundMedia.onActivityStop()
         if (AppPrefs.pause_web_background.get()) {
             isActivityPaused = true
-
-            val tab = tabManagerIn.currentTabData
-            if (tab != null) {
-                tab.mWebView.onPause()
-                webClient.pauseWebViewTimers(tab)
-            }
+            if (!keepMedia) pauseCurrentTabInBackground()
         }
 
         WebViewProxy.clearProxy()
 
         connectionStateMonitor.disable(this)
+    }
+
+    /** アプリの裏にいる間、今のタブを止める（設定「バックグラウンドで止める」のとき） */
+    private fun pauseCurrentTabInBackground() {
+        if (!isActivityPaused || isActivityDestroyed) return
+        val tab = tabManagerIn.currentTabData ?: return
+        tab.mWebView.onPause()
+        webClient.pauseWebViewTimers(tab)
     }
 
     override fun onDestroy() {
@@ -526,6 +539,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             hideCustomView(this@BrowserActivity)
             webCustomViewHandler = null
         }
+        backgroundMedia.detach()
         binding.webFrameLayout.removeAllViews()
         binding.webGestureOverlayView.removeAllViews()
         tabManagerIn.destroy()
@@ -1031,6 +1045,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             setWebViewTouchDetector(null)
             scrollableChangeListener = null
             binding.webFrameLayout.removeView(view)
+            (view as? WebView)?.let { backgroundMedia.onWebViewDetached(it) }
             if (pause && AppPrefs.pause_web_tab_change.get()) onPause()
         }
         webViewBehavior.setWebView(null)
