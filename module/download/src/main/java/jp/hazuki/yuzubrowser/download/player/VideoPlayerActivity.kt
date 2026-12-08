@@ -254,7 +254,8 @@ class VideoPlayerActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        playerView.player = null
+        // 開く動画が無くてすぐ閉じたときは、画面を作る前に来る
+        if (::playerView.isInitialized) playerView.player = null
         player?.release()
         player = null
         super.onDestroy()
