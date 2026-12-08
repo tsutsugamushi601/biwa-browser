@@ -386,4 +386,5 @@
     <string name="media_play">再生</string>
     <string name="media_pause">一時停止</string>
     <string name="media_close">閉じる</string>
+    <string name="video_player_error">この動画はここでは再生できません。ほかのアプリで開きます</string>
 </resources>

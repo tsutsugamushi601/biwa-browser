@@ -131,6 +131,9 @@ object AppPrefs {
     val download_folder = StringContainer("download_folder", DEFAULT_DOWNLOAD_PATH)
     @JvmField
     val pdf_viewer = BooleanContainer("pdf_viewer", true)
+    /** 保存した動画をアプリの中のプレーヤー（Media3）で開く */
+    @JvmField
+    val video_player = BooleanContainer("video_player", true)
     /** 見ていないタブの WebView を止める（WebView.onPause。動画・アニメーション・位置情報など） */
     @JvmField
     val pause_web_tab_change = BooleanContainer("pause_web_tab_change", true)

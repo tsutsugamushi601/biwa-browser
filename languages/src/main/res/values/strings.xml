@@ -388,4 +388,5 @@
     <string name="media_play">Play</string>
     <string name="media_pause">Pause</string>
     <string name="media_close">Close</string>
+    <string name="video_player_error">Cannot play this video here. Opening it in another app</string>
 </resources>

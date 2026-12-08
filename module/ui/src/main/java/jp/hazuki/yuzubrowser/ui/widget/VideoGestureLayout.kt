@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-package jp.hazuki.yuzubrowser.legacy.webkit
+package jp.hazuki.yuzubrowser.ui.widget
 
 import android.app.Activity
 import android.content.Context
@@ -30,7 +30,7 @@ import android.view.ViewConfiguration
 import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.TextView
-import jp.hazuki.yuzubrowser.legacy.R
+import jp.hazuki.yuzubrowser.ui.R
 import kotlin.math.abs
 import kotlin.math.roundToInt
 

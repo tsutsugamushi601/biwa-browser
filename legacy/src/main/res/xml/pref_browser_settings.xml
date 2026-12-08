@@ -77,6 +77,12 @@
         android:summary="@string/pref_pdf_viewer_summary"
         android:title="@string/pref_pdf_viewer"
         app:iconSpaceReserved="false" />
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="video_player"
+        android:summary="@string/pref_video_player_summary"
+        android:title="@string/pref_video_player"
+        app:iconSpaceReserved="false" />
 
     <Preference
         android:key="download_folder"

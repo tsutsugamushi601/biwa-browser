@@ -63,6 +63,8 @@ dependencies {
     implementation(AndroidX.KTX)
     implementation(AndroidX.activty)
     implementation(AndroidX.documentFile)
+    implementation(AndroidX.media3Exoplayer)
+    implementation(AndroidX.media3Ui)
 
     implementation(Libs.kotlin_stdlib)
     implementation(Libs.kotlin_coroutines)

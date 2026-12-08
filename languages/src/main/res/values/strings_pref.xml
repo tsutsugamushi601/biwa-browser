@@ -130,6 +130,8 @@
     <string name="pref_download_action">Download action</string>
     <string name="pref_pdf_viewer">Open PDFs in Biwa</string>
     <string name="pref_pdf_viewer_summary">Show PDF links and downloaded PDFs in the built-in viewer</string>
+    <string name="pref_video_player">Built-in video player</string>
+    <string name="pref_video_player_summary">Play downloaded videos inside the app</string>
 
     <string-array name="pref_download_action_list">
         <item>Do nothing</item>

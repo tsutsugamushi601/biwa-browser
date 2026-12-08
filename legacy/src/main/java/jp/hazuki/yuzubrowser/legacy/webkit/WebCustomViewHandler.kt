@@ -28,6 +28,7 @@ import android.view.ViewGroup.LayoutParams
 import android.view.WindowManager
 import android.webkit.WebChromeClient
 import android.widget.FrameLayout
+import jp.hazuki.yuzubrowser.ui.widget.VideoGestureLayout
 
 /**
  * ページの動画を全画面で見せる（WebChromeClient.onShowCustomView）。

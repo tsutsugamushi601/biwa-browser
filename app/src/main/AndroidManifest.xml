@@ -225,6 +225,17 @@
             android:name="jp.hazuki.yuzubrowser.download.pdf.PdfViewerActivity"
             android:exported="false"
             android:configChanges="screenLayout|smallestScreenSize|keyboardHidden|orientation|screenSize" />
+        <!-- 保存した動画のプレーヤー。小窓にしたときにダウンロード一覧ごと縮まないよう、別のタスクで開く -->
+        <activity
+            android:name="jp.hazuki.yuzubrowser.download.player.VideoPlayerActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.videoplayer"
+            android:autoRemoveFromRecents="true"
+            android:resizeableActivity="true"
+            android:supportsPictureInPicture="true"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar"
+            android:configChanges="screenLayout|smallestScreenSize|screenSize|orientation|keyboardHidden|uiMode" />
         <activity-alias
             android:name="jp.hazuki.yuzubrowser.download.pdf.PdfViewerExternal"
             android:exported="true"

@@ -130,6 +130,8 @@
     <string name="pref_download_action">ダウンロード時の挙動</string>
     <string name="pref_pdf_viewer">PDF をアプリ内で開く</string>
     <string name="pref_pdf_viewer_summary">PDF のリンクやダウンロードした PDF を、Biwa の中のビューアで表示します</string>
+    <string name="pref_video_player">動画をアプリの中で再生する</string>
+    <string name="pref_video_player_summary">ダウンロードした動画を、Biwa の中のプレーヤーで再生します</string>
 
     <string-array name="pref_download_action_list">
         <item>何もしない</item>

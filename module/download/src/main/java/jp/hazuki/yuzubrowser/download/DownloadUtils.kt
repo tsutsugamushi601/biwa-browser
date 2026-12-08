@@ -29,6 +29,7 @@ import jp.hazuki.yuzubrowser.core.utility.extensions.resolvePath
 import jp.hazuki.yuzubrowser.core.utility.storage.toDocumentFile
 import jp.hazuki.yuzubrowser.core.utility.utils.getMimeType
 import jp.hazuki.yuzubrowser.download.core.data.DownloadFileInfo
+import jp.hazuki.yuzubrowser.download.player.VideoPlayer
 import jp.hazuki.yuzubrowser.ui.BrowserApplication
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 
@@ -85,7 +86,11 @@ fun Context.registerDownloadNotification() {
     manager.createNotificationChannels(listOf(service, notify))
 }
 
+/** ダウンロードを終えたときの通知から開く。動画はアプリの中のプレーヤー（設定で切れる） */
 fun DownloadFileInfo.createFileOpenIntent(context: Context, downloadedFile: DocumentFile): Intent {
+    VideoPlayer.intentFor(context, downloadedFile.uri, name, mimeType)?.let {
+        return it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
     return createFileOpenIntent(context, downloadedFile.uri, mimeType, name)
 }
 

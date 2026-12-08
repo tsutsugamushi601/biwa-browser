@@ -58,6 +58,7 @@ object Versions {
     const val materialprogressbar = "1.6.1"
     const val mockito = "5.25.0"
     const val webkit = "1.18.0"
+    const val media3 = "1.11.1"
     const val browser = "1.9.0"
     const val jna = "5.19.1"
     const val tink = "1.24.0"
@@ -65,6 +66,8 @@ object Versions {
 }
 
 object AndroidX {
+    const val media3Exoplayer = "androidx.media3:media3-exoplayer:${Versions.media3}"
+    const val media3Ui = "androidx.media3:media3-ui:${Versions.media3}"
     const val annotations = "androidx.annotation:annotation:${Versions.androidX}"
     const val appcompat = "androidx.appcompat:appcompat:${Versions.appCompat}"
     const val design = "com.google.android.material:material:${Versions.material}"
