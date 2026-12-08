@@ -96,12 +96,20 @@ pub fn user_message(cfg: &BiwaConfig, rules: &SiteRules, instruction: &str, page
         s.push_str(&format!("- {id}: {}{mark}\n", text::head(name, 80)));
     }
 
-    s.push_str("\n【外部ツールの接続先（id: 使ってよいツール）】\n");
-    if cfg.profiles.mcp_servers.is_empty() {
-        s.push_str("（なし）\n");
+    // アドレスが空・使ってよいツールが無い接続先は見せない（選ばれても動かないため）
+    s.push_str("\n【外部ツールの接続先（id（名前）: 使ってよいツール）】\n");
+    let usable: Vec<_> = cfg
+        .profiles
+        .mcp_servers
+        .iter()
+        .filter(|(_, m)| m.configured() && !m.allowed_tools.is_empty())
+        .collect();
+    if usable.is_empty() {
+        s.push_str("（なし。外部ツールのボタンは作らないこと）\n");
     }
-    for (id, m) in &cfg.profiles.mcp_servers {
-        s.push_str(&format!("- {id}: {}\n", m.allowed_tools.join(", ")));
+    for (id, m) in usable {
+        let name = m.name.as_deref().map(|n| format!("（{}）", text::head(n, 40))).unwrap_or_default();
+        s.push_str(&format!("- {id}{name}: {}\n", m.allowed_tools.join(", ")));
     }
 
     let layout = slot::Layout::of(cfg);

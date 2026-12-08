@@ -249,10 +249,31 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
             changes.push(format!("今のプリセットで「{}」を使えるようにします", a.label));
         }
         match &a.spec {
-            ActionSpec::McpTool { server_id, tool_name, .. } => risk.raise(
-                RiskLevel::Medium,
-                format!("「{}」はページの内容を外部ツール（{server_id} の {tool_name}）へ送ります（送る前に確認します）", a.label),
-            ),
+            ActionSpec::McpTool { server_id, tool_name, .. } => {
+                // 動かないボタンを作らせない（押してから「まだ設定されていません」と出るのを防ぐ）
+                let server = c.profiles.mcp_servers.get(server_id);
+                let name = server.and_then(|s| s.name.clone()).unwrap_or_else(|| server_id.clone());
+                match server {
+                    None => return Err(bad(format!("「{}」の送り先の外部ツール「{server_id}」がありません", a.label))),
+                    Some(s) if !s.configured() => {
+                        return Err(bad(format!(
+                            "「{}」の送り先の外部ツール「{name}」はアドレスが入っていません（設定 → AI → 外部ツールで入れるか、別の接続先を選んでください）",
+                            a.label
+                        )));
+                    }
+                    Some(s) if !s.tool_allowed(tool_name) => {
+                        return Err(bad(format!(
+                            "「{}」が使うツール「{tool_name}」は、外部ツール「{name}」で使ってよいツールに入っていません",
+                            a.label
+                        )));
+                    }
+                    Some(_) => {}
+                }
+                risk.raise(
+                    RiskLevel::Medium,
+                    format!("「{}」はページの内容を外部ツール（{name} の {tool_name}）へ送ります（送る前に確認します）", a.label),
+                )
+            }
             ActionSpec::Pipeline { .. } => {
                 risk.raise(RiskLevel::Medium, format!("「{}」はいくつかの処理を続けて動かします", a.label));
             }
