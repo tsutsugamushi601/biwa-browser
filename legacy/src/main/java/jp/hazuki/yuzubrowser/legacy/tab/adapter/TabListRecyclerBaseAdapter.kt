@@ -60,6 +60,10 @@ abstract class TabListRecyclerBaseAdapter internal constructor(
                 holder.thumbNail.setImageBitmap(thumbNail)
             } else {
                 holder.thumbNail.setImageResource(R.drawable.empty_thumbnail)
+                // 保存したサムネイルは、ここで初めて裏で読む。届いた時に同じタブを出していれば差し替える
+                tabManager.loadThumbnail(indexData) { bitmap ->
+                    if (holder.indexData === indexData) holder.thumbNail.setImageBitmap(bitmap)
+                }
             }
 
             holder.titleTextView.text = indexData.title

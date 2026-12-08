@@ -43,7 +43,6 @@ class MainTabData : TabData {
     var resetAction: WebSettingResetAction? = null
     var isFinished = false
         private set
-    private var bgTab = false
     var isStartDocument = false
     private var iconReceived = false
     var alertMode = 0
@@ -85,12 +84,6 @@ class MainTabData : TabData {
         super.onPageFinished(web, url)
         setText(title ?: url)
         isFinished = true
-        if (bgTab) {
-            bgTab = false
-            //TODO: Restore this when Google fixes the bug where the WebView is blank after calling onPause followed by onResume.
-            //if (AppPrefs.pause_web_tab_change.get())
-            //    mWebView.onPause();
-        }
         if (AppPrefs.toolbar_show_favicon.get() && !url.isInternal() && !iconReceived) {
             setIcon(context.getDrawable(R.drawable.ic_page_white_24px))
         }
@@ -178,10 +171,6 @@ class MainTabData : TabData {
             onMoveTabToForeground(res, theme)
         else
             onMoveTabToBackground(res, theme)
-    }
-
-    fun setUpBgTab() {
-        bgTab = true
     }
 
     val isEnableCookie: Boolean

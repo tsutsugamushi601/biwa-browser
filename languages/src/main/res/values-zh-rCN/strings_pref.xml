@@ -134,7 +134,6 @@
     <string name="pref_download_folder">下载目录</string>
     <string name="pref_pause_web_background">后台暂停网页</string>
     <string name="pref_pause_web_tab_change">切换标签页暂停网页</string>
-    <string name="pref_pause_web_tab_change_disable_summary">由于 WebView 的程序错误已被禁用</string>
     <string name="pref_btn_custom">常用栏按钮</string>
     <string name="pref_custom_bar">常用栏</string>
     <string name="pref_web_geolocation">启用地理位置信息</string>

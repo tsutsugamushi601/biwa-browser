@@ -19,6 +19,7 @@ package jp.hazuki.yuzubrowser.browser.tab
 import android.app.ActivityManager
 import android.content.Context
 import android.content.res.Resources
+import android.graphics.Bitmap
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.view.View
@@ -189,16 +190,13 @@ class CacheTabManager internal constructor(
         return tabData
     }
 
-    override fun get(web: CustomWebView): MainTabData? {
-        synchronized(mTabCache) {
-            for (tabData in mTabCache.values) {
-                if (tabData.mWebView === web) return tabData
-            }
-        }
-        val index = mTabStorage.indexOf(web.identityId)
-        if (index < 0) return null
-        return getTabData(mTabStorage.getIndexData(index), index)
-    }
+    /**
+     * この WebView を持つタブ。生きている WebView は作った時点で mTabCache に入るので、
+     * 無ければ捨てた後の WebView（描画のプロセスが落ちた・メモリのために外した）からの知らせ。
+     * そこでタブを作り直すと、新しい WebView も同じ落ちたプロセスにつながって落ち、
+     * また作り直す…をくり返して WebView が数千個に増え、アプリが落ちた（エミュレーターで発見）。
+     */
+    override fun get(web: CustomWebView): MainTabData? = findLoaded(web)
 
     override fun getIndexData(no: Int): TabIndexData {
         return mTabStorage.getIndexData(no)
@@ -303,6 +301,10 @@ class CacheTabManager internal constructor(
 
     override fun removeThumbnailCache(url: String?) {
         thumbnailManager.removeThumbnailCache(url)
+    }
+
+    override fun loadThumbnail(data: TabIndexData, onLoaded: (Bitmap) -> Unit) {
+        mTabStorage.loadThumbnail(data, onLoaded)
     }
 
     override fun forceTakeThumbnail(data: MainTabData) {

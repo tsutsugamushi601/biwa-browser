@@ -608,8 +608,10 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             web.destroy()
             return
         }
-        val isCurrent = tabManagerIn.currentTabData === tab
-        if (isCurrent) detachWebView(tab)
+        // currentTabData は使わない。今のタブを捨てた後に別のタブの知らせが来ると、
+        // currentTabData がその場で WebView を作り直し、落ちたプロセスにつながってしまう
+        val isCurrent = tabManagerIn.indexOf(tab.id) == tabManagerIn.currentTabNo
+        if (isCurrent) detachWebView(tab, pause = false)
         tabManagerIn.discardWebView(tab)
         if (isCurrent && !isActivityDestroyed) {
             // 最後に保存した状態（無ければ URL）から作り直して表示する。
@@ -617,12 +619,18 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             webViewFindDialog?.run { if (isVisible) hide() }
             webViewPageFastScroller?.close()
             webViewAutoScrollManager?.stop()
-            val no = tabManagerIn.currentTabNo
-            val newTab = tabManagerIn[no]
-            attachWebView(newTab!!)
-            toolbar.changeCurrentTab(no, null, newTab)
-            adjustBrowserPadding(newTab)
-            Toast.makeText(applicationContext, R.string.tab_renderer_gone_reloaded, Toast.LENGTH_SHORT).show()
+            // 落ちたプロセスの後片付け（同じプロセスの WebView 全部に知らせが来る）が済んでから作る。
+            // この知らせの中で作ると、新しい WebView が片付け中のプロセスにつながることがある
+            handler.post {
+                if (isActivityDestroyed) return@post
+                val no = tabManagerIn.currentTabNo
+                val newTab = tabManagerIn[no] ?: return@post
+                if (newTab.mWebView.view.parent != null) return@post // ほかの操作がもう付け直した
+                attachWebView(newTab)
+                toolbar.changeCurrentTab(no, null, newTab)
+                adjustBrowserPadding(newTab)
+                Toast.makeText(applicationContext, R.string.tab_renderer_gone_reloaded, Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -999,14 +1007,19 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         }
     }
 
-    /** 表示中のタブの WebView を画面から外す。 */
-    private fun detachWebView(tab: MainTabData) {
+    /**
+     * 表示中のタブの WebView を画面から外す。
+     * pause: 見ていないタブの動画・アニメーションなどを止める（attachWebView の onResume で戻る）。
+     * 描画のプロセスが落ちた WebView は捨てるだけなので止めない（もう呼んではいけない）。
+     */
+    private fun detachWebView(tab: MainTabData, pause: Boolean = true) {
         userActionManager.resetPageTurn()
         tab.mWebView.run {
             setOnMyCreateContextMenuListener(null)
             setWebViewTouchDetector(null)
             scrollableChangeListener = null
             binding.webFrameLayout.removeView(view)
+            if (pause && AppPrefs.pause_web_tab_change.get()) onPause()
         }
         webViewBehavior.setWebView(null)
         binding.webViewFastScroller.detachWebView()
@@ -1380,9 +1393,6 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     private fun createTab(@WebViewType cacheType: Int, @TabType type: Int): MainTabData {
         val web = makeWebView(cacheType)
-        // TODO: Restore this when Google fixes the bug where the WebView is blank after calling onPause followed by onResume.
-        //        if (AppPrefs.pause_web_tab_change.get())
-        //            web.onPause();
         val tab = tabManagerIn.add(web, type)
         if (ThemeData.isEnabled())
             tab.onMoveTabToBackground(resources, theme)
@@ -1464,13 +1474,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     override fun openInBackground(url: String, type: Int) {
         val tab = addNewTab(type)
-        tab.setUpBgTab()
         loadUrl(tab, url)
     }
 
     private fun openInBackground(webTransport: WebView.WebViewTransport) {
         val data = addNewTab(TabType.WINDOW)
-        data.setUpBgTab()
         webTransport.webView = data.mWebView.webView
     }
 
@@ -1498,7 +1506,6 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         val from = tabManagerIn.lastTabNo
         val to = tabManagerIn.currentTabNo + 1
         moveTab(from, to)
-        tab.setUpBgTab()
         return tab
     }
 

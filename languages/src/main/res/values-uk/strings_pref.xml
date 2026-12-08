@@ -137,7 +137,6 @@
     <string name="pref_download_folder">Каталог завантаження</string>
     <string name="pref_pause_web_background">Веб-пауза у фоновому режимі</string>
     <string name="pref_pause_web_tab_change">Веб-пауза при зміні вкладки</string>
-    <string name="pref_pause_web_tab_change_disable_summary">Відключено через помилки в WebView</string>
     <string name="pref_btn_custom">Кнопка користувацької панелі</string>
     <string name="pref_custom_bar">Користувацька панель</string>
     <string name="pref_web_geolocation">Увімкнути геолокацію</string>

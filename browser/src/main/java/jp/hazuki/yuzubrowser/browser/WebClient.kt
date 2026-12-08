@@ -453,6 +453,10 @@ class WebClient(
             if (controller.isActivityPaused) {
                 pauseWebViewTimers(data)
             }
+            // 裏で開いたタブ・起動時に戻したタブは、読み込みが終わったら止める（表に出すと onResume）
+            if (data !== controller.currentTabData && AppPrefs.pause_web_tab_change.get()) {
+                web.onPause()
+            }
 
             data.onPageFinished(web, url)
 

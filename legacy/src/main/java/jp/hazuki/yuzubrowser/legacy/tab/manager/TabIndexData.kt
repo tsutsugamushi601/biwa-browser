@@ -31,6 +31,9 @@ class TabIndexData() : Serializable {
     var parent = 0L
     var thumbnail: Bitmap? = null
     var isThumbnailUpdated = false
+    /** 保存したサムネイルを読みに行ったか（TabStorage.loadThumbnail。無いときに何度も読まない） */
+    @Transient
+    var isThumbnailRequested = false
     var isShotThumbnail = false
         set(shotThumbnail) {
             field = shotThumbnail

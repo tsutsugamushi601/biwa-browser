@@ -96,5 +96,8 @@ interface TabManager {
 
     fun removeThumbnailCache(url: String?)
 
+    /** 保存したサムネイルを裏で読み、読めたら UI スレッドで onLoaded を呼ぶ（タブ一覧に出すとき用） */
+    fun loadThumbnail(data: TabIndexData, onLoaded: (android.graphics.Bitmap) -> Unit)
+
     fun forceTakeThumbnail(data: MainTabData)
 }

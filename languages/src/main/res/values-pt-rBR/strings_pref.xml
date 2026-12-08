@@ -134,7 +134,6 @@
     <string name="pref_download_folder">Diretório de download</string>
     <string name="pref_pause_web_background">Pausar web em plano de fundo</string>
     <string name="pref_pause_web_tab_change">Pausar web ao alterar guia</string>
-    <string name="pref_pause_web_tab_change_disable_summary">Desativado devido a um problema no WebView</string>
     <string name="pref_btn_custom">Botão da barra personalizada</string>
     <string name="pref_custom_bar">Barra personalizada</string>
     <string name="pref_web_geolocation">Ativar geolocalização</string>

@@ -20,6 +20,8 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.Parcel
 import android.view.View
 import com.squareup.moshi.JsonReader
@@ -40,6 +42,8 @@ import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
 import java.util.Collections
+import java.util.concurrent.ExecutorService
+import java.util.concurrent.Executors
 
 class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
 
@@ -60,10 +64,6 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
 
     /** どのスレッドから呼んでもよい。id のタブが無ければ null */
     fun findIndexData(id: Long): TabIndexData? = snapshot.firstOrNull { it.id == id }
-
-    init {
-        loadThumbnails()
-    }
 
     fun addIndexData(data: TabIndexData) {
         mTabIndexDataList.add(data)
@@ -184,19 +184,42 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
         return data
     }
 
-    private fun loadThumbnails() {
-        for (data in mTabIndexDataList) {
+    /**
+     * サムネイルはタブ一覧に出すときに、裏のスレッドで1枚ずつ読む（起動時に全タブ分を読むと、
+     * タブが多いほど起動が重くなり、見ない分までメモリに置くことになる）。UI スレッドから呼ぶ。
+     * 読めたら UI スレッドで onLoaded を呼ぶ。無い・読めないときは何も呼ばない。
+     */
+    fun loadThumbnail(data: TabIndexData, onLoaded: (Bitmap) -> Unit) {
+        if (data.thumbnail != null) return
+        // 読んでいる途中にまた頼まれたら（一覧の行が使い回されて戻ってきた）、読み終わりに一緒に知らせる
+        thumbnailWaiters[data.id]?.let {
+            it.add(onLoaded)
+            return
+        }
+        if (data.isThumbnailRequested) return
+        data.isThumbnailRequested = true
+        val waiters = mutableListOf(onLoaded)
+        thumbnailWaiters[data.id] = waiters
+        thumbnailLoader.execute {
             val image = getThumbnail(data.id)
-            if (image != null) {
-                try {
-                    val bitmap = BitmapFactory.decodeByteArray(image, 0, image.size)
+            val bitmap = if (image == null) null else try {
+                BitmapFactory.decodeByteArray(image, 0, image.size)
+            } catch (e: OutOfMemoryError) {
+                null
+            }
+            mainHandler.post {
+                thumbnailWaiters.remove(data.id)
+                // 読んでいる間に新しく撮ったサムネイルがあれば、そちらを残す
+                if (bitmap != null && data.thumbnail == null) {
                     data.thumbnail = bitmap
-                } catch (e: OutOfMemoryError) {
-                    System.gc()
+                    waiters.forEach { it(bitmap) }
                 }
             }
         }
     }
+
+    /** 読んでいる途中のサムネイルと、読み終わりを待っている先（メインスレッドだけで触る） */
+    private val thumbnailWaiters = HashMap<Long, MutableList<(Bitmap) -> Unit>>()
 
     private fun saveThumbnails() {
         for (data in mTabIndexDataList) {
@@ -416,6 +439,12 @@ class TabStorage(context: Context, private val webViewFactory: WebViewFactory) {
     }
 
     companion object {
+        /** サムネイルを読む裏のスレッド（画面を作り直しても増えないよう、アプリで1本） */
+        private val thumbnailLoader: ExecutorService = Executors.newSingleThreadExecutor { r ->
+            Thread(r, "tab-thumbnail").apply { isDaemon = true }
+        }
+        private val mainHandler = Handler(Looper.getMainLooper())
+
         private const val FILE_TAB_INDEX = "index"
         private const val FILE_TAB_CURRENT = "current"
         private const val FILE_TAB_THUMBNAIL_SUFFIX = "_thumb"
