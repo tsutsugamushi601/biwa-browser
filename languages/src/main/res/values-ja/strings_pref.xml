@@ -97,6 +97,8 @@
     <string name="pref_oritentation_match_video">動画に合わせる</string>
     <string name="pref_web_video_pip">全画面の動画を小窓で続ける</string>
     <string name="pref_web_video_pip_summary">全画面で動画を見ているときにホームへ戻ると、小さな窓で再生を続けます</string>
+    <string name="pref_web_video_gesture">全画面の動画を指で操作する</string>
+    <string name="pref_web_video_gesture_summary">左右の端を2回たたくと10秒戻す・送る。左半分を上下になぞると明るさ、右半分は音量</string>
     <string name="pref_search_url">検索エンジンのURL設定</string>
     <string name="pref_search_url_error">%sがありません</string>
     <string name="pref_lpress_settings">ロングタップ設定</string>

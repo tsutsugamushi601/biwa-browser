@@ -36,6 +36,8 @@ import android.widget.FrameLayout
  */
 class WebCustomViewHandler(private val fullscreenLayout: ViewGroup) {
     private var customView: View? = null
+    /** fullscreenLayout に足した View（指の操作を重ねたときは、その入れ物） */
+    private var shownView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
     private var oldOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
     private var oldKeepScreenOn = false
@@ -51,9 +53,16 @@ class WebCustomViewHandler(private val fullscreenLayout: ViewGroup) {
     /**
      * @param orientation 画面の向き。[ORIENTATION_MATCH_VIDEO] なら、ここでは向きを変えず、
      *   動画の大きさがわかってから [applyVideoSize] で決める
+     * @param seek null でなければ、指の操作（[VideoGestureLayout]）を重ね、2回タップで動画を送るときにこれを呼ぶ
      * @return 表示したら true（もう表示中なら、新しい方はすぐ閉じて false）
      */
-    fun showCustomView(activity: Activity, view: View, orientation: Int, callback: WebChromeClient.CustomViewCallback): Boolean {
+    fun showCustomView(
+        activity: Activity,
+        view: View,
+        orientation: Int,
+        callback: WebChromeClient.CustomViewCallback,
+        seek: ((Int, (Boolean) -> Unit) -> Unit)? = null,
+    ): Boolean {
         if (customView != null) {
             callback.onCustomViewHidden()
             return false
@@ -75,10 +84,16 @@ class WebCustomViewHandler(private val fullscreenLayout: ViewGroup) {
 
         fullscreenLayout.setBackgroundColor(Color.BLACK)
         fullscreenLayout.visibility = View.VISIBLE
-        fullscreenLayout.addView(view, FULLSCREEN_LP)
+        val shown = if (seek != null) {
+            VideoGestureLayout(activity, seek).apply { setVideoView(view) }
+        } else {
+            view
+        }
+        fullscreenLayout.addView(shown, FULLSCREEN_LP)
         fullscreenLayout.bringToFront()
 
         customView = view
+        shownView = shown
         customViewCallback = callback
         videoAspect = null
         return true
@@ -101,8 +116,10 @@ class WebCustomViewHandler(private val fullscreenLayout: ViewGroup) {
     }
 
     fun hideCustomView(activity: Activity) {
-        val view = customView ?: return
+        if (customView == null) return
+        val shown = shownView
         customView = null
+        shownView = null
         videoAspect = null
 
         activity.requestedOrientation = oldOrientation
@@ -116,7 +133,7 @@ class WebCustomViewHandler(private val fullscreenLayout: ViewGroup) {
         }
 
         fullscreenLayout.visibility = View.GONE
-        fullscreenLayout.removeView(view)
+        fullscreenLayout.removeView(shown)
 
         customViewCallback?.onCustomViewHidden()
         customViewCallback = null
@@ -127,15 +144,29 @@ class WebCustomViewHandler(private val fullscreenLayout: ViewGroup) {
         const val ORIENTATION_MATCH_VIDEO = 100
 
         /**
+         * 全画面の要素から動画を探して v に入れる（見つからなければ null）。全画面の要素がまだなければ 'wait' を返す。
+         * 同じサイトの枠（iframe）の中も見る。別のサイトの枠の中は見られない
+         */
+        private const val FIND_VIDEO =
+            "var e=document.fullscreenElement||document.webkitFullscreenElement;" +
+            "if(!e)return 'wait';" +
+            "try{if(e.tagName==='IFRAME'){var d=e.contentDocument;e=d&&(d.fullscreenElement||d.body);}}catch(x){e=null;}" +
+            "var v=e?(e.tagName==='VIDEO'?e:e.querySelector('video')):null;"
+
+        /**
          * 全画面になっている動画の幅と高さを [w,h] で返す。
          * onShowCustomView の時点ではページ側の全画面の要素がまだ決まっていないことがあり、そのときは "wait"。
          * 全画面の要素はあるのに動画が見えない（別のサイトの枠 iframe の中など）ときは null
          */
-        const val VIDEO_SIZE_SCRIPT = "(function(){" +
-            "var e=document.fullscreenElement||document.webkitFullscreenElement;" +
-            "if(!e)return 'wait';" +
-            "var v=e.tagName==='VIDEO'?e:e.querySelector('video');" +
+        const val VIDEO_SIZE_SCRIPT = "(function(){" + FIND_VIDEO +
             "return v?[v.videoWidth,v.videoHeight]:null;})()"
+
+        /** 全画面の動画を [seconds] 秒動かす。できたら true（動画が見えないなど、できなければ false か 'wait'） */
+        fun seekScript(seconds: Int) = "(function(){" + FIND_VIDEO +
+            "if(!v||!isFinite(v.currentTime))return false;" +
+            "var t=v.currentTime+($seconds);" +
+            "if(isFinite(v.duration))t=Math.min(t,v.duration);" +
+            "v.currentTime=Math.max(0,t);return true;})()"
 
         private val FULLSCREEN_LP = FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT)
     }

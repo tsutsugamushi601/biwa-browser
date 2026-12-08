@@ -1303,7 +1303,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         val custom = webCustomViewHandler
             ?: WebCustomViewHandler(binding.fullscreenLayout).also { webCustomViewHandler = it }
         val orientation = AppPrefs.web_customview_oritentation.get()
-        if (!custom.showCustomView(this, view, orientation, callback)) return
+        val seek = if (AppPrefs.web_video_gesture.get()) ::seekFullscreenVideo else null
+        if (!custom.showCustomView(this, view, orientation, callback, seek)) return
         fullscreenVideoSession++
         setFullscreenIfEnable() // 画面のバーを全部隠す（getScreenState）
         measureFullscreenVideo(orientation == WebCustomViewHandler.ORIENTATION_MATCH_VIDEO)
@@ -1358,6 +1359,14 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
                 }, VIDEO_SIZE_RETRY_MS)
                 matchOrientation -> requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             }
+        }
+    }
+
+    /** 指の操作（2回タップ）から、全画面の動画を [seconds] 秒送る・戻す */
+    private fun seekFullscreenVideo(seconds: Int, onResult: (Boolean) -> Unit) {
+        val web = tabManagerIn.currentTabData?.mWebView ?: return onResult(false)
+        web.evaluateJavascript(WebCustomViewHandler.seekScript(seconds)) { result ->
+            if (!isActivityDestroyed) onResult(result == "true")
         }
     }
 

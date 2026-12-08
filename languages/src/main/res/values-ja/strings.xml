@@ -377,4 +377,9 @@
     <string name="wall_remove_always">このサイトでは次から自動で</string>
     <string name="wall_keep">そのまま</string>
     <string name="wall_removed_toast">広告ブロックの壁を消しました</string>
+    <string name="video_gesture_seek_forward">+%d秒</string>
+    <string name="video_gesture_seek_back">−%d秒</string>
+    <string name="video_gesture_seek_unavailable">この動画では送れません</string>
+    <string name="video_gesture_brightness">明るさ %d%%</string>
+    <string name="video_gesture_volume">音量 %d%%</string>
 </resources>

@@ -379,4 +379,9 @@
     <string name="wall_remove_always">Always on this site</string>
     <string name="wall_keep">Leave it</string>
     <string name="wall_removed_toast">Removed the ad blocker wall</string>
+    <string name="video_gesture_seek_forward">+%d s</string>
+    <string name="video_gesture_seek_back">−%d s</string>
+    <string name="video_gesture_seek_unavailable">Cannot skip in this video</string>
+    <string name="video_gesture_brightness">Brightness %d%%</string>
+    <string name="video_gesture_volume">Volume %d%%</string>
 </resources>

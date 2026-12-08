@@ -103,6 +103,9 @@ object AppPrefs {
     /** 全画面の動画を見ているときにホームへ戻ると、小窓（ピクチャー・イン・ピクチャー）で続ける */
     @JvmField
     val web_video_pip = BooleanContainer("web_video_pip", true)
+    /** 全画面の動画で、2回タップで送る・なぞって明るさと音量を変える */
+    @JvmField
+    val web_video_gesture = BooleanContainer("web_video_gesture", true)
     @JvmField
     val tab_action_sensitivity = IntContainer("tab_action_sensitivity", 150)
     @JvmField
