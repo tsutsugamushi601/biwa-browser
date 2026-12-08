@@ -2,3 +2,4 @@
 0,EasyList,https://easylist.to/easylist/easylist.txt
 0,AdGuard Base filter,https://filters.adtidy.org/extension/ublock/filters/2_without_easylist.txt
 0,AdGuard Mobile Ads filter,https://filters.adtidy.org/extension/ublock/filters/11.txt
+0,AdGuard Japanese filter,https://filters.adtidy.org/extension/ublock/filters/7.txt

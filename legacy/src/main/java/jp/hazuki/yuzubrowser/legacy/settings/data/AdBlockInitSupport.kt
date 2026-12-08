@@ -37,6 +37,16 @@ fun disableYuzuList(abpDatabase: AbpDatabase) = runBlocking {
     dao.update(entity)
 }
 
+private const val ADGUARD_JAPANESE_URL = "https://filters.adtidy.org/extension/ublock/filters/7.txt"
+
+/** 今までの端末の一覧にも「AdGuard Japanese filter」を足す（切った状態で。もう有れば何もしない）。 */
+fun addAdGuardJapaneseList(abpDatabase: AbpDatabase) = runBlocking {
+    val dao = abpDatabase.abpDao()
+    if (dao.getAll().none { it.url == ADGUARD_JAPANESE_URL }) {
+        dao.inset(AbpEntity(url = ADGUARD_JAPANESE_URL, title = "AdGuard Japanese filter", enabled = false))
+    }
+}
+
 /** 内蔵の一覧の名前を、Yuzu のころの「Yuzu filter」から「Biwa filter」に直す（利用者が付け直した名前は変えない）。 */
 fun renameBuiltinFilterList(abpDatabase: AbpDatabase) = runBlocking {
     val dao = abpDatabase.abpDao()

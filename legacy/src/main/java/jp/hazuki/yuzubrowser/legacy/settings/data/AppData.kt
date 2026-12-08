@@ -55,7 +55,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 
 object AppData {
-    private const val PREF_VERSION = 7
+    private const val PREF_VERSION = 8
     private const val TAG = "AppData"
 
     @JvmStatic
@@ -268,6 +268,10 @@ object AppData {
 
             if (prefVersionCode < 7) {
                 addClosedTabListToMenu(context)
+            }
+
+            if (prefVersionCode < 8) {
+                addAdGuardJapaneseList(abpDatabase)
             }
 
             AppPrefs.lastLaunchPrefVersion.set(PREF_VERSION)
