@@ -53,6 +53,10 @@ internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(con
     private var webLayerType: Int = 0
     private var webLayerPaint: Paint? = null
     override var renderingMode = 0
+        set(value) {
+            field = value
+            for (web in tabs) web.webView.renderingMode = value
+        }
     @Volatile
     override var isBlock = false
 
@@ -487,6 +491,7 @@ internal abstract class AbstractCacheWebView(context: Context) : FrameLayout(con
         to.setVerticalScrollBarEnabled(verticalScrollBarEnabled)
 
         to.setLayerType(webLayerType, webLayerPaint)
+        to.renderingMode = renderingMode
         to.setAcceptThirdPartyCookies(CookieManager.getInstance(), acceptThirdPartyCookies)
 
         to.setScrollableHeight(scrollableHeight)

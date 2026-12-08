@@ -27,22 +27,10 @@ class WebViewRenderingManager {
     private var colorTemp: Int = 0
     private var nightBright: Int = 0
 
-    private val negativePaint by lazy(LazyThreadSafetyMode.NONE) {
-        Paint().apply { colorFilter = ColorMatrixColorFilter(NEGATIVE_COLOR) }
-    }
-
     private val grayPaint by lazy(LazyThreadSafetyMode.NONE) {
         val grayScale = ColorMatrix()
         grayScale.setSaturation(0f)
         Paint().apply { colorFilter = ColorMatrixColorFilter(grayScale) }
-    }
-
-    private val negativeGrayFilter by lazy(LazyThreadSafetyMode.NONE) {
-        val matrix = ColorMatrix(NEGATIVE_COLOR)
-        val grayScale = ColorMatrix()
-        grayScale.setSaturation(0f)
-        matrix.postConcat(grayScale)
-        Paint().apply { colorFilter = ColorMatrixColorFilter(matrix) }
     }
 
     private val temperaturePaintDelegate = lazy(LazyThreadSafetyMode.NONE) {
@@ -66,21 +54,16 @@ class WebViewRenderingManager {
         webView.renderingMode = mode
         when (mode) {
             RENDERING_NORMAL -> webView.setLayerType(View.LAYER_TYPE_NONE, null)
-            RENDERING_INVERT -> webView.setLayerType(View.LAYER_TYPE_HARDWARE, negativePaint)
+            // 反転の2つは画面ごと色を変えず、ページの CSS で行う（PageColorFilter。renderingMode を変えると入る）
+            RENDERING_INVERT -> webView.setLayerType(View.LAYER_TYPE_NONE, null)
             RENDERING_GRAY -> webView.setLayerType(View.LAYER_TYPE_HARDWARE, grayPaint)
-            RENDERING_INVERT_GRAY -> webView.setLayerType(View.LAYER_TYPE_HARDWARE, negativeGrayFilter)
+            RENDERING_INVERT_GRAY -> webView.setLayerType(View.LAYER_TYPE_NONE, null)
             RENDERING_TEMPERATURE -> webView.setLayerType(View.LAYER_TYPE_HARDWARE, temperaturePaintDelegate.value)
             else -> throw IllegalArgumentException("mode: $mode is not mode value")
         }
     }
 
     companion object {
-        private val NEGATIVE_COLOR = floatArrayOf(
-            -1f, 0f, 0f, 0f, 255f,
-            0f, -1f, 0f, 0f, 255f,
-            0f, 0f, -1f, 0f, 255f,
-            0f, 0f, 0f, 1f, 0f)
-
         const val RENDERING_NORMAL = 0
         const val RENDERING_INVERT = 1
         const val RENDERING_GRAY = 2

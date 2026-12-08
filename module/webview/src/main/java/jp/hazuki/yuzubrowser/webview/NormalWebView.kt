@@ -150,6 +150,12 @@ internal class NormalWebView @JvmOverloads constructor(
         private set
     override var isToolbarShowing: Boolean = false
     override var renderingMode = 0
+        set(value) {
+            val old = field
+            field = value
+            // 反転はページの CSS で行う（写真や動画は元の色のまま）
+            PageColorFilter.onModeChanged(this, old, value)
+        }
 
     @Volatile
     override var isBlock = false

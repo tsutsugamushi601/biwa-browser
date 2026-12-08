@@ -89,6 +89,7 @@ import jp.hazuki.yuzubrowser.ui.settings.PreferenceConstants
 import jp.hazuki.yuzubrowser.ui.theme.ThemeData
 import jp.hazuki.yuzubrowser.ui.utils.checkStoragePermission
 import jp.hazuki.yuzubrowser.ui.widget.longToast
+import jp.hazuki.yuzubrowser.webview.PageColorFilter
 import jp.hazuki.yuzubrowser.webview.CustomWebChromeClient
 import jp.hazuki.yuzubrowser.webview.CustomWebView
 import jp.hazuki.yuzubrowser.webview.CustomWebViewClient
@@ -134,12 +135,6 @@ class WebClient(
     private val miningStats = RequestCheckStats("mining")
     private var userScriptList: ArrayList<UserScript>? = null
     private var webUploadHandler: WebUploadHandler? = null
-    private val invertEnableJs by SoftCache {
-        activity.readAssetsText("scripts/invert-min.js").replace("%s", "true")
-    }
-    private val invertDisableJs by SoftCache {
-        activity.readAssetsText("scripts/invert-min.js").replace("%s", "false")
-    }
 
     init {
         // WebView を作る前に（見た目の非表示のスクリプトと Service Worker の遮断）
@@ -229,13 +224,8 @@ class WebClient(
 
         controller.tabManager.loadedData.forEach {
             val webView = it.mWebView
-            val oldInverted = webView.isInvertMode
             initWebSetting(webView)
             webView.onPreferenceReset()
-
-            if (oldInverted != webView.isInvertMode) {
-                webView.evaluateJavascript(if (webView.isInvertMode) invertEnableJs else invertDisableJs, null)
-            }
         }
 
         controller.tabManager.currentTabData?.let {
@@ -515,7 +505,8 @@ class WebClient(
                 tab.resetRenderingMode()
             }
             if (web.isInvertMode) {
-                web.evaluateJavascript(invertEnableJs, null)
+                // 文書の始めに入っているはず。入れる機能がない古い WebView のための保険
+                PageColorFilter.reapply(web.webView, web.renderingMode)
             }
             applyUserScript(web, url, UserScript.RunAt.END)
             applySiteRules(web, url, atStart = false)
@@ -1248,11 +1239,7 @@ class WebClient(
     fun applyRenderingMode(webView: CustomWebView, mode: Int) {
         if (webView.renderingMode == mode) return
 
-        val oldIsInvert = webView.isInvertMode
         webViewRenderingManager.setWebViewRendering(webView, mode)
-        if (oldIsInvert != webView.isInvertMode) {
-            webView.evaluateJavascript(if (webView.isInvertMode) invertEnableJs else invertDisableJs, null)
-        }
     }
 
     private fun getString(id: Int): String = activity.getString(id)
