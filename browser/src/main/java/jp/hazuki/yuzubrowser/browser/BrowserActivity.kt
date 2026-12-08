@@ -470,6 +470,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             ui { requestBrowserPermissions(asyncPermissions) }
         }
         ui { requestNotificationPermissionOnce(asyncPermissions) }
+        // アプリを開いていなくても期限が来たら更新する（広告ブロックを切っていれば取り消す）
+        AbpUpdateService.schedulePeriodic(this)
         if (AppPrefs.ad_block.get()) {
             ui {
                 val lists = abpDatabase.abpDao().getAll()

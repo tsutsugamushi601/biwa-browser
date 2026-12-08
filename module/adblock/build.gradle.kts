@@ -70,6 +70,7 @@ dependencies {
     implementation(AndroidX.KTX)
     implementation(AndroidX.room)
     implementation(AndroidX.roomKtx)
+    implementation(AndroidX.workRuntime)
     implementation(AndroidX.fix_preference)
     implementation(AndroidX.fragmentKtx)
     ksp(AndroidX.roomCompiler)
