@@ -83,6 +83,22 @@ internal object AiSetup {
 
     private fun defaultModel(provider: String): String = recommendedModels(provider).firstOrNull()?.first ?: ""
 
+    /** 貼り付けで混ざりやすい空白・改行・見えない文字を取り除く。 */
+    private fun cleanKey(raw: String): String =
+        raw.filterNot { it.isWhitespace() || it == '​' || it == '‌' || it == '‍' || it == '﻿' }
+
+    /** キーの形が明らかにおかしければ、その理由（問題なければ null）。中身は見せない。 */
+    private fun keyProblem(context: Context, provider: String, key: String): String? {
+        if (key.isEmpty()) return null
+        if (key.any { it.code !in 0x21..0x7E }) return context.getString(R.string.ai_key_bad_chars)
+        if (provider == "anthropic") {
+            // Claude のアプリ（claude.ai・Claude Code）のログイン用の合言葉は API では使えない
+            if (key.startsWith("sk-ant-oat")) return context.getString(R.string.ai_key_anthropic_oauth)
+            if (!key.startsWith("sk-ant-")) return context.getString(R.string.ai_key_anthropic_format)
+        }
+        return null
+    }
+
     fun providerLabel(context: Context, provider: String): String {
         val i = PROVIDERS.indexOf(provider)
         val labels = context.resources.getStringArray(R.array.ai_provider_labels)
@@ -190,7 +206,12 @@ internal object AiSetup {
                 endpointEdit.error = problem
                 return@action
             }
-            val typedKey = keyEdit.text.toString().trim()
+            val typedKey = cleanKey(keyEdit.text.toString())
+            keyProblem(activity, provider, typedKey)?.let {
+                keyEdit.error = it
+                keyEdit.requestFocus()
+                return@action
+            }
             // 保存済みの鍵は、種類もアドレスも保存した時のままのときだけ使う（別の会社・別のサーバーへ鍵を送らない）
             val savedKeyRef = secretRef.takeIf {
                 typedKey.isEmpty() && old?.provider == provider && old?.endpoint?.trim() == endpoint
@@ -252,7 +273,22 @@ internal object AiSetup {
                         return
                     }
                 }
-                val key = keyEdit.text.toString().trim()
+                val key = cleanKey(keyEdit.text.toString())
+                if (provider != "sample") {
+                    keyProblem(activity, provider, key)?.let {
+                        keyEdit.error = it
+                        keyEdit.requestFocus()
+                        return
+                    }
+                }
+                // 種類を変えたのに鍵を入れ直していないと、前の会社の鍵が新しい会社へ送られてしまう
+                if (key.isEmpty() && old != null && old.provider != provider &&
+                    provider in listOf("openai", "anthropic", "gemini")
+                ) {
+                    keyEdit.error = activity.getString(R.string.ai_key_reenter)
+                    keyEdit.requestFocus()
+                    return
+                }
                 val profile = AiLlmProfile(
                     id = profileId,
                     name = nameEdit.text.toString().trim().ifEmpty { null },

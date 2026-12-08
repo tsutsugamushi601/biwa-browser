@@ -88,6 +88,10 @@
     <string name="ai_models_empty">No usable models were found</string>
     <string name="ai_models_need_endpoint">Enter the address first</string>
     <string name="ai_models_need_key">Enter the API key first to look up the list</string>
+    <string name="ai_key_bad_chars">The key contains characters that keys never use (such as full-width ones). Copy it again</string>
+    <string name="ai_key_anthropic_oauth">This is a sign-in token for the Claude apps (claude.ai, Claude Code), not an API key. Enter a key made under API Keys at console.anthropic.com (it starts with sk-ant-api)</string>
+    <string name="ai_key_anthropic_format">Claude API keys start with sk-ant-. Check that it was made under API Keys at console.anthropic.com</string>
+    <string name="ai_key_reenter">The service type changed, so enter this service\'s API key again (the saved one belongs to another service)</string>
     <string name="ai_model_tag_general">everyday</string>
     <string name="ai_model_tag_cheap">cheap, fast</string>
     <string name="ai_model_tag_smart">smartest, costly</string>

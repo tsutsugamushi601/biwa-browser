@@ -88,6 +88,10 @@
     <string name="ai_models_empty">使えるモデルが見つかりませんでした</string>
     <string name="ai_models_need_endpoint">先にアドレスを入れてください</string>
     <string name="ai_models_need_key">一覧を調べるには、先に API キーを入れてください</string>
+    <string name="ai_key_reenter">種類を変えたので、この接続先の API キーを入れ直してください（前のキーは別の会社の物です）</string>
+    <string name="ai_key_bad_chars">キーに使えない文字（全角文字など）が入っています。コピーし直してください</string>
+    <string name="ai_key_anthropic_oauth">これは Claude のアプリ（claude.ai・Claude Code）のログイン用で、API キーではありません。console.anthropic.com の「API Keys」で作ったキー（sk-ant-api で始まる）を入れてください</string>
+    <string name="ai_key_anthropic_format">Claude の API キーは sk-ant- で始まります。console.anthropic.com の「API Keys」で作ったキーか確かめてください</string>
     <string name="ai_model_tag_general">ふだん使い</string>
     <string name="ai_model_tag_cheap">安い・速い</string>
     <string name="ai_model_tag_smart">いちばん賢い・高め</string>
