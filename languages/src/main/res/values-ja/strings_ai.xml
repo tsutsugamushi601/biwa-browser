@@ -86,6 +86,8 @@
     <string name="ai_models_choose">モデルを選ぶ（★はおすすめ）</string>
     <string name="ai_models_builtin">おすすめ（組み込み・古いことがあります）</string>
     <string name="ai_models_empty">使えるモデルが見つかりませんでした</string>
+    <string name="ai_models_need_endpoint">先にアドレスを入れてください</string>
+    <string name="ai_models_need_key">一覧を調べるには、先に API キーを入れてください</string>
     <string name="ai_model_tag_general">ふだん使い</string>
     <string name="ai_model_tag_cheap">安い・速い</string>
     <string name="ai_model_tag_smart">いちばん賢い・高め</string>

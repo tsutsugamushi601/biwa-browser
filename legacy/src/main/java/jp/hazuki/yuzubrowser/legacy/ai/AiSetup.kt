@@ -195,6 +195,17 @@ internal object AiSetup {
             val savedKeyRef = secretRef.takeIf {
                 typedKey.isEmpty() && old?.provider == provider && old?.endpoint?.trim() == endpoint
             }
+            // 足りない物は、問い合わせる前にその欄で知らせる
+            if (endpoint.isEmpty() && provider in listOf("openai_compatible", "ollama")) {
+                endpointEdit.error = activity.getString(R.string.ai_models_need_endpoint)
+                endpointEdit.requestFocus()
+                return@action
+            }
+            if (typedKey.isEmpty() && savedKeyRef == null && provider in listOf("openai", "anthropic", "gemini")) {
+                keyEdit.error = activity.getString(R.string.ai_models_need_key)
+                keyEdit.requestFocus()
+                return@action
+            }
             pickModel(activity, provider, endpoint, typedKey, savedKeyRef) { chosen ->
                 modelEdit.setText(chosen)
                 modelEdit.error = null

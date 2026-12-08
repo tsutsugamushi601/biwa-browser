@@ -86,6 +86,8 @@
     <string name="ai_models_choose">Choose a model (★ = recommended)</string>
     <string name="ai_models_builtin">Recommended (built-in, may be outdated)</string>
     <string name="ai_models_empty">No usable models were found</string>
+    <string name="ai_models_need_endpoint">Enter the address first</string>
+    <string name="ai_models_need_key">Enter the API key first to look up the list</string>
     <string name="ai_model_tag_general">everyday</string>
     <string name="ai_model_tag_cheap">cheap, fast</string>
     <string name="ai_model_tag_smart">smartest, costly</string>
