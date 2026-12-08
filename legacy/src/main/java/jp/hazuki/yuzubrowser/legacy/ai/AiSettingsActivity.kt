@@ -352,7 +352,7 @@ class AiSettingsActivity : ThemeActivity() {
                     .show()
                 return@launch
             }
-            AiPresetApplier.applyButtons(this@AiSettingsActivity, report.summary)
+            AiPresetApplier.applyTriggers(this@AiSettingsActivity, report.summary)
             render(report.summary)
             // 鍵がもう保存されている参照名は「必要」に出さない
             val have = loadSecrets(this@AiSettingsActivity, report.secretRefs).keys

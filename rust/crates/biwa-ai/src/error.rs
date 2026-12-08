@@ -25,6 +25,10 @@ pub enum AiError {
     /// AI がエラーを返した（モデル名の誤り・中身の拒否など）。
     #[error("model error: {0}")]
     Model(String),
+    /// AI が安全のために答えを断った（止まった理由が「内容の制限」。途中まで答えていても）。
+    /// 予備の接続先へは回さない（断られた頼みごとを、通る AI を探して通さないため）。
+    #[error("refused by {0}")]
+    Refused(String),
     /// AI の窓口が HTTP のエラーで断った。`reason` は窓口が返した説明（あれば。鍵は伏せてある）。
     #[error("service error from {label} (status {status}): {}", reason.as_deref().unwrap_or("-"))]
     Service { label: String, status: u16, reason: Option<String> },

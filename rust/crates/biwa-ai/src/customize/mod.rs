@@ -274,6 +274,7 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
     }
 
     // 2. 割り当て
+    let layout = slot::Layout::of(&c);
     for u in &p.trigger_updates {
         let s = Slot::parse(&u.slot).ok_or_else(|| bad(format!("割り当て場所「{}」は使えません", u.slot)))?;
         let id = u.action_id.trim();
@@ -284,13 +285,27 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
         if before.as_deref() == Some(id) {
             continue;
         }
-        let line = match &before {
+        let label = s.label_ja(layout);
+        let mut line = match &before {
             Some(b) => {
                 risk.raise(RiskLevel::Low, "今の割り当てを置き換えます（元に戻せます）");
-                format!("{}: {} → {}", s.label_ja(), action_name(&c, b), action_name(&c, id))
+                format!("{label}: {} → {}", action_name(&c, b), action_name(&c, id))
             }
-            None => format!("{}: （なし）→ {}", s.label_ja(), action_name(&c, id)),
+            None => format!("{label}: （なし）→ {}", action_name(&c, id)),
         };
+        // ほかの AI の返事を貼ったときなど、今のプリセットで使わない場所に来ることがある。書き込みはするが、効かないと伝える
+        if !s.works_in(layout) {
+            line.push_str("（今のプリセットでは効きません）");
+            let hint = if matches!(s, Slot::Swipe(_)) && layout.full {
+                "斜めへはらう動きは、下のバーの AI ボタンにはありません".to_owned()
+            } else {
+                format!(
+                    "「{label}」は今のプリセット「{}」では使われません。効かせるには AI の設定でプリセットを「フルカスタマイズ」にしてください",
+                    layout.name_ja()
+                )
+            };
+            risk.raise(RiskLevel::Low, hint);
+        }
         s.assign(&mut c.triggers, id);
         changes.push(line);
         if enable_in_active(&mut c, id) {
@@ -772,8 +787,15 @@ fn sample_proposal(cfg: &BiwaConfig, rules: &SiteRules, profile_id: &str, instru
         }
         _ => {
             let aid = free_id("sample_bullet_summary", &|x: &str| cfg.action(x).is_some());
+            // 今のプリセットで効く場所にする（シンプルは AI ボタンの長押し）
+            let layout = slot::Layout::of(cfg);
+            let (slot_name, slot) = if layout.full {
+                ("floating_button.swipes_6way.right", Slot::Swipe(crate::config::SwipeDir::Right))
+            } else {
+                ("floating_button.tap", Slot::Tap)
+            };
             serde_json::json!({
-                "summary_ja": "「箇条書き要約」ボタンを作り、浮かぶボタンを右へはらうと動くようにします（見本の案です）",
+                "summary_ja": format!("「箇条書き要約」ボタンを作り、{}と動くようにします（見本の案です）", slot.label_ja(layout)),
                 "added_actions": [{
                     "id": aid,
                     "label": "箇条書き要約（見本）",
@@ -788,7 +810,7 @@ fn sample_proposal(cfg: &BiwaConfig, rules: &SiteRules, profile_id: &str, instru
                     "guardrail": { "risk": "read_only", "confirm_before_run": false, "redact_pii": true },
                     "output": { "mode": "floating_card", "allow_followup": true }
                 }],
-                "trigger_updates": [{ "slot": "floating_button.swipes_6way.right", "action_id": aid }]
+                "trigger_updates": [{ "slot": slot_name, "action_id": aid }]
             })
         }
     };

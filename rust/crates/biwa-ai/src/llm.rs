@@ -9,7 +9,7 @@ use futures_util::StreamExt;
 use genai::ModelIden;
 use genai::ServiceTarget;
 use genai::adapter::AdapterKind;
-use genai::chat::{ChatMessage, ChatOptions, ChatRequest, ChatStreamEvent};
+use genai::chat::{ChatMessage, ChatOptions, ChatRequest, ChatStreamEvent, StopReason};
 use genai::resolver::{AuthData, Endpoint};
 use tokio_util::sync::CancellationToken;
 
@@ -104,6 +104,7 @@ pub async fn stream_chat(
     let mut res = started.map_err(|_| AiError::Timeout)?.map_err(|e| classify(label, key, &e))?;
 
     let mut full = String::new();
+    let mut stop: Option<StopReason> = None;
     loop {
         let next = tokio::select! {
             biased;
@@ -129,10 +130,18 @@ pub async fn stream_chat(
                     return Err(AiError::Cancelled);
                 }
             }
-            ChatStreamEvent::End(_) => break,
+            ChatStreamEvent::End(end) => {
+                stop = end.captured_stop_reason;
+                break;
+            }
             // 考え中の文・ツール呼び出しは表に出さない
             _ => {}
         }
+    }
+    // Claude の "refusal"・Gemini の "SAFETY" など。途中まで答えていても断られたと伝える
+    // （カスタマイズ・エージェントは途中の文を使えず、「読めない」と出てしまうため）
+    if matches!(stop, Some(StopReason::ContentFilter(_))) {
+        return Err(AiError::Refused(label.to_owned()));
     }
     if full.trim().is_empty() {
         return Err(AiError::Model(format!("{label}: empty response")));

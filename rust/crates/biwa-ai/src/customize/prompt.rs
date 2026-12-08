@@ -104,9 +104,13 @@ pub fn user_message(cfg: &BiwaConfig, rules: &SiteRules, instruction: &str, page
         s.push_str(&format!("- {id}: {}\n", m.allowed_tools.join(", ")));
     }
 
-    s.push_str("\n【割り当てられる場所（slot）】\n");
-    for line in slot::catalog() {
+    let layout = slot::Layout::of(cfg);
+    s.push_str(&format!("\n【割り当てられる場所（slot）】今のプリセット「{}」で実際に効く所だけ\n", layout.name_ja()));
+    for line in slot::catalog(layout) {
         s.push_str(&format!("- {line}\n"));
+    }
+    if !layout.full {
+        s.push_str("（シンプルでは、はらう動き・クイックコントロールは使っていません。頼みごとに合う場所がここに無ければ、近い場所を選ぶか割り当てをせず、summary_ja でプリセットを「フルカスタマイズ」にすると使えると伝えてください）\n");
     }
 
     s.push_str("\n【今の割り当て】\n");

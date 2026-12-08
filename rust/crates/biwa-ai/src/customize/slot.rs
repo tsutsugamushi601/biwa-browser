@@ -3,7 +3,7 @@
 
 //! ボタン・ジェスチャーの割り当て場所（決まった名前だけ受け付ける）。
 
-use crate::config::{SwipeDir, Triggers};
+use crate::config::{BiwaConfig, SwipeDir, Triggers, UiMode};
 
 /// クイックコントロールの列と、1列に置ける数。
 pub const QC_COLUMNS: usize = 3;
@@ -19,6 +19,31 @@ const DIRS: [SwipeDir; 8] = [
     SwipeDir::Left,
     SwipeDir::UpLeft,
 ];
+
+/// 今のプリセットで、割り当てが実物のボタンに写されるか。
+/// Android 側（AiPresetApplier）の写し方と同じ決まり:
+/// - 下のバーの AI ボタンは、シンプルなら「押す＝AI メニュー・長押し＝tap の割り当て」、
+///   フルなら「押す・長押し・上下左右へはらう」（斜めは無い）
+/// - クイックコントロールは、プリセットで入れたときだけ
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Layout {
+    pub full: bool,
+    pub quick_control: bool,
+}
+
+impl Layout {
+    pub fn of(cfg: &BiwaConfig) -> Self {
+        let p = cfg.active_preset();
+        let full = p.is_some_and(|p| p.ui_mode == UiMode::FullCustom);
+        let quick_control = p.and_then(|p| p.features.quick_control).unwrap_or(full);
+        Self { full, quick_control }
+    }
+
+    /// プリセットの名前（画面・AI への説明用）。
+    pub fn name_ja(self) -> &'static str {
+        if self.full { "フルカスタマイズ" } else { "シンプル" }
+    }
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Slot {
@@ -45,12 +70,23 @@ impl Slot {
         (col < QC_COLUMNS && slot < QC_SLOTS).then_some(Self::QuickControl { col, slot })
     }
 
-    /// 画面に出す名前。
-    pub fn label_ja(self) -> String {
+    /// 今のプリセットで実物のボタンに写されるか。
+    pub fn works_in(self, l: Layout) -> bool {
         match self {
-            Self::Tap => "浮かぶボタンを押す".into(),
-            Self::LongPress => "浮かぶボタンを長押し".into(),
-            Self::Swipe(d) => format!("浮かぶボタンを{}へはらう", dir_ja(d)),
+            Self::Tap => true,
+            Self::LongPress => l.full,
+            Self::Swipe(d) => l.full && matches!(d, SwipeDir::Up | SwipeDir::Down | SwipeDir::Left | SwipeDir::Right),
+            Self::QuickControl { .. } => l.quick_control,
+        }
+    }
+
+    /// 画面に出す名前（実物の操作で言う。シンプルでは tap の割り当ては長押しで動く）。
+    pub fn label_ja(self, l: Layout) -> String {
+        match self {
+            Self::Tap if !l.full => "AI ボタンを長押し".into(),
+            Self::Tap => "AI ボタンを押す".into(),
+            Self::LongPress => "AI ボタンを長押し".into(),
+            Self::Swipe(d) => format!("AI ボタンを{}へはらう", dir_ja(d)),
             Self::QuickControl { col, slot } => format!("クイックコントロール {}列目の{}番目", col + 1, slot + 1),
         }
     }
@@ -109,19 +145,24 @@ fn dir_ja(d: SwipeDir) -> &'static str {
     }
 }
 
-/// AI に見せる「割り当てられる場所」の一覧。
-pub fn catalog() -> Vec<String> {
-    let mut v = vec![
-        "floating_button.tap（浮かぶボタンを押す）".to_owned(),
-        "floating_button.long_press（浮かぶボタンを長押し）".to_owned(),
-    ];
-    for d in DIRS {
-        v.push(format!("floating_button.swipes_6way.{}（{}へはらう）", d.as_str(), dir_ja(d)));
+/// AI に見せる「割り当てられる場所」の一覧（今のプリセットで実際に効く所だけ）。
+pub fn catalog(l: Layout) -> Vec<String> {
+    let mut v = vec![format!("floating_button.tap（下のバーの {}）", Slot::Tap.label_ja(l))];
+    if Slot::LongPress.works_in(l) {
+        v.push(format!("floating_button.long_press（下のバーの {}）", Slot::LongPress.label_ja(l)));
     }
-    v.push(format!(
-        "quick_controls.right_edge.col0.slot0 〜 col{}.slot{}（画面の右端のクイックコントロール。col は列、slot は上からの番号。列の長さを超える番号は列の最後に足す）",
-        QC_COLUMNS - 1,
-        QC_SLOTS - 1
-    ));
+    for d in DIRS {
+        let s = Slot::Swipe(d);
+        if s.works_in(l) {
+            v.push(format!("floating_button.swipes_6way.{}（下のバーの {}）", d.as_str(), s.label_ja(l)));
+        }
+    }
+    if l.quick_control {
+        v.push(format!(
+            "quick_controls.right_edge.col0.slot0 〜 col{}.slot{}（画面の右端のクイックコントロール。col は列、slot は上からの番号。列の長さを超える番号は列の最後に足す）",
+            QC_COLUMNS - 1,
+            QC_SLOTS - 1
+        ));
+    }
     v
 }

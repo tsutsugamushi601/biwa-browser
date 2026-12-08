@@ -569,6 +569,11 @@ impl From<AiError> for CoreError {
             ),
             AiError::Agent(msg) => Self::user(C::UnsafeAgentActionBlocked, msg, "閉じる"),
             AiError::Customize(msg) => Self::user(C::InvalidConfigJson, msg, "閉じる"),
+            AiError::Refused(l) => Self::user(
+                C::ModelTimeoutOrError,
+                format!("「{l}」がこの頼みごとを断りました。安全のためと思われます。頼み方を変えてください"),
+                "閉じる",
+            ),
             AiError::Cancelled => Self::Cancelled,
             AiError::Io(d) => Self::internal(d),
         }

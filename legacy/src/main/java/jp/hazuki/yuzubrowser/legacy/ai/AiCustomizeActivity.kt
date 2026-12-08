@@ -347,9 +347,9 @@ class AiCustomizeActivity : ThemeActivity() {
     /** 設定が変わったら、Yuzu のボタンへ写して一覧を描き直す。 */
     private fun afterChange() {
         try {
-            AiPresetApplier.applyButtons(this, core.aiSummary())
+            AiPresetApplier.applyTriggers(this, core.aiSummary())
         } catch (e: Exception) {
-            Log.e(AI_TAG, "applyButtons", e)
+            Log.e(AI_TAG, "applyTriggers", e)
         }
         renderUndo()
         renderRules()

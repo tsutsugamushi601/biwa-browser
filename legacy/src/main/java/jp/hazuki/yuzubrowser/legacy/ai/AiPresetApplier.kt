@@ -90,21 +90,40 @@ object AiPresetApplier {
             AppPrefs.toolbar_url.location, AppPrefs.toolbar_custom1.location,
         )
 
-        if (qc) {
-            val columns = s.triggers.qcColumns.map { col -> col.filter(enabled) }.filter { it.isNotEmpty() }
-            if (columns.isNotEmpty()) {
-                val m = QuickControlActionManager.getInstance(context)
-                val levels = listOf(m.level1, m.level2, m.level3)
-                for ((i, level) in levels.withIndex()) {
-                    val list = level.list
-                    list.clear()
-                    columns.getOrNull(i)?.forEach { id -> list.add(Action(AiBuiltins.toSingleAction(id))) }
-                }
-                m.save(context)
-            }
-        }
+        if (qc) writeQuickControl(context, s, enabled)
 
         placeAiButton(context, s, full, enabled)
+    }
+
+    /**
+     * AI でカスタマイズしたあと・元に戻したあと。割り当て（AI ボタンと、プリセットで入れていればクイックコントロール）だけ写す。
+     * ツールバーの位置・感度など利用者が自分で変えた所には触れない。
+     */
+    fun applyTriggers(context: Context, s: AiConfigSummary) {
+        val preset = s.presets.firstOrNull { it.id == s.activePresetId } ?: return
+        val full = preset.uiMode == "full_custom"
+        val enabled: (String) -> Boolean = { id ->
+            "*" in preset.enabledActionIds || id in preset.enabledActionIds || id == "builtin_ai_menu"
+        }
+        if (preset.quickControl ?: full) writeQuickControl(context, s, enabled)
+        placeAiButton(context, s, full, enabled)
+    }
+
+    /**
+     * クイックコントロールの3段を設定の triggers で置き換える。列 i は段 i へ（空の列は空の段。詰めない）。
+     * 設定にクイックコントロールが1つも書かれていなければ、利用者の段には触れない。
+     */
+    private fun writeQuickControl(context: Context, s: AiConfigSummary, enabled: (String) -> Boolean) {
+        if (s.triggers.qcColumns.all { it.isEmpty() }) return
+        val columns = s.triggers.qcColumns.map { col -> col.filter(enabled) }
+        val m = QuickControlActionManager.getInstance(context)
+        val levels = listOf(m.level1, m.level2, m.level3)
+        for ((i, level) in levels.withIndex()) {
+            val list = level.list
+            list.clear()
+            columns.getOrNull(i)?.forEach { id -> list.add(Action(AiBuiltins.toSingleAction(id))) }
+        }
+        m.save(context)
     }
 
     /**
