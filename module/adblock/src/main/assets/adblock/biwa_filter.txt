@@ -1,7 +1,7 @@
 [Adblock Plus 2.0]
 ! Title: Biwa filter
-! Version: 20261207
-! Last modified: 2026-12-07
+! Version: 20261209
+! Last modified: 2026-12-09
 ! License: Apache-2.0 (Biwa Browser の一部)
 !
 ! Biwa Browser の内蔵フィルタ。日本のサイトを中心に、海外の主な広告・追跡も止める。
@@ -152,6 +152,11 @@
 ||ranklet4.com^
 ||ziyu.net^
 ||t.blog.livedoor.jp^
+! livedoor ブログの下に出る、ほかのブログの記事の一覧（「カテゴリ人気ブログ」「トレンド」「注目記事」）。
+! ブログ自身の /_/json/ から読んで描く。そのブログの記事の一覧（関連記事・人気記事）は別の仕組みなので残る
+/_/json/ranking_category_min_
+/_/json/pbp_ranking.json
+/_/json/attention_ranking.json
 ! 忍者AdMax（忍者ブログ本体の blog.shinobi.jp などは止めない）
 ||adm.shinobi.jp^
 ||adf.shinobi.jp^
@@ -225,6 +230,9 @@
 ||assoc-amazon.jp^
 ||assoc-amazon.com^
 ||pics.dmm.com/af/
+! DLsite のアフィリエイト（/dlaf/=/ はアフィリエイトにだけ使う道。dlaf.jp はその短い入口）
+||dlsite.com/*/dlaf/=/
+||dlaf.jp^
 ||imp.dmm.co.jp^
 ||widget-view.dmm.com^$third-party
 ||widget-view.dmm.co.jp^$third-party
@@ -244,6 +252,8 @@
 @@||janet.jp^$document
 @@||trafficgate.net^$document
 @@||xmax.jp^$document
+@@||dlsite.com/*/dlaf/=/$document
+@@||dlaf.jp^$document
 ! 検索結果などの広告を押したときの飛び先（Google・Yahoo!）
 @@||googleadservices.com/pagead/aclk$document
 @@||googleads.g.doubleclick.net/aclk$document
@@ -408,6 +418,9 @@
 ##.plugin-blogroll
 ! ad-stir の空いた広告枠（中身は上のルールで止まり、300x250 の空白だけ残る）
 ##iframe[id^="IFTG"]
+! DLsite のアフィリエイトのバナー（ハーメルンなど。リンクの先は中継のページなので、リンクごと隠す）
+##a[href*="dlsite.com/"][href*="/dlaf/=/"]
+##a[href*="//dlaf.jp/"]
 !
 ! AdShield（html-load.com・content-loader.com・error-report.com。まとめブログに多い）には触らない。
 ! 2026-12-06 に実機で確かめた: 読み込み元を止めると別のドメインへ逃げ、全部止めるとページごと
