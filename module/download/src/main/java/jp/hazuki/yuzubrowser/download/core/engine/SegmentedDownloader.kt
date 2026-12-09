@@ -288,7 +288,7 @@ class SegmentedDownloader(
                 resumable = true
             }
             HTTP_OK -> {
-                total = response.body?.contentLength() ?: -1
+                total = response.body.contentLength()
                 resumable = response.header("Accept-Ranges").equals("bytes", ignoreCase = true)
             }
             else -> {
@@ -432,7 +432,7 @@ class SegmentedDownloader(
     }
 
     private fun read(state: PartState, response: Response) {
-        val source = response.body?.source() ?: throw IOException("Empty response body")
+        val source = response.body.source()
         val buffer = ByteArray(config.bufferSize)
         while (!stopped) {
             // これから書く範囲を区間に予約する（その間に区間が分けられても、ここまでは自分が書く）

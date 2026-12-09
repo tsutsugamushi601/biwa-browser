@@ -41,5 +41,5 @@ android {
 }
 
 dependencies {
-    implementation(Libs.support_appcompat_v7)
+    implementation(AndroidX.appcompat)
 }

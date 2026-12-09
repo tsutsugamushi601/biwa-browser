@@ -2,7 +2,7 @@
 //!
 //! adblock-rust は「同じサイトか・よそのサイトか（third-party）」を決めるのにこれを使う。
 //! adblock-rust に入っている一覧（`embedded-domain-resolver`。psl クレート）は .so で約 490 KB あるので外し、
-//! アプリがもう持っている OkHttp の一覧（`okhttp3/internal/publicsuffix/publicsuffixes.gz`、約 40 KB）を
+//! アプリがもう持っている OkHttp の一覧（OkHttp 5 は assets の `PublicSuffixDatabase.list`、4 までは jar の `publicsuffixes.gz`）を
 //! Kotlin から [load_okhttp] で受け取って使う。
 //!
 //! 一覧が届くまでは「最後の2つの区切り」で代わりに決める（`example.com` は正しく、`example.co.jp` は
@@ -25,7 +25,7 @@ pub fn install() {
     });
 }
 
-/// OkHttp の publicsuffixes.gz を解いた中身（4バイトの長さ＋規則の行、4バイトの長さ＋例外の行）を読む。
+/// OkHttp の PublicSuffixDatabase の中身（4バイトの長さ＋規則の行、4バイトの長さ＋例外の行）を読む。
 /// 読めた規則の数を返す。
 pub fn load_okhttp(data: &[u8]) -> Result<usize, &'static str> {
     let list = SuffixList::parse_okhttp(data)?;

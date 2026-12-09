@@ -33,13 +33,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-        }
-    }
 }
 
 dependencies {
@@ -58,5 +51,4 @@ dependencies {
     implementation(Libs.kotlin_coroutines)
     implementation(Libs.kotlin_coroutines_android)
 
-    implementation(Libs.okhttp)
 }

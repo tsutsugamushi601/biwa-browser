@@ -33,15 +33,6 @@ android {
 
     defaultConfig {
         minSdk = Build.min_sdk_version
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-        }
     }
 
     buildFeatures {
@@ -54,8 +45,6 @@ dependencies {
 
     testImplementation(Libs.junit)
     testImplementation(Libs.mockwebserver)
-    androidTestImplementation(Libs.espressoCore)
-    androidTestImplementation(Libs.androidRunner)
 
     implementation(AndroidX.appcompat)
     implementation(AndroidX.recyclerView)
@@ -77,7 +66,6 @@ dependencies {
     implementation(project(":libraries:asyncpermissions"))
 
     implementation(Libs.okhttp)
-    implementation(Libs.header_decor)
 
     implementation(Dagger.hilt)
     ksp(Dagger.hiltCompiler)

@@ -135,7 +135,7 @@ internal class PdfRequestHandler(
         }
         val response = call.execute()
         val body = response.body
-        if (!response.isSuccessful || body == null) {
+        if (!response.isSuccessful) {
             val code = response.code
             response.close()
             return error(if (code in 400..599) code else 502, "Error")

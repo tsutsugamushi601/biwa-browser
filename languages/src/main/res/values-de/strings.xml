@@ -101,7 +101,6 @@
     <string name="download_cancel">Download abgebrochen.</string>
     <string name="download">Download</string>
     <string name="filename">Dateiname</string>
-    <string name="download_file_overwrite">Die Datei existiert bereits. Überschreiben?</string>
     <string name="search_editText_hint">Suche oder Eingabe der URL</string>
     <string name="history">Verlauf</string>
     <string name="bookmark">Lesezeichen</string>
@@ -130,7 +129,6 @@
     <string name="new_folder_name">Neuer Ordner</string>
     <string name="folder">Ordner</string>
     <string name="sort">Sortierung</string>
-    <string name="end_sort_label">Sortierung beendet.</string>
     <string name="start_sort">♪ sortiere … ♪</string>
     <string name="end_sort">Sortierung abgeschlossen!</string>
     <string name="edit_bookmark">Lesezeichen bearbeiten</string>
@@ -138,10 +136,8 @@
     <string name="proxy_enable">Proxy aktivieren</string>
     <string name="proxy_mes">Proxy Adresse</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">Proxy-Adressformat ist falsch</string>
     <string name="open_file">Datei öffnen</string>
     <string name="open_url">URL öffnen</string>
-    <string name="pause">Pause</string>
     <string name="pause_download">Download anhalten</string>
     <string name="resume_download">Download fortsetzen</string>
     <string name="cancel_download">Download abbrechen</string>
@@ -159,7 +155,6 @@
     <string name="ssl_error_certificate_not_yet_valid_info">Beginn der Gültigkeitsdauer=</string>
     <string name="ssl_error_certificate_untrusted">Der Zertifizierungsstelle wird nicht vertraut.</string>
     <string name="ssl_error_certificate_untrusted_info">CA:</string>
-    <string name="ssl_error_dont_ask_again">In dieser Browsersitzung nicht nochmal fragen.</string>
     <string name="username">Benutzername</string>
     <string name="password">Passwort</string>
     <string name="show_password">Passwort anzeigen</string>
@@ -195,17 +190,11 @@
     <string name="userjs_info_description">Beschreibung</string>
     <string name="userjs_info_include">\@include-Regeln</string>
     <string name="userjs_info_exclude">\@exclude-Regeln</string>
-    <string name="userjs_add_file_confirm">Datei hinzufügen \"%s\"?</string>
     <string name="save">Speichern</string>
     <string name="not_save">Nicht speichern</string>
     <string name="pattern_syntax_error">Syntaxfehler im Mustervergleich (pattern string)</string>
-    <string name="cannot_access_folder">Zugriff verweigert</string>
     <string name="add_by_edit">Durch Direkteingabe hinzufügen</string>
     <string name="add_from_file">Aus Datei hinzufügen</string>
-    <string name="set_folder_path">Aktuellen Pfad festlegen</string>
-    <string name="go_data_folder">Zum Datenverzeichnis gehen</string>
-    <string name="go_sd_folder">Zum externen Speicher wechseln</string>
-    <string name="quit">Verlassen</string>
     <string name="clipboard_empty">Die Zwischenablage ist leer</string>
     <string name="action_to_json">JSON-String anzeigen</string>
     <string name="json_to_action">In Aktion umwandeln</string>
@@ -221,8 +210,6 @@
     <string name="resblock_confirm_delete">Dieses Element löschen?</string>
     <string name="resblock_res_type">Alternativer Typ</string>
 
-    <string name="go_forward">Vorwärts</string>
-    <string name="go_back">Zurück</string>
     <string name="refresh">Aktualisieren</string>
 
     <string name="default_text">Standard</string>
@@ -232,10 +219,6 @@
 
     <string name="undo">Undo</string>
 
-    <string name="restoring">Wiederherstellung</string>
-    <string name="backing_up">Sicherung</string>
-    <string name="importing">Importieren</string>
-    <string name="exporting">Exportieren</string>
 
     <string name="new_tab">Neuer Reiter</string>
 
@@ -251,7 +234,6 @@
 
     <string name="permission_probrem">Unzureichende Berechtigung</string>
     <string name="request_permission_storage_setting">Bitte tippen Sie auf [Zugriffsrecht] und aktivieren Sie die Speicherung.</string>
-    <string name="confirm_permission_storage">Sie benötigen Speicherzugriff, um diese Funktion nutzen zu können.</string>
     <string name="confirm_permission_storage_app">Sie benötigen Speicherzugriff, um diese Anwendung nutzen zu können.</string>
 
     <string name="not_bookmark_file">Diese Datei ist keine Lesezeichen-HTML-Datei.</string>
@@ -296,7 +278,6 @@
     <string name="load_image">Bild laden</string>
     <string name="suggest_histories">Verlauf anzeigen</string>
     <string name="suggest_bookmarks">Lesezeichen anzeigen</string>
-    <string name="search_engine_error">Suchmaschine nicht gefunden</string>
     <string name="permission_request">Genehmigungsanfrage</string>
     <string name="permission_request_mes">%1$s\n\nwould like to use:\n\n%2$s</string>
     <string name="camera">Kamera</string>
@@ -307,7 +288,6 @@
     <string name="permission_ask">Nachfragen</string>
     <string name="allow">Erlauben</string>
     <string name="block">Blockieren</string>
-    <string name="ad_block">Werbeblocker</string>
     <string name="ad_block_blocked_page">Der Werbeblocker hat die folgende Seite blockiert:</string>
     <string name="ad_block_blocked_filter">Aufgrund des folgenden Filters:</string>
     <string name="breadcrumb">Brotkrumen</string>

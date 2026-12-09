@@ -109,6 +109,33 @@ pub struct RagSearchResult {
     pub notice: Option<String>,
 }
 
+/// 保存したページ（一覧用）。
+#[derive(Debug, Clone)]
+pub struct RagDocument {
+    pub doc_id: String,
+    pub url: String,
+    pub title: String,
+    pub chars: u64,
+    pub chunks: u32,
+    /// 最後に保存した日時（UNIX ミリ秒）。
+    pub updated_at_ms: i64,
+}
+
+impl From<biwa_rag::DocumentInfo> for RagDocument {
+    fn from(d: biwa_rag::DocumentInfo) -> Self {
+        Self { doc_id: d.doc_id, url: d.url, title: d.title, chars: d.chars, chunks: d.chunks, updated_at_ms: d.updated_at }
+    }
+}
+
+/// 同義語を保存した結果。
+#[derive(Debug, Clone)]
+pub struct SynonymsReport {
+    /// 保存した組の数。
+    pub groups: u32,
+    /// 使えなかった行（「3行目: 語が2つ以上ありません」の形。画面に出してよい日本語）。
+    pub skipped: Vec<String>,
+}
+
 #[derive(Debug, Clone)]
 pub struct RagStats {
     pub documents: u64,

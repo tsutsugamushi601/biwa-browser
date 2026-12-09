@@ -169,11 +169,8 @@ class SuggestProvider : ContentProvider() {
         try {
             val response = call.execute()
             if (response.isSuccessful) {
-                val body = response.body
-                if (body != null) {
-                    JsonReader.of(body.source()).use {
-                        return mSuggestEngine.getSuggestions(it)
-                    }
+                JsonReader.of(response.body.source()).use {
+                    return mSuggestEngine.getSuggestions(it)
                 }
             }
         } catch (e: Exception) {

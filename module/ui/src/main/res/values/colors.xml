@@ -25,8 +25,6 @@
     <color name="add_gesture_color">#FFFFFF00</color>
     <color name="qc_normal">#E02A96BC</color>
     <color name="qc_selected">#F01A5B73</color>
-    <color name="bookmark_multi_selected">#E02A96BC</color>
-    <color name="float_bottom_background">#FFBBBBBB</color>
     <color name="yuzu_orange">#FFF6BC1E</color>
     <color name="action_mode_background">#0d87c6</color>
     <color name="browser_primary_dark">#101010</color>

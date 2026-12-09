@@ -31,15 +31,6 @@ android {
 
     defaultConfig {
         minSdk = Build.min_sdk_version
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-        }
     }
 
     buildFeatures {
@@ -50,16 +41,11 @@ android {
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 
-    testImplementation(Libs.junit)
-    androidTestImplementation(Libs.espressoCore)
-    androidTestImplementation(Libs.androidRunner)
-
     implementation(AndroidX.appcompat)
     implementation(AndroidX.design)
     implementation(AndroidX.constraintLayout)
     implementation(AndroidX.fragmentKtx)
     implementation(AndroidX.fix_preference)
-    implementation(AndroidX.constraintLayout)
     implementation(AndroidX.activty)
     implementation(AndroidX.KTX)
     implementation(AndroidX.lifecycle)

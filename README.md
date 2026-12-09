@@ -6,8 +6,16 @@ Yuzu の自由なカスタマイズ（ツールバー・ジェスチャー・ク
 
 - 対応: Android 8.0（API 26）以上。`compileSdk`・`targetSdk` は 36。
 - アプリ ID: `org.biwa.browser`（コードのパッケージ名 `jp.hazuki.yuzubrowser.*` は元のまま）。
-- Firebase・Google Play 開発者サービスなどの非フリー部品は入れない（CI で毎回検査）。
-- 仕様は [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md)、Rust コアは [rust/README.md](rust/README.md)。
+- Firebase・Google の解析/広告部品などの非フリー部品は入れない（CI で毎回検査）。AI 機能は利用者が設定した接続先にだけ通信する。
+
+## 文書
+
+| 文書 | 中身 |
+|---|---|
+| [IMPLEMENTATION_SPEC.md](IMPLEMENTATION_SPEC.md) | 仕様（制約・構成・Phase 0〜5 の完了条件） |
+| [rust/README.md](rust/README.md) | Rust コアの道具・コマンド・広告ブロックとエージェントの守りの仕組み・CI |
+| [tools/devicetest/README.md](tools/devicetest/README.md) | 実機テストと速さの計測 |
+| [Privacy.md](Privacy.md) | プライバシー |
 
 ## 言語
 

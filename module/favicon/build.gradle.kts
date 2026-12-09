@@ -30,24 +30,11 @@ android {
 
     defaultConfig {
         minSdk = Build.min_sdk_version
-
-        testInstrumentationRunner = "android.support.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-        }
     }
 }
 
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
-    testImplementation(Libs.junit)
-    androidTestImplementation(Libs.espressoCore)
-    androidTestImplementation(Libs.androidTestCore)
-    androidTestImplementation(Libs.androidRunner)
 
     implementation(Libs.kotlin_stdlib)
     implementation(Libs.kotlin_coroutines)

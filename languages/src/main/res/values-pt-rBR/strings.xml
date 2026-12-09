@@ -101,7 +101,6 @@
     <string name="download_cancel">Download cancelado.</string>
     <string name="download">Download</string>
     <string name="filename">Nome do arquivo</string>
-    <string name="download_file_overwrite">O arquivo já existe. Substituir?</string>
     <string name="search_editText_hint">Pesquisar ou digitar URL</string>
     <string name="history">Histórico</string>
     <string name="bookmark">Marcador</string>
@@ -130,7 +129,6 @@
     <string name="new_folder_name">Nova pasta</string>
     <string name="folder">Pasta</string>
     <string name="sort">Ordenar</string>
-    <string name="end_sort_label">Terminar ordenação</string>
     <string name="start_sort">Vamos ordenar!</string>
     <string name="end_sort">Ordenação completa!</string>
     <string name="edit_bookmark">Editar marcador</string>
@@ -138,10 +136,8 @@
     <string name="proxy_enable">Ativar proxy</string>
     <string name="proxy_mes">Endereço do proxy</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">Formato de endereço do proxy está errado</string>
     <string name="open_file">Abrir arquivo</string>
     <string name="open_url">Abrir URL</string>
-    <string name="pause">Pausar</string>
     <string name="pause_download">Pausar download</string>
     <string name="resume_download">Retomar download</string>
     <string name="cancel_download">Cancelar download</string>
@@ -159,7 +155,6 @@
     <string name="ssl_error_certificate_not_yet_valid_info">Início do período de validade=</string>
     <string name="ssl_error_certificate_untrusted">A autoridade de certificação não é confiável</string>
     <string name="ssl_error_certificate_untrusted_info">CA:</string>
-    <string name="ssl_error_dont_ask_again">Não perguntar novamente para esta sessão de navegação.</string>
     <string name="username">Nome do usuário</string>
     <string name="password">Senha</string>
     <string name="show_password">Mostrar senha</string>
@@ -195,17 +190,11 @@
     <string name="userjs_info_description">Descrição</string>
     <string name="userjs_info_include">Incluir</string>
     <string name="userjs_info_exclude">Excluir</string>
-    <string name="userjs_add_file_confirm">Adicionar arquivo \"%s\"?</string>
     <string name="save">Salvar</string>
     <string name="not_save">Não salvar</string>
     <string name="pattern_syntax_error">Erro de sintaxe de padrão</string>
-    <string name="cannot_access_folder">Acesso negado</string>
     <string name="add_by_edit">Adicionar por entrada direta</string>
     <string name="add_from_file">Adicionar do arquivo</string>
-    <string name="set_folder_path">Definir caminho atual</string>
-    <string name="go_data_folder">Ir para diretório de dados</string>
-    <string name="go_sd_folder">Ir para armazenamento externo</string>
-    <string name="quit">Sair</string>
     <string name="clipboard_empty">Área de transferência está vazia</string>
     <string name="action_to_json">Mostrar cadeia JSON</string>
     <string name="json_to_action">Converter para ação</string>
@@ -221,8 +210,6 @@
     <string name="resblock_confirm_delete">Excluir este item?</string>
     <string name="resblock_res_type">Tipo alternativo</string>
 
-    <string name="go_forward">Avançar</string>
-    <string name="go_back">Voltar</string>
     <string name="refresh">Recarregar</string>
 
     <string name="default_text">Padrão</string>
@@ -232,10 +219,6 @@
 
     <string name="undo">Desfazer</string>
 
-    <string name="restoring">Restaurando</string>
-    <string name="backing_up">Fazendo backup</string>
-    <string name="importing">Importando</string>
-    <string name="exporting">Exportando</string>
 
     <string name="new_tab">Nova guia</string>
 
@@ -251,7 +234,6 @@
 
     <string name="permission_probrem">Permissão insuficiente</string>
     <string name="request_permission_storage_setting">Toque em [direito de acesso] e ative o armazenamento</string>
-    <string name="confirm_permission_storage">Você precisa de acesso de armazenamento para usar esta função</string>
     <string name="confirm_permission_storage_app">Você precisa de acesso de armazenamento para usar este app</string>
 
     <string name="not_bookmark_file">Este arquivo não é um arquivo html de marcador.</string>
@@ -296,7 +278,6 @@
     <string name="load_image">Carregar imagem</string>
     <string name="suggest_histories">Mostrar histórico</string>
     <string name="suggest_bookmarks">Mostrar marcador</string>
-    <string name="search_engine_error">Motor de pesquisa não encontrado</string>
     <string name="permission_request">Pedido de permissão</string>
     <string name="permission_request_mes">%1$s\n\ngostaria de usar:\n\n%2$s</string>
     <string name="camera">Câmera</string>
@@ -307,7 +288,6 @@
     <string name="permission_ask">Perguntar</string>
     <string name="allow">Permitir</string>
     <string name="block">Bloquear</string>
-    <string name="ad_block">Bloqueio de anúncio</string>
     <string name="ad_block_blocked_page">Bloqueio de anúncios bloqueou a seguinte página:</string>
     <string name="ad_block_blocked_filter">Por causa do seguinte filtro:</string>
     <string name="breadcrumb">Migalhas</string>

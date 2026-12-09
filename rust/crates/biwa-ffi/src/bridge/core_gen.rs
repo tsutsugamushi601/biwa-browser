@@ -10,7 +10,7 @@ use jni::objects::{JByteArray, JClass, JObject, JString};
 use jni::sys::{jboolean, jfloat, jint, jlong};
 use jni::{Env, NativeMethod};
 
-use super::core_rt::{JavaSink, dec_floats, dec_grid, dec_map, enc_grid, missing, root, run_call};
+use super::core_rt::{JavaSink, dec_floats, dec_map, missing, root, run_call};
 use super::fail::{Fail, Res, ThrowCore};
 use super::fb;
 use super::handle::borrow;
@@ -815,6 +815,46 @@ pub(super) fn dec_RagStats(t: fb::RagStats<'_>) -> Res<crate::content::RagStats>
     })
 }
 
+pub(super) fn enc_RagDocument<'b>(b: &mut FlatBufferBuilder<'b>, v: &crate::content::RagDocument) -> WIPOffset<fb::RagDocument<'b>> {
+    let f_doc_id = b.create_string(&v.doc_id);
+    let f_url = b.create_string(&v.url);
+    let f_title = b.create_string(&v.title);
+    fb::RagDocument::create(b, &fb::RagDocumentArgs {
+        doc_id: Some(f_doc_id),
+        url: Some(f_url),
+        title: Some(f_title),
+        chars: v.chars,
+        chunks: v.chunks,
+        updated_at_ms: v.updated_at_ms,
+    })
+}
+
+pub(super) fn dec_RagDocument(t: fb::RagDocument<'_>) -> Res<crate::content::RagDocument> {
+    Ok(crate::content::RagDocument {
+        doc_id: t.doc_id().unwrap_or_default().to_owned(),
+        url: t.url().unwrap_or_default().to_owned(),
+        title: t.title().unwrap_or_default().to_owned(),
+        chars: t.chars(),
+        chunks: t.chunks(),
+        updated_at_ms: t.updated_at_ms(),
+    })
+}
+
+pub(super) fn enc_SynonymsReport<'b>(b: &mut FlatBufferBuilder<'b>, v: &crate::content::SynonymsReport) -> WIPOffset<fb::SynonymsReport<'b>> {
+    let f_skipped = enc_strs(b, &v.skipped);
+    fb::SynonymsReport::create(b, &fb::SynonymsReportArgs {
+        groups: v.groups,
+        skipped: Some(f_skipped),
+    })
+}
+
+pub(super) fn dec_SynonymsReport(t: fb::SynonymsReport<'_>) -> Res<crate::content::SynonymsReport> {
+    Ok(crate::content::SynonymsReport {
+        groups: t.groups(),
+        skipped: t.skipped().map(|x| x.iter().map(str::to_owned).collect()).unwrap_or_default(),
+    })
+}
+
 pub(super) fn enc_NetworkCheckInput<'b>(b: &mut FlatBufferBuilder<'b>, v: &crate::adblock::NetworkCheckInput) -> WIPOffset<fb::NetworkCheckInput<'b>> {
     let f_url = b.create_string(&v.url);
     let f_source_url = b.create_string(&v.source_url);
@@ -1062,14 +1102,6 @@ fn adblock_remove_list<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner
     Ok(())
 }
 
-fn adblock_list_info<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, key: JString<'local>) -> Res<JByteArray<'local>> {
-    // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
-    let core = unsafe { borrow::<BiwaRustCore>(handle)? };
-    let key = string(env, &key)?;
-    let r = core.adblock_list_info(key)?;
-    match r { Some(r) => { let mut b = FlatBufferBuilder::new(); let o = enc_FilterListInfo(&mut b, &r); b.finish(o, None); new_bytes(env, b.finished_data()) } None => Ok(JByteArray::default()) }
-}
-
 fn adblock_legacy_rules<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, deny: JByteArray<'local>, allow: JByteArray<'local>) -> Res<JString<'local>> {
     // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
     let core = unsafe { borrow::<BiwaRustCore>(handle)? };
@@ -1215,20 +1247,33 @@ fn rag_reset_vectors<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: 
     Ok(())
 }
 
-fn rag_set_synonyms<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, call_id: jlong, groups: JByteArray<'local>) -> Res<()> {
+fn rag_documents<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, call_id: jlong) -> Res<JByteArray<'local>> {
     // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
     let core = unsafe { borrow::<BiwaRustCore>(handle)? };
-    let groups = dec_grid(&bytes(env, &groups)?)?;
-    let r = run_call(call_id, core.rag_set_synonyms(groups))?;
-    let () = r;
-    Ok(())
+    let r = run_call(call_id, core.rag_documents())?;
+    { let mut b = FlatBufferBuilder::new(); let o: Vec<_> = r.iter().map(|x| enc_RagDocument(&mut b, x)).collect(); let items = b.create_vector(&o); let root = fb::RagDocumentList::create(&mut b, &fb::RagDocumentListArgs { items: Some(items) }); b.finish(root, None); new_bytes(env, b.finished_data()) }
 }
 
-fn rag_synonyms<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, call_id: jlong) -> Res<JByteArray<'local>> {
+fn rag_synonyms_text<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, call_id: jlong) -> Res<JString<'local>> {
     // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
     let core = unsafe { borrow::<BiwaRustCore>(handle)? };
-    let r = run_call(call_id, core.rag_synonyms())?;
-    new_bytes(env, &enc_grid(&r))
+    let r = run_call(call_id, core.rag_synonyms_text())?;
+    Ok(env.new_string(r)?)
+}
+
+fn rag_set_synonyms_text<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, call_id: jlong, text: JString<'local>) -> Res<JByteArray<'local>> {
+    // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
+    let core = unsafe { borrow::<BiwaRustCore>(handle)? };
+    let text = string(env, &text)?;
+    let r = run_call(call_id, core.rag_set_synonyms_text(text))?;
+    { let mut b = FlatBufferBuilder::new(); let o = enc_SynonymsReport(&mut b, &r); b.finish(o, None); new_bytes(env, b.finished_data()) }
+}
+
+fn rag_default_synonyms_text<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong) -> Res<JString<'local>> {
+    // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
+    let core = unsafe { borrow::<BiwaRustCore>(handle)? };
+    let r = core.rag_default_synonyms_text();
+    Ok(env.new_string(r)?)
 }
 
 fn ai_summary<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong) -> Res<JByteArray<'local>> {
@@ -1543,14 +1588,6 @@ fn site_injection<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JOb
     { let mut b = FlatBufferBuilder::new(); let o = enc_SiteInjectionJs(&mut b, &r); b.finish(o, None); new_bytes(env, b.finished_data()) }
 }
 
-fn ai_neutralize_images<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, text: JString<'local>) -> Res<JString<'local>> {
-    // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
-    let core = unsafe { borrow::<BiwaRustCore>(handle)? };
-    let text = string(env, &text)?;
-    let r = core.ai_neutralize_images(text);
-    Ok(env.new_string(r)?)
-}
-
 fn list_mcp_tools<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, call_id: jlong, server_id: JString<'local>, secrets: JByteArray<'local>) -> Res<JByteArray<'local>> {
     // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
     let core = unsafe { borrow::<BiwaRustCore>(handle)? };
@@ -1572,7 +1609,6 @@ pub(super) const METHODS: &[NativeMethod] = &[
     core_method! { static fn adblock_fetch_list(owner: JObject, handle: jlong, call_id: jlong, key: JString, url: JString, force: jboolean) -> jbyte[] },
     core_method! { static fn adblock_put_list(owner: JObject, handle: jlong, key: JString, text: JString) -> jbyte[] },
     core_method! { static fn adblock_remove_list(owner: JObject, handle: jlong, key: JString) },
-    core_method! { static fn adblock_list_info(owner: JObject, handle: jlong, key: JString) -> jbyte[] },
     core_method! { static fn adblock_legacy_rules(owner: JObject, handle: jlong, deny: jbyte[], allow: jbyte[]) -> JString },
     core_method! { static fn check_network_request(owner: JObject, handle: jlong, input: jbyte[]) -> jbyte[] },
     core_method! { static fn get_cosmetic_resources(owner: JObject, handle: jlong, url: JString) -> jbyte[] },
@@ -1589,8 +1625,10 @@ pub(super) const METHODS: &[NativeMethod] = &[
     core_method! { static fn embedding_model_key(owner: JObject, handle: jlong, embedding: jbyte[]) -> JString },
     core_method! { static fn rag_stats(owner: JObject, handle: jlong, call_id: jlong) -> jbyte[] },
     core_method! { static fn rag_reset_vectors(owner: JObject, handle: jlong, call_id: jlong) },
-    core_method! { static fn rag_set_synonyms(owner: JObject, handle: jlong, call_id: jlong, groups: jbyte[]) },
-    core_method! { static fn rag_synonyms(owner: JObject, handle: jlong, call_id: jlong) -> jbyte[] },
+    core_method! { static fn rag_documents(owner: JObject, handle: jlong, call_id: jlong) -> jbyte[] },
+    core_method! { static fn rag_synonyms_text(owner: JObject, handle: jlong, call_id: jlong) -> JString },
+    core_method! { static fn rag_set_synonyms_text(owner: JObject, handle: jlong, call_id: jlong, text: JString) -> jbyte[] },
+    core_method! { static fn rag_default_synonyms_text(owner: JObject, handle: jlong) -> JString },
     core_method! { static fn ai_summary(owner: JObject, handle: jlong) -> jbyte[] },
     core_method! { static fn ai_take_notices(owner: JObject, handle: jlong) -> jbyte[] },
     core_method! { static fn ai_config_json(owner: JObject, handle: jlong) -> JString },
@@ -1628,7 +1666,6 @@ pub(super) const METHODS: &[NativeMethod] = &[
     core_method! { static fn site_rule_set_enabled(owner: JObject, handle: jlong, id: JString, enabled: jboolean) -> jboolean },
     core_method! { static fn site_rule_remove(owner: JObject, handle: jlong, id: JString) -> jboolean },
     core_method! { static fn site_injection(owner: JObject, handle: jlong, url: JString) -> jbyte[] },
-    core_method! { static fn ai_neutralize_images(owner: JObject, handle: jlong, text: JString) -> JString },
     core_method! { static fn list_mcp_tools(owner: JObject, handle: jlong, call_id: jlong, server_id: JString, secrets: jbyte[]) -> jbyte[] },
     core_method! { static fn create(data_dir: JString, cache_dir: JString) -> jlong },
     core_method! { static fn free(handle: jlong) },

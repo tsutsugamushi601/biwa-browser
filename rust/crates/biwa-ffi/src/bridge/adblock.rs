@@ -42,7 +42,7 @@ pub(super) const METHODS: &[NativeMethod] = &[
     },
 ];
 
-/// 登録できるドメインの一覧（OkHttp の publicsuffixes.gz を解いた中身）を渡す。読めた規則の数（読めなければ -1）。
+/// 登録できるドメインの一覧（OkHttp の PublicSuffixDatabase の中身）を渡す。読めた規則の数（読めなければ -1）。
 /// コアを作る前に呼ぶ（呼ばなくても動くが、`example.co.jp` のような所でよそのサイトの見分けが粗くなる）。
 fn set_public_suffixes<'local>(
     env: &mut Env<'local>,
@@ -72,6 +72,8 @@ const STACK_TEXT: usize = 2048;
 
 /// Java の文字を読む。ASCII だけで [STACK_TEXT] バイトまでなら、スタックの入れ物に写して
 /// ヒープの写し（GetStringUTFChars が毎回作る）を避ける。それ以外は [chars] に任せる。
+// 大きな入れ物をスタックに置くのが目的なので、要素の大きさの差は気にしない
+#[allow(clippy::large_enum_variant)]
 enum Text<'a> {
     Null,
     Stack([u8; STACK_TEXT], usize),

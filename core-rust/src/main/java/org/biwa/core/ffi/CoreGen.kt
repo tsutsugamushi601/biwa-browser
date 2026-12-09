@@ -287,6 +287,20 @@ data class RagStats(
     var vectorModel: String?,
 )
 
+data class RagDocument(
+    var docId: String,
+    var url: String,
+    var title: String,
+    var chars: ULong,
+    var chunks: UInt,
+    var updatedAtMs: Long,
+)
+
+data class SynonymsReport(
+    var groups: UInt,
+    var skipped: List<String>,
+)
+
 data class NetworkCheckInput(
     var url: String,
     var sourceUrl: String,
@@ -1118,6 +1132,48 @@ internal fun decRagStats(t: org.biwa.core.fb.RagStats): RagStats = RagStats(
 internal fun encRootRagStats(v: RagStats): ByteArray = finish { encRagStats(it, v) }
 internal fun decRootRagStats(data: ByteArray): RagStats = decRagStats(org.biwa.core.fb.RagStats.getRootAsRagStats(ByteBuffer.wrap(data)))
 
+internal fun encRagDocument(b: FlatBufferBuilder, v: RagDocument): Int {
+    val oDocId = b.createString(v.docId)
+    val oUrl = b.createString(v.url)
+    val oTitle = b.createString(v.title)
+    org.biwa.core.fb.RagDocument.startRagDocument(b)
+    org.biwa.core.fb.RagDocument.addDocId(b, oDocId)
+    org.biwa.core.fb.RagDocument.addUrl(b, oUrl)
+    org.biwa.core.fb.RagDocument.addTitle(b, oTitle)
+    org.biwa.core.fb.RagDocument.addChars(b, v.chars.toLong())
+    org.biwa.core.fb.RagDocument.addChunks(b, v.chunks.toLong())
+    org.biwa.core.fb.RagDocument.addUpdatedAtMs(b, v.updatedAtMs)
+    return org.biwa.core.fb.RagDocument.endRagDocument(b)
+}
+
+internal fun decRagDocument(t: org.biwa.core.fb.RagDocument): RagDocument = RagDocument(
+    docId = t.docId() ?: "",
+    url = t.url() ?: "",
+    title = t.title() ?: "",
+    chars = t.chars().toULong(),
+    chunks = t.chunks().toUInt(),
+    updatedAtMs = t.updatedAtMs(),
+)
+
+internal fun encRootRagDocument(v: RagDocument): ByteArray = finish { encRagDocument(it, v) }
+internal fun decRootRagDocument(data: ByteArray): RagDocument = decRagDocument(org.biwa.core.fb.RagDocument.getRootAsRagDocument(ByteBuffer.wrap(data)))
+
+internal fun encSynonymsReport(b: FlatBufferBuilder, v: SynonymsReport): Int {
+    val oSkipped = org.biwa.core.fb.SynonymsReport.createSkippedVector(b, IntArray(v.skipped.size) { b.createString(v.skipped[it]) })
+    org.biwa.core.fb.SynonymsReport.startSynonymsReport(b)
+    org.biwa.core.fb.SynonymsReport.addGroups(b, v.groups.toLong())
+    org.biwa.core.fb.SynonymsReport.addSkipped(b, oSkipped)
+    return org.biwa.core.fb.SynonymsReport.endSynonymsReport(b)
+}
+
+internal fun decSynonymsReport(t: org.biwa.core.fb.SynonymsReport): SynonymsReport = SynonymsReport(
+    groups = t.groups().toUInt(),
+    skipped = List(t.skippedLength()) { t.skipped(it) ?: "" },
+)
+
+internal fun encRootSynonymsReport(v: SynonymsReport): ByteArray = finish { encSynonymsReport(it, v) }
+internal fun decRootSynonymsReport(data: ByteArray): SynonymsReport = decSynonymsReport(org.biwa.core.fb.SynonymsReport.getRootAsSynonymsReport(ByteBuffer.wrap(data)))
+
 internal fun encNetworkCheckInput(b: FlatBufferBuilder, v: NetworkCheckInput): Int {
     val oUrl = b.createString(v.url)
     val oSourceUrl = b.createString(v.sourceUrl)
@@ -1286,6 +1342,11 @@ internal fun decListCustomizeHistoryItem(data: ByteArray): List<CustomizeHistory
     return List(t.itemsLength()) { decCustomizeHistoryItem(t.items(it)) }
 }
 
+internal fun decListRagDocument(data: ByteArray): List<RagDocument> {
+    val t = org.biwa.core.fb.RagDocumentList.getRootAsRagDocumentList(ByteBuffer.wrap(data))
+    return List(t.itemsLength()) { decRagDocument(t.items(it)) }
+}
+
 internal fun decListSiteRuleInfo(data: ByteArray): List<SiteRuleInfo> {
     val t = org.biwa.core.fb.SiteRuleInfoList.getRootAsSiteRuleInfoList(ByteBuffer.wrap(data))
     return List(t.itemsLength()) { decSiteRuleInfo(t.items(it)) }
@@ -1312,7 +1373,6 @@ internal object CoreNative {
     @JvmStatic external fun adblockFetchList(owner: Any, handle: Long, callId: Long, key: String, url: String, force: Boolean): ByteArray
     @JvmStatic external fun adblockPutList(owner: Any, handle: Long, key: String, text: String): ByteArray
     @JvmStatic external fun adblockRemoveList(owner: Any, handle: Long, key: String)
-    @JvmStatic external fun adblockListInfo(owner: Any, handle: Long, key: String): ByteArray?
     @JvmStatic external fun adblockLegacyRules(owner: Any, handle: Long, deny: ByteArray, allow: ByteArray): String
     @JvmStatic external fun checkNetworkRequest(owner: Any, handle: Long, input: ByteArray): ByteArray
     @JvmStatic external fun getCosmeticResources(owner: Any, handle: Long, url: String): ByteArray
@@ -1329,8 +1389,10 @@ internal object CoreNative {
     @JvmStatic external fun embeddingModelKey(owner: Any, handle: Long, embedding: ByteArray): String
     @JvmStatic external fun ragStats(owner: Any, handle: Long, callId: Long): ByteArray
     @JvmStatic external fun ragResetVectors(owner: Any, handle: Long, callId: Long)
-    @JvmStatic external fun ragSetSynonyms(owner: Any, handle: Long, callId: Long, groups: ByteArray)
-    @JvmStatic external fun ragSynonyms(owner: Any, handle: Long, callId: Long): ByteArray
+    @JvmStatic external fun ragDocuments(owner: Any, handle: Long, callId: Long): ByteArray
+    @JvmStatic external fun ragSynonymsText(owner: Any, handle: Long, callId: Long): String
+    @JvmStatic external fun ragSetSynonymsText(owner: Any, handle: Long, callId: Long, text: String): ByteArray
+    @JvmStatic external fun ragDefaultSynonymsText(owner: Any, handle: Long): String
     @JvmStatic external fun aiSummary(owner: Any, handle: Long): ByteArray
     @JvmStatic external fun aiTakeNotices(owner: Any, handle: Long): ByteArray
     @JvmStatic external fun aiConfigJson(owner: Any, handle: Long): String
@@ -1368,7 +1430,6 @@ internal object CoreNative {
     @JvmStatic external fun siteRuleSetEnabled(owner: Any, handle: Long, id: String, enabled: Boolean): Boolean
     @JvmStatic external fun siteRuleRemove(owner: Any, handle: Long, id: String): Boolean
     @JvmStatic external fun siteInjection(owner: Any, handle: Long, url: String): ByteArray
-    @JvmStatic external fun aiNeutralizeImages(owner: Any, handle: Long, text: String): String
     @JvmStatic external fun listMcpTools(owner: Any, handle: Long, callId: Long, serverId: String, secrets: ByteArray): ByteArray
 }
 
@@ -1394,7 +1455,6 @@ class BiwaRustCore private constructor(private val handle: Long) {
     suspend fun adblockFetchList(key: String, url: String, force: Boolean): FilterListInfo = coreCall { id -> decRootFilterListInfo(CoreNative.adblockFetchList(this, handle, id, key, url, force)) }
     fun adblockPutList(key: String, text: String): FilterListInfo = decRootFilterListInfo(CoreNative.adblockPutList(this, handle, key, text))
     fun adblockRemoveList(key: String) = CoreNative.adblockRemoveList(this, handle, key)
-    fun adblockListInfo(key: String): FilterListInfo? = CoreNative.adblockListInfo(this, handle, key)?.let(::decRootFilterListInfo)
     fun adblockLegacyRules(deny: List<String>, allow: List<String>): String = CoreNative.adblockLegacyRules(this, handle, encStringList(deny), encStringList(allow))
     fun checkNetworkRequest(input: NetworkCheckInput): NetworkCheckDecision = decRootNetworkCheckDecision(CoreNative.checkNetworkRequest(this, handle, encRootNetworkCheckInput(input)))
     fun getCosmeticResources(url: String): CosmeticInjection = decRootCosmeticInjection(CoreNative.getCosmeticResources(this, handle, url))
@@ -1411,8 +1471,10 @@ class BiwaRustCore private constructor(private val handle: Long) {
     fun embeddingModelKey(embedding: EmbeddingSettings): String = CoreNative.embeddingModelKey(this, handle, encRootEmbeddingSettings(embedding))
     suspend fun ragStats(): RagStats = coreCall { id -> decRootRagStats(CoreNative.ragStats(this, handle, id)) }
     suspend fun ragResetVectors() = coreCall { id -> CoreNative.ragResetVectors(this, handle, id) }
-    suspend fun ragSetSynonyms(groups: List<List<String>>) = coreCall { id -> CoreNative.ragSetSynonyms(this, handle, id, encStringGrid(groups)) }
-    suspend fun ragSynonyms(): List<List<String>> = coreCall { id -> decStringGrid(CoreNative.ragSynonyms(this, handle, id)) }
+    suspend fun ragDocuments(): List<RagDocument> = coreCall { id -> decListRagDocument(CoreNative.ragDocuments(this, handle, id)) }
+    suspend fun ragSynonymsText(): String = coreCall { id -> CoreNative.ragSynonymsText(this, handle, id) }
+    suspend fun ragSetSynonymsText(text: String): SynonymsReport = coreCall { id -> decRootSynonymsReport(CoreNative.ragSetSynonymsText(this, handle, id, text)) }
+    fun ragDefaultSynonymsText(): String = CoreNative.ragDefaultSynonymsText(this, handle)
     fun aiSummary(): AiConfigSummary = decRootAiConfigSummary(CoreNative.aiSummary(this, handle))
     fun aiTakeNotices(): List<String> = decStringList(CoreNative.aiTakeNotices(this, handle))
     fun aiConfigJson(): String = CoreNative.aiConfigJson(this, handle)
@@ -1450,7 +1512,6 @@ class BiwaRustCore private constructor(private val handle: Long) {
     fun siteRuleSetEnabled(id: String, enabled: Boolean): Boolean = CoreNative.siteRuleSetEnabled(this, handle, id, enabled)
     fun siteRuleRemove(id: String): Boolean = CoreNative.siteRuleRemove(this, handle, id)
     fun siteInjection(url: String): SiteInjectionJs = decRootSiteInjectionJs(CoreNative.siteInjection(this, handle, url))
-    fun aiNeutralizeImages(text: String): String = CoreNative.aiNeutralizeImages(this, handle, text)
     suspend fun listMcpTools(serverId: String, secrets: Map<String, String>): List<AiMcpTool> = coreCall { id -> decListAiMcpTool(CoreNative.listMcpTools(this, handle, id, serverId, encTextMap(secrets))) }
 }
 

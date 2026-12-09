@@ -225,11 +225,8 @@
     <string name="pref_flick_edge">Verificação da borda</string>
     <string name="pref_import_export">Importar/Exportar</string>
     <string name="pref_import_bookmark">Restaurar marcadores</string>
-    <string name="pref_import_bookmark_confirm">Restaurar marcadores?</string>
     <string name="pref_export_bookmark">Fazer backup dos marcadores</string>
-    <string name="pref_export_bookmark_confirm">Fazer backup dos marcadores?</string>
     <string name="pref_import_html_bookmark">Importar marcadores html</string>
-    <string name="pref_import_html_bookmark_confirm">Importar marcadores?</string>
     <string name="pref_export_html_bookmark">Exportar marcadores html</string>
     <string name="pref_export_html_bookmark_confirm">Exportar marcadores?</string>
     <string name="pref_fast_back">Retorno rápido</string>
@@ -268,7 +265,6 @@
     <string name="backup_settings">Configurações de backup</string>
     <string name="restore_settings">Configurações de restauração</string>
     <string name="pref_backup_settings_confirm">Fazer backup das configurações?</string>
-    <string name="pref_restore_settings_confirm">Todas configurações atuais serão perdidas, mas você tem certeza da restauração?\nAlém disso, isto reinicia automaticamente quando a restauração estiver completada.</string>
 
     <string name="version">Versão</string>
     <string name="build">Pacote</string>
@@ -352,14 +348,11 @@
     <string name="pref_select_all">Selecionar todos</string>
     <string name="pref_ad_block_delete_confirm">Excluir \"%1$s\"?</string>
     <string name="pref_ad_block_delete_selected_confirm">Excluir itens selecionados?</string>
-    <string name="pref_ad_block_delete">\"%1$s\" excluído(s).</string>
     <string name="pref_export">Exportar</string>
     <string name="pref_exported">Exportação completada</string>
     <string name="pref_delete_all">Excluir todos</string>
     <string name="pref_delete_all_confirm">Excluir todos itens?</string>
     <string name="pref_sort">Ordenar</string>
-    <string name="pref_sort_count">Por contagem</string>
-    <string name="pref_sort_date">Por data</string>
     <string name="pref_sort_name">Por nome</string>
 
     <string name="pref_show_divider">Divisores de exibição</string>

@@ -225,11 +225,8 @@
     <string name="pref_flick_edge">Kenar kontrolü</string>
     <string name="pref_import_export">İçe/Dışa Aktar</string>
     <string name="pref_import_bookmark">Yer imlerini geri yükle</string>
-    <string name="pref_import_bookmark_confirm">Yer imlerini geri yüklemek istediğinizden emin misiniz?</string>
     <string name="pref_export_bookmark">Yer imlerini yedekle</string>
-    <string name="pref_export_bookmark_confirm">Yer imlerini yedeklemek istediğinizden emin misiniz?</string>
     <string name="pref_import_html_bookmark">Html yer imlerini içe aktar</string>
-    <string name="pref_import_html_bookmark_confirm">Yer imlerini içe aktarmak istediğinizden emin misiniz?</string>
     <string name="pref_export_html_bookmark">Html yer imlerini dışa aktar</string>
     <string name="pref_export_html_bookmark_confirm">Yer imlerini dışa aktarmak istediğinizden emin misiniz?</string>
     <string name="pref_fast_back">Hızlı geri</string>
@@ -268,7 +265,6 @@
     <string name="backup_settings">Yedekleme ayarları</string>
     <string name="restore_settings">Geri yükleme ayarları</string>
     <string name="pref_backup_settings_confirm">Ayarları yedeklemek istediğinizden emin misiniz?</string>
-    <string name="pref_restore_settings_confirm">Tüm mevcut ayarlar kaybolacak, ancak geri yükleyeceğinizden emin misiniz?\nAyrıca, geri yükleme tamamlandığında otomatik olarak yeniden başlatılır.</string>
 
     <string name="version">Sürüm</string>
     <string name="build">Yapım</string>
@@ -352,14 +348,11 @@
     <string name="pref_select_all">Tümünü seç</string>
     <string name="pref_ad_block_delete_confirm">\"%1$s\" silmek istediğinize emin misiniz?</string>
     <string name="pref_ad_block_delete_selected_confirm">Seçili öğeleri silmek istediğinize emin misiniz?</string>
-    <string name="pref_ad_block_delete">\"%1$s\" silindi.</string>
     <string name="pref_export">Dışa aktar</string>
     <string name="pref_exported">Dışa aktarma tamamlandı</string>
     <string name="pref_delete_all">Tümünü sil</string>
     <string name="pref_delete_all_confirm">Tüm öğeleri silmek istediğinize emin misiniz?</string>
     <string name="pref_sort">Sırala</string>
-    <string name="pref_sort_count">Sayıma göre</string>
-    <string name="pref_sort_date">Tarihe göre</string>
     <string name="pref_sort_name">Adına göre</string>
     <string name="pref_sort_registration">Kayda göre</string>
     <string name="pref_sort_name_reverse">Adına göre(ters sıra)</string>
@@ -447,8 +440,6 @@
     <string name="pref_translators">Yaşar Çiv</string>
     <string name="adblock_file_large_mes">Dosya boyutu 1 MB’den büyük olduğundan önizlenemez veya düzenlenemez.\nAlmak ister misiniz?</string>
     <string name="pref_abp_filter">Reklam engelleme süzgeçleri</string>
-    <string name="pref_abp_use_element_filter">Sayfa öğesi gizleme süzgeci kullan</string>
-    <string name="pref_abp_use_ignore_general_element_filter">Genel eleman gizleme süzgecini yoksay</string>
     <string name="pref_bookmark">Yer imi ayarları</string>
     <string name="pref_bookmark_overflow">Öğe seçenekleri menü ayarları</string>
     <string name="pref_page_background_white">Tarayıcı arka planını beyaz yap</string>

@@ -52,7 +52,6 @@
         <item>Плавна прокрутка</item>
     </string-array>
 
-    <string name="action_custom_name">Назва дії</string>
     <string name="action_useragent_setting">Налаштування агента користувача</string>
     <string name="action_custom_setting">Налаштування дії користувача</string>
     <string name="action_start_activity_setting">Налаштування операції</string>

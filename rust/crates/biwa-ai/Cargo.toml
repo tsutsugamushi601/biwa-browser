@@ -1,6 +1,6 @@
 [package]
 name = "biwa-ai"
-description = "LLM・MCP・アクション/プリセット（Phase 4）"
+description = "LLM・MCP・アクション/プリセット・Web エージェント・AI カスタマイズ"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -52,7 +52,6 @@
         <item>Rolagem atirada</item>
     </string-array>
 
-    <string name="action_custom_name">Nome da ação</string>
     <string name="action_useragent_setting">Configurações de agente do usuário</string>
     <string name="action_custom_setting">Configurações de ação personalizada</string>
     <string name="action_start_activity_setting">Configurações de atividade</string>

@@ -20,21 +20,6 @@ const SCHEMA_VERSION: i64 = 1;
 pub const MAX_DOCUMENT_CHARS: usize = 400_000;
 
 /// 最初から入れておく同義語（利用者が後から変えられる）。正規化済みで書く。
-const DEFAULT_SYNONYMS: &[&[&str]] = &[
-    &["スマホ", "スマートフォン"],
-    &["パソコン", "pc"],
-    &["メール", "email"],
-    &["ウェブ", "web"],
-    &["アプリ", "アプリケーション"],
-    &["ai", "人工知能"],
-    &["ブラウザ", "browser"],
-    &["ログイン", "サインイン"],
-    &["インターネット", "ネット"],
-    &["データベース", "db"],
-    &["携帯電話", "ケータイ"],
-    &["検索", "サーチ"],
-];
-
 /// sqlite-vec をこのプロセスのすべての接続に登録する（1回だけ）。
 fn register_sqlite_vec() -> Result<(), RagError> {
     static ONCE: Once = Once::new();
@@ -79,6 +64,19 @@ pub struct IndexedDocument {
     pub chunks: u32,
     /// 前回と同じ中身だったので作り直さなかった。
     pub unchanged: bool,
+}
+
+/// 一覧に出す文書の情報。
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DocumentInfo {
+    pub doc_id: String,
+    pub url: String,
+    pub title: String,
+    /// 本文の文字数。
+    pub chars: u64,
+    pub chunks: u32,
+    /// 最後に保存した時刻（UNIX ミリ秒）。
+    pub updated_at: i64,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -168,11 +166,7 @@ impl RagStore {
                 CREATE INDEX synonyms_term ON synonyms(term);
                 CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);",
             )?;
-            let groups: Vec<Vec<String>> = DEFAULT_SYNONYMS
-                .iter()
-                .map(|g| g.iter().map(|s| (*s).to_owned()).collect())
-                .collect();
-            write_synonyms(&tx, &groups)?;
+            write_synonyms(&tx, &crate::synonyms::default_groups())?;
             tx.pragma_update(None, "user_version", SCHEMA_VERSION)?;
             tx.commit()?;
         }
@@ -283,6 +277,29 @@ impl RagStore {
         let mut st = conn.prepare("SELECT doc_id FROM documents ORDER BY created_at")?;
         let ids = st.query_map([], |r| r.get(0))?.collect::<Result<_, _>>()?;
         Ok(ids)
+    }
+
+    /// 保存済みの文書の一覧（新しく保存・更新した順）。
+    pub fn documents(&self) -> Result<Vec<DocumentInfo>, RagError> {
+        let conn = self.lock();
+        let mut st = conn.prepare(
+            "SELECT d.doc_id, d.url, d.title, d.chars, d.updated_at,
+                    (SELECT count(*) FROM chunks c WHERE c.doc_id = d.doc_id)
+             FROM documents d ORDER BY d.updated_at DESC, d.doc_id",
+        )?;
+        let docs = st
+            .query_map([], |r| {
+                Ok(DocumentInfo {
+                    doc_id: r.get(0)?,
+                    url: r.get(1)?,
+                    title: r.get(2)?,
+                    chars: r.get::<_, i64>(3)?.max(0) as u64,
+                    updated_at: r.get(4)?,
+                    chunks: r.get::<_, i64>(5)?.max(0) as u32,
+                })
+            })?
+            .collect::<Result<_, _>>()?;
+        Ok(docs)
     }
 
     pub fn stats(&self) -> Result<RagStats, RagError> {

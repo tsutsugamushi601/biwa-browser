@@ -52,7 +52,6 @@
         <item>惯性滚动</item>
     </string-array>
 
-    <string name="action_custom_name">行为名称</string>
     <string name="action_useragent_setting">UserAgent 设置</string>
     <string name="action_custom_setting">自定义行为设置</string>
     <string name="action_start_activity_setting">应用活动设置</string>

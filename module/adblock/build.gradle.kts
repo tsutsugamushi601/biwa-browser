@@ -33,15 +33,6 @@ android {
 
     defaultConfig {
         minSdk = Build.min_sdk_version
-
-        testInstrumentationRunner = "android.support.test.runner.AndroidJUnitRunner"
-    }
-
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-        }
     }
 
     testOptions {
@@ -55,12 +46,6 @@ android {
 
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
-    testImplementation(Libs.junit)
-    testImplementation(Libs.assertk)
-    androidTestImplementation(Libs.espressoCore)
-    androidTestImplementation(Libs.androidTestCore)
-    androidTestImplementation(Libs.androidRunner)
-    testImplementation(Libs.mockito)
 
     implementation(AndroidX.appcompat)
     implementation(AndroidX.recyclerView)

@@ -52,6 +52,8 @@ pub(super) fn dec_floats(data: &[u8]) -> Res<Vec<f32>> {
     Ok(t.items().map(|v| v.iter().collect()).unwrap_or_default())
 }
 
+// 表（Vec<Vec<String>>）を受け渡す関数が出たときに生成コードが使う
+#[allow(dead_code)]
 pub(super) fn dec_grid(data: &[u8]) -> Res<Vec<Vec<String>>> {
     if data.is_empty() {
         return Ok(Vec::new());
@@ -60,6 +62,8 @@ pub(super) fn dec_grid(data: &[u8]) -> Res<Vec<Vec<String>>> {
     Ok(t.rows().map(dec_grid_rows).unwrap_or_default())
 }
 
+// 表（Vec<Vec<String>>）を受け渡す関数が出たときに生成コードが使う
+#[allow(dead_code)]
 pub(super) fn enc_grid(v: &[Vec<String>]) -> Vec<u8> {
     let mut b = FlatBufferBuilder::new();
     let rows = enc_grid_rows(&mut b, v);

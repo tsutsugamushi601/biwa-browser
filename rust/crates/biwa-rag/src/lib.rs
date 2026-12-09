@@ -16,12 +16,13 @@ mod pipeline;
 pub mod query;
 mod search;
 mod store;
+pub mod synonyms;
 
 pub use chunk::{Chunk, split_markdown};
 pub use embed::{EmbedKind, EmbeddingConfig, embed_texts};
 pub use pipeline::{IndexReport, SearchOutcome, embed_missing, index_document, search};
 pub use search::{SearchHit, SearchOptions};
-pub use store::{DocumentInput, IndexedDocument, RagStats, RagStore};
+pub use store::{DocumentInfo, DocumentInput, IndexedDocument, RagStats, RagStore};
 
 use biwa_net::NetError;
 

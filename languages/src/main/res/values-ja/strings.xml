@@ -107,7 +107,6 @@
     <string name="download_cancel">ダウンロードは中止されました</string>
     <string name="download">ダウンロード</string>
     <string name="filename">ファイル名</string>
-    <string name="download_file_overwrite">ファイルは既に存在します。上書きしますか？</string>
     <string name="search_editText_hint">検索またはURLを入力</string>
     <string name="history">履歴</string>
     <string name="bookmark">ブックマーク</string>
@@ -136,7 +135,6 @@
     <string name="new_folder_name">新しいフォルダ</string>
     <string name="folder">フォルダ</string>
     <string name="sort">並べ替え</string>
-    <string name="end_sort_label">並べ替えを終了</string>
     <string name="start_sort">並べ替えするよ\u266a</string>
     <string name="end_sort">並べ替えできたよ！</string>
     <string name="edit_bookmark">ブックマークの編集</string>
@@ -144,10 +142,8 @@
     <string name="proxy_enable">Proxyを有効にする</string>
     <string name="proxy_mes">Proxyアドレス</string>
     <string name="proxy_edittext_hint">127.0.0.1:8000</string>
-    <string name="proxy_address_error">Proxyアドレスのフォーマットが間違っています</string>
     <string name="open_file">ファイルを開く</string>
     <string name="open_url">URLを開く</string>
-    <string name="pause">一時停止</string>
     <string name="pause_download">ダウンロードの一時停止</string>
     <string name="resume_download">ダウンロードの再開</string>
     <string name="cancel_download">ダウンロードの中止</string>
@@ -165,7 +161,6 @@
     <string name="ssl_error_certificate_not_yet_valid_info">有効期間の開始=</string>
     <string name="ssl_error_certificate_untrusted">認証局が信頼されていません</string>
     <string name="ssl_error_certificate_untrusted_info">認証局:</string>
-    <string name="ssl_error_dont_ask_again">終了時まで設定を保持する</string>
     <string name="username">ユーザー名</string>
     <string name="password">パスワード</string>
     <string name="show_password">パスワードを表示</string>
@@ -237,19 +232,13 @@
     <string name="userjs_info_description">説明</string>
     <string name="userjs_info_include">Include</string>
     <string name="userjs_info_exclude">Exclude</string>
-    <string name="userjs_add_file_confirm">ファイル \"%s\" を追加しますか？</string>
     <string name="save">保存する</string>
     <string name="not_save">保存しない</string>
     <string name="pattern_syntax_error">パターンの文法が違います</string>
-    <string name="cannot_access_folder">ディレクトリにアクセスできません</string>
     <string name="add_by_edit">直接入力で追加</string>
     <string name="add_from_file">ファイルから追加</string>
     <string name="from_theme_file">テーマファイル</string>
     <string name="from_theme_folder">テーマフォルダ</string>
-    <string name="set_folder_path">パスの直接入力</string>
-    <string name="go_data_folder">データフォルダへ移動</string>
-    <string name="go_sd_folder">外部ストレージフォルダへ移動</string>
-    <string name="quit">終了</string>
     <string name="clipboard_empty">クリップボードには何も入っていませんよ。</string>
     <string name="action_to_json">JSON文字列を表示</string>
     <string name="json_to_action">アクションに変換</string>
@@ -265,8 +254,6 @@
     <string name="resblock_confirm_delete">このアイテムを削除しますか？</string>
     <string name="resblock_res_type">代替タイプ</string>
 
-    <string name="go_forward">進む</string>
-    <string name="go_back">戻る</string>
     <string name="refresh">更新</string>
 
     <string name="default_text">デフォルト</string>
@@ -277,10 +264,6 @@
 
     <string name="undo">取り消す</string>
 
-    <string name="restoring">復元中</string>
-    <string name="backing_up">バックアップ中</string>
-    <string name="importing">インポート中</string>
-    <string name="exporting">エクスポート中</string>
 
     <string name="new_tab">新しいタブ</string>
 
@@ -298,7 +281,6 @@
     <string name="request_permission_storage_setting">[権限]をタップしてからストレージを有効にしてください</string>
     <string name="pdf_cannot_open">この PDF は開けません</string>
     <string name="pdf_webview_too_old">Biwa で PDF を見るには Android System WebView の更新が必要です。ほかのアプリで開きます。</string>
-    <string name="confirm_permission_storage">この機能を利用するにはストレージのアクセス権が必要です</string>
     <string name="confirm_permission_storage_app">このアプリを利用するにはストレージのアクセス権が必要です</string>
     <string name="request_permission_location_setting">[権限]をタップしてから位置情報を有効にしてください</string>
 
@@ -347,7 +329,6 @@
     <string name="load_image">画像を読み込む</string>
     <string name="suggest_histories">履歴を表示</string>
     <string name="suggest_bookmarks">ブックマークを表示</string>
-    <string name="search_engine_error">検索エンジンが見つかりません</string>
     <string name="permission_request">パーミッションリクエスト</string>
     <string name="permission_request_mes">%1$sが以下のアクセス許可をリクエストしています\n\n%2$s</string>
     <string name="camera">カメラ</string>
@@ -358,7 +339,6 @@
     <string name="permission_ask">確認</string>
     <string name="allow">許可</string>
     <string name="block">拒否</string>
-    <string name="ad_block">広告ブロック</string>
     <string name="ad_block_blocked_page">広告ブロックがこのページをブロックしました</string>
     <string name="ad_block_blocked_filter">以下のフィルターがブロックしました</string>
     <string name="breadcrumb">パンくずリスト</string>
@@ -377,7 +357,6 @@
     <string name="update_all">全て更新</string>
     <string name="add_filter">フィルタの追加</string>
     <string name="site">サイト</string>
-    <string name="updating_ad_filters">広告ブロックフィルタを更新中</string>
     <string name="do_nothing">なにもしない</string>
 
     <!-- 端末内メモ検索（Phase 3） -->
@@ -424,4 +403,15 @@
     <string name="video_player_error">この動画はここでは再生できません。ほかのアプリで開きます</string>
     <string name="debug_menu">デバッグ用の画面</string>
     <string name="debug_menu_unlocked">設定の右上のメニューに「デバッグ用の画面」を出しました</string>
+    <string name="local_search_saved_pages">保存したページ %1$d 件（意味で探す準備 %2$d / %3$d 個）</string>
+    <string name="local_search_saved_page_info">%1$s に保存・%2$d 文字</string>
+    <string name="local_search_open">開く</string>
+    <string name="local_search_remove">検索から外す</string>
+    <string name="local_search_remove_confirm">「%s」を端末内メモ検索から外しますか？（「後で読む」の保存はそのまま残ります）</string>
+    <string name="local_search_removed">検索から外しました</string>
+    <string name="local_search_synonyms">言い換え（同義語）</string>
+    <string name="local_search_synonyms_description">1行に1組、同じ意味の語を「,」か「、」で区切って書きます（例: スマホ, スマートフォン）。どれかで探すと、ほかの語でも見つかります。# で始まる行はメモです。</string>
+    <string name="local_search_synonyms_reset">初めの内容</string>
+    <string name="local_search_synonyms_saved">言い換えを %d 組保存しました</string>
+    <string name="local_search_synonyms_skipped">次の行は保存しませんでした:\n%s</string>
 </resources>

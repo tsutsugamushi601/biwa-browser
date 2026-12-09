@@ -46,7 +46,7 @@ object BiwaCore {
     private fun create(app: Context): BiwaRustCore {
         BiwaNative.initPlatformVerifier(app)
         // 広告ブロックが「よそのサイトか」を見分ける一覧。コア（広告ブロックの Engine）を作る前に渡す
-        FastAdblock.loadPublicSuffixes()
+        FastAdblock.loadPublicSuffixes(app)
         val dataDir = File(app.noBackupFilesDir, "biwa_core")
         val cacheDir = File(app.cacheDir, "biwa_core")
         return BiwaRustCore(dataDir.absolutePath, cacheDir.absolutePath)

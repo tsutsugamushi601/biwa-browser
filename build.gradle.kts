@@ -41,11 +41,6 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        // MaterialScrollBar だけは JitPack にしか無い
-        maven {
-            url = uri("https://jitpack.io")
-            content { includeGroup("com.github.turing-tech") }
-        }
         // Rust の証明書検証（rustls-platform-verifier）の Kotlin 部品。版は core-rust が rust/Cargo.lock に合わせる
         maven {
             url = uri("https://github.com/rustls/rustls-platform-verifier/raw/maven-archive/android-release-support/maven/")

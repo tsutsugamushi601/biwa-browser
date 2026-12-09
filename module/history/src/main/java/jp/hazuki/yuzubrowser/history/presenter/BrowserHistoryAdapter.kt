@@ -30,8 +30,8 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
-import ca.barrenechea.widget.recyclerview.decoration.StickyHeaderAdapter
-import ca.barrenechea.widget.recyclerview.decoration.StickyHeaderDecoration
+import jp.hazuki.yuzubrowser.ui.widget.recycler.StickyHeaderAdapter
+import jp.hazuki.yuzubrowser.ui.widget.recycler.StickyHeaderDecoration
 import jp.hazuki.yuzubrowser.core.utility.utils.FontUtils
 import jp.hazuki.yuzubrowser.favicon.FaviconManager
 import jp.hazuki.yuzubrowser.history.repository.BrowserHistoryManager

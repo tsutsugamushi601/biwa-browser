@@ -215,7 +215,7 @@ pub async fn list_models(
         });
     }
     let json: serde_json::Value =
-        serde_json::from_str(&text).map_err(|e| AiError::Model(format!("{LABEL}: {}", short(&e.to_string(), 200))))?;
+        serde_json::from_str(&text).map_err(|e| AiError::Model(format!("{LABEL}: {}", crate::text::short(&e.to_string(), 200))))?;
     Ok(model_names(provider, &json))
 }
 
@@ -263,7 +263,7 @@ const NOT_FOR_CHAT: &[&str] = &[
 ];
 
 fn net_error(e: reqwest::Error) -> AiError {
-    if e.is_timeout() { AiError::Timeout } else { AiError::Network(short(&e.to_string(), 200)) }
+    if e.is_timeout() { AiError::Timeout } else { AiError::Network(crate::text::short(&e.to_string(), 200)) }
 }
 
 /// genai は base の後ろに "chat/completions" などを足すので、末尾を / にそろえる。
@@ -293,12 +293,12 @@ fn service_reason(detail: &str, key: Option<&str>) -> Option<String> {
     if let Some(k) = key.filter(|k| k.len() >= 8) {
         msg = msg.replace(k, "（APIキー）");
     }
-    (!msg.is_empty()).then(|| short(&msg, 300))
+    (!msg.is_empty()).then(|| crate::text::short(&msg, 300))
 }
 
 fn classify(label: &str, key: Option<&str>, e: &genai::Error) -> AiError {
     let detail = e.to_string();
-    tracing::warn!(label, "llm error: {}", short(&detail, 600));
+    tracing::warn!(label, "llm error: {}", crate::text::short(&detail, 600));
     // ストリームの途中のエラーは status() に出ず、文の中に "Status: 401" とだけ書かれる
     let status = e.status().map(|s| s.as_u16()).or_else(|| status_in_text(&detail));
     if let Some(s) = status {
@@ -320,9 +320,9 @@ fn classify(label: &str, key: Option<&str>, e: &genai::Error) -> AiError {
         || lower.contains("certificate")
         || lower.contains("reqwest error")
     {
-        AiError::Network(short(&detail, 200))
+        AiError::Network(crate::text::short(&detail, 200))
     } else {
-        AiError::Model(format!("{label}: {}", short(&detail, 200)))
+        AiError::Model(format!("{label}: {}", crate::text::short(&detail, 200)))
     }
 }
 
@@ -342,11 +342,6 @@ fn status_in_text(detail: &str) -> Option<u16> {
 
 /// AI の返事の上限（バイト）。日本語でおよそ 8 万字。
 const MAX_REPLY_BYTES: usize = 256 * 1024;
-
-fn short(s: &str, max: usize) -> String {
-    let t: String = s.chars().take(max).collect();
-    if t.len() < s.len() { format!("{t}…") } else { t }
-}
 
 /// 見本の応答（通信しない）。最後の問いの中身の先頭の数行を箇条書きにして、少しずつ返す。
 async fn sample_reply(

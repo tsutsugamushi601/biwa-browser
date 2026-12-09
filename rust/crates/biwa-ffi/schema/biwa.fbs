@@ -339,6 +339,20 @@ table RagStats {
   vector_model:string;
 }
 
+table RagDocument {
+  doc_id:string;
+  url:string;
+  title:string;
+  chars:ulong;
+  chunks:uint;
+  updated_at_ms:long;
+}
+
+table SynonymsReport {
+  groups:uint;
+  skipped:[string];
+}
+
 table NetworkCheckInput {
   url:string;
   source_url:string;
@@ -400,6 +414,10 @@ table AiMcpToolList {
 
 table CustomizeHistoryItemList {
   items:[CustomizeHistoryItem];
+}
+
+table RagDocumentList {
+  items:[RagDocument];
 }
 
 table SiteRuleInfoList {

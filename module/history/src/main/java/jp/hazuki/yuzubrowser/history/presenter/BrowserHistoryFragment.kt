@@ -31,8 +31,7 @@ import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import ca.barrenechea.widget.recyclerview.decoration.StickyHeaderDecoration
-import com.turingtechnologies.materialscrollbar.TouchScrollBar
+import jp.hazuki.yuzubrowser.ui.widget.recycler.StickyHeaderDecoration
 import dagger.hilt.android.AndroidEntryPoint
 import jp.hazuki.yuzubrowser.bookmark.view.showAddBookmarkDialog
 import jp.hazuki.yuzubrowser.browser.connecter.openable.OpenUrl
@@ -77,7 +76,6 @@ class BrowserHistoryFragment : Fragment(), BrowserHistoryAdapter.OnHistoryRecycl
         val arguments = arguments ?: throw IllegalArgumentException()
 
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerView)
-        val touchScrollBar = view.findViewById<TouchScrollBar>(R.id.touchScrollBar)
 
         pickMode = arguments.getBoolean(PICK_MODE)
 
@@ -90,7 +88,6 @@ class BrowserHistoryFragment : Fragment(), BrowserHistoryAdapter.OnHistoryRecycl
             }
         }
         recyclerView.addOnScrollListener(listener)
-        touchScrollBar.addScrollListener(listener)
 
         manager = BrowserHistoryManager.getInstance(activity)
         adapter = BrowserHistoryAdapter(activity, manager, faviconManager, pickMode, this)

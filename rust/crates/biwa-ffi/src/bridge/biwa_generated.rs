@@ -6534,6 +6534,302 @@ impl core::fmt::Debug for RagStats<'_> {
       ds.finish()
   }
 }
+pub enum RagDocumentOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct RagDocument<'a> {
+  pub _tab: flatbuffers::Table<'a>,
+}
+
+impl<'a> flatbuffers::Follow<'a> for RagDocument<'a> {
+  type Inner = RagDocument<'a>;
+  #[inline]
+  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+    Self { _tab: flatbuffers::Table::new(buf, loc) }
+  }
+}
+
+impl<'a> RagDocument<'a> {
+  pub const VT_DOC_ID: flatbuffers::VOffsetT = 4;
+  pub const VT_URL: flatbuffers::VOffsetT = 6;
+  pub const VT_TITLE: flatbuffers::VOffsetT = 8;
+  pub const VT_CHARS: flatbuffers::VOffsetT = 10;
+  pub const VT_CHUNKS: flatbuffers::VOffsetT = 12;
+  pub const VT_UPDATED_AT_MS: flatbuffers::VOffsetT = 14;
+
+  #[inline]
+  pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
+    RagDocument { _tab: table }
+  }
+  #[allow(unused_mut)]
+  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: flatbuffers::Allocator + 'bldr>(
+    _fbb: &'mut_bldr mut flatbuffers::FlatBufferBuilder<'bldr, A>,
+    args: &'args RagDocumentArgs<'args>
+  ) -> flatbuffers::WIPOffset<RagDocument<'bldr>> {
+    let mut builder = RagDocumentBuilder::new(_fbb);
+    builder.add_updated_at_ms(args.updated_at_ms);
+    builder.add_chars(args.chars);
+    builder.add_chunks(args.chunks);
+    if let Some(x) = args.title { builder.add_title(x); }
+    if let Some(x) = args.url { builder.add_url(x); }
+    if let Some(x) = args.doc_id { builder.add_doc_id(x); }
+    builder.finish()
+  }
+
+
+  #[inline]
+  pub fn doc_id(&self) -> Option<&'a str> {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<flatbuffers::ForwardsUOffset<&str>>(RagDocument::VT_DOC_ID, None)}
+  }
+  #[inline]
+  pub fn url(&self) -> Option<&'a str> {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<flatbuffers::ForwardsUOffset<&str>>(RagDocument::VT_URL, None)}
+  }
+  #[inline]
+  pub fn title(&self) -> Option<&'a str> {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<flatbuffers::ForwardsUOffset<&str>>(RagDocument::VT_TITLE, None)}
+  }
+  #[inline]
+  pub fn chars(&self) -> u64 {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<u64>(RagDocument::VT_CHARS, Some(0)).unwrap()}
+  }
+  #[inline]
+  pub fn chunks(&self) -> u32 {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<u32>(RagDocument::VT_CHUNKS, Some(0)).unwrap()}
+  }
+  #[inline]
+  pub fn updated_at_ms(&self) -> i64 {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<i64>(RagDocument::VT_UPDATED_AT_MS, Some(0)).unwrap()}
+  }
+}
+
+impl flatbuffers::Verifiable for RagDocument<'_> {
+  #[inline]
+  fn run_verifier(
+    v: &mut flatbuffers::Verifier, pos: usize
+  ) -> Result<(), flatbuffers::InvalidFlatbuffer> {
+    use self::flatbuffers::Verifiable;
+    v.visit_table(pos)?
+     .visit_field::<flatbuffers::ForwardsUOffset<&str>>("doc_id", Self::VT_DOC_ID, false)?
+     .visit_field::<flatbuffers::ForwardsUOffset<&str>>("url", Self::VT_URL, false)?
+     .visit_field::<flatbuffers::ForwardsUOffset<&str>>("title", Self::VT_TITLE, false)?
+     .visit_field::<u64>("chars", Self::VT_CHARS, false)?
+     .visit_field::<u32>("chunks", Self::VT_CHUNKS, false)?
+     .visit_field::<i64>("updated_at_ms", Self::VT_UPDATED_AT_MS, false)?
+     .finish();
+    Ok(())
+  }
+}
+pub struct RagDocumentArgs<'a> {
+    pub doc_id: Option<flatbuffers::WIPOffset<&'a str>>,
+    pub url: Option<flatbuffers::WIPOffset<&'a str>>,
+    pub title: Option<flatbuffers::WIPOffset<&'a str>>,
+    pub chars: u64,
+    pub chunks: u32,
+    pub updated_at_ms: i64,
+}
+impl<'a> Default for RagDocumentArgs<'a> {
+  #[inline]
+  fn default() -> Self {
+    RagDocumentArgs {
+      doc_id: None,
+      url: None,
+      title: None,
+      chars: 0,
+      chunks: 0,
+      updated_at_ms: 0,
+    }
+  }
+}
+
+pub struct RagDocumentBuilder<'a: 'b, 'b, A: flatbuffers::Allocator + 'a> {
+  fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a, A>,
+  start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: flatbuffers::Allocator + 'a> RagDocumentBuilder<'a, 'b, A> {
+  #[inline]
+  pub fn add_doc_id(&mut self, doc_id: flatbuffers::WIPOffset<&'b  str>) {
+    self.fbb_.push_slot_always::<flatbuffers::WIPOffset<_>>(RagDocument::VT_DOC_ID, doc_id);
+  }
+  #[inline]
+  pub fn add_url(&mut self, url: flatbuffers::WIPOffset<&'b  str>) {
+    self.fbb_.push_slot_always::<flatbuffers::WIPOffset<_>>(RagDocument::VT_URL, url);
+  }
+  #[inline]
+  pub fn add_title(&mut self, title: flatbuffers::WIPOffset<&'b  str>) {
+    self.fbb_.push_slot_always::<flatbuffers::WIPOffset<_>>(RagDocument::VT_TITLE, title);
+  }
+  #[inline]
+  pub fn add_chars(&mut self, chars: u64) {
+    self.fbb_.push_slot::<u64>(RagDocument::VT_CHARS, chars, 0);
+  }
+  #[inline]
+  pub fn add_chunks(&mut self, chunks: u32) {
+    self.fbb_.push_slot::<u32>(RagDocument::VT_CHUNKS, chunks, 0);
+  }
+  #[inline]
+  pub fn add_updated_at_ms(&mut self, updated_at_ms: i64) {
+    self.fbb_.push_slot::<i64>(RagDocument::VT_UPDATED_AT_MS, updated_at_ms, 0);
+  }
+  #[inline]
+  pub fn new(_fbb: &'b mut flatbuffers::FlatBufferBuilder<'a, A>) -> RagDocumentBuilder<'a, 'b, A> {
+    let start = _fbb.start_table();
+    RagDocumentBuilder {
+      fbb_: _fbb,
+      start_: start,
+    }
+  }
+  #[inline]
+  pub fn finish(self) -> flatbuffers::WIPOffset<RagDocument<'a>> {
+    let o = self.fbb_.end_table(self.start_);
+    flatbuffers::WIPOffset::new(o.value())
+  }
+}
+
+impl core::fmt::Debug for RagDocument<'_> {
+  fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+    let mut ds = f.debug_struct("RagDocument");
+      ds.field("doc_id", &self.doc_id());
+      ds.field("url", &self.url());
+      ds.field("title", &self.title());
+      ds.field("chars", &self.chars());
+      ds.field("chunks", &self.chunks());
+      ds.field("updated_at_ms", &self.updated_at_ms());
+      ds.finish()
+  }
+}
+pub enum SynonymsReportOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct SynonymsReport<'a> {
+  pub _tab: flatbuffers::Table<'a>,
+}
+
+impl<'a> flatbuffers::Follow<'a> for SynonymsReport<'a> {
+  type Inner = SynonymsReport<'a>;
+  #[inline]
+  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+    Self { _tab: flatbuffers::Table::new(buf, loc) }
+  }
+}
+
+impl<'a> SynonymsReport<'a> {
+  pub const VT_GROUPS: flatbuffers::VOffsetT = 4;
+  pub const VT_SKIPPED: flatbuffers::VOffsetT = 6;
+
+  #[inline]
+  pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
+    SynonymsReport { _tab: table }
+  }
+  #[allow(unused_mut)]
+  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: flatbuffers::Allocator + 'bldr>(
+    _fbb: &'mut_bldr mut flatbuffers::FlatBufferBuilder<'bldr, A>,
+    args: &'args SynonymsReportArgs<'args>
+  ) -> flatbuffers::WIPOffset<SynonymsReport<'bldr>> {
+    let mut builder = SynonymsReportBuilder::new(_fbb);
+    if let Some(x) = args.skipped { builder.add_skipped(x); }
+    builder.add_groups(args.groups);
+    builder.finish()
+  }
+
+
+  #[inline]
+  pub fn groups(&self) -> u32 {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<u32>(SynonymsReport::VT_GROUPS, Some(0)).unwrap()}
+  }
+  #[inline]
+  pub fn skipped(&self) -> Option<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<&'a str>>> {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<flatbuffers::ForwardsUOffset<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<&'a str>>>>(SynonymsReport::VT_SKIPPED, None)}
+  }
+}
+
+impl flatbuffers::Verifiable for SynonymsReport<'_> {
+  #[inline]
+  fn run_verifier(
+    v: &mut flatbuffers::Verifier, pos: usize
+  ) -> Result<(), flatbuffers::InvalidFlatbuffer> {
+    use self::flatbuffers::Verifiable;
+    v.visit_table(pos)?
+     .visit_field::<u32>("groups", Self::VT_GROUPS, false)?
+     .visit_field::<flatbuffers::ForwardsUOffset<flatbuffers::Vector<'_, flatbuffers::ForwardsUOffset<&'_ str>>>>("skipped", Self::VT_SKIPPED, false)?
+     .finish();
+    Ok(())
+  }
+}
+pub struct SynonymsReportArgs<'a> {
+    pub groups: u32,
+    pub skipped: Option<flatbuffers::WIPOffset<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<&'a str>>>>,
+}
+impl<'a> Default for SynonymsReportArgs<'a> {
+  #[inline]
+  fn default() -> Self {
+    SynonymsReportArgs {
+      groups: 0,
+      skipped: None,
+    }
+  }
+}
+
+pub struct SynonymsReportBuilder<'a: 'b, 'b, A: flatbuffers::Allocator + 'a> {
+  fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a, A>,
+  start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: flatbuffers::Allocator + 'a> SynonymsReportBuilder<'a, 'b, A> {
+  #[inline]
+  pub fn add_groups(&mut self, groups: u32) {
+    self.fbb_.push_slot::<u32>(SynonymsReport::VT_GROUPS, groups, 0);
+  }
+  #[inline]
+  pub fn add_skipped(&mut self, skipped: flatbuffers::WIPOffset<flatbuffers::Vector<'b , flatbuffers::ForwardsUOffset<&'b  str>>>) {
+    self.fbb_.push_slot_always::<flatbuffers::WIPOffset<_>>(SynonymsReport::VT_SKIPPED, skipped);
+  }
+  #[inline]
+  pub fn new(_fbb: &'b mut flatbuffers::FlatBufferBuilder<'a, A>) -> SynonymsReportBuilder<'a, 'b, A> {
+    let start = _fbb.start_table();
+    SynonymsReportBuilder {
+      fbb_: _fbb,
+      start_: start,
+    }
+  }
+  #[inline]
+  pub fn finish(self) -> flatbuffers::WIPOffset<SynonymsReport<'a>> {
+    let o = self.fbb_.end_table(self.start_);
+    flatbuffers::WIPOffset::new(o.value())
+  }
+}
+
+impl core::fmt::Debug for SynonymsReport<'_> {
+  fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+    let mut ds = f.debug_struct("SynonymsReport");
+      ds.field("groups", &self.groups());
+      ds.field("skipped", &self.skipped());
+      ds.finish()
+  }
+}
 pub enum NetworkCheckInputOffset {}
 #[derive(Copy, Clone, PartialEq)]
 
@@ -7833,6 +8129,103 @@ impl<'a: 'b, 'b, A: flatbuffers::Allocator + 'a> CustomizeHistoryItemListBuilder
 impl core::fmt::Debug for CustomizeHistoryItemList<'_> {
   fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
     let mut ds = f.debug_struct("CustomizeHistoryItemList");
+      ds.field("items", &self.items());
+      ds.finish()
+  }
+}
+pub enum RagDocumentListOffset {}
+#[derive(Copy, Clone, PartialEq)]
+
+pub struct RagDocumentList<'a> {
+  pub _tab: flatbuffers::Table<'a>,
+}
+
+impl<'a> flatbuffers::Follow<'a> for RagDocumentList<'a> {
+  type Inner = RagDocumentList<'a>;
+  #[inline]
+  unsafe fn follow(buf: &'a [u8], loc: usize) -> Self::Inner {
+    Self { _tab: flatbuffers::Table::new(buf, loc) }
+  }
+}
+
+impl<'a> RagDocumentList<'a> {
+  pub const VT_ITEMS: flatbuffers::VOffsetT = 4;
+
+  #[inline]
+  pub unsafe fn init_from_table(table: flatbuffers::Table<'a>) -> Self {
+    RagDocumentList { _tab: table }
+  }
+  #[allow(unused_mut)]
+  pub fn create<'bldr: 'args, 'args: 'mut_bldr, 'mut_bldr, A: flatbuffers::Allocator + 'bldr>(
+    _fbb: &'mut_bldr mut flatbuffers::FlatBufferBuilder<'bldr, A>,
+    args: &'args RagDocumentListArgs<'args>
+  ) -> flatbuffers::WIPOffset<RagDocumentList<'bldr>> {
+    let mut builder = RagDocumentListBuilder::new(_fbb);
+    if let Some(x) = args.items { builder.add_items(x); }
+    builder.finish()
+  }
+
+
+  #[inline]
+  pub fn items(&self) -> Option<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<RagDocument<'a>>>> {
+    // Safety:
+    // Created from valid Table for this object
+    // which contains a valid value in this slot
+    unsafe { self._tab.get::<flatbuffers::ForwardsUOffset<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<RagDocument>>>>(RagDocumentList::VT_ITEMS, None)}
+  }
+}
+
+impl flatbuffers::Verifiable for RagDocumentList<'_> {
+  #[inline]
+  fn run_verifier(
+    v: &mut flatbuffers::Verifier, pos: usize
+  ) -> Result<(), flatbuffers::InvalidFlatbuffer> {
+    use self::flatbuffers::Verifiable;
+    v.visit_table(pos)?
+     .visit_field::<flatbuffers::ForwardsUOffset<flatbuffers::Vector<'_, flatbuffers::ForwardsUOffset<RagDocument>>>>("items", Self::VT_ITEMS, false)?
+     .finish();
+    Ok(())
+  }
+}
+pub struct RagDocumentListArgs<'a> {
+    pub items: Option<flatbuffers::WIPOffset<flatbuffers::Vector<'a, flatbuffers::ForwardsUOffset<RagDocument<'a>>>>>,
+}
+impl<'a> Default for RagDocumentListArgs<'a> {
+  #[inline]
+  fn default() -> Self {
+    RagDocumentListArgs {
+      items: None,
+    }
+  }
+}
+
+pub struct RagDocumentListBuilder<'a: 'b, 'b, A: flatbuffers::Allocator + 'a> {
+  fbb_: &'b mut flatbuffers::FlatBufferBuilder<'a, A>,
+  start_: flatbuffers::WIPOffset<flatbuffers::TableUnfinishedWIPOffset>,
+}
+impl<'a: 'b, 'b, A: flatbuffers::Allocator + 'a> RagDocumentListBuilder<'a, 'b, A> {
+  #[inline]
+  pub fn add_items(&mut self, items: flatbuffers::WIPOffset<flatbuffers::Vector<'b , flatbuffers::ForwardsUOffset<RagDocument<'b >>>>) {
+    self.fbb_.push_slot_always::<flatbuffers::WIPOffset<_>>(RagDocumentList::VT_ITEMS, items);
+  }
+  #[inline]
+  pub fn new(_fbb: &'b mut flatbuffers::FlatBufferBuilder<'a, A>) -> RagDocumentListBuilder<'a, 'b, A> {
+    let start = _fbb.start_table();
+    RagDocumentListBuilder {
+      fbb_: _fbb,
+      start_: start,
+    }
+  }
+  #[inline]
+  pub fn finish(self) -> flatbuffers::WIPOffset<RagDocumentList<'a>> {
+    let o = self.fbb_.end_table(self.start_);
+    flatbuffers::WIPOffset::new(o.value())
+  }
+}
+
+impl core::fmt::Debug for RagDocumentList<'_> {
+  fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+    let mut ds = f.debug_struct("RagDocumentList");
       ds.field("items", &self.items());
       ds.finish()
   }

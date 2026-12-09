@@ -1,3 +1,4 @@
+// Clans の FloatingActionButton 1.6.4 を取り込んだもの
 plugins {
     id("com.android.library")
 }
@@ -14,18 +15,9 @@ android {
     defaultConfig {
         minSdk = Build.min_sdk_version
     }
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-        }
-
-        debug {
-            isMinifyEnabled = false
-        }
-    }
 }
 
 dependencies {
-    implementation(Libs.support_appcompat_v7)
-    implementation(Libs.support_design)
+    implementation(AndroidX.appcompat)
+    implementation(AndroidX.design)
 }

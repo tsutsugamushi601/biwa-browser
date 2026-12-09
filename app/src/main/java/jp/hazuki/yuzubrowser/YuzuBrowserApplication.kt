@@ -27,7 +27,6 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.squareup.moshi.Moshi
 import dagger.hilt.android.HiltAndroidApp
-import jp.hazuki.yuzubrowser.adblock.registerAdBlockNotification
 import jp.hazuki.yuzubrowser.adblock.repository.abp.AbpDatabase
 import jp.hazuki.yuzubrowser.core.InternalUrlMigration
 import jp.hazuki.yuzubrowser.core.utility.log.Logger
@@ -73,7 +72,6 @@ class YuzuBrowserApplication : Application(), BrowserApplication {
         super.onCreate()
         EdgeToEdgeSupport.register(this)
         registerDownloadNotification()
-        registerAdBlockNotification()
 
         Logger.d(TAG, "onCreate()")
         browserState.isNeedLoad = false

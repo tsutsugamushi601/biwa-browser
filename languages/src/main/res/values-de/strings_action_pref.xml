@@ -52,7 +52,6 @@
         <item>Seitensprung</item>
     </string-array>
 
-    <string name="action_custom_name">benutzdefinierter Aktionsname</string>
     <string name="action_useragent_setting">Einstellung UserAgent </string>
     <string name="action_custom_setting">Einstellung benutzerdefinierte Aktion</string>
     <string name="action_start_activity_setting">Einstellung Startaktivität</string>

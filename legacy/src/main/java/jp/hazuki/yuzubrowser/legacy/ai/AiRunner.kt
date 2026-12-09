@@ -31,6 +31,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.agent.AgentActivity
+import jp.hazuki.yuzubrowser.legacy.localsearch.LocalSearchActivity
 import jp.hazuki.yuzubrowser.legacy.browser.BrowserController
 import jp.hazuki.yuzubrowser.legacy.localsearch.LocalSearchPrefs
 import jp.hazuki.yuzubrowser.legacy.localsearch.awaitOuterHtml
@@ -278,6 +279,7 @@ class AiRunner private constructor(private val controller: BrowserController) {
         val labels = actions.map { if (it.ready) it.label else activity.getString(R.string.ai_menu_not_ready, it.label) } +
             activity.getString(R.string.agent_title) +
             activity.getString(R.string.customize_title) +
+            activity.getString(R.string.local_search) +
             activity.getString(R.string.ai_settings_title)
         AlertDialog.Builder(activity)
             .setTitle(R.string.action_ai_menu)
@@ -286,6 +288,7 @@ class AiRunner private constructor(private val controller: BrowserController) {
                     which < actions.size -> run(actions[which].id, target)
                     which == actions.size -> openAgent(target)
                     which == actions.size + 1 -> openCustomize(target)
+                    which == actions.size + 2 -> activity.startActivity(Intent(activity, LocalSearchActivity::class.java))
                     else -> openSettings()
                 }
             }

@@ -52,7 +52,6 @@
         <item>Görgetés pöccintéssel</item>
     </string-array>
 
-    <string name="action_custom_name">Művelet neve</string>
     <string name="action_useragent_setting">UserAgent beállítások</string>
     <string name="action_custom_setting">Egyedi műveletek beállítása</string>
     <string name="action_start_activity_setting">Esemény beállításai</string>

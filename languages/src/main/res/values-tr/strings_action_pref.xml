@@ -52,7 +52,6 @@
         <item>Fırlatma kaydırması</item>
     </string-array>
 
-    <string name="action_custom_name">Eylem ismi</string>
     <string name="action_useragent_setting">Kullanıcı Aracısı ayarı</string>
     <string name="action_custom_setting">Özel eylem ayarı</string>
     <string name="action_start_activity_setting">Eylem ayarı</string>
