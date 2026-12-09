@@ -260,7 +260,7 @@ object AppPrefs {
     @JvmField
     val save_pinned_tabs = BooleanContainer("save_pinned_tabs", true)
     @JvmField
-    val ad_block = BooleanContainer("ad_block", false)
+    val ad_block = BooleanContainer("ad_block", true)  // 新しく入れた時から入（初回起動で全設定が保存されるので、今の利用者の値は変わらない）
     @JvmField
     val night_mode_color = IntContainer("night_mode_color", 5000)
     @JvmField
