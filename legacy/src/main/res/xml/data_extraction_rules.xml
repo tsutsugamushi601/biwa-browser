@@ -16,6 +16,8 @@
         <!-- 秘密の保管庫（SecretVault）。鍵は Keystore にあり端末の外へ出ないので写さない -->
         <exclude domain="sharedpref" path="biwa_vault_keyset.xml" />
         <exclude domain="file" path="datastore/biwa_secrets.preferences_pb" />
+        <!-- WebView のデータ（Cookie＝ログイン状態）。クラウドの写しからなりすませないように。機種変更の直接の引き継ぎでは残す -->
+        <exclude domain="root" path="app_webview" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="permission.xml" />

@@ -47,6 +47,19 @@ fun addAdGuardJapaneseList(abpDatabase: AbpDatabase) = runBlocking {
     }
 }
 
+private const val MALICIOUS_URL_LIST = "https://malware-filter.gitlab.io/malware-filter/urlhaus-filter-online.txt"
+
+/**
+ * 今までの端末の一覧にも、マルウェアを配るサイトの一覧（URLhaus のデータを広告ブロックの形にした物）を足す
+ * （切った状態で。データの使い方の条件があるのでアプリには入れず、使う人が入にしたときにその端末が取りに行く）。
+ */
+fun addMaliciousUrlList(abpDatabase: AbpDatabase) = runBlocking {
+    val dao = abpDatabase.abpDao()
+    if (dao.getAll().none { it.url == MALICIOUS_URL_LIST }) {
+        dao.inset(AbpEntity(url = MALICIOUS_URL_LIST, title = "Malicious URL Blocklist (URLhaus)", enabled = false))
+    }
+}
+
 /** 内蔵の一覧の名前を、Yuzu のころの「Yuzu filter」から「Biwa filter」に直す（利用者が付け直した名前は変えない）。 */
 fun renameBuiltinFilterList(abpDatabase: AbpDatabase) = runBlocking {
     val dao = abpDatabase.abpDao()

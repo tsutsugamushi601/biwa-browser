@@ -201,6 +201,13 @@ class AdBlockController(context: Context, private val abpDao: AbpDao) {
             .append(context.getText(R.string.pref_ad_block))
             .append("</title><p>")
             .append(context.getText(R.string.ad_block_blocked_page))
+            .apply {
+                // ページごと止める規則（$all・$document）は、マルウェア・詐欺サイトの一覧で使われる
+                if (Regex("""\$(.*,)?(all|document|doc)(,|$)""").containsMatchIn(pattern)) {
+                    append("<p style=\"color:#b3261e;font-weight:bold\">")
+                    append(context.getText(R.string.ad_block_blocked_dangerous))
+                }
+            }
             .append("<pre>")
             .append(uri.toString().escapeHtml())
             .append("</pre><p>")

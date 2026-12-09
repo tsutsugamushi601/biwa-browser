@@ -55,9 +55,11 @@ fun BackupManager.restore(context: Context, uri: Uri): Boolean {
             cleanFiles()
             zip.forEach {
                 val file = File(rootPath, it.name)
-                if (!file.canonicalPath.startsWith(rootPath)) {
+                // 区切り文字まで見る（"/data/app" と "/data/app2" を取り違えない）
+                if (!file.canonicalPath.startsWith(rootPath + File.separator)) {
                     throw IOException("This file is not put in tmp folder. to:" + file.absolutePath)
                 }
+                if (!isRestorable(file)) return@forEach
                 if ("main_preference.xml".equals(file.name, ignoreCase = true)) {
                     val parser = PrefXmlParser(context, "main_preference")
                     try {

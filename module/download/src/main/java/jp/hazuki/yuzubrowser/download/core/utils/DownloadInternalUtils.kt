@@ -223,13 +223,19 @@ private const val NAME_NO_QUOT = "filename=(\\S+)"
 internal fun guessFileNameFromContentDisposition(contentDisposition: String): String? {
     val utf8 = NAME_UTF_8.toRegex().find(contentDisposition)
     if (utf8 != null) {
-        /** RFC 6266 */
-        return URLDecoder.decode(utf8.groupValues[1], "UTF-8")
+        /** RFC 6266。`%2F..%2F` のように区切り文字を混ぜた名前もあるので、ほかと同じく無害にする */
+        return FileUtils.safeFileName(
+            try {
+                URLDecoder.decode(utf8.groupValues[1], "UTF-8")
+            } catch (e: IllegalArgumentException) {
+                utf8.groupValues[1]
+            }
+        )
     }
 
     val normal = NAME_NORMAL.toRegex().find(contentDisposition)
     if (normal != null) {
-        return FileUtils.replaceProhibitionWord(
+        return FileUtils.safeFileName(
                 try {
                     URLDecoder.decode(normal.groupValues[1], "UTF-8")
                 } catch (e: IllegalArgumentException) {
@@ -239,7 +245,7 @@ internal fun guessFileNameFromContentDisposition(contentDisposition: String): St
     }
     val noQuot = NAME_NO_QUOT.toRegex().find(contentDisposition)
     if (noQuot != null) {
-        return FileUtils.replaceProhibitionWord(
+        return FileUtils.safeFileName(
                 try {
                     URLDecoder.decode(noQuot.groupValues[1], "UTF-8")
                 } catch (e: IllegalArgumentException) {

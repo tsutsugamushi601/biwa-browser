@@ -8,7 +8,7 @@
 //! - 外へ書き込む操作（MCP）は、取り込んだ設定に何と書かれていても必ず確認を出す。
 //! - 平文の http は自宅・端末内のアドレスだけ。
 
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::net::IpAddr;
 
 use indexmap::IndexMap;
@@ -221,6 +221,10 @@ pub struct McpServer {
     /// 呼んでよいツール。空なら一覧のどれでも（呼ぶ前の確認は必ず出る）。
     #[serde(default)]
     pub allowed_tools: Vec<String>,
+    /// 使ってよいと決めたときのツールの定義の指紋（ツール名 → SHA-256）。呼ぶたびに今の定義と比べ、
+    /// 変わっていたら止める（承認後にサーバーが説明や入力の形をすり替える「rug pull」対策）。
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub tool_digests: BTreeMap<String, String>,
     #[serde(default = "default_timeout")]
     pub timeout_ms: u32,
 }
@@ -919,6 +923,9 @@ pub fn endpoint_problem(endpoint: &str) -> Option<String> {
         k.contains("key") || k.contains("token") || k.contains("secret") || k.contains("password")
     }) {
         return Some("アドレスに鍵を入れないでください（鍵は別に保存します）".into());
+    }
+    if biwa_net::guard::classify_url(&url) == biwa_net::guard::HostClass::Forbidden {
+        return Some("この番地（クラウドのメタデータ・リンクローカルなど）は接続先にできません".into());
     }
     match url.scheme() {
         "https" => None,

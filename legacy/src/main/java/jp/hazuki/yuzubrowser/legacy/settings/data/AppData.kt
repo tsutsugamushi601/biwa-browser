@@ -55,7 +55,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 
 object AppData {
-    private const val PREF_VERSION = 8
+    private const val PREF_VERSION = 9
     private const val TAG = "AppData"
 
     @JvmStatic
@@ -272,6 +272,10 @@ object AppData {
 
             if (prefVersionCode < 8) {
                 addAdGuardJapaneseList(abpDatabase)
+            }
+
+            if (prefVersionCode < 9) {
+                addMaliciousUrlList(abpDatabase)
             }
 
             AppPrefs.lastLaunchPrefVersion.set(PREF_VERSION)

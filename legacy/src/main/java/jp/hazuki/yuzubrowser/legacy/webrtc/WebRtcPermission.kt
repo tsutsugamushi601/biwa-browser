@@ -29,11 +29,19 @@ class WebRtcPermission(private val permissionsDao: WebPermissionsDao) {
 
     fun requestPermission(permissionRequest: PermissionRequest, webRtcRequest: WebRtcRequest) {
         ui {
-            val host = permissionRequest.origin.host
-            checkNotNull(host)
+            // 覚えるのはオリジン（https://example.com:8443 のように方式とポートまで）単位。
+            // http のページは途中で書き換えられうるので、許可を覚えず毎回たずねる
+            val origin = permissionRequest.origin
+            val scheme = origin.scheme?.lowercase()
+            if ((scheme != "https" && scheme != "http") || origin.host.isNullOrEmpty()) {
+                permissionRequest.deny()
+                return@ui
+            }
+            val host = originKey(origin)
+            val remember = scheme == "https"
             val resources = permissionRequest.resources
             val permissions = permissionRequest.permissions
-            val site = sitePermissions[host]
+            val site = if (!remember) null else sitePermissions[host]
                 ?: permissionsDao.get(host)?.also { sitePermissions[host] = it }
 
             if (site?.match(resources) == true) {
@@ -53,11 +61,11 @@ class WebRtcPermission(private val permissionsDao: WebPermissionsDao) {
                                         site
                                     } else {
                                         val new = WebPermissions(host, resources)
-                                        sitePermissions[host] = new
+                                        if (remember) sitePermissions[host] = new
                                         new
                                     }
 
-                                    permissionsDao.update(current)
+                                    if (remember) permissionsDao.update(current)
                                     permissionRequest.grant(resources)
                                 } else {
                                     permissionRequest.deny()
@@ -70,11 +78,11 @@ class WebRtcPermission(private val permissionsDao: WebPermissionsDao) {
                                     site
                                 } else {
                                     val new = WebPermissions(host, resources, PermissionState.DENIED)
-                                    sitePermissions[host] = new
+                                    if (remember) sitePermissions[host] = new
                                     new
                                 }
 
-                                permissionsDao.update(current)
+                                if (remember) permissionsDao.update(current)
                                 permissionRequest.deny()
                             }
 
@@ -93,6 +101,15 @@ class WebRtcPermission(private val permissionsDao: WebPermissionsDao) {
     }
 
     companion object {
+        /** 許可を覚える鍵。方式・ホスト・（既定でなければ）ポート。 */
+        fun originKey(origin: android.net.Uri): String {
+            val scheme = origin.scheme!!.lowercase()
+            val host = origin.host!!.lowercase()
+            val port = origin.port
+            val defaultPort = if (scheme == "https") 443 else 80
+            return if (port == -1 || port == defaultPort) "$scheme://$host" else "$scheme://$host:$port"
+        }
+
         var instance: WebRtcPermission? = null
 
         fun getInstance(webPermissionsDao: WebPermissionsDao): WebRtcPermission {

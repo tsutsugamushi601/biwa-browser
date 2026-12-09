@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.legacy.ai
 
+import jp.hazuki.yuzubrowser.ui.extensions.asSensitive
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -303,7 +304,7 @@ class AiSettingsActivity : ThemeActivity() {
 
     private fun exportToClipboard() {
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("biwa-ai-actions.json", core.aiExportConfig(exportWithProfiles)))
+        cm.setPrimaryClip(ClipData.newPlainText("biwa-ai-actions.json", core.aiExportConfig(exportWithProfiles)).asSensitive())
         Toast.makeText(this, R.string.ai_copied, Toast.LENGTH_SHORT).show()
     }
 

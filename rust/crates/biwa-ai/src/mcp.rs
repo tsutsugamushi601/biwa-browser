@@ -6,7 +6,8 @@
 use std::future::Future;
 use std::time::Duration;
 
-use rmcp::model::{CallToolRequestParams, ContentBlock};
+use rmcp::model::{CallToolRequestParams, ContentBlock, Tool};
+use sha2::{Digest, Sha256};
 use rmcp::transport::StreamableHttpClientTransport;
 use rmcp::transport::streamable_http_client::StreamableHttpClientTransportConfig;
 use tokio_util::sync::CancellationToken;
@@ -26,11 +27,29 @@ pub struct ToolInfo {
     pub description: String,
     pub read_only: bool,
     pub allowed: bool,
+    /// 定義（名前・説明・入力と出力の形・注記）の指紋。許可を決めたときに覚え、呼ぶたびに比べる。
+    pub digest: String,
 }
 
 #[derive(Debug, Clone)]
 pub struct ToolOutput {
     pub text: String,
+    /// 呼ぶ直前に見たツールの定義の指紋（まだ覚えていなければ、呼んだ側がこれを覚える）。
+    pub digest: String,
+}
+
+/// ツールの定義の指紋。AI に渡る物（説明・入力の形など）が1文字でも変われば変わる。
+pub fn tool_digest(t: &Tool) -> String {
+    let v = serde_json::json!({
+        "name": t.name,
+        "title": t.title,
+        "description": t.description,
+        "input_schema": t.input_schema,
+        "output_schema": t.output_schema,
+        "annotations": t.annotations,
+    });
+    let bytes = serde_json::to_vec(&v).unwrap_or_default();
+    Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect()
 }
 
 type Client = rmcp::service::RunningService<rmcp::RoleClient, ()>;
@@ -134,12 +153,14 @@ pub async fn list_tools(
                     .unwrap_or_default(),
                 description: t.description.as_deref().unwrap_or("").chars().take(500).collect(),
                 read_only: t.annotations.as_ref().and_then(|a| a.read_only_hint).unwrap_or(false),
+                digest: tool_digest(&t),
                 name,
             }
         })
         .collect())
 }
 
+/// ツールを呼ぶ。呼ぶ前に今の定義を一覧から取り、覚えている指紋（`server.tool_digests`）と違えば呼ばずに止める。
 pub async fn call_tool(
     http: &reqwest::Client,
     label: &str,
@@ -155,15 +176,27 @@ pub async fn call_tool(
     let params = CallToolRequestParams::new(tool.to_owned()).with_arguments(args);
     let c = open(http, label, server, token, cancel).await?;
     let r = guarded(server, cancel, async {
-        c.call_tool(params).await.map_err(|e| {
+        let tools = c.list_all_tools().await.map_err(|e| classify(label, &e.to_string()))?;
+        let Some(def) = tools.iter().find(|t| t.name == tool) else {
+            return Err(AiError::Tool(format!("「{tool}」が外部ツールの一覧にありません")));
+        };
+        let digest = tool_digest(def);
+        if let Some(known) = server.tool_digests.get(tool)
+            && *known != digest
+        {
+            tracing::warn!(label, tool, "mcp tool definition changed since approval");
+            return Err(AiError::ToolChanged(tool.to_owned()));
+        }
+        let out = c.call_tool(params).await.map_err(|e| {
             let d = e.to_string();
             tracing::warn!(label, tool, "mcp call failed: {}", crate::text::head(&d, 300));
             classify(label, &d)
-        })
+        })?;
+        Ok((out, digest))
     })
     .await;
     close(c).await;
-    let r = r?;
+    let (r, digest) = r?;
     let mut text = String::new();
     for block in &r.content {
         if let ContentBlock::Text(t) = block {
@@ -182,5 +215,5 @@ pub async fn call_tool(
     if r.is_error == Some(true) {
         return Err(AiError::Tool(text.chars().take(300).collect()));
     }
-    Ok(ToolOutput { text })
+    Ok(ToolOutput { text, digest })
 }

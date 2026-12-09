@@ -185,6 +185,7 @@ name = "biwa-ai"
 version = "1.0.0"
 dependencies = [
  "biwa-content",
+ "biwa-net",
  "futures-util",
  "genai",
  "indexmap 2.14.2",
@@ -193,6 +194,7 @@ dependencies = [
  "rmcp",
  "serde",
  "serde_json",
+ "sha2",
  "thiserror 2.0.21",
  "tokio",
  "tokio-util",

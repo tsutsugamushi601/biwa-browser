@@ -118,13 +118,13 @@ object AppPrefs {
     @JvmField
     val accept_cookie = BooleanContainer("accept_cookie", true)
     @JvmField
-    val accept_third_cookie = BooleanContainer("accept_third_cookie", true)
+    val accept_third_cookie = BooleanContainer("accept_third_cookie", false)  // 別サイトの Cookie（追跡）は新しく入れた時から止める
     @JvmField
     val accept_cookie_private = BooleanContainer("accept_cookie_private", false)
     @JvmField
     val web_cache = IntContainer("web_cache", WebSettings.LOAD_DEFAULT)
     @JvmField
-    val web_popup = BooleanContainer("web_popup", true)
+    val web_popup = BooleanContainer("web_popup", false)  // タップなしのポップアップは新しく入れた時から止める
     @JvmField
     val download_action = IntContainer("download_action", PreferenceConstants.DOWNLOAD_AUTO)
     @JvmField
@@ -236,7 +236,7 @@ object AppPrefs {
     @JvmField
     val double_tap_flick_sensitivity_distance = IntContainer("double_tap_flick_sensitivity_distance", 15)
     @JvmField
-    val mixed_content = IntContainer("mixed_content", WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE)
+    val mixed_content = IntContainer("mixed_content", WebSettings.MIXED_CONTENT_NEVER_ALLOW)  // https のページの中の http の部品は読まない（Chrome と同じ）
     @JvmField
     val search_suggest_engine = IntContainer("search_suggest_engine", 0)
     @JvmField
@@ -293,6 +293,12 @@ object AppPrefs {
     val safe_browsing = BooleanContainer("safe_browsing", true)
     /** リンクを開くとき、追跡用の引数（utm_source・fbclid など）を外す */
     val strip_tracking_params = BooleanContainer("strip_tracking_params", true)
+    /** http のページを開くとき、先に https で試す（開けなければ http に戻す）。 */
+    @JvmField
+    val https_first = BooleanContainer("https_first", true)
+    /** https で開けないときは黙って http に戻さず、人に確かめる（厳格）。 */
+    @JvmField
+    val https_only = BooleanContainer("https_only", false)
     @JvmField
     val save_tabs_for_crash = BooleanContainer("save_tabs_for_crash", false)
     @JvmField

@@ -1038,6 +1038,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         isEnableMultiFingerGesture = AppPrefs.multi_finger_gesture.get()
         userActionManager.setEnableGesture(binding.webGestureOverlayView)
 
+        applyPrivateScreenGuard()
+
         if (AppPrefs.keep_screen_on.get())
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         else
@@ -1933,12 +1935,22 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             uiController.updateConfigureIfNeed()
         }
 
+    /** プライベート中（設定・操作のどちらでも）は、画面写真・録画・最近使ったアプリの一覧の縮図に映さない。 */
+    private fun applyPrivateScreenGuard() {
+        if (isPrivateMode || AppPrefs.private_mode.get()) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        }
+    }
+
     override var isPrivateMode: Boolean = false
         set(isPrivate) {
             if (isPrivate == field) return
 
             field = isPrivate
             val noPrivate = !isPrivate
+            applyPrivateScreenGuard()
             if (noPrivate) closedTabStore.clearMemoryOnly()
             val enableCookie = if (isPrivate)
                 AppPrefs.accept_cookie.get() && AppPrefs.accept_cookie_private.get()

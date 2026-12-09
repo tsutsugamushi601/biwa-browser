@@ -33,7 +33,9 @@ import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Calendar
 
-fun createUniqueFileName(root: DocumentFile, fileName: String, suffix: String): String {
+fun createUniqueFileName(root: DocumentFile, rawFileName: String, suffix: String): String {
+    // ここを通る名前はサイトが決めた物（Content-Disposition・URL）も含むので、必ず無害にしてから使う
+    val fileName = FileUtils.safeFileName(rawFileName)
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && root.uri.scheme == "file") {
         return fileName
     }
@@ -227,6 +229,27 @@ object FileUtils {
             .replace('\\', '_')
             .replace('/', '_')
             .replace('|', '_')
+    }
+
+    /**
+     * サイトから来たファイル名を、保存してよい1つの名前に直す。
+     * - 区切り文字などの禁止文字を `_` に（フォルダの外へ書かせない）
+     * - 制御文字と、文字の向きを変える見えない文字（`photo‮gpj.apk` を `photoapk.jpg` に見せる手口）を消す
+     * - 頭の `.` と空白を外す（`..` や隠しファイルにさせない）。空になったら `downloadfile`
+     */
+    @JvmStatic
+    fun safeFileName(name: String): String {
+        val cleaned = buildString(name.length) {
+            for (c in replaceProhibitionWord(name)) {
+                when {
+                    c < ' ' || c == '\u007f' -> Unit
+                    c in '‎'..'‏' || c in '‪'..'‮' || c in '⁦'..'⁩' -> Unit
+                    else -> append(c)
+                }
+            }
+        }.trimStart('.', ' ').trimEnd(' ', '.')
+        val limited = if (cleaned.length > 200) cleaned.take(200) else cleaned
+        return limited.ifEmpty { "downloadfile" }
     }
 
     @JvmStatic

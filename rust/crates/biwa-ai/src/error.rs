@@ -38,6 +38,9 @@ pub enum AiError {
     /// 使ってよい一覧に無いツールなど。
     #[error("blocked: {0}")]
     Blocked(String),
+    /// 外部ツールの定義（説明・入力の形）が、許可したときから変わった（承認後のすり替え）。中身はツール名。
+    #[error("tool changed: {0}")]
+    ToolChanged(String),
     #[error("invalid config: {0}")]
     InvalidConfig(ConfigIssues),
     #[error("unknown action: {0}")]

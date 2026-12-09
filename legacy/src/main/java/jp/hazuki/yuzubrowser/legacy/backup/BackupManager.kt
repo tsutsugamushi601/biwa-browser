@@ -50,7 +50,7 @@ class BackupManager(context: Context) {
 
     private fun isBackUpFolder(folder: File): Boolean {
         return when (folder.name) {
-            "cache", "app_webview", "app_textures", "app_public_html", "app_appcache", "app_tabs", "app_favicon", "instant-run" -> false
+            "cache", "code_cache", "no_backup", "lib", "app_webview", "app_textures", "app_public_html", "app_appcache", "app_tabs", "app_favicon", "instant-run" -> false
             else -> true
         }
     }
@@ -62,8 +62,27 @@ class BackupManager(context: Context) {
         }
         return when (file.name) {
             "WebViewChromiumPrefs.xml", "permission.xml", "last_url_2.dat", "webhistory1.db", "searchsuggest.db", "downloadinfolist1.db", "speeddial1.db", "download.db" -> false
+            // 秘密の保管庫（SecretVault）。鍵は端末の Keystore にあり、写しても他の端末では開けない。復元で上書きさせない
+            "biwa_vault_keyset.xml", "biwa_secrets.preferences_pb" -> false
             else -> true
         }
+    }
+
+    /**
+     * 復元で書いてよい場所か。バックアップに入れない物（秘密の保管庫・WebView のデータ・キャッシュなど）は、
+     * 細工したバックアップからも書かせない。[file] は root の中であること（呼ぶ側で確かめる）。
+     */
+    fun isRestorable(file: File): Boolean {
+        // "biwa_vault_keyset.xml/." のような名前で除外をすり抜けないよう、正規の形にしてから見る
+        val canonical = file.canonicalFile
+        if (!isBackupFile(canonical)) return false
+        val rootCanonical = root.canonicalFile
+        var dir = canonical.parentFile
+        while (dir != null && dir.canonicalFile != rootCanonical) {
+            if (!isBackUpFolder(dir)) return false
+            dir = dir.parentFile
+        }
+        return true
     }
 
     private inner class Search(root: File) {

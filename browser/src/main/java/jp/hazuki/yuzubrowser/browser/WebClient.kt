@@ -30,6 +30,9 @@ import android.net.http.SslError
 import android.os.Message
 import android.view.View
 import android.webkit.*
+import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewFeature
+import androidx.webkit.WebViewMediaIntegrityApiStatusConfig
 import android.widget.TextView
 import android.widget.Toast
 import jp.hazuki.yuzubrowser.adblock.*
@@ -43,7 +46,9 @@ import jp.hazuki.yuzubrowser.core.utility.extensions.*
 import jp.hazuki.yuzubrowser.core.utility.log.Logger
 import jp.hazuki.yuzubrowser.core.utility.utils.ui
 import jp.hazuki.yuzubrowser.download.*
+import jp.hazuki.yuzubrowser.core.utility.utils.FileUtils
 import jp.hazuki.yuzubrowser.download.core.data.DownloadFile
+import jp.hazuki.yuzubrowser.download.core.utils.DangerousDownload
 import jp.hazuki.yuzubrowser.download.core.data.DownloadRequest
 import jp.hazuki.yuzubrowser.download.core.data.EncodedImage
 import jp.hazuki.yuzubrowser.download.pdf.PdfViewer
@@ -84,6 +89,7 @@ import jp.hazuki.yuzubrowser.legacy.webkit.WebUploadHandler
 import jp.hazuki.yuzubrowser.legacy.webrtc.WebPermissionsDao
 import jp.hazuki.yuzubrowser.legacy.webrtc.WebRtcPermission
 import jp.hazuki.yuzubrowser.ui.dialog.JsAlertDialog
+import jp.hazuki.yuzubrowser.ui.extensions.blockObscuredTouches
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.settings.PreferenceConstants
 import jp.hazuki.yuzubrowser.ui.theme.ThemeData
@@ -93,6 +99,7 @@ import jp.hazuki.yuzubrowser.webview.PageColorFilter
 import jp.hazuki.yuzubrowser.webview.CustomWebChromeClient
 import jp.hazuki.yuzubrowser.webview.CustomWebView
 import jp.hazuki.yuzubrowser.webview.CustomWebViewClient
+import jp.hazuki.yuzubrowser.webview.WebNavigation
 import jp.hazuki.yuzubrowser.webview.WebViewRenderingManager
 import jp.hazuki.yuzubrowser.webview.utility.WebViewUtility
 import jp.hazuki.yuzubrowser.webview.utility.getUserAgent
@@ -300,6 +307,7 @@ class WebClient(
         setting.webTheme = AppPrefs.webTheme.get()
 
         setting.safeBrowsingEnabled = AppPrefs.safe_browsing.get()
+        disableWebViewTracking(web.webView.settings)
 
         var webViewTheme: CustomWebView.WebViewTheme? = null
         val theme = ThemeData.getInstance()
@@ -324,7 +332,7 @@ class WebClient(
         }
         if (!checkUrl(tab, url, Uri.parse(url))) {
             if (!checkLoadPagePatternMatch(tab, url, handleOpenInBrowser))
-                tab.mWebView.loadUrl(url)
+                tab.mWebView.loadUrl(HttpsFirst.upgrade(tab.mWebView.identityId, url, httpsFirstEnabled()) ?: url)
         }
     }
 
@@ -374,8 +382,24 @@ class WebClient(
         override fun shouldOpenExternally(web: CustomWebView, uri: Uri): Boolean =
             handOffGoogleSignIn(controller.getTabOrNull(web), uri)
 
-        // リンクを開くとき、追跡用の引数（utm_source・fbclid など）を外して開き直す
-        override fun rewriteMainFrameUrl(web: CustomWebView, url: String): String? = stripTracking(url)
+        // リンクを開くとき、追跡用の引数（utm_source・fbclid など）を外し、http なら先に https で開き直す
+        override fun rewriteMainFrameUrl(web: CustomWebView, url: String): String? {
+            val stripped = stripTracking(url)
+            val target = stripped ?: url
+            if (httpsFirstEnabled()) {
+                // https に上げたサイトが、同じホストの http へ転送して戻してきた（https に対応していない）
+                HttpsFirst.redirectedBackToHttp(web.identityId, target)?.let { a ->
+                    if (!AppPrefs.https_only.get()) {
+                        HttpsFirst.allowHttp(a.host)
+                        return stripped
+                    }
+                    // 厳格モード: 黙って http で開かず、人に確かめる（同じ URL を返すとこの移動は止まる）
+                    fallBackToHttp(web, a.copy(httpUrl = target), navigationCancelled = true)
+                    return url
+                }
+            }
+            return HttpsFirst.upgrade(web.identityId, target, httpsFirstEnabled()) ?: stripped
+        }
 
         override fun shouldOverrideUrlLoading(web: CustomWebView, url: String, uri: Uri): Boolean {
             val data = controller.getTabOrNull(web) ?: return true
@@ -445,6 +469,7 @@ class WebClient(
         }
 
         override fun onPageFinished(web: CustomWebView, url: String) {
+            HttpsFirst.onPageFinished(web.identityId, url)
             if (BiwaProbe.enabled) {
                 pageStartNanos.remove(web.identityId)?.let { BiwaProbe.record("page.load", System.nanoTime() - it) }
                 BiwaProbe.span("page.onFinished") { handlePageFinished(web, url) }
@@ -560,6 +585,11 @@ class WebClient(
         }
 
         override fun onReceivedError(view: CustomWebView, errorCode: Int, description: CharSequence, url: Uri) {
+            // https に上げて試したページが開けなかった: http に戻す（厳格モードなら人に確かめる）
+            HttpsFirst.onMainFrameFailed(view.identityId, url.toString())?.let {
+                fallBackToHttp(view, it)
+                return
+            }
             if (errorCode == ERROR_UNSUPPORTED_SCHEME && url.toString().equals("biwa:speeddial", true)) {
                 view.view.postDelayed({ view.reload() }, 50)
             } else if (errorCode == ERROR_UNSUPPORTED_SCHEME && "yuzu".equals(url.scheme, true)) {
@@ -569,6 +599,12 @@ class WebClient(
         }
 
         override fun onReceivedSslError(web: CustomWebView, handler: SslErrorHandler, error: SslError) {
+            // こちらが勝手に https に上げたページの証明書が合わない（https を用意していないサイト）なら、警告ではなく http に戻す
+            error.url?.let { HttpsFirst.onMainFrameFailed(web.identityId, it) }?.let {
+                handler.cancel()
+                fallBackToHttp(web, it)
+                return
+            }
             if (!AppPrefs.ssl_error_alert.get()) {
                 handler.cancel()
                 return
@@ -728,6 +764,26 @@ class WebClient(
             return
         }
 
+        // アプリ（.apk）や実行できるファイルは、落とす前に「端末に害を与えるおそれ」を確かめる
+        val guessedName = DangerousDownload.guessName(url, contentDisposition, mimetype)
+        if (DangerousDownload.isDangerous(guessedName, mimetype)) {
+            AlertDialog.Builder(activity)
+                .setTitle(R.string.download_dangerous_title)
+                .setMessage(activity.getString(R.string.download_dangerous_message, FileUtils.safeFileName(guessedName)))
+                .setPositiveButton(R.string.download_dangerous_continue) { _, _ ->
+                    startDownloadAction(web, url, referrer, userAgent, contentDisposition, mimetype, contentLength)
+                }
+                .setNegativeButton(android.R.string.cancel) { _, _ ->
+                    if (web.isBackForwardListEmpty) controller.removeTab(controller.indexOf(web.identityId))
+                }
+                .show()
+                .blockObscuredTouches()
+            return
+        }
+        startDownloadAction(web, url, referrer, userAgent, contentDisposition, mimetype, contentLength)
+    }
+
+    private fun startDownloadAction(web: CustomWebView, url: String, referrer: String?, userAgent: String, contentDisposition: String, mimetype: String, contentLength: Long) {
         if (PdfViewer.openRemote(activity, url, referrer, userAgent, contentDisposition, mimetype, contentLength)) {
             // PDF はアプリの中のビューアで開いた（設定「PDF をアプリ内で開く」）
         } else when (AppPrefs.download_action.get()) {
@@ -969,32 +1025,14 @@ class WebClient(
             "intent" -> {
                 try {
                     val intent = Intent.parseUri(url, Intent.URI_INTENT_SCHEME)
-
                     if (intent != null) {
-                        if (BookmarkActivity::class.java.name == intent.component?.className) {
-                            controller.startActivity(intent, BrowserController.REQUEST_BOOKMARK)
-                        } else {
-                            val info = activity.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
-                            if (info != null) {
-                                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                try {
-                                    activity.startActivity(intent)
-                                    return true
-                                } catch (e: SecurityException) {
-                                    e.printStackTrace()
-                                }
-
-                            }
-                            val fallbackUrl = intent.getStringExtra("browser_fallback_url")
-                            if (!fallbackUrl.isNullOrEmpty()) {
-                                controller.loadUrl(data, fallbackUrl)
-                            }
-                        }
+                        openExternalApp(data, intent, intent.getStringExtra("browser_fallback_url"))
                         return true
                     }
                 } catch (e: URISyntaxException) {
                     Logger.e(TAG, "Can't resolve intent://", e)
                 }
+                return true
             }
             "yuzu" -> {
                 // 更新前の yuzu: のリンク。biwa: に直して読み込み直す
@@ -1002,6 +1040,11 @@ class WebClient(
                 return true
             }
             "biwa" -> {
+                // アプリの中の画面（設定・デバッグなど）は、ページのスクリプトからは勝手に開かせない
+                if (WebNavigation.byUser == false) {
+                    Logger.w(TAG, "blocked biwa: navigation without a user gesture")
+                    return true
+                }
                 var action = uri.schemeSpecificPart
 
                 val intent: Intent
@@ -1084,6 +1127,7 @@ class WebClient(
                 return true
             }
             "mailto" -> {
+                if (WebNavigation.byUser == false) return true
                 try {
                     activity.startActivity(Intent(Intent.ACTION_SENDTO, uri))
                 } catch (e: ActivityNotFoundException) {
@@ -1092,6 +1136,7 @@ class WebClient(
                 return true
             }
             "tel" -> {
+                if (WebNavigation.byUser == false) return true
                 try {
                     activity.startActivity(Intent(Intent.ACTION_DIAL, uri))
                 } catch (e: ActivityNotFoundException) {
@@ -1117,28 +1162,123 @@ class WebClient(
 
         if (AppPrefs.share_unknown_scheme.get()) {
             if (WebUtils.isOverrideScheme(uri)) {
-                val intent = Intent(Intent.ACTION_VIEW, uri)
-                val info = activity.packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
-                if (info != null) {
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    try {
-                        activity.startActivity(intent)
-                        return true
-                    } catch (e: SecurityException) {
-                        e.printStackTrace()
-                    }
-
-                }
-                val fallbackUrl = intent.getStringExtra("browser_fallback_url")
-                if (!fallbackUrl.isNullOrEmpty()) {
-                    controller.loadUrl(data, fallbackUrl)
-                }
+                openExternalApp(data, Intent(Intent.ACTION_VIEW, uri), null)
                 return true
             }
         }
         data.url = url
 
         return false
+    }
+
+    /**
+     * WebView に後から入った、ブラウザには要らない追跡・識別の仕組みを止める（端末の WebView が対応しているときだけ）。
+     * - 広告効果の測定（Attribution Reporting）: ページとアプリをまたいだ広告の成果の記録
+     * - メディア整合性 API: ページにアプリと端末の素性を確かめさせる仕組み
+     */
+    private fun disableWebViewTracking(settings: WebSettings) {
+        try {
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.ATTRIBUTION_REGISTRATION_BEHAVIOR)) {
+                WebSettingsCompat.setAttributionRegistrationBehavior(settings, WebSettingsCompat.ATTRIBUTION_BEHAVIOR_DISABLED)
+            }
+            if (WebViewFeature.isFeatureSupported(WebViewFeature.WEBVIEW_MEDIA_INTEGRITY_API_STATUS)) {
+                WebSettingsCompat.setWebViewMediaIntegrityApiStatus(
+                    settings,
+                    WebViewMediaIntegrityApiStatusConfig.Builder(
+                        WebViewMediaIntegrityApiStatusConfig.WEBVIEW_MEDIA_INTEGRITY_API_DISABLED
+                    ).build()
+                )
+            }
+        } catch (e: RuntimeException) {
+            // 古い WebView の作りの違いで失敗しても、ページは開けるようにする
+            Logger.w(TAG, "could not disable WebView tracking features: ${e.javaClass.simpleName}")
+        }
+    }
+
+    private fun httpsFirstEnabled() =AppPrefs.https_first.get() || AppPrefs.https_only.get()
+
+    /** https で開けなかったページを http で開く。「HTTPS のみ」の設定なら、先に人に確かめる。 */
+    private fun fallBackToHttp(web: CustomWebView, a: HttpsFirst.Attempt, navigationCancelled: Boolean = false) {
+        if (!AppPrefs.https_only.get()) {
+            HttpsFirst.allowHttp(a.host)
+            web.loadUrl(a.httpUrl)
+            return
+        }
+        AlertDialog.Builder(activity)
+            .setTitle(R.string.https_only_title)
+            .setMessage(activity.getString(R.string.https_only_message, a.host))
+            .setPositiveButton(R.string.https_only_open_http) { _, _ ->
+                HttpsFirst.allowHttp(a.host)
+                web.loadUrl(a.httpUrl)
+            }
+            .setNegativeButton(R.string.https_only_back) { _, _ ->
+                // 移動を止めた場合は前のページのままなので戻らない（戻ると1つ余計に戻る）
+                if (!navigationCancelled && web.canGoBack()) web.goBack()
+            }
+            .show()
+            .blockObscuredTouches()
+    }
+
+    /** 外部アプリを開く確認を出している間は、次の確認を重ねない（ページが連打しても1つだけ）。 */
+    private var externalAppDialog: AlertDialog? = null
+
+    /**
+     * ページが求めた外部アプリの起動（intent:// や独自スキーム）を、無害にしてから人に確かめて開く。
+     * - 部品名・selector・権限を渡す印を消し、BROWSABLE を付ける（ページから Biwa 自身や他アプリの非公開画面を開かせない）
+     * - Biwa 自身宛ては開かない。人のタップから来ていない移動では開かない
+     * - 開けないときの代わりの URL は http/https だけ
+     */
+    private fun openExternalApp(data: MainTabData, raw: Intent, fallbackUrl: String?) {
+        val fallback = fallbackUrl?.takeIf {
+            val s = Uri.parse(it).scheme?.lowercase(Locale.ENGLISH)
+            s == "http" || s == "https"
+        }
+        if (WebNavigation.byUser == false) {
+            Logger.w(TAG, "blocked an external app launch without a user gesture")
+            return
+        }
+        val intent = sanitizeExternalIntent(raw)
+        if (intent == null) {
+            Logger.w(TAG, "refused an intent that targets this app")
+            fallback?.let { controller.loadUrl(data, it) }
+            return
+        }
+        if (externalAppDialog?.isShowing == true) return
+
+        val target = intent.data?.let { u -> u.host?.takeIf { it.isNotEmpty() } ?: u.scheme } ?: intent.`package` ?: intent.action ?: ""
+        externalAppDialog = AlertDialog.Builder(activity)
+            .setTitle(R.string.external_app_title)
+            .setMessage(activity.getString(R.string.external_app_message, target))
+            .setPositiveButton(R.string.external_app_open) { _, _ ->
+                try {
+                    activity.startActivity(intent)
+                } catch (e: ActivityNotFoundException) {
+                    if (fallback != null) controller.loadUrl(data, fallback) else activity.longToast(R.string.app_notfound)
+                } catch (e: RuntimeException) {
+                    // SecurityException・FileUriExposedException など
+                    Logger.w(TAG, "external app launch failed: ${e.javaClass.simpleName}")
+                    activity.longToast(R.string.app_notfound)
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .setOnDismissListener { externalAppDialog = null }
+            .show()
+            .blockObscuredTouches()
+    }
+
+    /** 外へ渡してよい形に直した Intent。Biwa 自身を狙っていたら null。 */
+    private fun sanitizeExternalIntent(raw: Intent): Intent? {
+        val own = activity.packageName
+        if (raw.`package` == own || raw.component?.packageName == own || raw.selector?.`package` == own ||
+            raw.selector?.component?.packageName == own) return null
+        return Intent(raw).apply {
+            component = null
+            selector = null
+            clipData = null
+            // ページが書いた FLAG_GRANT_*（Biwa の中のファイルを読ませる印）などは全部外し、新しいタスクだけにする
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            addCategory(Intent.CATEGORY_BROWSABLE)
+        }
     }
 
     fun resetUserScript(enable: Boolean) {

@@ -410,6 +410,8 @@ pub fn to_mcp_server(s: &AiMcpServer) -> McpServer {
         endpoint: s.endpoint.trim().to_owned(),
         secret_ref: s.secret_ref.clone().filter(|r| !r.is_empty()),
         allowed_tools: s.allowed_tools.iter().map(|t| t.trim().to_owned()).filter(|t| !t.is_empty()).collect(),
+        // 指紋は Rust の中で付け直す（AiEngine::set_mcp_server が直前の一覧から引き継ぐ）
+        tool_digests: Default::default(),
         timeout_ms: s.timeout_ms,
     }
 }
@@ -539,6 +541,14 @@ impl From<AiError> for CoreError {
             AiError::Blocked(_) => Self::user(
                 C::UnsafeAgentActionBlocked,
                 "このツールは「使ってよいツール」に入っていないため止めました",
+                "設定を開く",
+            ),
+            AiError::ToolChanged(tool) => Self::user(
+                C::UnsafeAgentActionBlocked,
+                format!(
+                    "外部ツール「{tool}」の中身（説明や入力の形）が、使ってよいと決めたときから変わっていたので止めました。
+                     設定の「外部ツール連携」でツールの一覧を開き直し、中身を確かめてから選び直してください"
+                ),
                 "設定を開く",
             ),
             AiError::InvalidConfig(issues) => {

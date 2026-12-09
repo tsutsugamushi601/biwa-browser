@@ -98,6 +98,37 @@ fn collect_strings(v: &serde_json::Value, out: &mut String) {
 }
 
 /// `json` を今の設定へ足す（同じ ID は置き換え）。検査に通らなければ今の設定はそのまま。
+/// 鍵の送り先の見分け（サービスの種類・方式・ホスト・ポート）。アドレスが空なら種類の既定の送り先。
+fn service_key(kind: &str, endpoint: &str) -> String {
+    match reqwest::Url::parse(endpoint.trim()) {
+        Ok(u) => format!(
+            "{kind}|{}://{}:{}",
+            u.scheme(),
+            u.host_str().unwrap_or("").to_ascii_lowercase(),
+            u.port_or_known_default().unwrap_or(0)
+        ),
+        Err(_) => format!("{kind}|{}", endpoint.trim()),
+    }
+}
+
+/// 鍵 `r` を、今の設定で `target` 以外の送り先が使っているか。
+/// 取り込んだファイルで「自分の鍵を知らないサーバーへ送らせる」ことを防ぐ。
+fn key_used_elsewhere(current: &BiwaConfig, r: &str, target: &str) -> bool {
+    let llm = current
+        .profiles
+        .llm
+        .values()
+        .filter(|p| p.secret_ref.as_deref() == Some(r))
+        .map(|p| service_key(&format!("{:?}", p.provider), &p.endpoint));
+    let mcp = current
+        .profiles
+        .mcp_servers
+        .values()
+        .filter(|s| s.secret_ref.as_deref() == Some(r))
+        .map(|s| service_key("mcp", &s.endpoint));
+    llm.chain(mcp).any(|k| k != target)
+}
+
 pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, ImportReport), ConfigIssues> {
     if json.len() > MAX_IMPORT_BYTES {
         return Err(ConfigIssues(vec!["ファイルが大きすぎます（1MBまで）".into()]));
@@ -139,7 +170,16 @@ pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, Imp
         }
     }
     if let Some(profiles) = patch.profiles {
-        for (id, p) in profiles.llm {
+        for (id, mut p) in profiles.llm {
+            let target = service_key(&format!("{:?}", p.provider), &p.endpoint);
+            if let Some(r) = p.secret_ref.clone()
+                && key_used_elsewhere(current, &r, &target)
+            {
+                rep.warnings.push(format!(
+                    "AI の接続先「{id}」は、今ほかのサービスで使っている鍵「{r}」を別の送り先へ使おうとしていたので、鍵の指定を外しました（設定画面で入れ直してください）"
+                ));
+                p.secret_ref = None;
+            }
             if let Some(r) = &p.secret_ref {
                 rep.secret_refs.push(r.clone());
             }
@@ -149,7 +189,18 @@ pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, Imp
                 rep.added += 1;
             }
         }
-        for (id, s) in profiles.mcp_servers {
+        for (id, mut s) in profiles.mcp_servers {
+            let target = service_key("mcp", &s.endpoint);
+            if let Some(r) = s.secret_ref.clone()
+                && key_used_elsewhere(current, &r, &target)
+            {
+                rep.warnings.push(format!(
+                    "外部ツールの接続先「{id}」は、今ほかのサービスで使っている鍵「{r}」を別の送り先へ使おうとしていたので、鍵の指定を外しました（設定画面で入れ直してください）"
+                ));
+                s.secret_ref = None;
+            }
+            // 指紋は取り込んだファイルを信じず、つないだときの本物の定義から覚え直す
+            s.tool_digests.clear();
             if let Some(r) = &s.secret_ref {
                 rep.secret_refs.push(r.clone());
             }
