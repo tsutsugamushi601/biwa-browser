@@ -50,12 +50,15 @@ object WebViewWarmup {
         start(context.applicationContext, executor, uiTasks = false, phase = 1, onReady)
     }
 
-    /** 最初の画面が出た後。2回目からは何もしない。 */
+    /**
+     * 最初の画面が出た後。WebView の読み込みが全部済んだら [onReady] を呼ぶ（どのスレッドかは決まっていない）。
+     * 2回目からは読み込み済みなので、すぐ [onReady] を呼ぶ。
+     */
     @JvmStatic
-    fun afterFirstFrame(context: Context) {
-        if (secondDone) return
+    fun afterFirstFrame(context: Context, onReady: () -> Unit = {}) {
+        if (secondDone) return onReady()
         secondDone = true
-        start(context.applicationContext, executor, uiTasks = true, phase = 2) {}
+        start(context.applicationContext, executor, uiTasks = true, phase = 2, onReady)
     }
 
     @OptIn(WebViewCompat.ExperimentalAsyncStartUp::class)

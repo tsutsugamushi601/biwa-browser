@@ -30,7 +30,6 @@
     <string name="confirm">Підтвердити</string>
     <string name="confirm_delete_action">Видалити цю дію?</string>
     <string name="confirm_delete_history">Видалити цю історію?</string>
-    <string name="confirm_delete_all_history">Видалити всю історію?</string>
     <string name="confirm_delete_all_displayed_item">Видалити всі відображені елементи?</string>
     <string name="confirm_delete_all_favicon">Видалити всі піктограми обраного?</string>
     <string name="confirm_delete_bookmark">Видалити цю закладку?</string>
@@ -39,7 +38,6 @@
     <string name="confirm_delete_gesture">Видалити цей жест?</string>
     <string name="confirm_delete_search_url">Видалити цю пошукову адресу?</string>
     <string name="delete_history">Видалити історію</string>
-    <string name="delete_all_history">Видалити всю історію</string>
     <string name="delete_all_displayed_item">Видалити всі відображені елементи</string>
     <string name="delete_all_favicon">Видалити всі піктограми обраного</string>
     <string name="delete_bookmark">Видалити закладку</string>
@@ -143,8 +141,6 @@
     <string name="cancel_download">Скасувати завантаження</string>
     <string name="clear_download">Видалити зі списку</string>
     <string name="delete_download">Видалити файл</string>
-    <string name="ssl_error_title">Попередження системи безпеки</string>
-    <string name="ssl_error_mes">Є проблеми з сертифікатом безпеки для цього сайту.\n%1$s\nПродовжити?</string>
     <string name="ssl_error_certificate_date_invalid">Дата сертифіката недійсна</string>
     <string name="ssl_error_certificate_expired">Термін дії сертифіката минув</string>
     <string name="ssl_error_certificate_expired_info">Кінець терміну дії=</string>
@@ -270,8 +266,6 @@
     <string name="favicon_cache">Кеш піктограм обраного</string>
     <string name="untitled">Без назви</string>
     <string name="loading_failed">Не вдалося завантажити жодного елемента з цієї сторінки.</string>
-    <string name="font_not_found">Файл шрифту не знайдено</string>
-    <string name="font_error">Цей файл не є шрифтом</string>
     <string name="read_it_later">Читати пізніше</string>
     <string name="navigate_lock">Блокування навігації</string>
     <string name="add_to_top">Додати в початок</string>

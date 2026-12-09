@@ -36,8 +36,6 @@
     <string name="action_start_activity_edit_intent">编辑 intent</string>
     <string name="action_start_activity_edit_url">编辑请求地址</string>
     <string name="action_screenshot_all">完整截取</string>
-    <string name="action_screenshot_path">保存目录</string>
-    <string name="action_screenshot_full_error">要使用“完整截取”必须启用缓慢渲染选项。</string>
     <string name="action_mousepointer_backfinish">按下返回键时结束</string>
     <string name="action_translate_from">从</string>
     <string name="action_translate_to">至</string>

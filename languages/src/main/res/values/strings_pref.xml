@@ -437,8 +437,6 @@
         <item>Hide navigation bar</item>
         <item>Hide both</item>
     </string-array>
-    <string name="pref_slow_rendering">Slow rendering</string>
-    <string name="pref_slow_rendering_alert">Warning\nFreezing may occur frequently if this function is enabled.\nIn addition, it is necessary to restart the browser from the recent apps to switch this setting.\nWe do NOT recommend using this function except using all capture screenshots.</string>
     <string name="browser_settings">Browser settings</string>
     <string name="pref_basic_settings">Basic settings</string>
     <string name="pref_white_url_box">Show URL box</string>
@@ -469,7 +467,6 @@
     <string name="pref_page_background_white">Make the browser background white</string>
     <string name="pref_page_background_white_info">If you have flickers when open a new tab or switching between tabs, disable it.</string>
     <string name="pref_abp_update_wifi_only">Auto-update filters over Wi-Fi only</string>
-    <string name="pref_ad_block_disable_cosmetic_filtering">Disable cosmetic filtering</string>
     <string name="pref_ad_block_use_cosmetic_filtering">Hide ad spaces</string>
     <string name="pref_ad_block_use_cosmetic_filtering_summary">Also hide the empty frames left by blocked ads (element hiding filters)</string>
     <string name="pref_app_language">Language</string>

@@ -120,6 +120,8 @@ class WebClient(
     private val webPermissionsDao: WebPermissionsDao,
     faviconManager: FaviconManager
 ) : WebViewUtility {
+    /** [onWebReady] の後か。それまでは CookieManager に触らない */
+    private var webReady = false
     private val patternManager = PatternUrlManager(activity.applicationContext)
     private val speedDialManager = SpeedDialAsyncManager(activity.applicationContext)
     private val speedDialHtml = SpeedDialHtml(activity.applicationContext)
@@ -240,6 +242,21 @@ class WebClient(
             controller.toolbarManager.notifyChangeWebState(it)
         }
 
+        if (webReady) applyCookiePolicy()
+
+        resetUserScript(AppPrefs.userjs_enable.get())
+    }
+
+    /**
+     * WebView の読み込みが済んだ（BrowserActivity が最初のタブを作る直前）。CookieManager は WebView の起動を
+     * 画面のスレッドで済ませてしまうので、それまでは触らない（Cookie の設定はここで当てる。ページはまだ開いていない）。
+     */
+    fun onWebReady() {
+        webReady = true
+        applyCookiePolicy()
+    }
+
+    private fun applyCookiePolicy() {
         val cookie = if (AppPrefs.private_mode.get())
             AppPrefs.accept_cookie.get() && AppPrefs.accept_cookie_private.get()
         else
@@ -252,8 +269,6 @@ class WebClient(
         controller.tabManager.loadedData.forEach {
             it.mWebView.setAcceptThirdPartyCookies(cookieManager, thirdCookie)
         }
-
-        resetUserScript(AppPrefs.userjs_enable.get())
     }
 
     fun initWebSetting(web: CustomWebView) {

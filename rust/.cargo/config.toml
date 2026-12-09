@@ -5,10 +5,14 @@
 # 注意: 環境変数 RUSTFLAGS を設定すると、ここの rustflags は黙って無視される。CI でも設定しないこと。
 # 公開シンボルは rustc が cdylib 用に絞る（Rust の #[no_mangle] だけ。C の依存は隠れる）。
 # Kotlin との窓口は JNI_OnLoad（RegisterNatives）だけなので、出るのも JNI_OnLoad だけになる。
+# - 読み込み時の書き換え一覧（約4.6万件・arm64 で 1.1 MB）を Android の詰めた形にする（API 23 以上で読める。最低は 26）。
+#   .so が小さくなり、読み込み（dlopen）の書き換えも速くなる。
+# - 中身が同じ関数を1つにまとめる（--icf=all。arm64 で約 0.6 MB 減。--icf=safe は Rust では効かなかった）。
+#   Rust は関数の番地が別々であることを約束しないので、Rust の部分はこれで正しい。
 # 余計な物が出ていないかは tools/check_symbols.py が確かめる（実機テストの組み立ての後にも流れる）。
 [target.aarch64-linux-android]
-rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1"]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1", "-C", "link-arg=-Wl,--pack-dyn-relocs=android", "-C", "link-arg=-Wl,--icf=all"]
 [target.x86_64-linux-android]
-rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1"]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1", "-C", "link-arg=-Wl,--pack-dyn-relocs=android", "-C", "link-arg=-Wl,--icf=all"]
 [target.armv7-linux-androideabi]
-rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1"]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1", "-C", "link-arg=-Wl,--pack-dyn-relocs=android", "-C", "link-arg=-Wl,--icf=all"]

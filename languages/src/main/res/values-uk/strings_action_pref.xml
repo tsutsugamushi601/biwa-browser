@@ -36,8 +36,6 @@
     <string name="action_start_activity_edit_intent">Змінити намір</string>
     <string name="action_start_activity_edit_url">Редагувати адресу запиту</string>
     <string name="action_screenshot_all">Захопити все</string>
-    <string name="action_screenshot_path">Зберегти в каталог</string>
-    <string name="action_screenshot_full_error">Якщо ви хочете використовувати функцію \"Захопити все\", повинно бути ввімкнено “Повільне відображення”.</string>
     <string name="action_mousepointer_backfinish">Вийти, коли натиснута кнопка \"Назад\"</string>
     <string name="action_translate_from">з</string>
     <string name="action_translate_to">на</string>

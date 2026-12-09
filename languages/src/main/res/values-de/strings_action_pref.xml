@@ -36,8 +36,6 @@
     <string name="action_start_activity_edit_intent">Intent bearbeiten</string>
     <string name="action_start_activity_edit_url">URL Abfrage bearbeiten</string>
     <string name="action_screenshot_all">Alles erfassen</string>
-    <string name="action_screenshot_path">Speicherverzeichnis</string>
-    <string name="action_screenshot_full_error">Langsames Rendern muss aktiviert sein, wenn Sie \"Alle erfassen\" verwenden möchten.</string>
     <string name="action_mousepointer_backfinish">Beenden, wenn die Zurück-Taste gedrückt wird.</string>
     <string name="action_translate_from">Von</string>
     <string name="action_translate_to">Auf</string>

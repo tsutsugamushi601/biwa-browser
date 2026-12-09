@@ -413,8 +413,6 @@
         <item>Ocultar barra de navegação</item>
         <item>Ocultar ambas</item>
     </string-array>
-    <string name="pref_slow_rendering">Renderização lenta</string>
-    <string name="pref_slow_rendering_alert">Aviso\nCongelamentos podem ocorrer frequentemente se esta função estiver ativada.\nAlém disso, é necessário reiniciar o navegador desde os apps recentes para alternar esta configuração.\nNÃO recomendamos usar esta função, exceto ao usar captura de todas capturas de tela.</string>
     <string name="browser_settings">Configurações de navegador</string>
     <string name="pref_basic_settings">Configurações básicas</string>
     <string name="pref_white_url_box">Mostrar caixa do URL</string>

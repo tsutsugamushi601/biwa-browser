@@ -158,14 +158,14 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     private val saveTabsRunnable = object : Runnable {
         override fun run() {
-            tabManagerIn.saveData()
+            if (tabsReady) tabManagerIn.saveData()
 
             val delay = AppPrefs.auto_tab_save_delay.get()
             if (delay > 0)
                 handler.postDelayed(this, (delay * 1000).toLong())
         }
     }
-    private val saveAfterTabSwitch = Runnable { tabManagerIn.saveData() }
+    private val saveAfterTabSwitch = Runnable { if (tabsReady) tabManagerIn.saveData() }
     private val takeCurrentTabScreen = Runnable {
         tabManagerIn.currentTabData?.run {
             if (isShotThumbnail) {
@@ -249,6 +249,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     private var scrollSlop: Int = 0
 
     private var isActivityDestroyed = false
+
+    /** 保存したタブを戻し終えたか（[onWebReady]）。それまではタブを保存しない（空で上書きしない）・届いた URL は取っておく */
+    private var tabsReady = false
+    private val pendingIntents = ArrayList<Intent>()
+    private val webReadyFallback = Runnable { onWebReady() }
     private var isResumed = false
     override var isActivityPaused: Boolean = true
         private set
@@ -310,12 +315,21 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         // WebView の読み込みの残り（画面のスレッドの仕事）は最初の画面を描いた後に流す。
         // セーフブラウジングは各 WebView の設定（safeBrowsingEnabled）が受け持つので、
         // 起動の途中で startSafeBrowsing（非推奨・画面のスレッドを止める）は呼ばない。
+        // 最初のタブ（WebView）も、WebView の読み込みが済んでから作る（下の onWebReady）。前は最初の画面の前に
+        // 作っていて、裏で準備中の WebView の起動を画面のスレッドが待っていた（起動が約 30 ms 遅れていた）
         OneShotPreDrawListener.add(binding.root) {
             binding.root.post {
-                WebViewWarmup.afterFirstFrame(applicationContext)
-                Speculation.configure(applicationContext)
+                WebViewWarmup.afterFirstFrame(applicationContext) {
+                    handler.post {
+                        if (isActivityDestroyed) return@post
+                        Speculation.configure(applicationContext)
+                        onWebReady()
+                    }
+                }
             }
         }
+        // 万一 WebView から知らせが来なくても、タブは必ず作る
+        handler.postDelayed(webReadyFallback, WEB_READY_TIMEOUT_MS)
         // 検索画面が「いちばん有力な候補」を今のタブの裏で描いておけるように
         Speculation.attach(speculationTab)
 
@@ -383,24 +397,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         onPreferenceReset()
 
         if (savedInstanceState != null) {
+            // 作り直し（回転・メモリ不足のあと）。WebView は読み込み済みのことが多いので、すぐ戻す
+            tabsReady = true
+            webClient.onWebReady()
             restoreWebState()
-        } else {
-            val cookie = CookieManager.getInstance()
-            cookie.removeSessionCookies(null)
-
-            tabManagerIn.loadData()
-            if (tabManagerIn.size() > 0 && tabManagerIn.currentTabNo >= 0 && tabManagerIn.currentTabNo < tabManagerIn.size()) {
-                setCurrentTab(tabManagerIn.currentTabNo)
-                toolbar.scrollTabTo(tabManagerIn.currentTabNo)
-            }
-
-            handleIntent(intent)
-        }
-
-        if (tabManagerIn.isEmpty) {
-            val tab = addNewTab(TabType.DEFAULT)
-            setCurrentTab(0)
-            loadUrl(tab, AppPrefs.home_page.get())
+            openHomeIfNoTab()
         }
         toolbar.notifyChangeWebState()
 
@@ -419,6 +420,44 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (savedInstanceState == null) {
             AiOnboarding.startIfNeeded(this) { reloadAllPreferences() }
         }
+    }
+
+    /**
+     * WebView の読み込みが済んだ（最初の画面の後）。保存したタブを戻し、起動時に渡された URL を開く。
+     * それまでに届いた URL（onNewIntent）もここで開く。2回目からは何もしない。
+     */
+    private fun onWebReady() {
+        if (tabsReady || isActivityDestroyed) return
+        tabsReady = true
+        handler.removeCallbacks(webReadyFallback)
+        webClient.onWebReady()
+        CookieManager.getInstance().removeSessionCookies(null)
+
+        tabManagerIn.loadData()
+        if (tabManagerIn.size() > 0 && tabManagerIn.currentTabNo >= 0 && tabManagerIn.currentTabNo < tabManagerIn.size()) {
+            setCurrentTab(tabManagerIn.currentTabNo)
+            toolbar.scrollTabTo(tabManagerIn.currentTabNo)
+        }
+        handleIntent(intent)
+        pendingIntents.forEach { handleIntent(it) }
+        pendingIntents.clear()
+        openHomeIfNoTab()
+        toolbar.notifyChangeWebState()
+
+        val tab = tabManagerIn.currentTabData ?: return
+        if (isActivityPaused) {
+            // 準備の間にアプリの裏へ回った。onStop と同じに止めておく（onStart で戻る）
+            pauseCurrentTabInBackground()
+        } else {
+            webClient.resumeWebViewTimers(tab)
+        }
+    }
+
+    private fun openHomeIfNoTab() {
+        if (!tabManagerIn.isEmpty) return
+        val tab = addNewTab(TabType.DEFAULT)
+        setCurrentTab(0)
+        loadUrl(tab, AppPrefs.home_page.get())
     }
 
     override fun onStart() {
@@ -502,7 +541,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         tabListView?.closeSnackBar()
 
         handler.removeCallbacks(saveAfterTabSwitch)
-        tabManagerIn.saveData()
+        if (tabsReady) tabManagerIn.saveData()
         handler.removeCallbacks(saveTabsRunnable)
         faviconManager.save()
 
@@ -589,6 +628,10 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (!tabsReady) {
+            pendingIntents += intent
+            return
+        }
         handleIntent(intent)
     }
 
@@ -598,7 +641,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     private fun saveWebState(): Boolean {
-        if (isActivityDestroyed)
+        if (isActivityDestroyed || !tabsReady)
             return false
         tabListView?.run {
             closeSnackBar()
@@ -1649,7 +1692,10 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
         handler.removeCallbacks(saveTabsRunnable)
         handler.removeCallbacks(saveAfterTabSwitch)
-        if (AppPrefs.save_last_tabs.get() && finish_clear and 0x1000 == 0) {
+        handler.removeCallbacks(webReadyFallback)
+        if (!tabsReady) {
+            // タブを戻す前に閉じた。保存してあるタブはそのまま残す
+        } else if (AppPrefs.save_last_tabs.get() && finish_clear and 0x1000 == 0) {
             tabManagerIn.saveData()
         } else if (AppPrefs.save_pinned_tabs.get()) {
             tabManagerIn.clearExceptPinnedTab()
@@ -2187,6 +2233,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         private const val RENDERER_CRASH_WINDOW_MS = 60_000L
         private const val RENDERER_CRASH_LIMIT = 2
         private const val SAVE_AFTER_TAB_SWITCH_DELAY_MS = 500L
+        /** WebView の読み込みの知らせを待つ上限。過ぎたらその場でタブを作る（前と同じ、画面のスレッドで読み込む） */
+        private const val WEB_READY_TIMEOUT_MS = 3_000L
         private const val TAG = "BrowserActivity"
         /** VIDEO_SIZE_SCRIPT の答え（[幅,高さ]）を読む */
         private val VIDEO_SIZE_RESULT = Regex("""\[\s*(\d+)\s*,\s*(\d+)\s*]""")

@@ -413,8 +413,6 @@
         <item>Скрыть панель навигации</item>
         <item>Скрыть обе панели</item>
     </string-array>
-    <string name="pref_slow_rendering">Медленная визуализация</string>
-    <string name="pref_slow_rendering_alert">\"Внимание!\nМожет часто возникать замораживание, если эта функция включена.\nКроме того, для переключения этого параметра необходимо удалить браузер списка из последних приложений.\nМы НЕ рекомендуем использовать эту функцию, кроме использования захвата всех скриншотов.\"</string>
     <string name="browser_settings">Настройки обозревателя</string>
     <string name="pref_basic_settings">Основные настройки</string>
     <string name="pref_white_url_box">Показывать поле адреса</string>

@@ -30,7 +30,6 @@
     <string name="confirm">確認</string>
     <string name="confirm_delete_action">このアクションを削除しますか？</string>
     <string name="confirm_delete_history">この履歴を削除しますか？</string>
-    <string name="confirm_delete_all_history">履歴を全て削除しますか？</string>
     <string name="confirm_delete_all_displayed_item">表示中の履歴を全て削除しますか？</string>
     <string name="confirm_delete_all_favicon">ファビコンを全て削除しますか？</string>
     <string name="confirm_delete_bookmark">このブックマークを削除しますか？</string>
@@ -44,7 +43,6 @@
         <item quantity="other">選択したアイテムを削除してもよろしいですか？</item>
     </plurals>
     <string name="delete_history">履歴の削除</string>
-    <string name="delete_all_history">履歴の全削除</string>
     <string name="delete_all_displayed_item">表示中の履歴を全削除</string>
     <string name="delete_all_favicon">ファビコンの全削除</string>
     <string name="delete_bookmark">ブックマークの削除</string>
@@ -149,8 +147,6 @@
     <string name="cancel_download">ダウンロードの中止</string>
     <string name="clear_download">リストから削除</string>
     <string name="delete_download">ファイルを削除</string>
-    <string name="ssl_error_title">セキュリティ警告</string>
-    <string name="ssl_error_mes">このサイトのセキュリティ証明書には問題があります。\n%1$s\n続けますか？</string>
     <string name="ssl_error_certificate_date_invalid">証明書の日付が無効です</string>
     <string name="ssl_error_certificate_expired">証明書の有効期限が切れています</string>
     <string name="ssl_error_certificate_expired_info">有効期間の終了=</string>
@@ -321,8 +317,6 @@
     <string name="favicon_cache">ファビコンキャッシュ</string>
     <string name="untitled">無題</string>
     <string name="loading_failed">ページから何も読み込めませんでした。</string>
-    <string name="font_not_found">フォントファイルが見つかりません</string>
-    <string name="font_error">このファイルはフォントではありません</string>
     <string name="read_it_later">あとで読む</string>
     <string name="navigate_lock">ナビゲートロック</string>
     <string name="add_to_top">先頭に追加</string>

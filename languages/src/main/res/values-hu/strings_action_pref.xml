@@ -36,8 +36,6 @@
     <string name="action_start_activity_edit_intent">Feladat szerkesztése</string>
     <string name="action_start_activity_edit_url">URL kérés szerkesztése</string>
     <string name="action_screenshot_all">Összes elfogása</string>
-    <string name="action_screenshot_path">Mappa mentése</string>
-    <string name="action_screenshot_full_error">A lassú renderelést engedélyezni kell, ha az \"Összes elfogása\" funkciót akarja használni.</string>
     <string name="action_mousepointer_backfinish">Befejezés a vissza gomb megnyomásakor</string>
     <string name="action_translate_from">Innen</string>
     <string name="action_translate_to">Ide</string>

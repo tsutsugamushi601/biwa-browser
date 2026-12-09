@@ -31,7 +31,6 @@
     <string name="confirm">Onayla</string>
     <string name="confirm_delete_action">Bu eylem silinsin mi?</string>
     <string name="confirm_delete_history">Bu geçmiş silinsin mi?</string>
-    <string name="confirm_delete_all_history">Tüm geçmiş silinsin mi?</string>
     <string name="confirm_delete_all_displayed_item">Görüntülenen tüm öğeler silinsin mi?</string>
     <string name="confirm_delete_all_favicon">Tüm faviconlar silinsin mi?</string>
     <string name="confirm_delete_bookmark">Bu yer imi silinsin mi?</string>
@@ -40,7 +39,6 @@
     <string name="confirm_delete_gesture">Bu hareket silinsin mi?</string>
     <string name="confirm_delete_search_url">Bu arama URL\'si silinsin mi?</string>
     <string name="delete_history">Geçmişi sil</string>
-    <string name="delete_all_history">Tüm geçmişi sil</string>
     <string name="delete_all_displayed_item">Görüntülenen tüm öğeleri sil</string>
     <string name="delete_all_favicon">Tüm faviconları sil</string>
     <string name="delete_bookmark">Yer imini sil</string>
@@ -144,8 +142,6 @@
     <string name="cancel_download">İndirmeyi iptal et</string>
     <string name="clear_download">Listeden kaldır</string>
     <string name="delete_download">Dosyayı sil</string>
-    <string name="ssl_error_title">Güvenlik uyarısı</string>
-    <string name="ssl_error_mes">Bu sitenin güvenlik sertifikasıyla ilgili sorunları var.\n%1$s\nDevam edilsin mi?</string>
     <string name="ssl_error_certificate_date_invalid">Sertifikanın tarihi geçersiz</string>
     <string name="ssl_error_certificate_expired">Sertifikanın süresi doldu</string>
     <string name="ssl_error_certificate_expired_info">Geçerlilik süresi sonu=</string>
@@ -271,8 +267,6 @@
     <string name="favicon_cache">Favicon önbellekleri</string>
     <string name="untitled">Başlıksız</string>
     <string name="loading_failed">Sayfadan hiçbir şey yüklenemedi.</string>
-    <string name="font_not_found">Yazıtipi dosyası yok</string>
-    <string name="font_error">Bu dosya bir yazı tipi değil</string>
     <string name="read_it_later">Sonra oku</string>
     <string name="navigate_lock">Gezinti kilidi</string>
     <string name="add_to_top">En üste ekle</string>

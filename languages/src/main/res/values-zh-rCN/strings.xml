@@ -31,7 +31,6 @@
     <string name="confirm">确定</string>
     <string name="confirm_delete_action">删除此行为？</string>
     <string name="confirm_delete_history">删除此历史记录？</string>
-    <string name="confirm_delete_all_history">删除所有历史记录？</string>
     <string name="confirm_delete_all_displayed_item">删除所有显示的项目？</string>
     <string name="confirm_delete_all_favicon">删除所有网站图标？</string>
     <string name="confirm_delete_bookmark">删除此书签？</string>
@@ -40,7 +39,6 @@
     <string name="confirm_delete_gesture">删除此手势？</string>
     <string name="confirm_delete_search_url">删除此搜索地址？</string>
     <string name="delete_history">删除此历史记录？</string>
-    <string name="delete_all_history">删除所有历史记录？</string>
     <string name="delete_all_displayed_item">删除所有显示的项目？</string>
     <string name="delete_all_favicon">删除所有网站图标</string>
     <string name="delete_bookmark">删除书签</string>
@@ -144,8 +142,6 @@
     <string name="cancel_download">取消下载</string>
     <string name="clear_download">从列表中移除</string>
     <string name="delete_download">删除文件</string>
-    <string name="ssl_error_title">安全警告</string>
-    <string name="ssl_error_mes">此网站的安全证书存在问题。\n%1$s\n是否要继续？</string>
     <string name="ssl_error_certificate_date_invalid">证书日期无效</string>
     <string name="ssl_error_certificate_expired">证书已过期</string>
     <string name="ssl_error_certificate_expired_info">有效期结束=</string>
@@ -271,8 +267,6 @@
     <string name="favicon_cache">网站图标缓存</string>
     <string name="untitled">无标题</string>
     <string name="loading_failed">无法从页面中加载任何内容。</string>
-    <string name="font_not_found">未找到字体文件</string>
-    <string name="font_error">此文件不是字体文件</string>
     <string name="read_it_later">稍后阅读</string>
     <string name="navigate_lock">导航锁定</string>
     <string name="add_to_top">添加至顶部</string>
