@@ -417,10 +417,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
         // 初回の軽いセットアップ（飛ばせる）。プリセットを写したらブラウザの設定を読み直す
         if (savedInstanceState == null) {
-            AiOnboarding.startIfNeeded(this) {
-                AppData.init(applicationContext, moshi, abpDatabase)
-                onPreferenceReset()
-            }
+            AiOnboarding.startIfNeeded(this) { reloadAllPreferences() }
         }
     }
 
@@ -1017,6 +1014,11 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         }
 
         uiController.updateConfigure()
+    }
+
+    override fun reloadAllPreferences() {
+        AppData.init(applicationContext, moshi, abpDatabase)
+        onPreferenceReset()
     }
 
     private fun onPreferenceReset() {

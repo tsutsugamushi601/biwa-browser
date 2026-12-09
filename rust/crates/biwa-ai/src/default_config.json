@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "active_preset_id": "standard_simple",
+  "active_preset_id": "qc_standard",
   "default_llm_profile_id": "main",
   "presets": {
+    "qc_standard": {
+      "name": "クイックコントロール（おすすめ）",
+      "description": "画面の端から指を入れると、よく使う操作とAIが2列の輪で出る。下のバーとページめくりもそのまま使える",
+      "ui_mode": "simple",
+      "enabled_action_ids": ["builtin_back", "builtin_reload", "builtin_close_tab", "builtin_new_tab", "builtin_tab_list", "builtin_scroll_top", "builtin_scroll_bottom", "ai_quick_summary", "ai_selection_explain", "ai_translate", "mcp_save_clip"],
+      "gesture_sensitivity": 1.0,
+      "features": { "quick_control": true, "flick": false, "multi_finger_gesture": false, "toolbar_bottom": true }
+    },
+    "super_simple": {
+      "name": "超シンプル",
+      "description": "ボタンを押すだけ。ジェスチャーやクイックコントロールは使わず、誤操作がいちばん起きにくい",
+      "ui_mode": "simple",
+      "enabled_action_ids": ["builtin_back", "builtin_tabs", "ai_quick_summary", "ai_translate"],
+      "gesture_sensitivity": 0.8,
+      "features": { "quick_control": false, "flick": false, "multi_finger_gesture": false, "toolbar_bottom": true }
+    },
+    "gesture_focus": {
+      "name": "ジェスチャー重視",
+      "description": "ページを本のようにめくって戻る・進む、ダブルタップしてはじく、AIボタンを上下左右にはじく。指の動きで操作する",
+      "ui_mode": "full_custom",
+      "enabled_action_ids": ["*"],
+      "gesture_sensitivity": 1.0,
+      "features": { "quick_control": false, "flick": false, "multi_finger_gesture": false, "toolbar_bottom": true }
+    },
     "standard_simple": {
       "name": "標準（シンプル）",
       "description": "迷わずすぐ使える基本操作と厳選AIアクション",
@@ -75,7 +99,7 @@
     {
       "id": "ai_quick_summary",
       "label": "要点まとめ",
-      "icon": "auto_awesome",
+      "icon": "summarize",
       "spec": {
         "type": "ai_prompt",
         "context": {
@@ -218,9 +242,8 @@
     "quick_controls": {
       "right_edge": {
         "columns": [
-          ["builtin_back", "builtin_reload", "builtin_close_tab"],
-          ["ai_quick_summary", "ai_compare_tabs", "pipe_summarize_and_save"],
-          ["builtin_tab_list", "builtin_settings"]
+          ["builtin_scroll_top", "builtin_back", "builtin_reload", "builtin_close_tab", "builtin_scroll_bottom"],
+          ["builtin_tab_list", "ai_quick_summary", "ai_translate", "ai_selection_explain", "builtin_new_tab"]
         ]
       }
     },

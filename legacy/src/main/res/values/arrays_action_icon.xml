@@ -68,6 +68,7 @@
         <item>@drawable/ic_skip_next_white_24dp</item>
         <item>@drawable/ic_redo_white_24dp</item>
         <item>@drawable/ic_content_copy_white_24dp</item>
+        <item>@drawable/ic_list_white_24dp</item>
         <item>@drawable/ic_search_white_24dp</item>
         <item>@drawable/ic_content_paste_white_24dp</item>
         <item>@drawable/ic_content_paste_white_24dp</item>
@@ -129,5 +130,7 @@
         <item>@drawable/ic_baseline_dark_mode_24</item>
         <item>@drawable/ic_ai_white_24dp</item>
         <item>@drawable/ic_ai_menu_white_24dp</item>
+        <item>@drawable/ic_search_white_24dp</item>
+        <item>@drawable/ic_help_outline_white_24dp</item>
     </array>
 </resources>

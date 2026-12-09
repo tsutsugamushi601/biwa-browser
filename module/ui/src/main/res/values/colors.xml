@@ -23,8 +23,8 @@
     <color name="toolbar_text_color">#FFEEEEEE</color>
     <color name="web_gesture_color">#48FFFF00</color>
     <color name="add_gesture_color">#FFFFFF00</color>
-    <color name="qc_normal">#E02A96BC</color>
-    <color name="qc_selected">#F01A5B73</color>
+    <color name="qc_normal">#E61C1C1E</color>
+    <color name="qc_selected">#F24A4A50</color>
     <color name="yuzu_orange">#FFF6BC1E</color>
     <color name="action_mode_background">#0d87c6</color>
     <color name="browser_primary_dark">#101010</color>

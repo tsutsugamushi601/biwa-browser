@@ -49,6 +49,9 @@ const MAX_NAME_CHARS: usize = 80;
 const MAX_TEXT_CHARS: usize = 20_000;
 const MAX_ACTIONS: usize = 300;
 const MAX_PRESETS: usize = 50;
+
+/// 2026-12-09 に足した構成。前の版の設定には無いので、読み込むときに足す。
+const LATER_BUILTIN_PRESETS: &[&str] = &["qc_standard", "super_simple", "gesture_focus"];
 const MAX_PROFILES: usize = 50;
 const MAX_PIPELINE_STEPS: usize = 8;
 pub const MAX_CONTEXT_CHARS: u32 = 200_000;
@@ -579,6 +582,23 @@ impl BiwaConfig {
         let warnings = c.normalize();
         c.validate()?;
         Ok((c, warnings))
+    }
+
+    /// あとから増やした組み込みの構成（プリセット）を、前の版から使っている設定にも足す。
+    /// 既にある ID には触れない（利用者や AI が直した中身を残す）。上限を超えるなら足さない。
+    pub fn add_missing_builtin_presets(&mut self) -> bool {
+        let mut added = false;
+        let builtin = Self::builtin_default();
+        for id in LATER_BUILTIN_PRESETS {
+            if self.presets.contains_key(*id) || self.presets.len() >= MAX_PRESETS {
+                continue;
+            }
+            if let Some(p) = builtin.presets.get(*id) {
+                self.presets.insert((*id).to_owned(), p.clone());
+                added = true;
+            }
+        }
+        added
     }
 
     pub fn to_json(&self) -> String {

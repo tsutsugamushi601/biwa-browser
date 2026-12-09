@@ -22,9 +22,11 @@ import jp.hazuki.yuzubrowser.bookmark.repository.BookmarkManager
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.action.Action
 import jp.hazuki.yuzubrowser.legacy.action.SingleAction
+import jp.hazuki.yuzubrowser.legacy.action.item.AiSingleAction
 import jp.hazuki.yuzubrowser.legacy.action.item.CustomSingleAction
 import jp.hazuki.yuzubrowser.legacy.action.item.WebScrollSingleAction
 import jp.hazuki.yuzubrowser.legacy.action.item.startactivity.StartActivitySingleAction
+import jp.hazuki.yuzubrowser.legacy.ai.AiIcons
 import jp.hazuki.yuzubrowser.legacy.browser.BrowserInfo
 import jp.hazuki.yuzubrowser.legacy.utils.graphics.SimpleLayerDrawable
 import jp.hazuki.yuzubrowser.legacy.utils.graphics.TabListActionTextDrawable
@@ -245,9 +247,13 @@ class ActionIconManager(val info: BrowserInfo) {
             SingleAction.READ_IT_LATER -> return info.resourcesByInfo.getDrawable(R.drawable.ic_watch_later_white_24dp, info.themeByInfo)
             SingleAction.READ_IT_LATER_LIST -> return info.resourcesByInfo.getDrawable(R.drawable.ic_read_it_list_white_24px, info.themeByInfo)
             SingleAction.WEB_THEME -> return info.resourcesByInfo.getDrawable(R.drawable.ic_baseline_dark_mode_24, info.themeByInfo)
-            SingleAction.AI_ACTION -> return info.resourcesByInfo.getDrawable(R.drawable.ic_ai_white_24dp, info.themeByInfo)
+            SingleAction.AI_ACTION -> {
+                val res = (action as? AiSingleAction)?.let { AiIcons.drawableFor(it.actionId) } ?: R.drawable.ic_ai_white_24dp
+                return info.resourcesByInfo.getDrawable(res, info.themeByInfo)
+            }
             SingleAction.AI_MENU -> return info.resourcesByInfo.getDrawable(R.drawable.ic_ai_menu_white_24dp, info.themeByInfo)
             SingleAction.LOCAL_SEARCH -> return info.resourcesByInfo.getDrawable(R.drawable.ic_search_white_24dp, info.themeByInfo)
+            SingleAction.GUIDE -> return info.resourcesByInfo.getDrawable(R.drawable.ic_help_outline_white_24dp, info.themeByInfo)
             else -> {
                 Toast.makeText(info.applicationContextInfo, "Unknown action:" + action.id, Toast.LENGTH_LONG).show()
                 return null

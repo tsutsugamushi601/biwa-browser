@@ -276,14 +276,14 @@ class AiRunner private constructor(private val controller: BrowserController) {
             return
         }
         val actions = summary.actions.filter { it.enabled }
-        val labels = actions.map { if (it.ready) it.label else activity.getString(R.string.ai_menu_not_ready, it.label) } +
-            activity.getString(R.string.agent_title) +
-            activity.getString(R.string.customize_title) +
-            activity.getString(R.string.local_search) +
-            activity.getString(R.string.ai_settings_title)
+        val rows = actions.map { AiIcons.drawableFor(it.id) to (if (it.ready) it.label else activity.getString(R.string.ai_menu_not_ready, it.label)) } +
+            (R.drawable.ic_ai_white_24dp to activity.getString(R.string.agent_title)) +
+            (R.drawable.ic_ai_edit_white_24dp to activity.getString(R.string.customize_title)) +
+            (R.drawable.ic_search_white_24dp to activity.getString(R.string.local_search)) +
+            (R.drawable.ic_settings_white_24dp to activity.getString(R.string.ai_settings_title))
         AlertDialog.Builder(activity)
             .setTitle(R.string.action_ai_menu)
-            .setItems(labels.toTypedArray()) { _, which ->
+            .setAdapter(IconListAdapter(activity, rows)) { _, which ->
                 when {
                     which < actions.size -> run(actions[which].id, target)
                     which == actions.size -> openAgent(target)

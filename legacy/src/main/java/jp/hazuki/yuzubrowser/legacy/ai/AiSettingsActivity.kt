@@ -96,6 +96,9 @@ class AiSettingsActivity : ThemeActivity() {
         column.removeAllViews()
 
         header(R.string.ai_section_preset)
+        item(getString(R.string.ai_guide_item), getString(R.string.ai_guide_item_summary)) {
+            Tutorial.show(this, Tutorial.Kind.AI)
+        }
         val preset = s.presets.firstOrNull { it.id == s.activePresetId }
         item(getString(R.string.ai_preset_current), preset?.name ?: s.activePresetId) {
             AiSetup.choosePreset(this) { render(it) }

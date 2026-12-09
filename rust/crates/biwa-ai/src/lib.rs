@@ -88,7 +88,10 @@ impl AiEngine {
         let mut notes = Vec::new();
         let cfg = match std::fs::read_to_string(&path) {
             Ok(s) => match BiwaConfig::parse(&s) {
-                Ok((c, _)) => c,
+                Ok((mut c, _)) => {
+                    c.add_missing_builtin_presets();
+                    c
+                }
                 Err(e) => {
                     tracing::error!("ai config broken, resetting: {e}");
                     let ts = std::time::SystemTime::now()

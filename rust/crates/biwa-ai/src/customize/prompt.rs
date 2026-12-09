@@ -40,7 +40,7 @@ pub const SYSTEM_PROMPT: &str = r#"あなたは Android ブラウザ「Biwa Brow
     {
       "id": "ai_bullet_summary",
       "label": "箇条書き要約",
-      "icon": "auto_awesome | translate | compare | send | bolt | edit | search",
+      "icon": "auto_awesome | summarize | lightbulb | translate | compare | manage_search | send | bolt | edit | search",
       "spec": {
         "type": "ai_prompt",
         "profile_id": "AI の接続先の id（省略可）",

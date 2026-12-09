@@ -41,14 +41,18 @@ class PieManager(private val context: Context, private val actionController: Act
     val isOpen: Boolean
         get() = pie.isOpen
 
+    private var attached = false
+
     fun attachToLayout(layout: ViewGroup) {
         layout.addView(pie)
         makeItems()
+        attached = true
     }
 
     fun detachFromLayout(layout: ViewGroup) {
         layout.removeView(pie)
         pie.clearItems()
+        attached = false
     }
 
     private fun makeItems() {
@@ -86,6 +90,11 @@ class PieManager(private val context: Context, private val actionController: Act
         get() = if (position != 1) slop else 0
 
     fun onPreferenceReset() {
+        // 構成を選び直した・AI でカスタマイズした などで中身が変わっていることがあるので、並べ直す
+        if (attached) {
+            pie.clearItems()
+            makeItems()
+        }
         val density = context.density
         slop = (AppPrefs.qc_slop.get() * density + 0.5f).toInt()
         position = AppPrefs.qc_position.get()

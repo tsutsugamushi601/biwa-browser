@@ -190,6 +190,8 @@ open class SingleAction : Parcelable {
         const val WEB_THEME = 101060
         const val AI_ACTION = 101070
         const val AI_MENU = 101071
+        /** 使い方の案内と画面の構成（Biwa）。 */
+        const val GUIDE = 101080
         const val LPRESS_OPEN = -10
         const val LPRESS_OPEN_NEW = -11
         const val LPRESS_OPEN_BG = -12

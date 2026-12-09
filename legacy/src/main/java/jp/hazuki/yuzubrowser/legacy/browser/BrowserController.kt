@@ -94,6 +94,9 @@ interface BrowserController : BrowserInfo {
     val tabManager: TabManager
     val superFrameLayoutInfo: CoordinatorLayout
     val activity: AppCompatActivity
+
+    /** 設定を読み直して画面に写す（構成を選び直したあとなど）。 */
+    fun reloadAllPreferences()
     val toolbarManager: ToolbarManager
     val appBarLayout: AppBarLayout
     val currentTabNo: Int

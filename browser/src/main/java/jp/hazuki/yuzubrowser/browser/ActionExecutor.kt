@@ -66,6 +66,7 @@ import jp.hazuki.yuzubrowser.legacy.browser.BrowserManager
 import jp.hazuki.yuzubrowser.legacy.browser.Scripts
 import jp.hazuki.yuzubrowser.legacy.pattern.url.PatternUrlActivity
 import jp.hazuki.yuzubrowser.legacy.ai.AiRunner
+import jp.hazuki.yuzubrowser.legacy.ai.Guide
 import jp.hazuki.yuzubrowser.legacy.action.item.AiSingleAction
 import jp.hazuki.yuzubrowser.legacy.localsearch.PageHtmlHolder
 import jp.hazuki.yuzubrowser.legacy.localsearch.readOuterHtml
@@ -1006,6 +1007,7 @@ class ActionExecutor(
             SingleAction.READ_IT_LATER_LIST -> startActivity(Intent(controller.activity, ReadItLaterActivity::class.java))
             SingleAction.AI_ACTION -> AiRunner.of(controller).run((action as AiSingleAction).actionId, actionTarget)
             SingleAction.AI_MENU -> AiRunner.of(controller).showMenu(actionTarget)
+            SingleAction.GUIDE -> Guide.showMenu(controller.activity) { controller.reloadAllPreferences() }
             SingleAction.LOCAL_SEARCH -> startActivity(Intent(controller.activity, LocalSearchActivity::class.java))
             SingleAction.WEB_THEME -> {
                 val settings = controller.getTab(actionTarget).mWebView.webSettings
