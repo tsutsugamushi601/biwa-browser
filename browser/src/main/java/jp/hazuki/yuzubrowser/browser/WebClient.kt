@@ -1216,7 +1216,8 @@ class WebClient(
     private fun fallBackToHttp(web: CustomWebView, a: HttpsFirst.Attempt, navigationCancelled: Boolean = false) {
         if (!AppPrefs.https_only.get()) {
             HttpsFirst.allowHttp(a.host)
-            web.loadUrl(a.httpUrl)
+            // 読み込み失敗の知らせの中から直接開き直さない（WebView の処理を抜けてから）
+            web.view.post { web.loadUrl(a.httpUrl) }
             return
         }
         AlertDialog.Builder(activity)

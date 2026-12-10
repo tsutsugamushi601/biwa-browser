@@ -171,8 +171,10 @@ open class CustomWebViewClient : WebViewClient() {
         if (request.isForMainFrame && shouldOpenExternally(view, request.url)) return true
         if (request.isForMainFrame) {
             rewriteMainFrameUrl(view, request.url.toString())?.let {
-                // 同じ URL が返ってきたら、この移動を止める（開き直さない）
-                if (it != request.url.toString()) view.loadUrl(it)
+                // 同じ URL が返ってきたら、この移動を止める（開き直さない）。
+                // ここで直接 loadUrl すると、新しい窓（target=_blank rel=noopener）を作っている途中の WebView では
+                // Chromium の中で止まってアプリごと落ちる。この呼び出しを抜けてから開き直す
+                if (it != request.url.toString()) view.post { view.loadUrl(it) }
                 return true
             }
         }
