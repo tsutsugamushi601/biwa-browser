@@ -240,7 +240,7 @@ object AppPrefs {
     @JvmField
     val search_suggest_engine = IntContainer("search_suggest_engine", 0)
     @JvmField
-    val tabs_cache_number = IntContainer("tab_cache_number", 5)
+    val tabs_cache_number = IntContainer("tab_cache_number", 8) // 実際は端末のメモリで絞る（CacheTabManager.liveTabLimit）
     @JvmField
     val rendering = IntContainer("rendering", 0)
     @JvmField

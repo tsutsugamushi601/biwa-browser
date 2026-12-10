@@ -105,6 +105,10 @@ class ClearBrowserDataAlertDialog @JvmOverloads constructor(context: Context, at
                     BrowserHistoryManager.getInstance(con.applicationContext).deleteAll()
                     // 閉じたタブの控えも見たページの記録なので、一緒に消す
                     ClosedTabStore.get(con).clear()
+                    // https で開けず http で開くと覚えたサイトも、見たサイトの記録なので消す
+                    // （browser の HttpsFirst がこの変化を見て、手元の覚えも捨てる）
+                    con.applicationContext.getSharedPreferences("https_first", android.content.Context.MODE_PRIVATE)
+                        .edit().remove("http_hosts").apply() // clear() だと Android 10 以下で変化の知らせが来ない
                 }
                 7 -> con.applicationContext.contentResolver.delete(
                     (con.applicationContext as BrowserApplication).providerManager.suggestProvider.uriLocal, null, null)

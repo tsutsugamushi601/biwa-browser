@@ -509,13 +509,18 @@ class ActionExecutor(
             }
             SingleAction.WEB_RELOAD_STOP -> {
                 val tab = controller.getTab(actionTarget)
-                if (tab.isInPageLoad)
+                if (tab.isInPageLoad) {
+                    HttpsFirst.forget(tab.mWebView.identityId) // 止めた後で http に開き直さない
                     tab.mWebView.stopLoading()
-                else
+                } else {
                     tab.mWebView.reload()
+                }
             }
             SingleAction.WEB_RELOAD -> controller.getTab(actionTarget).mWebView.reload()
-            SingleAction.WEB_STOP -> controller.getTab(actionTarget).mWebView.stopLoading()
+            SingleAction.WEB_STOP -> controller.getTab(actionTarget).mWebView.let {
+                HttpsFirst.forget(it.identityId) // 止めた後で http に開き直さない
+                it.stopLoading()
+            }
             SingleAction.GO_HOME -> controller.loadUrl(controller.getTab(actionTarget), AppPrefs.home_page.get())
             SingleAction.ZOOM_IN -> controller.getTab(actionTarget).mWebView.zoomIn()
             SingleAction.ZOOM_OUT -> controller.getTab(actionTarget).mWebView.zoomOut()

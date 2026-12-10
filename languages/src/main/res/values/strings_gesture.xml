@@ -40,6 +40,7 @@
     <string name="gesture_debug_too_short">Not run: too short (%1$d of %2$d px)</string>
     <string name="gesture_debug_too_long">Not run: took too long (%1$d ms, limit %2$d ms)</string>
     <string name="gesture_debug_not_edge">Not run: did not start in the green area</string>
+    <string name="gesture_debug_qc_edge">Not run: started at the screen edge, which opens the quick control</string>
     <string name="gesture_debug_turn_back">Page turn: back</string>
     <string name="gesture_debug_turn_close_tab">Page turn: close the tab</string>
     <string name="gesture_debug_turn_no_back">Page turn: there is no page to go back to</string>

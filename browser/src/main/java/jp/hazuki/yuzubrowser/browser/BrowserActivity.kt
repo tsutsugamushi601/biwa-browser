@@ -66,6 +66,7 @@ import jp.hazuki.yuzubrowser.browser.connecter.openable.forEach
 import jp.hazuki.yuzubrowser.browser.databinding.BrowserActivityBinding
 import jp.hazuki.yuzubrowser.browser.media.BackgroundMedia
 import jp.hazuki.yuzubrowser.browser.manager.UserActionManager
+import jp.hazuki.yuzubrowser.browser.tab.BackgroundLoads
 import jp.hazuki.yuzubrowser.browser.tab.TabManagerFactory
 import jp.hazuki.yuzubrowser.browser.view.Toolbar
 import jp.hazuki.yuzubrowser.core.eventbus.LocalEventBus
@@ -142,6 +143,13 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
 
     private lateinit var asyncPermissions: AsyncPermissions
     private val handler = Handler(Looper.getMainLooper())
+    /** 裏で開くタブの読み込みは同時に2枚まで（残りは待たせる） */
+    private val backgroundLoads = BackgroundLoads(
+        handler,
+        start = { tab, url -> loadUrl(tab, url, false) },
+        isOpen = { tab -> tabManagerIn.indexOf(tab.id) >= 0 },
+        isLive = { id -> tabManagerIn.loadedData.any { it.id == id } },
+    )
 
     /** タブごとの、表示のプロセスが落ちた時刻（[RENDERER_CRASH_WINDOW_MS] より古い物は捨てる）。 */
     private val rendererCrashes = HashMap<Long, ArrayDeque<Long>>()
@@ -578,6 +586,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         Logger.d(TAG, "onDestroy()")
         BiwaProbe.unwatchFrames(this)
         Speculation.detach(speculationTab)
+        backgroundLoads.clear()
         super.onDestroy()
         destroy()
     }
@@ -701,6 +710,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             closeCustomView() // 全画面の動画は落ちたページの物
             detachWebView(tab, pause = false)
         }
+        backgroundLoads.onFinished(tab) // 裏で読み込んでいた枠を空ける
         tabManagerIn.discardWebView(tab)
         if (isCurrent && !isActivityDestroyed) {
             // 最後に保存した状態（無ければ URL）から作り直して表示する。
@@ -958,6 +968,10 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         binding.pullToRefresh.isRefreshing = false
     }
 
+    override fun onTabPageFinished(tab: MainTabData) {
+        backgroundLoads.onFinished(tab)
+    }
+
     private fun handleIntent(intent: Intent?): Boolean {
         if (intent == null) return false
 
@@ -1120,6 +1134,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         val newTab = tabManagerIn[target]
 
         tabManagerIn.setCurrentTab(target, oldTab, newTab!!)
+        backgroundLoads.onSelected(newTab)
         // Save after the switch has been drawn, and only once when tabs are flipped quickly.
         handler.removeCallbacks(saveAfterTabSwitch)
         handler.postDelayed(saveAfterTabSwitch, SAVE_AFTER_TAB_SWITCH_DELAY_MS)
@@ -1205,8 +1220,10 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         if (tabManagerIn.currentTabData == oldData) {
             setCurrentTab(getNewTabNo(target, oldData))
         }
+        backgroundLoads.onRemoved(oldData)
 
         val oldWeb = oldData.mWebView
+        HttpsFirst.forget(oldWeb.identityId)
         oldWeb.onPause()
 
         if (AppPrefs.save_closed_tab.get()) {
@@ -1679,6 +1696,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             val manager = BrowserHistoryManager.getInstance(this)
             manager.deleteAll()
             closedTabStore.clear()
+            HttpsFirst.clearRemembered()
         }
         if (finish_clear and 0x40 != 0) {
             contentResolver.delete((applicationContext as BrowserApplication).providerManager.suggestProvider.uriLocal, null, null)
@@ -1799,8 +1817,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun openInBackground(url: String, type: Int) {
-        val tab = addNewTab(type)
-        loadUrl(tab, url)
+        backgroundLoads.open(addNewTab(type), url)
     }
 
     private fun openInBackground(webTransport: WebView.WebViewTransport) {
@@ -1836,7 +1853,7 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     }
 
     override fun openInRightBgTab(url: String, type: Int) {
-        loadUrl(openRightBgTab(type), url)
+        backgroundLoads.open(openRightBgTab(type), url)
     }
 
     private fun openInRightBgTab(webTransport: WebView.WebViewTransport) {
@@ -1999,7 +2016,10 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             field = isPrivate
             val noPrivate = !isPrivate
             applyPrivateScreenGuard()
-            if (noPrivate) closedTabStore.clearMemoryOnly()
+            if (noPrivate) {
+                closedTabStore.clearMemoryOnly()
+                HttpsFirst.clearSession() // シークレットの間に覚えた「http で開く」も忘れる
+            }
             val enableCookie = if (isPrivate)
                 AppPrefs.accept_cookie.get() && AppPrefs.accept_cookie_private.get()
             else

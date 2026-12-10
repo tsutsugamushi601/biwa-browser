@@ -72,7 +72,16 @@ class PieManager(private val context: Context, private val actionController: Act
         return item
     }
 
+    /**
+     * 最後に開いた時刻（SystemClock.uptimeMillis）。開いたまま指を遠くへ動かすと閉じて、
+     * その位置から触れ直した形でページへ指を渡す（元の触れた時刻はそのまま）。
+     * その続きをフリックにしないよう、フリックの判定がこれと触れた時刻を比べる。
+     */
+    var lastOpenedAt = 0L
+        private set
+
     override fun onOpen(): Boolean {
+        lastOpenedAt = android.os.SystemClock.uptimeMillis()
         BiwaProbe.event("gesture", "quick_control_open")
         pie.notifyChangeState()
         return true

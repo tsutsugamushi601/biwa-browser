@@ -41,6 +41,8 @@ class MainTabData : TabData {
     private val context: Context
 
     var resetAction: WebSettingResetAction? = null
+    /** 裏で開いたが、まだ読み込みを始めていない URL（browser の BackgroundLoads が順に読み込む）。 */
+    var pendingUrl: String? = null
     var isFinished = false
         private set
     var isStartDocument = false

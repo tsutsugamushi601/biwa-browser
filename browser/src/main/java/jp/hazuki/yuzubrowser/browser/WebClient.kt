@@ -153,6 +153,8 @@ class WebClient(
         AdShieldGuard.init(activity)
         // 「広告ブロックを切ってください」の幕を、聞いてから消す
         WallGuard.install(activity)
+        // https で開けなかったサイトの覚え（7日）を読む
+        HttpsFirst.init(activity)
         // ページの動画・音声の再生をアプリへ知らせる（アプリを閉じても音を続けるため）
         MediaBridge.install()
     }
@@ -347,7 +349,7 @@ class WebClient(
         }
         if (!checkUrl(tab, url, Uri.parse(url))) {
             if (!checkLoadPagePatternMatch(tab, url, handleOpenInBrowser))
-                tab.mWebView.loadUrl(HttpsFirst.upgrade(tab.mWebView.identityId, url, httpsFirstEnabled()) ?: url)
+                tab.mWebView.loadUrl(upgradeToHttps(tab.mWebView, url) ?: url)
         }
     }
 
@@ -405,7 +407,7 @@ class WebClient(
                 // https に上げたサイトが、同じホストの http へ転送して戻してきた（https に対応していない）
                 HttpsFirst.redirectedBackToHttp(web.identityId, target)?.let { a ->
                     if (!AppPrefs.https_only.get()) {
-                        HttpsFirst.allowHttp(a.host)
+                        HttpsFirst.allowHttp(a.host, remember = rememberHttpHosts())
                         return stripped
                     }
                     // 厳格モード: 黙って http で開かず、人に確かめる（同じ URL を返すとこの移動は止まる）
@@ -413,7 +415,7 @@ class WebClient(
                     return url
                 }
             }
-            return HttpsFirst.upgrade(web.identityId, target, httpsFirstEnabled()) ?: stripped
+            return upgradeToHttps(web, target) ?: stripped
         }
 
         override fun shouldOverrideUrlLoading(web: CustomWebView, url: String, uri: Uri): Boolean {
@@ -499,6 +501,7 @@ class WebClient(
             RequestCheckStats.log(adblockStats, miningStats, AdBlockWebBridge.cosmeticRustStats,
                 AdBlockWebBridge.cosmeticAllStats, AdBlockWebBridge.dynamicUiStats, AdBlockWebBridge.dynamicRustStats, AdBlockWebBridge.dynamicAllStats)
             val data = controller.getTabOrNull(web) ?: return
+            controller.onTabPageFinished(data)
             applyUserScript(web, url, UserScript.RunAt.IDLE)
 
             if (controller.isActivityPaused) {
@@ -590,6 +593,8 @@ class WebClient(
         }
 
         override fun doUpdateVisitedHistory(web: CustomWebView, url: String, isReload: Boolean) {
+            // 移動が決まった（サーバーが応えた）: https を試していたなら待ち時間での切り替えをやめる
+            HttpsFirst.onCommitted(web.identityId, url)
             val data = controller.getTabOrNull(web)?.originalUrl ?: return
 
             browserHistoryManager?.add(data)
@@ -1213,9 +1218,38 @@ class WebClient(
     private fun httpsFirstEnabled() =AppPrefs.https_first.get() || AppPrefs.https_only.get()
 
     /** https で開けなかったページを http で開く。「HTTPS のみ」の設定なら、先に人に確かめる。 */
+    /**
+     * http の移動を https に上げるなら、その URL（上げないなら null）。上げたら、応えが来るのを
+     * [HttpsFirst.RESPONSE_TIMEOUT_MS] だけ待ち、来なければ http で開き直す（厳格モードでは待ち続ける）。
+     */
+    private fun upgradeToHttps(web: CustomWebView, url: String): String? {
+        val https = HttpsFirst.upgrade(web.identityId, url, httpsFirstEnabled())
+        if (https == null) {
+            HttpsFirst.onOtherNavigation(web.identityId, url)
+            return null
+        }
+        val a = HttpsFirst.attempt(web.identityId)
+        if (a != null && !AppPrefs.https_only.get()) {
+            web.view.postDelayed({
+                // 人が読み込みを止めた・別のページへ移った・タブを閉じた後は何もしない
+                if (activity.isDestroyed || controller.getTabOrNull(web) == null) return@postDelayed
+                if (web.webView.progress < 100 && HttpsFirst.onTimeout(web.identityId, a)) {
+                    HttpsFirst.allowHttp(a.host) // 遅いだけかもしれないので端末には覚えない
+                    web.stopLoading()
+                    web.loadUrl(a.httpUrl)
+                }
+            }, HttpsFirst.RESPONSE_TIMEOUT_MS)
+        }
+        return https
+    }
+
+    /** https で開けなかったサイトを端末に覚えてよいか（シークレットの間は覚えない）。 */
+    private fun rememberHttpHosts() = !AppPrefs.private_mode.get() && !controller.isPrivateMode
+
     private fun fallBackToHttp(web: CustomWebView, a: HttpsFirst.Attempt, navigationCancelled: Boolean = false) {
         if (!AppPrefs.https_only.get()) {
-            HttpsFirst.allowHttp(a.host)
+            // つながらなかった・証明書が合わなかったサイトは7日覚える（シークレットでは覚えない）
+            HttpsFirst.allowHttp(a.host, remember = rememberHttpHosts())
             // 読み込み失敗の知らせの中から直接開き直さない（WebView の処理を抜けてから）
             web.view.post { web.loadUrl(a.httpUrl) }
             return
@@ -1224,7 +1258,7 @@ class WebClient(
             .setTitle(R.string.https_only_title)
             .setMessage(activity.getString(R.string.https_only_message, a.host))
             .setPositiveButton(R.string.https_only_open_http) { _, _ ->
-                HttpsFirst.allowHttp(a.host)
+                HttpsFirst.allowHttp(a.host, remember = rememberHttpHosts())
                 web.loadUrl(a.httpUrl)
             }
             .setNegativeButton(R.string.https_only_back) { _, _ ->

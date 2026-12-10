@@ -85,6 +85,9 @@ interface BrowserController : BrowserInfo {
     fun adjustBrowserPadding(tab: MainTabData)
     fun onPageFinished()
 
+    /** タブのページの読み込みが終わった（裏のタブも含む）。 */
+    fun onTabPageFinished(tab: MainTabData) {}
+
     /** ページを描く別プロセス（レンダラ）が落ちた。その WebView を捨てて、表示中なら作り直す。 */
     fun onRenderProcessGone(web: CustomWebView, didCrash: Boolean)
     suspend fun requestLocationPermission(): Boolean

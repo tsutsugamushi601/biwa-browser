@@ -567,6 +567,13 @@ class UserActionManager(private val context: Context, private val browser: Brows
             if (took > FLICK_MAX_TIME)
                 return no(R.string.gesture_debug_too_long, took.toInt(), FLICK_MAX_TIME.toInt())
 
+            // 画面の端に触れた指はクイックコントロールが取る。同じなぞりでフリックまで動かさない
+            // （ジェスチャーナビの端末では端をシステムが先に取るので目立たないが、3つのボタンの端末で両方動いた）。
+            // 開いたまま指を遠くへ動かすと、閉じてその位置から触れ直した形で指が渡ってくるので、触れた時刻でも見る
+            if (isPieEnabled && (pieManager.isOpen || e1.downTime <= pieManager.lastOpenedAt ||
+                            e1.x < pieManager.leftEdgeSlop || e1.x > width - pieManager.rightEdgeSlop))
+                return no(R.string.gesture_debug_qc_edge)
+
             if (AppPrefs.flick_edge.get()) {
                 val (leftEdge, rightEdge) = flickEdgeWidths()
                 if (e1.x <= width - rightEdge && e1.x >= leftEdge)
