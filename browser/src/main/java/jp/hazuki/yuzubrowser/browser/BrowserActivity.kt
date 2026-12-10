@@ -442,13 +442,17 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         CookieManager.getInstance().removeSessionCookies(null)
 
         tabManagerIn.loadData()
-        if (tabManagerIn.size() > 0 && tabManagerIn.currentTabNo >= 0 && tabManagerIn.currentTabNo < tabManagerIn.size()) {
-            setCurrentTab(tabManagerIn.currentTabNo)
-            toolbar.scrollTabTo(tabManagerIn.currentTabNo)
-        }
+        // リンクから開かれたときは、先にそのページのタブを開く。前回の今のタブは一覧に戻すだけで、
+        // 選ばれるまで読み込まない（前は同時に読み込み直して、頼まれたページの読み込みと取り合っていた）
+        val restoredNo = tabManagerIn.currentTabNo
         handleIntent(intent)
         pendingIntents.forEach { handleIntent(it) }
         pendingIntents.clear()
+        if (tabManagerIn.currentTabDataIfLoaded == null &&
+            restoredNo >= 0 && restoredNo < tabManagerIn.size() && restoredNo == tabManagerIn.currentTabNo) {
+            setCurrentTab(restoredNo)
+            toolbar.scrollTabTo(restoredNo)
+        }
         openHomeIfNoTab()
         toolbar.notifyChangeWebState()
 
@@ -1130,7 +1134,8 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
     private fun switchTab(target: Int) {
         // 全画面の動画（小窓を含む）はそのタブの物。タブが替わるならやめる（外のアプリからリンクを開いた時など）
         closeCustomView()
-        val oldTab = tabManagerIn.currentTabData
+        // 前のタブの WebView がまだ無いなら作らない（作るとすぐ外すのに、保存したページを読み込み始める）
+        val oldTab = tabManagerIn.currentTabDataIfLoaded
         val newTab = tabManagerIn[target]
 
         tabManagerIn.setCurrentTab(target, oldTab, newTab!!)

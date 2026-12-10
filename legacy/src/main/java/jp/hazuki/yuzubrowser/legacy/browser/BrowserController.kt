@@ -108,6 +108,11 @@ interface BrowserController : BrowserInfo {
         get() = tabManager.size()
     override val currentTabData: MainTabData?
         get() = tabManager.currentTabData
+    override val currentTabDataIfLoaded: MainTabData?
+        get() = tabManager.currentTabDataIfLoaded
+
+    /** そのタブの WebView が生きていれば返す（無ければ作らない）。 */
+    fun getLoadedTabOrNull(target: Int): MainTabData? = tabManager.getIfLoaded(target)
     val pagePaddingHeight: Int
     val actionNameArray: ActionNameMap
     val webRtcRequest: WebRtcRequest

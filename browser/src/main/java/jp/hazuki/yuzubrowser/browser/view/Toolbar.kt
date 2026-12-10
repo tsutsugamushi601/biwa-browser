@@ -86,7 +86,8 @@ class Toolbar(
     }
 
     override fun onChangeCurrentTab(from: Int, to: Int) {
-        val fromTab = controller.getTabOrNull(from)
+        // 前のタブは見た目を戻すだけ。WebView がまだ無いタブを、ここで作って読み込ませない
+        val fromTab = controller.getLoadedTabOrNull(from)
         val toTab = controller.getTabOrNull(to)
 
         val res = controller.resourcesByInfo

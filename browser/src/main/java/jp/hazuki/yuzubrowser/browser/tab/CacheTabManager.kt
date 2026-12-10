@@ -185,6 +185,15 @@ class CacheTabManager internal constructor(
             return get(mCurrentNo)
         }
 
+    override val currentTabDataIfLoaded: MainTabData?
+        get() = getIfLoaded(if (mCurrentNo >= mTabStorage.size()) mTabStorage.indexOf(currentId) else mCurrentNo)
+
+    override fun getIfLoaded(no: Int): MainTabData? {
+        if (no < 0 || no >= mTabStorage.size()) return null
+        val id = mTabStorage.getIndexData(no).id
+        return synchronized(mTabCache) { mTabCache[id] }
+    }
+
     override fun get(no: Int): MainTabData? {
         var index = no
         if (index == mTabStorage.size()) index -= 1
