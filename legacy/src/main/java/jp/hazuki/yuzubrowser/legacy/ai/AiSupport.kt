@@ -80,6 +80,7 @@ object AiBuiltins {
         "builtin_home" to SingleAction.GO_HOME,
         "builtin_new_tab" to SingleAction.NEW_TAB,
         "builtin_close_tab" to SingleAction.CLOSE_TAB,
+        "builtin_restore_tab" to SingleAction.RESTORE_TAB,
         "builtin_tabs" to SingleAction.TAB_LIST,
         "builtin_tab_list" to SingleAction.TAB_LIST,
         "builtin_settings" to SingleAction.SHOW_SETTINGS,
@@ -96,6 +97,9 @@ object AiBuiltins {
         "builtin_menu" to SingleAction.OPEN_OPTIONS_MENU,
         "builtin_ai_menu" to SingleAction.AI_MENU,
     )
+
+    /** 組み込みの操作の ID（AI のアクションでない物）。 */
+    val ids: Set<String> get() = map.keys
 
     /** 設定のアクション ID を Yuzu の操作にする（AI のアクションは AiSingleAction）。 */
     fun toSingleAction(id: String): SingleAction {

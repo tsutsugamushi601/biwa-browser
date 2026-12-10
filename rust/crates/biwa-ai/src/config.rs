@@ -27,6 +27,7 @@ pub const BUILTIN_ACTION_IDS: &[&str] = &[
     "builtin_home",
     "builtin_new_tab",
     "builtin_close_tab",
+    "builtin_restore_tab",
     "builtin_tabs",
     "builtin_tab_list",
     "builtin_settings",
