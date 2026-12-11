@@ -160,7 +160,7 @@
     <string name="core_ai_label_model_list">Model list</string>
     <string name="core_ai_preset_desc_ai_power">(Experimental) All AI actions, external tools and pipelines on buttons and gestures</string>
     <string name="core_ai_preset_desc_full_custom">3-column quick control, button flicks, all actions and pipelines</string>
-    <string name="core_ai_preset_desc_gesture_focus">Turn pages like a book to go back and forward, double-tap and flick to switch tabs, flick the tab button in the bottom bar in any direction. Operate with finger movements</string>
+    <string name="core_ai_preset_desc_gesture_focus">Draw strokes on the page to go back, forward or close tabs, double-tap and flick to switch tabs, flick the tab button in the bottom bar in any direction. Page turning is off because it clashes with drawn gestures</string>
     <string name="core_ai_preset_desc_one_hand">Only actions you can reach with one hand, using the bottom bar and the quick control at the screen edge</string>
     <string name="core_ai_preset_desc_qc_standard">Swipe in from the screen edge to show common actions in a two-column ring. Turn pages to go back and forward. No AI</string>
     <string name="core_ai_preset_desc_research">Summaries, tab comparison and finding related notes in saved pages</string>

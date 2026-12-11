@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">Liste des modèles</string>
     <string name="core_ai_preset_desc_ai_power">(Expérimental) Toutes les actions IA, outils externes et pipelines sur les boutons et les gestes</string>
     <string name="core_ai_preset_desc_full_custom">Contrôle rapide à 3 colonnes, balayages sur les boutons, toutes les actions et tous les pipelines</string>
-    <string name="core_ai_preset_desc_gesture_focus">Tournez les pages comme un livre pour revenir ou avancer, touchez deux fois et balayez pour changer d\'onglet, balayez le bouton d\'onglet dans la barre du bas dans n\'importe quelle direction. Naviguez au doigt</string>
+    <string name="core_ai_preset_desc_gesture_focus">Dessinez sur la page pour reculer, avancer ou fermer l\'onglet, touchez deux fois et balayez pour changer d\'onglet, balayez le bouton d\'onglet dans la barre du bas dans n\'importe quelle direction. Sans tourner les pages, qui gêneraient les gestes dessinés</string>
     <string name="core_ai_preset_desc_one_hand">Uniquement les actions accessibles d\'une seule main, via la barre du bas et le contrôle rapide au bord de l\'écran</string>
     <string name="core_ai_preset_desc_qc_standard">Balayez depuis le bord de l\'écran pour afficher les actions courantes en anneau à deux colonnes. Tournez les pages pour revenir ou avancer. Sans IA</string>
     <string name="core_ai_preset_desc_research">Résumés, comparaison d\'onglets et recherche de notes associées dans les pages enregistrées</string>

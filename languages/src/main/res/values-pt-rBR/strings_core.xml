@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">Lista de modelos</string>
     <string name="core_ai_preset_desc_ai_power">(Experimental) Todas as ações de IA, ferramentas externas e sequências em botões e gestos</string>
     <string name="core_ai_preset_desc_full_custom">Controle rápido de 3 colunas, gestos rápidos de botão, todas as ações e sequências</string>
-    <string name="core_ai_preset_desc_gesture_focus">Vire páginas como um livro para voltar e avançar, toque duas vezes e deslize para trocar de guia, deslize o botão de guias na barra inferior em qualquer direção. Opere com movimentos dos dedos</string>
+    <string name="core_ai_preset_desc_gesture_focus">Desenhe na página para voltar, avançar ou fechar guias, toque duas vezes e deslize para trocar de guia, deslize o botão de guias na barra inferior em qualquer direção. Sem virar páginas, pois conflita com os gestos desenhados</string>
     <string name="core_ai_preset_desc_one_hand">Apenas ações que você alcança com uma mão, usando a barra inferior e o controle rápido na borda da tela</string>
     <string name="core_ai_preset_desc_qc_standard">Deslize da borda da tela para mostrar ações comuns em um anel de duas colunas. Vire páginas para voltar e avançar. Sem IA</string>
     <string name="core_ai_preset_desc_research">Resumos, comparação de guias e busca de notas relacionadas em páginas salvas</string>

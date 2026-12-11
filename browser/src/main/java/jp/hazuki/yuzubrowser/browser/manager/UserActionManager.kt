@@ -61,6 +61,8 @@ class UserActionManager(private val context: Context, private val browser: Brows
     private val gestureDetector = MultiTouchGestureDetector(context, MyGestureListener())
 
     private var mWebGestureManager: GestureManager? = null
+    /** いまのダブルタップの2回目の指が触れた時刻。この指の動きは Web ジェスチャーに渡さない */
+    private var doubleTapDownTime = -1L
     private var multiFingerGestureManager: MultiFingerGestureManager? = null
     private var multiFingerGestureDetector: MultiFingerGestureDetector? = null
 
@@ -308,6 +310,8 @@ class UserActionManager(private val context: Context, private val browser: Brows
     override fun onGesture(overlay: GestureOverlayView, event: MotionEvent) {
         if (event.pointerCount > 1)
             overlay.cancelGesture()//multiple touch is disabled
+        else if (AppPrefs.double_tap_flick_enable.get() && event.downTime == doubleTapDownTime)
+            overlay.cancelGesture() // ダブルタップしてはじく途中の線を、一筆書きとして読まない（両方が動かないように）
     }
 
     override fun onGesturePerformed(overlay: GestureOverlayView?, gesture: Gesture?) {
@@ -612,6 +616,7 @@ class UserActionManager(private val context: Context, private val browser: Brows
         override fun onDoubleTap(e: MotionEvent) = false
 
         override fun onDoubleTapEvent(e: MotionEvent): Boolean {
+            if (e.actionMasked == MotionEvent.ACTION_DOWN) doubleTapDownTime = e.downTime
             val tab = browser.currentTabData ?: return false
 
             tab.mWebView.setDoubleTapFling(e.pointerCount == 1)

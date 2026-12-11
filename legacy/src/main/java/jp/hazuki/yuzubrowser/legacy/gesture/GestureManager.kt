@@ -32,9 +32,14 @@ abstract class GestureManager protected constructor(context: Context, id: Int) {
 
     init {
         val dir = context.getDir("gestures1", Context.MODE_PRIVATE)
-        mLibrary = GestureLibraries.fromFile(File(dir, "$id.lib.dat"))
+        val libFile = File(dir, "$id.lib.dat")
+        val fresh = !libFile.exists()
+        mLibrary = GestureLibraries.fromFile(libFile)
         mDatabase = ActionDatabase(context, File(dir, "$id.list.dat"))
-        if (!load()) {
+        if (fresh) {
+            // 初めて使うとき: Web ジェスチャーにはおすすめの形を入れておく（全部消したあとは入れ直さない）
+            if (id == GESTURE_TYPE_WEB) DefaultWebGestures.seed(this)
+        } else if (!load()) {
             Logger.e(TAG, "init error at constructor")
         }
     }
@@ -47,13 +52,16 @@ abstract class GestureManager protected constructor(context: Context, id: Int) {
         return mLibrary.save()
     }
 
-    fun add(gesture: Gesture, action: Action): Boolean {
+    fun add(gesture: Gesture, action: Action): Boolean = add(listOf(gesture), action)
+
+    /** 見本をいくつも持つ形を1つの操作として足す（どの見本に近くても同じ操作になる） */
+    fun add(gestures: List<Gesture>, action: Action): Boolean {
         val id = mDatabase.add(action)
         if (id < 0) {
             Logger.e(TAG, "Database add error")
             return false
         }
-        mLibrary.addGesture(id.toString(), gesture)
+        gestures.forEach { mLibrary.addGesture(id.toString(), it) }
         if (!save()) {
             Logger.e(TAG, "save error at add")
             return false
@@ -61,9 +69,10 @@ abstract class GestureManager protected constructor(context: Context, id: Int) {
         return true
     }
 
-    fun remove(id: Long, gesture: Gesture): Boolean {
+    fun remove(id: Long, @Suppress("UNUSED_PARAMETER") gesture: Gesture): Boolean {
         mDatabase.remove(id)
-        mLibrary.removeGesture(id.toString(), gesture)
+        // 見本をいくつも持つ形（はじめから入っている形）もあるので、見本ごとまとめて消す
+        mLibrary.removeEntry(id.toString())
         if (!save()) {
             Logger.e(TAG, "save error at remove")
             return false
@@ -73,6 +82,21 @@ abstract class GestureManager protected constructor(context: Context, id: Int) {
 
     fun remove(gesture: GestureItem): Boolean {
         return remove(gesture.id, gesture.gesture)
+    }
+
+    /** [gesture] と見分けがつかない（判定の点数が基準を超える）登録を消す */
+    fun removeSimilar(gesture: Gesture): Boolean {
+        val similar = mLibrary.recognize(gesture).filter { it.score > gestureScore }
+        if (similar.isEmpty()) return true
+        for (prediction in similar) {
+            mLibrary.removeEntry(prediction.name)
+            mDatabase.remove(prediction.name.toLong(10))
+        }
+        if (!save()) {
+            Logger.e(TAG, "save error at removeSimilar")
+            return false
+        }
+        return true
     }
 
     fun updateAction(gesture: GestureItem, action: Action?): Boolean {

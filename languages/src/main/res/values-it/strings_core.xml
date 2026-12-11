@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">Elenco modelli</string>
     <string name="core_ai_preset_desc_ai_power">(Sperimentale) Tutte le azioni IA, gli strumenti esterni e le pipeline su pulsanti e gesti</string>
     <string name="core_ai_preset_desc_full_custom">Controllo rapido a 3 colonne, scorrimenti sui pulsanti, tutte le azioni e le pipeline</string>
-    <string name="core_ai_preset_desc_gesture_focus">Sfoglia le pagine come un libro per andare indietro e avanti, tocca due volte e scorri per cambiare scheda, scorri il pulsante delle schede nella barra inferiore in qualsiasi direzione. Controlla con i movimenti delle dita</string>
+    <string name="core_ai_preset_desc_gesture_focus">Disegna sulla pagina per andare indietro, avanti o chiudere la scheda, tocca due volte e scorri per cambiare scheda, scorri il pulsante delle schede nella barra inferiore in qualsiasi direzione. Niente sfoglio delle pagine, che interferirebbe con i gesti disegnati</string>
     <string name="core_ai_preset_desc_one_hand">Solo azioni raggiungibili con una mano, usando la barra inferiore e il controllo rapido sul bordo dello schermo</string>
     <string name="core_ai_preset_desc_qc_standard">Scorri dal bordo dello schermo per mostrare le azioni comuni in un anello a due colonne. Sfoglia le pagine per andare indietro e avanti. Senza IA</string>
     <string name="core_ai_preset_desc_research">Riassunti, confronto tra schede e ricerca di note correlate nelle pagine salvate</string>

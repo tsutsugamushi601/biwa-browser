@@ -80,7 +80,7 @@ fn preset_description(id: &str) -> Option<String> {
         ),
         "gesture_focus" => tr!(
             "ai_preset_desc_gesture_focus",
-            "ページを本のようにめくって戻る・進む、ダブルタップしてはじいてタブを切り替える、下のバーのタブボタンを上下左右にはじく。指の動きで操作する"
+            "画面に一筆書きして戻る・進む・タブを閉じる、ダブルタップしてはじいてタブを切り替える、下のバーのタブボタンを上下左右にはじく。ページめくりは一筆書きと取り合うので使わない"
         ),
         "standard_simple" => tr!(
             "ai_preset_desc_standard_simple",
