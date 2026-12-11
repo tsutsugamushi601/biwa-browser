@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Aktionen: %1$s</string>
     <string name="ai_back">Zurück</string>
     <string name="ai_skip">Später</string>
-    <string name="ai_default_mark">\" (Standard)\"</string>
+    <string name="ai_default_mark">" (Standard)"</string>
     <string name="ai_not_configured">Noch nicht eingerichtet</string>
     <string name="ai_llm_add">Verbindung hinzufügen</string>
     <string name="ai_llm_edit_title">KI-Verbindung</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">Erlaubte Tools wählen</string>
     <string name="ai_mcp_connecting">Verbinde…</string>
     <string name="ai_mcp_no_tools">Dieser Server hat keine Tools.</string>
-    <string name="ai_mcp_read_only">\" (nur Lesen)\"</string>
+    <string name="ai_mcp_read_only">" (nur Lesen)"</string>
     <string name="ai_mcp_allowed_count">Erlaubte Tools: %1$d</string>
     <string name="ai_export_file">In Datei exportieren</string>
     <string name="ai_export_clipboard">Als Text kopieren</string>

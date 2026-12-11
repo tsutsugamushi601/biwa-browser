@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Ações: %1$s</string>
     <string name="ai_back">Voltar</string>
     <string name="ai_skip">Pular</string>
-    <string name="ai_default_mark">\" (padrão)\"</string>
+    <string name="ai_default_mark">" (padrão)"</string>
     <string name="ai_not_configured">Ainda não configurado</string>
     <string name="ai_llm_add">Adicionar uma conexão</string>
     <string name="ai_llm_edit_title">Conexão de IA</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">Escolher ferramentas permitidas</string>
     <string name="ai_mcp_connecting">Conectando…</string>
     <string name="ai_mcp_no_tools">Este servidor não tem ferramentas.</string>
-    <string name="ai_mcp_read_only">\" (somente leitura)\"</string>
+    <string name="ai_mcp_read_only">" (somente leitura)"</string>
     <string name="ai_mcp_allowed_count">Ferramentas permitidas: %1$d</string>
     <string name="ai_export_file">Exportar para um arquivo</string>
     <string name="ai_export_clipboard">Copiar como texto</string>

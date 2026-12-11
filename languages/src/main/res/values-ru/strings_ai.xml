@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Действия: %1$s</string>
     <string name="ai_back">Назад</string>
     <string name="ai_skip">Пропустить</string>
-    <string name="ai_default_mark">\" (по умолчанию)\"</string>
+    <string name="ai_default_mark">" (по умолчанию)"</string>
     <string name="ai_not_configured">Ещё не настроено</string>
     <string name="ai_llm_add">Добавить подключение</string>
     <string name="ai_llm_edit_title">Подключение ИИ</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">Выбрать разрешённые инструменты</string>
     <string name="ai_mcp_connecting">Подключение…</string>
     <string name="ai_mcp_no_tools">На этом сервере нет инструментов.</string>
-    <string name="ai_mcp_read_only">\" (только чтение)\"</string>
+    <string name="ai_mcp_read_only">" (только чтение)"</string>
     <string name="ai_mcp_allowed_count">Разрешено инструментов: %1$d</string>
     <string name="ai_export_file">Экспорт в файл</string>
     <string name="ai_export_clipboard">Копировать как текст</string>

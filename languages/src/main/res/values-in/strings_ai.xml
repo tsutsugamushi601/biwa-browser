@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Tindakan: %1$s</string>
     <string name="ai_back">Kembali</string>
     <string name="ai_skip">Lewati</string>
-    <string name="ai_default_mark">\" (default)\"</string>
+    <string name="ai_default_mark">" (default)"</string>
     <string name="ai_not_configured">Belum disiapkan</string>
     <string name="ai_llm_add">Tambahkan koneksi</string>
     <string name="ai_llm_edit_title">Koneksi AI</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">Pilih alat yang diizinkan</string>
     <string name="ai_mcp_connecting">Menghubungkan…</string>
     <string name="ai_mcp_no_tools">Server ini tidak memiliki alat.</string>
-    <string name="ai_mcp_read_only">\" (hanya baca)\"</string>
+    <string name="ai_mcp_read_only">" (hanya baca)"</string>
     <string name="ai_mcp_allowed_count">Alat yang diizinkan: %1$d</string>
     <string name="ai_export_file">Ekspor ke file</string>
     <string name="ai_export_clipboard">Salin sebagai teks</string>

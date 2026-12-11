@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">اقدام‌ها: %1$s</string>
     <string name="ai_back">بازگشت</string>
     <string name="ai_skip">رد کردن</string>
-    <string name="ai_default_mark">\" (پیش‌فرض)\"</string>
+    <string name="ai_default_mark">" (پیش‌فرض)"</string>
     <string name="ai_not_configured">هنوز تنظیم نشده است</string>
     <string name="ai_llm_add">افزودن اتصال</string>
     <string name="ai_llm_edit_title">اتصال هوش مصنوعی</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">انتخاب ابزارهای مجاز</string>
     <string name="ai_mcp_connecting">در حال اتصال…</string>
     <string name="ai_mcp_no_tools">این سرور هیچ ابزاری ندارد.</string>
-    <string name="ai_mcp_read_only"> (فقط خواندنی)</string>
+    <string name="ai_mcp_read_only">" (فقط خواندنی)"</string>
     <string name="ai_mcp_allowed_count">ابزارهای مجاز: %1$d</string>
     <string name="ai_export_file">خروجی گرفتن در فایل</string>
     <string name="ai_export_clipboard">کپی به‌صورت متن</string>

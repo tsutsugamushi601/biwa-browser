@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Eylemler: %1$s</string>
     <string name="ai_back">Geri</string>
     <string name="ai_skip">Atla</string>
-    <string name="ai_default_mark">\" (varsayılan)\"</string>
+    <string name="ai_default_mark">" (varsayılan)"</string>
     <string name="ai_not_configured">Henüz ayarlanmadı</string>
     <string name="ai_llm_add">Bağlantı ekle</string>
     <string name="ai_llm_edit_title">AI bağlantısı</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">İzin verilen araçları seçin</string>
     <string name="ai_mcp_connecting">Bağlanıyor…</string>
     <string name="ai_mcp_no_tools">Bu sunucuda araç yok.</string>
-    <string name="ai_mcp_read_only">\" (salt okunur)\"</string>
+    <string name="ai_mcp_read_only">" (salt okunur)"</string>
     <string name="ai_mcp_allowed_count">İzin verilen araçlar: %1$d</string>
     <string name="ai_export_file">Dosyaya aktar</string>
     <string name="ai_export_clipboard">Metin olarak kopyala</string>

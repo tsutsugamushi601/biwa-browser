@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Ekintzak: %1$s</string>
     <string name="ai_back">Atzera</string>
     <string name="ai_skip">Saltatu</string>
-    <string name="ai_default_mark">\" (lehenetsia)\"</string>
+    <string name="ai_default_mark">" (lehenetsia)"</string>
     <string name="ai_not_configured">Oraindik konfiguratu gabe</string>
     <string name="ai_llm_add">Gehitu konexio bat</string>
     <string name="ai_llm_edit_title">AA konexioa</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">Aukeratu baimendutako tresnak</string>
     <string name="ai_mcp_connecting">Konektatzen…</string>
     <string name="ai_mcp_no_tools">Zerbitzari honek ez du tresnarik.</string>
-    <string name="ai_mcp_read_only">\" (irakurtzeko soilik)\"</string>
+    <string name="ai_mcp_read_only">" (irakurtzeko soilik)"</string>
     <string name="ai_mcp_allowed_count">Baimendutako tresnak: %1$d</string>
     <string name="ai_export_file">Esportatu fitxategira</string>
     <string name="ai_export_clipboard">Kopiatu testu gisa</string>

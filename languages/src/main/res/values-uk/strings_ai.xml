@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Дії: %1$s</string>
     <string name="ai_back">Назад</string>
     <string name="ai_skip">Пропустити</string>
-    <string name="ai_default_mark">\" (за замовчуванням)\"</string>
+    <string name="ai_default_mark">" (за замовчуванням)"</string>
     <string name="ai_not_configured">Ще не налаштовано</string>
     <string name="ai_llm_add">Додати підключення</string>
     <string name="ai_llm_edit_title">Підключення ШІ</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">Вибрати дозволені інструменти</string>
     <string name="ai_mcp_connecting">Підключення…</string>
     <string name="ai_mcp_no_tools">На цьому сервері немає інструментів.</string>
-    <string name="ai_mcp_read_only">\" (лише читання)\"</string>
+    <string name="ai_mcp_read_only">" (лише читання)"</string>
     <string name="ai_mcp_allowed_count">Дозволених інструментів: %1$d</string>
     <string name="ai_export_file">Експортувати у файл</string>
     <string name="ai_export_clipboard">Копіювати як текст</string>

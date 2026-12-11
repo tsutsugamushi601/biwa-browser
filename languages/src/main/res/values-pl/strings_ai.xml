@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Akcje: %1$s</string>
     <string name="ai_back">Wstecz</string>
     <string name="ai_skip">Pomiń</string>
-    <string name="ai_default_mark">\" (domyślne)\"</string>
+    <string name="ai_default_mark">" (domyślne)"</string>
     <string name="ai_not_configured">Jeszcze nie skonfigurowano</string>
     <string name="ai_llm_add">Dodaj połączenie</string>
     <string name="ai_llm_edit_title">Połączenie AI</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">Wybierz dozwolone narzędzia</string>
     <string name="ai_mcp_connecting">Łączenie…</string>
     <string name="ai_mcp_no_tools">Ten serwer nie ma żadnych narzędzi.</string>
-    <string name="ai_mcp_read_only">\" (tylko do odczytu)\"</string>
+    <string name="ai_mcp_read_only">" (tylko do odczytu)"</string>
     <string name="ai_mcp_allowed_count">Dozwolone narzędzia: %1$d</string>
     <string name="ai_export_file">Eksportuj do pliku</string>
     <string name="ai_export_clipboard">Kopiuj jako tekst</string>

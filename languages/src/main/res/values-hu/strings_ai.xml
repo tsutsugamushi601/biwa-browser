@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">Műveletek: %1$s</string>
     <string name="ai_back">Vissza</string>
     <string name="ai_skip">Kihagyás</string>
-    <string name="ai_default_mark">\" (alapértelmezett)\"</string>
+    <string name="ai_default_mark">" (alapértelmezett)"</string>
     <string name="ai_not_configured">Még nincs beállítva</string>
     <string name="ai_llm_add">Kapcsolat hozzáadása</string>
     <string name="ai_llm_edit_title">MI-kapcsolat</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">Engedélyezett eszközök kiválasztása</string>
     <string name="ai_mcp_connecting">Csatlakozás…</string>
     <string name="ai_mcp_no_tools">Ezen a kiszolgálón nincsenek eszközök.</string>
-    <string name="ai_mcp_read_only">\" (csak olvasható)\"</string>
+    <string name="ai_mcp_read_only">" (csak olvasható)"</string>
     <string name="ai_mcp_allowed_count">Engedélyezett eszközök: %1$d</string>
     <string name="ai_export_file">Exportálás fájlba</string>
     <string name="ai_export_clipboard">Másolás szövegként</string>

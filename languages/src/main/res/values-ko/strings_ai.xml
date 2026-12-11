@@ -45,7 +45,7 @@
     <string name="ai_preset_preview_actions">액션: %1$s</string>
     <string name="ai_back">뒤로</string>
     <string name="ai_skip">건너뛰기</string>
-    <string name="ai_default_mark">\" (기본값)\"</string>
+    <string name="ai_default_mark">" (기본값)"</string>
     <string name="ai_not_configured">아직 설정되지 않음</string>
     <string name="ai_llm_add">연결 추가</string>
     <string name="ai_llm_edit_title">AI 연결</string>
@@ -98,7 +98,7 @@
     <string name="ai_mcp_choose_tools">허용할 도구 선택</string>
     <string name="ai_mcp_connecting">연결 중…</string>
     <string name="ai_mcp_no_tools">이 서버에는 도구가 없습니다.</string>
-    <string name="ai_mcp_read_only">\" (읽기 전용)\"</string>
+    <string name="ai_mcp_read_only">" (읽기 전용)"</string>
     <string name="ai_mcp_allowed_count">허용된 도구: %1$d개</string>
     <string name="ai_export_file">파일로 내보내기</string>
     <string name="ai_export_clipboard">텍스트로 복사</string>
