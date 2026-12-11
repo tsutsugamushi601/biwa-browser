@@ -369,11 +369,11 @@ class AiSettingsActivity : ThemeActivity() {
             append(getString(R.string.ai_import_counts, r.added.toInt(), r.replaced.toInt(), r.skipped.toInt()))
             if (r.warnings.isNotEmpty()) {
                 append("\n\n").append(getString(R.string.ai_import_warnings)).append("\n")
-                r.warnings.forEach { append("・").append(it).append("\n") }
+                r.warnings.forEach { append(bulletLine(it)).append("\n") }
             }
             if (missingKeys.isNotEmpty()) {
                 append("\n").append(getString(R.string.ai_import_need_keys)).append("\n")
-                missingKeys.forEach { append("・").append(it).append("\n") }
+                missingKeys.forEach { append(bulletLine(it)).append("\n") }
             }
         }
         AlertDialog.Builder(this)

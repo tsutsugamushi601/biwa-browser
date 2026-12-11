@@ -137,7 +137,7 @@ fn pattern_compile<'local>(env: &mut Env<'local>, _c: JClass<'local>, source: JS
         Ok(None) => Ok(0),
         Err(e) => Err(Fail::Core(CoreError::user(
             UserFriendlyErrorCode::InvalidPattern,
-            e.to_string(),
+            biwa_i18n::tr!("ffi_bad_pattern", "パターンを読めません: %1$s", e.0),
             "パターンを直す",
         ))),
     }
@@ -314,7 +314,10 @@ fn bookmark_parse<'local>(
     let nodes = bookmark::parse_netscape(&html).map_err(|e| match e {
         BookmarkError::NotNetscape => CoreError::user(
             UserFriendlyErrorCode::ContentNotReadable,
-            e.to_string(),
+            biwa_i18n::tr!(
+                "ffi_not_bookmark_html",
+                "ブックマークの HTML（Netscape 形式）ではありません"
+            ),
             "ブラウザが書き出した HTML を選ぶ",
         ),
     })?;

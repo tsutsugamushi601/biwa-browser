@@ -10,6 +10,7 @@
 
 use super::AgentAction;
 use super::snapshot::{PageElement, PageSnapshot};
+use biwa_i18n::tr;
 
 /// 確認が要る理由の種類。
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -40,14 +41,14 @@ impl RiskKind {
         }
     }
 
-    pub fn label(self) -> &'static str {
+    pub fn label(self) -> String {
         match self {
-            Self::Submit => "情報の送信",
-            Self::Purchase => "購入・支払い・申し込み",
-            Self::Publish => "投稿・公開",
-            Self::Delete => "削除・退会・解約",
-            Self::CrossOrigin => "別のサイトへの移動・送信",
-            Self::PageTool => "ページの機能（WebMCP）による書き込み",
+            Self::Submit => tr!("ai_risk_submit", "情報の送信"),
+            Self::Purchase => tr!("ai_risk_purchase", "購入・支払い・申し込み"),
+            Self::Publish => tr!("ai_risk_publish", "投稿・公開"),
+            Self::Delete => tr!("ai_risk_delete", "削除・退会・解約"),
+            Self::CrossOrigin => tr!("ai_risk_cross_origin", "別のサイトへの移動・送信"),
+            Self::PageTool => tr!("ai_risk_page_tool", "ページの機能（WebMCP）による書き込み"),
         }
     }
 
@@ -158,16 +159,25 @@ pub fn evaluate(action: &AgentAction, page: &PageSnapshot, allowed: &[String]) -
     match action {
         AgentAction::Scroll { .. } | AgentAction::Back | AgentAction::Done { .. } => Verdict::Allow,
         AgentAction::Navigate { url } => match origin_of(url) {
-            None => Verdict::Block { reason: "http・https 以外のアドレスへは移動できません".into() },
+            None => Verdict::Block {
+                reason: tr!(
+                    "ai_block_non_http_nav",
+                    "http・https 以外のアドレスへは移動できません"
+                ),
+            },
             Some(o) if is_allowed(&o) => Verdict::Allow,
             Some(o) => Verdict::Confirm { kind: RiskKind::CrossOrigin, target_origin: o },
         },
         AgentAction::Click { id } => {
             let Some(e) = page.element(*id) else {
-                return Verdict::Block { reason: format!("[{id}] はページにありません") };
+                return Verdict::Block {
+                    reason: tr!("ai_block_no_element", "[%1$s] はページにありません", id),
+                };
             };
             if e.disabled {
-                return Verdict::Block { reason: format!("[{id}] は今は押せません") };
+                return Verdict::Block {
+                    reason: tr!("ai_block_disabled_click", "[%1$s] は今は押せません", id),
+                };
             }
             // リンク先・フォームの送り先が別のサイト
             for target in [&e.href, &e.form_action] {
@@ -189,7 +199,12 @@ pub fn evaluate(action: &AgentAction, page: &PageSnapshot, allowed: &[String]) -
                     Some(_) => {}
                     // data: や intent: などへのリンク
                     None if !e.href.is_empty() && target == &e.href => {
-                        return Verdict::Block { reason: "http・https 以外のリンクは開けません".into() };
+                        return Verdict::Block {
+                            reason: tr!(
+                                "ai_block_non_http_link",
+                                "http・https 以外のリンクは開けません"
+                            ),
+                        };
                     }
                     None => {}
                 }
@@ -205,18 +220,31 @@ pub fn evaluate(action: &AgentAction, page: &PageSnapshot, allowed: &[String]) -
         }
         AgentAction::Type { id, enter, .. } | AgentAction::Select { id, enter, .. } => {
             let Some(e) = page.element(*id) else {
-                return Verdict::Block { reason: format!("[{id}] はページにありません") };
+                return Verdict::Block {
+                    reason: tr!("ai_block_no_element", "[%1$s] はページにありません", id),
+                };
             };
             if e.disabled {
-                return Verdict::Block { reason: format!("[{id}] は今は入力できません") };
+                return Verdict::Block {
+                    reason: tr!("ai_block_disabled_input", "[%1$s] は今は入力できません", id),
+                };
             }
             if is_sensitive_field(e) {
                 return Verdict::Block {
-                    reason: "パスワード・カード番号などの欄には、エージェントは入力しません。必要ならご自身で入れてください".into(),
+                    reason: tr!(
+                        "ai_block_sensitive_field",
+                        "パスワード・カード番号などの欄には、エージェントは入力しません。必要ならご自身で入れてください"
+                    ),
                 };
             }
             if matches!(action, AgentAction::Type { .. }) && !e.editable {
-                return Verdict::Block { reason: format!("[{id}] は文字を入れる欄ではありません") };
+                return Verdict::Block {
+                    reason: tr!(
+                        "ai_block_not_text_field",
+                        "[%1$s] は文字を入れる欄ではありません",
+                        id
+                    ),
+                };
             }
             if *enter {
                 let here = origin_of(&page.url).unwrap_or_default();
@@ -235,7 +263,13 @@ pub fn evaluate(action: &AgentAction, page: &PageSnapshot, allowed: &[String]) -
         }
         AgentAction::CallTool { name, .. } => {
             let Some(t) = page.tool(name) else {
-                return Verdict::Block { reason: format!("ページに「{name}」という機能はありません") };
+                return Verdict::Block {
+                    reason: tr!(
+                        "ai_block_no_page_tool",
+                        "ページに「%1$s」という機能はありません",
+                        name
+                    ),
+                };
             };
             let here = origin_of(&page.url).unwrap_or_default();
             if t.kind == "imperative" && t.read_only {

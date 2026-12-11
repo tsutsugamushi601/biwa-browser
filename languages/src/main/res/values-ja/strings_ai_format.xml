@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AI の画面の箇条書きの1行と「名前（補足）」の形。言語ごとの記号の違いだけ -->
+    <string name="ai_fmt_bullet">・%1$s</string>
+    <string name="ai_fmt_with_note">%1$s（%2$s）</string>
+</resources>

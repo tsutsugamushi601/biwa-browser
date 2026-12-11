@@ -1010,6 +1010,16 @@ pub(super) fn dec_ConnectionCheck(t: fb::ConnectionCheck<'_>) -> Res<crate::Conn
 
 // ---- BiwaRustCore の関数（Kotlin の org.biwa.core.ffi.CoreNative） ----
 
+fn set_ui_locale<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong, language: JString<'local>, messages: JByteArray<'local>) -> Res<()> {
+    // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
+    let core = unsafe { borrow::<BiwaRustCore>(handle)? };
+    let language = string(env, &language)?;
+    let messages = dec_map(&bytes(env, &messages)?)?;
+    let r = core.set_ui_locale(language, messages);
+    let () = r;
+    Ok(())
+}
+
 fn version<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JObject<'local>, handle: jlong) -> Res<JString<'local>> {
     // SAFETY: Kotlin の BiwaRustCore が持つ番号で、持ち主（owner）は引数で生きている。
     let core = unsafe { borrow::<BiwaRustCore>(handle)? };
@@ -1598,6 +1608,7 @@ fn list_mcp_tools<'local>(env: &mut Env<'local>, _c: JClass<'local>, _owner: JOb
 }
 
 pub(super) const METHODS: &[NativeMethod] = &[
+    core_method! { static fn set_ui_locale(owner: JObject, handle: jlong, language: JString, messages: jbyte[]) },
     core_method! { static fn version(owner: JObject, handle: jlong) -> JString },
     core_method! { static fn data_dir(owner: JObject, handle: jlong) -> JString },
     core_method! { static fn cache_dir(owner: JObject, handle: jlong) -> JString },

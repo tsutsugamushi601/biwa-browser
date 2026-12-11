@@ -4,6 +4,7 @@
 //! ボタン・ジェスチャーの割り当て場所（決まった名前だけ受け付ける）。
 
 use crate::config::{BiwaConfig, SwipeDir, Triggers, UiMode};
+use biwa_i18n::tr;
 
 /// クイックコントロールの列と、1列に置ける数。
 pub const QC_COLUMNS: usize = 3;
@@ -40,8 +41,12 @@ impl Layout {
     }
 
     /// プリセットの名前（画面・AI への説明用）。
-    pub fn name_ja(self) -> &'static str {
-        if self.full { "フルカスタマイズ" } else { "シンプル" }
+    pub fn name_ja(self) -> String {
+        if self.full {
+            tr!("cz_layout_full", "フルカスタマイズ")
+        } else {
+            tr!("cz_layout_simple", "シンプル")
+        }
     }
 }
 
@@ -83,11 +88,16 @@ impl Slot {
     /// 画面に出す名前（実物の操作で言う。シンプルでは tap の割り当ては長押しで動く）。
     pub fn label_ja(self, l: Layout) -> String {
         match self {
-            Self::Tap if !l.full => "AI ボタンを長押し".into(),
-            Self::Tap => "AI ボタンを押す".into(),
-            Self::LongPress => "AI ボタンを長押し".into(),
-            Self::Swipe(d) => format!("AI ボタンを{}へはらう", dir_ja(d)),
-            Self::QuickControl { col, slot } => format!("クイックコントロール {}列目の{}番目", col + 1, slot + 1),
+            Self::Tap if !l.full => tr!("cz_slot_long_press", "AI ボタンを長押し"),
+            Self::Tap => tr!("cz_slot_tap", "AI ボタンを押す"),
+            Self::LongPress => tr!("cz_slot_long_press", "AI ボタンを長押し"),
+            Self::Swipe(d) => tr!("cz_slot_swipe", "AI ボタンを%1$sへはらう", dir_ja(d)),
+            Self::QuickControl { col, slot } => tr!(
+                "cz_slot_qc",
+                "クイックコントロール %1$s列目の%2$s番目",
+                col + 1,
+                slot + 1
+            ),
         }
     }
 
@@ -132,34 +142,44 @@ impl Slot {
     }
 }
 
-fn dir_ja(d: SwipeDir) -> &'static str {
+fn dir_ja(d: SwipeDir) -> String {
     match d {
-        SwipeDir::Up => "上",
-        SwipeDir::UpRight => "右上",
-        SwipeDir::Right => "右",
-        SwipeDir::DownRight => "右下",
-        SwipeDir::Down => "下",
-        SwipeDir::DownLeft => "左下",
-        SwipeDir::Left => "左",
-        SwipeDir::UpLeft => "左上",
+        SwipeDir::Up => tr!("cz_dir_up", "上"),
+        SwipeDir::UpRight => tr!("cz_dir_up_right", "右上"),
+        SwipeDir::Right => tr!("cz_dir_right", "右"),
+        SwipeDir::DownRight => tr!("cz_dir_down_right", "右下"),
+        SwipeDir::Down => tr!("cz_dir_down", "下"),
+        SwipeDir::DownLeft => tr!("cz_dir_down_left", "左下"),
+        SwipeDir::Left => tr!("cz_dir_left", "左"),
+        SwipeDir::UpLeft => tr!("cz_dir_up_left", "左上"),
     }
 }
 
 /// AI に見せる「割り当てられる場所」の一覧（今のプリセットで実際に効く所だけ）。
 pub fn catalog(l: Layout) -> Vec<String> {
-    let mut v = vec![format!("floating_button.tap（下のバーの {}）", Slot::Tap.label_ja(l))];
+    let mut v = vec![format!(
+        "floating_button.tap (bottom bar: {})",
+        Slot::Tap.label_ja(l)
+    )];
     if Slot::LongPress.works_in(l) {
-        v.push(format!("floating_button.long_press（下のバーの {}）", Slot::LongPress.label_ja(l)));
+        v.push(format!(
+            "floating_button.long_press (bottom bar: {})",
+            Slot::LongPress.label_ja(l)
+        ));
     }
     for d in DIRS {
         let s = Slot::Swipe(d);
         if s.works_in(l) {
-            v.push(format!("floating_button.swipes_6way.{}（下のバーの {}）", d.as_str(), s.label_ja(l)));
+            v.push(format!(
+                "floating_button.swipes_6way.{} (bottom bar: {})",
+                d.as_str(),
+                s.label_ja(l)
+            ));
         }
     }
     if l.quick_control {
         v.push(format!(
-            "quick_controls.right_edge.col0.slot0 〜 col{}.slot{}（画面の右端のクイックコントロール。col は列、slot は上からの番号。列の長さを超える番号は列の最後に足す）",
+            "quick_controls.right_edge.col0.slot0 to col{}.slot{} (the quick control at the right edge of the screen; col is the column, slot is the position from the top; a slot beyond the column length is appended to the end of the column)",
             QC_COLUMNS - 1,
             QC_SLOTS - 1
         ));

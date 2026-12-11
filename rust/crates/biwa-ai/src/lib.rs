@@ -9,6 +9,7 @@
 
 pub mod agent;
 pub mod approval;
+pub mod builtin_text;
 pub mod config;
 pub mod customize;
 pub mod error;
@@ -81,7 +82,7 @@ pub struct AiEngine {
 
 impl AiEngine {
     /// `data_dir/ai` を開く。設定が壊れていたら脇へ退けて初期状態から（知らせを返す）。
-    pub fn open(data_dir: &Path) -> Result<(Self, Vec<String>), AiError> {
+    pub fn open(data_dir: &Path) -> Result<(Self, Vec<biwa_i18n::Msg>), AiError> {
         let dir = data_dir.join("ai");
         std::fs::create_dir_all(&dir).map_err(|e| AiError::Io(format!("create {}: {e}", dir.display())))?;
         let path = dir.join("config.json");
@@ -90,6 +91,8 @@ impl AiEngine {
             Ok(s) => match BiwaConfig::parse(&s) {
                 Ok((mut c, _)) => {
                     c.add_missing_builtin_presets();
+                    // 前の版の日本語固定の指示文を、端末の言語で答える今の既定にする（保存は次に書くとき）
+                    builtin_text::upgrade_legacy_prompts(&mut c);
                     c
                 }
                 Err(e) => {
@@ -98,7 +101,10 @@ impl AiEngine {
                         .duration_since(std::time::UNIX_EPOCH)
                         .map_or(0, |d| d.as_secs());
                     let _ = std::fs::rename(&path, dir.join(format!("config.json.broken-{ts}")));
-                    notes.push("AIの設定が読めなかったので、初期状態に戻しました".to_owned());
+                    notes.push(biwa_i18n::msg!(
+                        "ai_config_reset",
+                        "AIの設定が読めなかったので、初期状態に戻しました"
+                    ));
                     BiwaConfig::builtin_default()
                 }
             },
@@ -149,7 +155,11 @@ impl AiEngine {
     pub fn apply_preset(&self, preset_id: &str) -> Result<(), AiError> {
         self.update(|c| {
             if !c.presets.contains_key(preset_id) {
-                return Err(AiError::InvalidConfig(ConfigIssues(vec![format!("プリセット「{preset_id}」がありません")])));
+                return Err(AiError::InvalidConfig(ConfigIssues(vec![biwa_i18n::tr!(
+                    "ai_preset_missing",
+                    "プリセット「%1$s」がありません",
+                    preset_id
+                )])));
             }
             c.active_preset_id = preset_id.to_owned();
             Ok(())
@@ -232,10 +242,13 @@ impl AiEngine {
     /// プリセットで使うアクションを置き換える。
     pub fn set_preset_actions(&self, preset_id: &str, ids: Vec<String>) -> Result<(), AiError> {
         self.update(|c| {
-            let p = c
-                .presets
-                .get_mut(preset_id)
-                .ok_or_else(|| AiError::InvalidConfig(ConfigIssues(vec![format!("プリセット「{preset_id}」がありません")])))?;
+            let p = c.presets.get_mut(preset_id).ok_or_else(|| {
+                AiError::InvalidConfig(ConfigIssues(vec![biwa_i18n::tr!(
+                    "ai_preset_missing",
+                    "プリセット「%1$s」がありません",
+                    preset_id
+                )]))
+            })?;
             p.enabled_action_ids = ids;
             Ok(())
         })
@@ -423,7 +436,7 @@ fn describe(cfg: &BiwaConfig, a: &ActionDef) -> ActionInfo {
     let requires_selection = u.requires_selection && !matches!(a.spec, ActionSpec::Pipeline { .. });
     ActionInfo {
         id: a.id.clone(),
-        label: a.label.clone(),
+        label: a.display_label(),
         icon: a.icon.clone(),
         kind: a.spec.kind().to_owned(),
         output_mode: if a.output.mode == OutputMode::PipeOnly { OutputMode::Toast } else { a.output.mode }
@@ -431,7 +444,7 @@ fn describe(cfg: &BiwaConfig, a: &ActionDef) -> ActionInfo {
             .to_owned(),
         initial_state: a.output.initial_state.map(|s| s.as_str().to_owned()),
         allow_followup: a.output.allow_followup,
-        success_text: a.output.success_text.clone(),
+        success_text: a.display_success_text(),
         requires_selection,
         uses_selection: u.selection,
         uses_page: u.page,

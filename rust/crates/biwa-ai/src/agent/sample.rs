@@ -55,16 +55,26 @@ fn parse_command(line: &str) -> Option<AgentAction> {
 
 /// 手順が尽きたときの答え（見えたページのまとめ）。
 pub fn summary(page: &PageSnapshot) -> String {
-    let mut s = format!(
-        "これは見本の動きです（AI には何も送っていません）。\n\nページ「{}」で、操作できる要素を {} 個見つけました。",
+    let mut s = biwa_i18n::tr!(
+        "ai_agent_sample_summary",
+        "これは見本の動きです（AI には何も送っていません）。\n\nページ「%1$s」で、操作できる要素を %2$s 個見つけました。",
         page.title,
         page.elements.len()
     );
     if !page.tools.is_empty() {
         let names: Vec<&str> = page.tools.iter().map(|t| t.name.as_str()).collect();
-        s.push_str(&format!("\nページが用意した機能（WebMCP）: {}", names.join("、")));
+        s.push('\n');
+        s.push_str(&biwa_i18n::tr!(
+            "ai_agent_sample_tools",
+            "ページが用意した機能（WebMCP）: %1$s",
+            names.join(", ")
+        ));
     }
-    s.push_str("\n\n本物の AI を使うには、設定の「AIの接続先」を開いてください。");
+    s.push_str("\n\n");
+    s.push_str(&biwa_i18n::tr!(
+        "ai_sample_reply_tail",
+        "本物の AI を使うには、設定の「AIの接続先」を開いてください。"
+    ));
     s
 }
 

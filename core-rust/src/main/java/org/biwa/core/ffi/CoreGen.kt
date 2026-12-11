@@ -1362,6 +1362,7 @@ internal object CoreNative {
     @JvmStatic external fun create(dataDir: String, cacheDir: String): Long
     @JvmStatic external fun free(handle: Long)
     @JvmStatic external fun cancelCall(callId: Long)
+    @JvmStatic external fun setUiLocale(owner: Any, handle: Long, language: String, messages: ByteArray)
     @JvmStatic external fun version(owner: Any, handle: Long): String
     @JvmStatic external fun dataDir(owner: Any, handle: Long): String
     @JvmStatic external fun cacheDir(owner: Any, handle: Long): String
@@ -1444,6 +1445,7 @@ class BiwaRustCore private constructor(private val handle: Long) {
         NativeCleaner.register(this, handle, CoreNative::free)
     }
 
+    fun setUiLocale(language: String, messages: Map<String, String>) = CoreNative.setUiLocale(this, handle, language, encTextMap(messages))
     fun version(): String = CoreNative.version(this, handle)
     fun dataDir(): String = CoreNative.dataDir(this, handle)
     fun cacheDir(): String = CoreNative.cacheDir(this, handle)

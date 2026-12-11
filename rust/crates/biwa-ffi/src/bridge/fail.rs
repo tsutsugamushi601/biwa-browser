@@ -78,7 +78,7 @@ impl<T: Default> ErrorPolicy<T, Fail> for ThrowCore {
                 env,
                 &CoreError::user(
                     UserFriendlyErrorCode::InternalError,
-                    "内部でエラーが起きました",
+                    biwa_i18n::tr!("ffi_internal", "内部でエラーが起きました"),
                     "再試行",
                 ),
             );

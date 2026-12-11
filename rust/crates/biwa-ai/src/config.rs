@@ -8,6 +8,7 @@
 //! - 外へ書き込む操作（MCP）は、取り込んだ設定に何と書かれていても必ず確認を出す。
 //! - 平文の http は自宅・端末内のアドレスだけ。
 
+use biwa_i18n::tr;
 use std::collections::{BTreeMap, HashSet};
 use std::net::IpAddr;
 
@@ -654,7 +655,11 @@ impl BiwaConfig {
                         a.guardrail.risk = Risk::ExternalWrite;
                     }
                     if !a.guardrail.confirm_before_run || !a.guardrail.preview_payload {
-                        warnings.push(format!("「{}」は外部ツールへ送るため、送る前に必ず確認します", a.label));
+                        warnings.push(tr!(
+                            "ai_cfg_mcp_always_confirm",
+                            "「%1$s」は外部ツールへ送るため、送る前に必ず確認します",
+                            a.label
+                        ));
                     }
                     a.guardrail.confirm_before_run = true;
                     a.guardrail.preview_payload = true;
@@ -663,7 +668,11 @@ impl BiwaConfig {
                     let sends_tabs = context.sources.iter().any(|s| matches!(s, ContextSource::OpenTabsMd { .. }));
                     if sends_tabs && !a.guardrail.confirm_before_run {
                         a.guardrail.confirm_before_run = true;
-                        warnings.push(format!("「{}」は複数のタブを送るため、送る前に確認します", a.label));
+                        warnings.push(tr!(
+                            "ai_cfg_tabs_confirm",
+                            "「%1$s」は複数のタブを送るため、送る前に確認します",
+                            a.label
+                        ));
                     }
                 }
                 ActionSpec::Pipeline { .. } => {}
@@ -675,95 +684,172 @@ impl BiwaConfig {
     pub fn validate(&self) -> Result<(), ConfigIssues> {
         let mut v = Vec::new();
         if self.schema_version != SCHEMA_VERSION {
-            v.push(format!("schema_version は {SCHEMA_VERSION} だけ読めます（{} でした）", self.schema_version));
+            v.push(tr!(
+                "ai_cfg_schema_version",
+                "schema_version は %1$s だけ読めます（%2$s でした）",
+                SCHEMA_VERSION,
+                self.schema_version
+            ));
         }
         if self.presets.is_empty() {
-            v.push("プリセットが1つもありません".into());
+            v.push(tr!("ai_cfg_no_presets", "プリセットが1つもありません"));
         }
         if self.presets.len() > MAX_PRESETS {
-            v.push(format!("プリセットが多すぎます（{MAX_PRESETS} まで）"));
+            v.push(tr!(
+                "ai_cfg_too_many_presets",
+                "プリセットが多すぎます（%1$s まで）",
+                MAX_PRESETS
+            ));
         }
         if !self.presets.contains_key(&self.active_preset_id) {
-            v.push(format!("選ばれているプリセット「{}」がありません", self.active_preset_id));
+            v.push(tr!(
+                "ai_cfg_active_preset_missing",
+                "選ばれているプリセット「%1$s」がありません",
+                self.active_preset_id
+            ));
         }
         if self.actions.len() > MAX_ACTIONS {
-            v.push(format!("アクションが多すぎます（{MAX_ACTIONS} まで）"));
+            v.push(tr!(
+                "ai_cfg_too_many_actions",
+                "アクションが多すぎます（%1$s まで）",
+                MAX_ACTIONS
+            ));
         }
         if self.profiles.llm.len() + self.profiles.mcp_servers.len() > MAX_PROFILES {
-            v.push(format!("接続先が多すぎます（{MAX_PROFILES} まで）"));
+            v.push(tr!(
+                "ai_cfg_too_many_profiles",
+                "接続先が多すぎます（%1$s まで）",
+                MAX_PROFILES
+            ));
         }
 
         // 接続先
         for (id, p) in &self.profiles.llm {
-            check_id(&mut v, "AIの接続先", id);
+            check_id(&mut v, &tr!("ai_cfg_what_llm", "AIの接続先"), id);
             check_name(&mut v, p.name.as_deref());
             check_secret_ref(&mut v, id, p.secret_ref.as_deref());
             if p.provider != Provider::Sample {
-                check_endpoint(&mut v, &format!("AIの接続先「{id}」"), &p.endpoint);
+                check_endpoint(
+                    &mut v,
+                    &tr!("ai_cfg_what_llm_named", "AIの接続先「%1$s」", id),
+                    &p.endpoint,
+                );
             }
-            check_len(&mut v, &format!("AIの接続先「{id}」のモデル名"), &p.model, 200);
+            check_len(
+                &mut v,
+                &tr!("ai_cfg_what_llm_model", "AIの接続先「%1$s」のモデル名", id),
+                &p.model,
+                200,
+            );
             if !(1_000..=300_000).contains(&p.timeout_ms) {
-                v.push(format!("AIの接続先「{id}」の待ち時間は 1000〜300000 ミリ秒にしてください"));
+                v.push(tr!(
+                    "ai_cfg_llm_timeout",
+                    "AIの接続先「%1$s」の待ち時間は 1000〜300000 ミリ秒にしてください",
+                    id
+                ));
             }
             if let Some(f) = &p.fallback_profile_id
                 && !self.profiles.llm.contains_key(f)
             {
-                v.push(format!("AIの接続先「{id}」の予備「{f}」がありません"));
+                v.push(tr!(
+                    "ai_cfg_llm_fallback_missing",
+                    "AIの接続先「%1$s」の予備「%2$s」がありません",
+                    id,
+                    f
+                ));
             }
         }
         if let Some(d) = &self.default_llm_profile_id
             && !self.profiles.llm.contains_key(d)
         {
-            v.push(format!("既定のAIの接続先「{d}」がありません"));
+            v.push(tr!(
+                "ai_cfg_default_llm_missing",
+                "既定のAIの接続先「%1$s」がありません",
+                d
+            ));
         }
         for (id, s) in &self.profiles.mcp_servers {
-            check_id(&mut v, "外部ツールの接続先", id);
+            check_id(&mut v, &tr!("ai_cfg_what_mcp", "外部ツールの接続先"), id);
             check_name(&mut v, s.name.as_deref());
             check_secret_ref(&mut v, id, s.secret_ref.as_deref());
-            check_endpoint(&mut v, &format!("外部ツールの接続先「{id}」"), &s.endpoint);
+            check_endpoint(
+                &mut v,
+                &tr!("ai_cfg_what_mcp_named", "外部ツールの接続先「%1$s」", id),
+                &s.endpoint,
+            );
             if !(1_000..=300_000).contains(&s.timeout_ms) {
-                v.push(format!("外部ツールの接続先「{id}」の待ち時間は 1000〜300000 ミリ秒にしてください"));
+                v.push(tr!(
+                    "ai_cfg_mcp_timeout",
+                    "外部ツールの接続先「%1$s」の待ち時間は 1000〜300000 ミリ秒にしてください",
+                    id
+                ));
             }
             for t in &s.allowed_tools {
-                check_len(&mut v, "ツール名", t, 128);
+                check_len(&mut v, &tr!("ai_cfg_what_tool_name", "ツール名"), t, 128);
             }
         }
 
         // アクション
         let mut seen = HashSet::new();
         for a in &self.actions {
-            check_id(&mut v, "アクション", &a.id);
+            check_id(&mut v, &tr!("ai_cfg_what_action", "アクション"), &a.id);
             if a.id.starts_with("builtin_") {
-                v.push(format!("アクション ID「{}」は組み込み用の名前です（builtin_ 以外にしてください）", a.id));
+                v.push(tr!(
+                    "ai_cfg_action_id_reserved",
+                    "アクション ID「%1$s」は組み込み用の名前です（builtin_ 以外にしてください）",
+                    a.id
+                ));
             }
             if !seen.insert(a.id.as_str()) {
-                v.push(format!("アクション ID「{}」が2つあります", a.id));
+                v.push(tr!(
+                    "ai_cfg_action_id_dup",
+                    "アクション ID「%1$s」が2つあります",
+                    a.id
+                ));
             }
             check_name(&mut v, Some(&a.label));
             if a.label.trim().is_empty() {
-                v.push(format!("アクション「{}」の名前が空です", a.id));
+                v.push(tr!(
+                    "ai_cfg_action_name_empty",
+                    "アクション「%1$s」の名前が空です",
+                    a.id
+                ));
             }
-            check_len(&mut v, "アイコン名", &a.icon, 64);
+            check_len(&mut v, &tr!("ai_cfg_what_icon", "アイコン名"), &a.icon, 64);
             if let Some(m) = &a.guardrail.confirm_message {
-                check_len(&mut v, "確認の文", m, 500);
+                check_len(&mut v, &tr!("ai_cfg_what_confirm", "確認の文"), m, 500);
             }
             if let Some(m) = &a.output.success_text {
-                check_len(&mut v, "完了の文", m, 200);
+                check_len(&mut v, &tr!("ai_cfg_what_success", "完了の文"), m, 200);
             }
             self.validate_spec(&mut v, a);
         }
 
         // プリセット
         for (id, p) in &self.presets {
-            check_id(&mut v, "プリセット", id);
+            check_id(&mut v, &tr!("ai_cfg_what_preset", "プリセット"), id);
             check_name(&mut v, Some(&p.name));
-            check_len(&mut v, "プリセットの説明", &p.description, 500);
+            check_len(
+                &mut v,
+                &tr!("ai_cfg_what_preset_desc", "プリセットの説明"),
+                &p.description,
+                500,
+            );
             if !(0.25..=4.0).contains(&p.gesture_sensitivity) {
-                v.push(format!("プリセット「{}」のジェスチャー感度は 0.25〜4.0 にしてください", p.name));
+                v.push(tr!(
+                    "ai_cfg_preset_sensitivity",
+                    "プリセット「%1$s」のジェスチャー感度は 0.25〜4.0 にしてください",
+                    p.name
+                ));
             }
             for e in &p.enabled_action_ids {
                 if e != "*" && !self.known_action(e) {
-                    v.push(format!("プリセット「{}」の「{e}」というアクションがありません", p.name));
+                    v.push(tr!(
+                        "ai_cfg_preset_action_missing",
+                        "プリセット「%1$s」の「%2$s」というアクションがありません",
+                        p.name,
+                        e
+                    ));
                 }
             }
         }
@@ -771,18 +857,29 @@ impl BiwaConfig {
         // ボタン・ジェスチャー
         if let Some(qc) = self.triggers.quick_controls.as_ref().and_then(|q| q.right_edge.as_ref()) {
             if qc.columns.len() > 3 {
-                v.push("クイックコントロールは3列までです".into());
+                v.push(tr!(
+                    "ai_cfg_qc_columns",
+                    "クイックコントロールは3列までです"
+                ));
             }
             for e in qc.columns.iter().flatten() {
                 if !self.known_action(e) {
-                    v.push(format!("クイックコントロールの「{e}」というアクションがありません"));
+                    v.push(tr!(
+                        "ai_cfg_qc_action_missing",
+                        "クイックコントロールの「%1$s」というアクションがありません",
+                        e
+                    ));
                 }
             }
         }
         if let Some(fb) = &self.triggers.floating_button {
             for e in fb.tap.iter().chain(fb.long_press.iter()).chain(fb.swipes_6way.values()) {
                 if !self.known_action(e) {
-                    v.push(format!("ボタンの「{e}」というアクションがありません"));
+                    v.push(tr!(
+                        "ai_cfg_button_action_missing",
+                        "ボタンの「%1$s」というアクションがありません",
+                        e
+                    ));
                 }
             }
         }
@@ -804,35 +901,87 @@ impl BiwaConfig {
             ActionSpec::AiPrompt { profile_id, context, prompt, .. } => {
                 match self.resolve_llm_profile_id(profile_id.as_deref()) {
                     Some(p) if self.profiles.llm.contains_key(&p) => {}
-                    Some(p) => v.push(format!("「{}」の AI の接続先「{p}」がありません", a.label)),
-                    None => v.push(format!("「{}」で使う AI の接続先がありません", a.label)),
+                    Some(p) => v.push(tr!(
+                        "ai_cfg_action_llm_missing",
+                        "「%1$s」の AI の接続先「%2$s」がありません",
+                        a.label,
+                        p
+                    )),
+                    None => v.push(tr!(
+                        "ai_cfg_action_no_llm",
+                        "「%1$s」で使う AI の接続先がありません",
+                        a.label
+                    )),
                 }
-                check_len(v, "指示文（system）", &prompt.system, MAX_TEXT_CHARS);
-                check_len(v, "指示文（user）", &prompt.user, MAX_TEXT_CHARS);
+                check_len(
+                    v,
+                    &tr!("ai_cfg_what_prompt_system", "指示文（system）"),
+                    &prompt.system,
+                    MAX_TEXT_CHARS,
+                );
+                check_len(
+                    v,
+                    &tr!("ai_cfg_what_prompt_user", "指示文（user）"),
+                    &prompt.user,
+                    MAX_TEXT_CHARS,
+                );
                 if prompt.user.trim().is_empty() {
-                    v.push(format!("「{}」の指示文が空です", a.label));
+                    v.push(tr!(
+                        "ai_cfg_prompt_empty",
+                        "「%1$s」の指示文が空です",
+                        a.label
+                    ));
                 }
                 if context.max_chars == 0 || context.max_chars > MAX_CONTEXT_CHARS {
-                    v.push(format!("「{}」の送る文字数は 1〜{MAX_CONTEXT_CHARS} にしてください", a.label));
+                    v.push(tr!(
+                        "ai_cfg_max_chars",
+                        "「%1$s」の送る文字数は 1〜%2$s にしてください",
+                        a.label,
+                        MAX_CONTEXT_CHARS
+                    ));
                 }
                 if context.sources.len() > 8 {
-                    v.push(format!("「{}」の材料が多すぎます（8つまで）", a.label));
+                    v.push(tr!(
+                        "ai_cfg_too_many_sources",
+                        "「%1$s」の材料が多すぎます（8つまで）",
+                        a.label
+                    ));
                 }
                 for s in &context.sources {
                     match s {
-                        ContextSource::OpenTabsMd { max_tabs, .. } if *max_tabs == 0 || *max_tabs > MAX_TABS => {
-                            v.push(format!("「{}」のタブ数は 1〜{MAX_TABS} にしてください", a.label));
+                        ContextSource::OpenTabsMd { max_tabs, .. }
+                            if *max_tabs == 0 || *max_tabs > MAX_TABS =>
+                        {
+                            v.push(tr!(
+                                "ai_cfg_max_tabs",
+                                "「%1$s」のタブ数は 1〜%2$s にしてください",
+                                a.label,
+                                MAX_TABS
+                            ));
                         }
                         ContextSource::LocalRag { top_k, query, .. } => {
                             if *top_k == 0 || *top_k > 10 {
-                                v.push(format!("「{}」のメモ検索の件数は 1〜10 にしてください", a.label));
+                                v.push(tr!(
+                                    "ai_cfg_rag_top_k",
+                                    "「%1$s」のメモ検索の件数は 1〜10 にしてください",
+                                    a.label
+                                ));
                             }
                             if let Some(q) = query {
-                                check_len(v, "メモ検索の言葉", q, 500);
+                                check_len(
+                                    v,
+                                    &tr!("ai_cfg_what_rag_query", "メモ検索の言葉"),
+                                    q,
+                                    500,
+                                );
                             }
                         }
                         ContextSource::Fallback { candidates } if candidates.is_empty() => {
-                            v.push(format!("「{}」の fallback の候補が空です", a.label));
+                            v.push(tr!(
+                                "ai_cfg_fallback_empty",
+                                "「%1$s」の fallback の候補が空です",
+                                a.label
+                            ));
                         }
                         _ => {}
                     }
@@ -841,38 +990,71 @@ impl BiwaConfig {
             ActionSpec::McpTool { server_id, tool_name, arguments } => {
                 // 使ってよいツールに無い物は、保存は通して動かすときに止める（設定画面で外せるように）
                 if !self.profiles.mcp_servers.contains_key(server_id) {
-                    v.push(format!("「{}」の外部ツールの接続先「{server_id}」がありません", a.label));
+                    v.push(tr!(
+                        "ai_cfg_action_mcp_missing",
+                        "「%1$s」の外部ツールの接続先「%2$s」がありません",
+                        a.label,
+                        server_id
+                    ));
                 }
-                check_len(v, "ツール名", tool_name, 128);
+                check_len(v, &tr!("ai_cfg_what_tool_name", "ツール名"), tool_name, 128);
                 if tool_name.trim().is_empty() {
-                    v.push(format!("「{}」のツール名が空です", a.label));
+                    v.push(tr!(
+                        "ai_cfg_tool_name_empty",
+                        "「%1$s」のツール名が空です",
+                        a.label
+                    ));
                 }
                 if serde_json::to_string(arguments).map_or(0, |s| s.len()) > MAX_TEXT_CHARS {
-                    v.push(format!("「{}」の引数が大きすぎます", a.label));
+                    v.push(tr!(
+                        "ai_cfg_args_too_large",
+                        "「%1$s」の引数が大きすぎます",
+                        a.label
+                    ));
                 }
             }
             ActionSpec::Pipeline { steps } => {
                 if steps.is_empty() || steps.len() > MAX_PIPELINE_STEPS {
-                    v.push(format!("「{}」の手順は 1〜{MAX_PIPELINE_STEPS} 個にしてください", a.label));
+                    v.push(tr!(
+                        "ai_cfg_pipeline_steps",
+                        "「%1$s」の手順は 1〜%2$s 個にしてください",
+                        a.label,
+                        MAX_PIPELINE_STEPS
+                    ));
                 }
                 let mut names = HashSet::new();
                 for s in steps {
                     match self.action(&s.action_id) {
-                        None => v.push(format!("「{}」の手順「{}」というアクションがありません", a.label, s.action_id)),
+                        None => v.push(tr!(
+                            "ai_cfg_step_missing",
+                            "「%1$s」の手順「%2$s」というアクションがありません",
+                            a.label,
+                            s.action_id
+                        )),
                         // 入れ子は無し（無限の繰り返しを作れないように）
                         Some(t) if matches!(t.spec, ActionSpec::Pipeline { .. }) => {
-                            v.push(format!("「{}」の手順にパイプライン「{}」は入れられません", a.label, t.label));
+                            v.push(tr!(
+                                "ai_cfg_step_nested",
+                                "「%1$s」の手順にパイプライン「%2$s」は入れられません",
+                                a.label,
+                                t.label
+                            ));
                         }
                         Some(_) => {}
                     }
                     if let Some(n) = &s.save_as {
                         check_id(v, "save_as", n);
                         if !names.insert(n.as_str()) {
-                            v.push(format!("「{}」の save_as「{n}」が2つあります", a.label));
+                            v.push(tr!(
+                                "ai_cfg_save_as_dup",
+                                "「%1$s」の save_as「%2$s」が2つあります",
+                                a.label,
+                                n
+                            ));
                         }
                     }
                     for (k, t) in &s.pass_inputs {
-                        check_id(v, "pass_inputs の名前", k);
+                        check_id(v, &tr!("ai_cfg_what_pass_inputs", "pass_inputs の名前"), k);
                         check_len(v, "pass_inputs", t, MAX_TEXT_CHARS);
                     }
                 }
@@ -886,7 +1068,12 @@ fn check_id(v: &mut Vec<String>, what: &str, id: &str) {
         && id.len() <= MAX_ID_LEN
         && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_');
     if !ok {
-        v.push(format!("{what}の ID「{}」は英小文字・数字・_ の64文字までにしてください", crate::text::short(id, 40)));
+        v.push(tr!(
+            "ai_cfg_bad_id",
+            "%1$sの ID「%2$s」は英小文字・数字・_ の64文字までにしてください",
+            what,
+            crate::text::short(id, 40)
+        ));
     }
 }
 
@@ -894,13 +1081,23 @@ fn check_name(v: &mut Vec<String>, name: Option<&str>) {
     if let Some(n) = name
         && n.chars().count() > MAX_NAME_CHARS
     {
-        v.push(format!("名前「{}」が長すぎます（{MAX_NAME_CHARS}文字まで）", crate::text::short(n, 40)));
+        v.push(tr!(
+            "ai_cfg_name_too_long",
+            "名前「%1$s」が長すぎます（%2$s文字まで）",
+            crate::text::short(n, 40),
+            MAX_NAME_CHARS
+        ));
     }
 }
 
 fn check_len(v: &mut Vec<String>, what: &str, s: &str, max: usize) {
     if s.chars().count() > max {
-        v.push(format!("{what}が長すぎます（{max}文字まで）"));
+        v.push(tr!(
+            "ai_cfg_too_long",
+            "%1$sが長すぎます（%2$s文字まで）",
+            what,
+            max
+        ));
     }
 }
 
@@ -918,8 +1115,10 @@ fn check_secret_ref(v: &mut Vec<String>, id: &str, r: Option<&str>) {
     if let Some(r) = r
         && !is_valid_secret_ref(r)
     {
-        v.push(format!(
-            "「{id}」の secret_ref は鍵の参照名（英小文字・数字・._- の64文字まで）だけを書いてください。鍵そのものは書けません"
+        v.push(tr!(
+            "ai_cfg_bad_secret_ref",
+            "「%1$s」の secret_ref は鍵の参照名（英小文字・数字・._- の64文字まで）だけを書いてください。鍵そのものは書けません",
+            id
         ));
     }
 }
@@ -931,28 +1130,46 @@ pub fn endpoint_problem(endpoint: &str) -> Option<String> {
         return None;
     }
     if e.len() > 2_000 {
-        return Some("アドレスが長すぎます".into());
+        return Some(tr!("ai_endpoint_too_long", "アドレスが長すぎます"));
     }
     let Ok(url) = reqwest::Url::parse(e) else {
-        return Some("アドレスの形が正しくありません".into());
+        return Some(tr!(
+            "ai_endpoint_bad_form",
+            "アドレスの形が正しくありません"
+        ));
     };
     if !url.username().is_empty() || url.password().is_some() {
-        return Some("アドレスに利用者名やパスワードを入れないでください（鍵は別に保存します）".into());
+        return Some(tr!(
+            "ai_endpoint_userinfo",
+            "アドレスに利用者名やパスワードを入れないでください（鍵は別に保存します）"
+        ));
     }
     if url.query_pairs().any(|(k, _)| {
         let k = k.to_ascii_lowercase();
         k.contains("key") || k.contains("token") || k.contains("secret") || k.contains("password")
     }) {
-        return Some("アドレスに鍵を入れないでください（鍵は別に保存します）".into());
+        return Some(tr!(
+            "ai_endpoint_key_in_query",
+            "アドレスに鍵を入れないでください（鍵は別に保存します）"
+        ));
     }
     if biwa_net::guard::classify_url(&url) == biwa_net::guard::HostClass::Forbidden {
-        return Some("この番地（クラウドのメタデータ・リンクローカルなど）は接続先にできません".into());
+        return Some(tr!(
+            "ai_endpoint_forbidden",
+            "この番地（クラウドのメタデータ・リンクローカルなど）は接続先にできません"
+        ));
     }
     match url.scheme() {
         "https" => None,
         "http" if url.host_str().is_some_and(is_local_host) => None,
-        "http" => Some("暗号化されない http は、端末内か自宅のネットワークのアドレスだけ使えます（https にしてください）".into()),
-        _ => Some("http か https のアドレスにしてください".into()),
+        "http" => Some(tr!(
+            "ai_endpoint_plain_http",
+            "暗号化されない http は、端末内か自宅のネットワークのアドレスだけ使えます（https にしてください）"
+        )),
+        _ => Some(tr!(
+            "ai_endpoint_scheme",
+            "http か https のアドレスにしてください"
+        )),
     }
 }
 
@@ -981,7 +1198,12 @@ pub fn is_local_host(host: &str) -> bool {
 /// serde の英語のエラーを、直す場所がわかる日本語にする。
 pub fn explain_json_error(e: &serde_json::Error) -> String {
     let msg = e.to_string();
-    let at = format!("（{}行目 {}文字目）", e.line(), e.column());
+    let at = tr!(
+        "ai_json_at",
+        "（%1$s行目 %2$s文字目）",
+        e.line(),
+        e.column()
+    );
     if let Some(rest) = msg.strip_prefix("unknown field `") {
         let field = rest.split('`').next().unwrap_or("");
         let lower = field.to_ascii_lowercase();
@@ -989,24 +1211,42 @@ pub fn explain_json_error(e: &serde_json::Error) -> String {
             .iter()
             .any(|k| lower.contains(k))
         {
-            return format!(
-                "「{field}」という項目は読めません。APIキーなどの秘密は設定ファイルに入れられません（secret_ref で参照名だけを書きます）{at}"
+            return tr!(
+                "ai_json_secret_field",
+                "「%1$s」という項目は読めません。APIキーなどの秘密は設定ファイルに入れられません（secret_ref で参照名だけを書きます）%2$s",
+                field,
+                at
             );
         }
-        return format!("「{field}」という項目は知りません。綴りを確かめてください{at}");
+        return tr!(
+            "ai_json_unknown_field",
+            "「%1$s」という項目は知りません。綴りを確かめてください%2$s",
+            field,
+            at
+        );
     }
     if let Some(rest) = msg.strip_prefix("unknown variant `") {
         let val = rest.split('`').next().unwrap_or("");
-        return format!("「{val}」という値は使えません{at}");
+        return tr!(
+            "ai_json_unknown_variant",
+            "「%1$s」という値は使えません%2$s",
+            val,
+            at
+        );
     }
     if let Some(rest) = msg.strip_prefix("missing field `") {
         let field = rest.split('`').next().unwrap_or("");
-        return format!("必要な項目「{field}」がありません{at}");
+        return tr!(
+            "ai_json_missing_field",
+            "必要な項目「%1$s」がありません%2$s",
+            field,
+            at
+        );
     }
     match e.classify() {
         serde_json::error::Category::Syntax | serde_json::error::Category::Eof => {
-            format!("JSON の書き方が正しくありません{at}")
+            tr!("ai_json_syntax", "JSON の書き方が正しくありません%1$s", at)
         }
-        _ => format!("設定の形が正しくありません: {msg}"),
+        _ => tr!("ai_json_other", "設定の形が正しくありません: %1$s", msg),
     }
 }

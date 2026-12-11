@@ -51,7 +51,7 @@ object AiPresetApplier {
         if (qc) lines += context.getString(jp.hazuki.yuzubrowser.legacy.R.string.ai_preset_preview_qc)
         if (preset.toolbarBottom == true) lines += context.getString(jp.hazuki.yuzubrowser.legacy.R.string.ai_preset_preview_bottom)
         val names = enabledLabels(s, preset)
-        if (names.isNotEmpty()) lines += context.getString(jp.hazuki.yuzubrowser.legacy.R.string.ai_preset_preview_actions, names.joinToString("、"))
+        if (names.isNotEmpty()) lines += context.getString(jp.hazuki.yuzubrowser.legacy.R.string.ai_preset_preview_actions, context.joinedList(names))
         return lines.filter { it.isNotBlank() }.joinToString("\n\n")
     }
 

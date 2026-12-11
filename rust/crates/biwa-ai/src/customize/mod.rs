@@ -22,6 +22,7 @@ pub mod slot;
 #[cfg(test)]
 mod tests;
 
+use biwa_i18n::tr;
 use std::collections::{HashMap, VecDeque};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -155,14 +156,25 @@ pub fn extract_json(raw: &str) -> &str {
 
 pub fn parse_proposal(raw: &str) -> Result<Proposal, AiError> {
     if raw.len() > MAX_RAW_BYTES {
-        return Err(AiError::Customize("AIの返事が大きすぎます（256KBまで）".into()));
+        return Err(AiError::Customize(tr!(
+            "cz_reply_too_large",
+            "AIの返事が大きすぎます（256KBまで）"
+        )));
     }
     let json = extract_json(raw);
     if json.is_empty() {
-        return Err(AiError::Customize("AIの返事が空でした".into()));
+        return Err(AiError::Customize(tr!(
+            "cz_reply_empty",
+            "AIの返事が空でした"
+        )));
     }
-    serde_json::from_str(json)
-        .map_err(|e| AiError::Customize(format!("AIの返事を提案として読めませんでした: {}", explain_json_error(&e))))
+    serde_json::from_str(json).map_err(|e| {
+        AiError::Customize(tr!(
+            "cz_reply_unreadable",
+            "AIの返事を提案として読めませんでした: %1$s",
+            explain_json_error(&e)
+        ))
+    })
 }
 
 /// 反映した後の姿（まだ保存しない）。
@@ -181,9 +193,11 @@ fn bad(msg: impl Into<String>) -> AiError {
 
 fn action_name(cfg: &BiwaConfig, id: &str) -> String {
     match cfg.action(id) {
-        Some(a) => format!("「{}」", a.label),
-        None if BUILTIN_ACTION_IDS.contains(&id) => format!("組み込みの操作（{id}）"),
-        None => format!("「{id}」"),
+        Some(a) => tr!("cz_quoted", "「%1$s」", a.display_label()),
+        None if BUILTIN_ACTION_IDS.contains(&id) => {
+            tr!("cz_builtin_action", "組み込みの操作（%1$s）", id)
+        }
+        None => tr!("cz_quoted", "「%1$s」", id),
     }
 }
 
@@ -202,7 +216,11 @@ fn enable_in_active(cfg: &mut BiwaConfig, id: &str) -> bool {
 fn check_label(what: &str, label: &str) -> Result<(), AiError> {
     let n = label.chars().count();
     if label.trim().is_empty() || n > 80 || label.chars().any(char::is_control) {
-        return Err(bad(format!("{what}の名前は1〜80文字にしてください")));
+        return Err(bad(tr!(
+            "cz_label_length",
+            "%1$sの名前は1〜80文字にしてください",
+            what
+        )));
     }
     Ok(())
 }
@@ -210,23 +228,44 @@ fn check_label(what: &str, label: &str) -> Result<(), AiError> {
 /// 提案を今の設定へ当てはめ、検査とリスクの等級づけをする。
 pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) -> Result<Planned, AiError> {
     if p.summary_ja.trim().is_empty() {
-        return Err(bad("変わることの説明（summary_ja）が空です"));
+        return Err(bad(tr!(
+            "cz_summary_empty",
+            "変わることの説明（summary_ja）が空です"
+        )));
     }
     if p.summary_ja.chars().count() > 1_000 {
-        return Err(bad("変わることの説明が長すぎます（1000文字まで）"));
+        return Err(bad(tr!(
+            "cz_summary_too_long",
+            "変わることの説明が長すぎます（1000文字まで）"
+        )));
     }
     let n_new = p.added_actions.len() + p.trigger_updates.len() + p.added_site_styles.len() + p.added_userscripts.len();
     if n_new == 0 {
-        return Err(bad("提案に変えることが入っていません。言い方を変えてもう一度試してください"));
+        return Err(bad(tr!(
+            "cz_no_changes_in_proposal",
+            "提案に変えることが入っていません。言い方を変えてもう一度試してください"
+        )));
     }
     if p.added_actions.len() > MAX_NEW_ACTIONS {
-        return Err(bad(format!("一度に足せるボタンは {MAX_NEW_ACTIONS} 個までです")));
+        return Err(bad(tr!(
+            "cz_too_many_actions",
+            "一度に足せるボタンは %1$s 個までです",
+            MAX_NEW_ACTIONS
+        )));
     }
     if p.trigger_updates.len() > MAX_TRIGGER_UPDATES {
-        return Err(bad(format!("一度に変えられる割り当ては {MAX_TRIGGER_UPDATES} 個までです")));
+        return Err(bad(tr!(
+            "cz_too_many_triggers",
+            "一度に変えられる割り当ては %1$s 個までです",
+            MAX_TRIGGER_UPDATES
+        )));
     }
     if p.added_site_styles.len() + p.added_userscripts.len() > MAX_NEW_RULES {
-        return Err(bad(format!("一度に足せる見た目・スクリプトは合わせて {MAX_NEW_RULES} 個までです")));
+        return Err(bad(tr!(
+            "cz_too_many_rules",
+            "一度に足せる見た目・スクリプトは合わせて %1$s 個までです",
+            MAX_NEW_RULES
+        )));
     }
     if let Some(m) = store::find_secret_like(&serde_json::to_string(p).unwrap_or_default()) {
         return Err(bad(m));
@@ -240,56 +279,119 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
     // 1. ボタン（アクション）を足す
     for a in &p.added_actions {
         if BUILTIN_ACTION_IDS.contains(&a.id.as_str()) || c.action(&a.id).is_some() {
-            return Err(bad(format!("アクション「{}」はもうあります（今ある物は書き換えられません）", a.id)));
+            return Err(bad(tr!(
+                "cz_action_exists",
+                "アクション「%1$s」はもうあります（今ある物は書き換えられません）",
+                a.id
+            )));
         }
-        check_label("ボタン", &a.label)?;
+        check_label(&tr!("cz_what_button", "ボタン"), &a.label)?;
         c.actions.push(a.clone());
-        changes.push(format!("ボタンを追加: 「{}」（{}）", a.label, prompt::describe_spec(&a.spec)));
+        changes.push(tr!(
+            "cz_change_add_button",
+            "ボタンを追加: 「%1$s」（%2$s）",
+            a.label,
+            prompt::describe_spec(&a.spec)
+        ));
         if enable_in_active(&mut c, &a.id) {
-            changes.push(format!("今のプリセットで「{}」を使えるようにします", a.label));
+            changes.push(tr!(
+                "cz_change_enable_quoted",
+                "今のプリセットで「%1$s」を使えるようにします",
+                a.label
+            ));
         }
         match &a.spec {
             ActionSpec::McpTool { server_id, tool_name, .. } => {
                 // 動かないボタンを作らせない（押してから「まだ設定されていません」と出るのを防ぐ）
                 let server = c.profiles.mcp_servers.get(server_id);
-                let name = server.and_then(|s| s.name.clone()).unwrap_or_else(|| server_id.clone());
+                let name = server.map_or_else(|| server_id.clone(), |s| s.display_name(server_id));
                 match server {
-                    None => return Err(bad(format!("「{}」の送り先の外部ツール「{server_id}」がありません", a.label))),
+                    None => {
+                        return Err(bad(tr!(
+                            "cz_mcp_missing",
+                            "「%1$s」の送り先の外部ツール「%2$s」がありません",
+                            a.label,
+                            server_id
+                        )));
+                    }
                     Some(s) if !s.configured() => {
-                        return Err(bad(format!(
-                            "「{}」の送り先の外部ツール「{name}」はアドレスが入っていません（設定 → AI → 外部ツールで入れるか、別の接続先を選んでください）",
-                            a.label
+                        return Err(bad(tr!(
+                            "cz_mcp_no_endpoint",
+                            "「%1$s」の送り先の外部ツール「%2$s」はアドレスが入っていません（設定 → AI → 外部ツールで入れるか、別の接続先を選んでください）",
+                            a.label,
+                            name
                         )));
                     }
                     Some(s) if !s.tool_allowed(tool_name) => {
-                        return Err(bad(format!(
-                            "「{}」が使うツール「{tool_name}」は、外部ツール「{name}」で使ってよいツールに入っていません",
-                            a.label
+                        return Err(bad(tr!(
+                            "cz_mcp_tool_not_allowed",
+                            "「%1$s」が使うツール「%2$s」は、外部ツール「%3$s」で使ってよいツールに入っていません",
+                            a.label,
+                            tool_name,
+                            name
                         )));
                     }
                     Some(_) => {}
                 }
                 risk.raise(
                     RiskLevel::Medium,
-                    format!("「{}」はページの内容を外部ツール（{name} の {tool_name}）へ送ります（送る前に確認します）", a.label),
+                    tr!(
+                        "cz_risk_sends_to_mcp",
+                        "「%1$s」はページの内容を外部ツール（%2$s の %3$s）へ送ります（送る前に確認します）",
+                        a.label,
+                        name,
+                        tool_name
+                    ),
                 )
             }
             ActionSpec::Pipeline { .. } => {
-                risk.raise(RiskLevel::Medium, format!("「{}」はいくつかの処理を続けて動かします", a.label));
+                risk.raise(
+                    RiskLevel::Medium,
+                    tr!(
+                        "cz_risk_pipeline",
+                        "「%1$s」はいくつかの処理を続けて動かします",
+                        a.label
+                    ),
+                );
             }
             ActionSpec::AiPrompt { context, .. } => {
-                if context.sources.iter().any(|s| matches!(s, ContextSource::OpenTabsMd { .. })) {
-                    risk.raise(RiskLevel::Low, format!("「{}」は開いているタブの本文を AI へ送ります（送る前に確認します）", a.label));
+                if context
+                    .sources
+                    .iter()
+                    .any(|s| matches!(s, ContextSource::OpenTabsMd { .. }))
+                {
+                    risk.raise(
+                        RiskLevel::Low,
+                        tr!(
+                            "cz_risk_sends_tabs",
+                            "「%1$s」は開いているタブの本文を AI へ送ります（送る前に確認します）",
+                            a.label
+                        ),
+                    );
                 }
             }
         }
         match a.guardrail.risk {
             Risk::ReadOnly => {}
             Risk::ExternalWrite => {
-                risk.raise(RiskLevel::Medium, format!("「{}」は外のサービスへ書き込みます", a.label));
+                risk.raise(
+                    RiskLevel::Medium,
+                    tr!(
+                        "cz_risk_external_write",
+                        "「%1$s」は外のサービスへ書き込みます",
+                        a.label
+                    ),
+                );
             }
             Risk::Destructive => {
-                risk.raise(RiskLevel::High, format!("「{}」は消す・取り消せない操作を含みます", a.label));
+                risk.raise(
+                    RiskLevel::High,
+                    tr!(
+                        "cz_risk_destructive",
+                        "「%1$s」は消す・取り消せない操作を含みます",
+                        a.label
+                    ),
+                );
             }
         }
     }
@@ -297,10 +399,20 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
     // 2. 割り当て
     let layout = slot::Layout::of(&c);
     for u in &p.trigger_updates {
-        let s = Slot::parse(&u.slot).ok_or_else(|| bad(format!("割り当て場所「{}」は使えません", u.slot)))?;
+        let s = Slot::parse(&u.slot).ok_or_else(|| {
+            bad(tr!(
+                "cz_bad_slot",
+                "割り当て場所「%1$s」は使えません",
+                u.slot
+            ))
+        })?;
         let id = u.action_id.trim();
         if !(BUILTIN_ACTION_IDS.contains(&id) || c.action(id).is_some()) {
-            return Err(bad(format!("割り当てるアクション「{id}」がありません")));
+            return Err(bad(tr!(
+                "cz_assign_missing",
+                "割り当てるアクション「%1$s」がありません",
+                id
+            )));
         }
         let before = s.current(&c.triggers);
         if before.as_deref() == Some(id) {
@@ -309,19 +421,39 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
         let label = s.label_ja(layout);
         let mut line = match &before {
             Some(b) => {
-                risk.raise(RiskLevel::Low, "今の割り当てを置き換えます（元に戻せます）");
+                risk.raise(
+                    RiskLevel::Low,
+                    tr!(
+                        "cz_risk_replace_assignment",
+                        "今の割り当てを置き換えます（元に戻せます）"
+                    ),
+                );
                 format!("{label}: {} → {}", action_name(&c, b), action_name(&c, id))
             }
-            None => format!("{label}: （なし）→ {}", action_name(&c, id)),
+            None => tr!(
+                "cz_change_assign_new",
+                "%1$s: （なし）→ %2$s",
+                label,
+                action_name(&c, id)
+            ),
         };
         // ほかの AI の返事を貼ったときなど、今のプリセットで使わない場所に来ることがある。書き込みはするが、効かないと伝える
         if !s.works_in(layout) {
-            line.push_str("（今のプリセットでは効きません）");
+            line = tr!(
+                "cz_line_not_effective",
+                "%1$s（今のプリセットでは効きません）",
+                line
+            );
             let hint = if matches!(s, Slot::Swipe(_)) && layout.full {
-                "斜めへはらう動きは、下のバーの AI ボタンにはありません".to_owned()
+                tr!(
+                    "cz_hint_no_diagonal",
+                    "斜めへはらう動きは、下のバーの AI ボタンにはありません"
+                )
             } else {
-                format!(
-                    "「{label}」は今のプリセット「{}」では使われません。効かせるには AI の設定でプリセットを「フルカスタマイズ」にしてください",
+                tr!(
+                    "cz_hint_slot_unused",
+                    "「%1$s」は今のプリセット「%2$s」では使われません。効かせるには AI の設定でプリセットを「フルカスタマイズ」にしてください",
+                    label,
                     layout.name_ja()
                 )
             };
@@ -330,23 +462,42 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
         s.assign(&mut c.triggers, id);
         changes.push(line);
         if enable_in_active(&mut c, id) {
-            changes.push(format!("今のプリセットで{}を使えるようにします", action_name(&c, id)));
+            changes.push(tr!(
+                "cz_change_enable",
+                "今のプリセットで%1$sを使えるようにします",
+                action_name(&c, id)
+            ));
         }
     }
 
     // 3. サイト別の見た目
     for s in &p.added_site_styles {
-        let what = format!("見た目「{}」", s.label);
-        check_label("見た目", &s.label)?;
+        let what = tr!("cz_what_style_named", "見た目「%1$s」", s.label);
+        check_label(&tr!("cz_what_style", "見た目"), &s.label)?;
         if !check::valid_rule_id(&s.id) {
-            return Err(bad(format!("{what}の ID「{}」は英小文字・数字・_ で書いてください", s.id)));
+            return Err(bad(tr!(
+                "cz_rule_id_form",
+                "%1$sの ID「%2$s」は英小文字・数字・_ で書いてください",
+                what,
+                s.id
+            )));
         }
         if r.contains_id(&s.id) {
-            return Err(bad(format!("{what}の ID「{}」はもうあります", s.id)));
+            return Err(bad(tr!(
+                "cz_rule_id_exists",
+                "%1$sの ID「%2$s」はもうあります",
+                what,
+                s.id
+            )));
         }
         check::check_matches(&what, &s.matches, &mut risk, RiskLevel::Medium).map_err(bad)?;
         check::check_css(&what, &s.css).map_err(bad)?;
-        changes.push(format!("見た目（CSS）を追加: 「{}」（{}）", s.label, s.matches.join("、")));
+        changes.push(tr!(
+            "cz_change_add_style",
+            "見た目（CSS）を追加: 「%1$s」（%2$s）",
+            s.label,
+            s.matches.join(", ")
+        ));
         r.styles.push(SiteStyle {
             id: s.id.clone(),
             label: s.label.clone(),
@@ -359,21 +510,37 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
 
     // 4. サイト別のスクリプト
     for s in &p.added_userscripts {
-        let what = format!("スクリプト「{}」", s.label);
-        check_label("スクリプト", &s.label)?;
+        let what = tr!("cz_what_script_named", "スクリプト「%1$s」", s.label);
+        check_label(&tr!("cz_what_script", "スクリプト"), &s.label)?;
         if !check::valid_rule_id(&s.id) {
-            return Err(bad(format!("{what}の ID「{}」は英小文字・数字・_ で書いてください", s.id)));
+            return Err(bad(tr!(
+                "cz_rule_id_form",
+                "%1$sの ID「%2$s」は英小文字・数字・_ で書いてください",
+                what,
+                s.id
+            )));
         }
         if r.contains_id(&s.id) {
-            return Err(bad(format!("{what}の ID「{}」はもうあります", s.id)));
+            return Err(bad(tr!(
+                "cz_rule_id_exists",
+                "%1$sの ID「%2$s」はもうあります",
+                what,
+                s.id
+            )));
         }
         check::check_matches(&what, &s.matches, &mut risk, RiskLevel::Medium).map_err(bad)?;
         check::check_js(&what, &s.js).map_err(bad)?;
         let when = match s.run_at {
-            RunAt::DocumentStart => "読み込みの始めに動く",
-            RunAt::DocumentEnd => "読み込みの終わりに動く",
+            RunAt::DocumentStart => tr!("cz_runs_at_start", "読み込みの始めに動く"),
+            RunAt::DocumentEnd => tr!("cz_runs_at_end", "読み込みの終わりに動く"),
         };
-        changes.push(format!("スクリプトを追加: 「{}」（{}、{when}）", s.label, s.matches.join("、")));
+        changes.push(tr!(
+            "cz_change_add_script",
+            "スクリプトを追加: 「%1$s」（%2$s、%3$s）",
+            s.label,
+            s.matches.join(", "),
+            when
+        ));
         r.scripts.push(SiteScript {
             id: s.id.clone(),
             label: s.label.clone(),
@@ -385,10 +552,17 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
         });
     }
     if r.len() > site::MAX_RULES {
-        return Err(bad(format!("サイト別の見た目・スクリプトは合わせて {} 個までです。使わない物を消してください", site::MAX_RULES)));
+        return Err(bad(tr!(
+            "cz_too_many_site_rules",
+            "サイト別の見た目・スクリプトは合わせて %1$s 個までです。使わない物を消してください",
+            site::MAX_RULES
+        )));
     }
     if changes.is_empty() {
-        return Err(bad("今の設定と同じなので、変えることがありません"));
+        return Err(bad(tr!(
+            "cz_nothing_changes",
+            "今の設定と同じなので、変えることがありません"
+        )));
     }
 
     // 5. ふだんの設定と同じ検査
@@ -396,39 +570,67 @@ pub(crate) fn plan(cfg: &BiwaConfig, rules: &SiteRules, p: &Proposal, now: u64) 
     c.validate().map_err(|e| {
         let mut msg: Vec<String> = e.0.iter().take(5).cloned().collect();
         if e.0.len() > 5 {
-            msg.push(format!("ほか {} 件", e.0.len() - 5));
+            msg.push(tr!("ai_and_n_more", "ほか %1$s 件", e.0.len() - 5));
         }
-        bad(format!("提案の中身に誤りがあります:\n{}", msg.join("\n")))
+        bad(tr!(
+            "cz_proposal_invalid",
+            "提案の中身に誤りがあります:\n%1$s",
+            msg.join("\n")
+        ))
     })?;
     if risk.reasons.is_empty() {
-        risk.reasons.push("ボタンの割り当てか、ページを読むだけの AI ボタンだけです".into());
+        risk.reasons.push(tr!(
+            "cz_risk_minimal",
+            "ボタンの割り当てか、ページを読むだけの AI ボタンだけです"
+        ));
     }
-    Ok(Planned { cfg: c, rules: r, changes, warnings, risk })
+    Ok(Planned {
+        cfg: c,
+        rules: r,
+        changes,
+        warnings,
+        risk,
+    })
 }
 
 fn preview_of(id: String, p: &Proposal, planned: &Planned) -> Preview {
     let mut code = Vec::new();
     for a in &p.added_actions {
         code.push(CodeBlock {
-            title: format!("ボタン「{}」の中身（AI へ送る指示文など）", a.label),
+            title: tr!(
+                "cz_code_button",
+                "ボタン「%1$s」の中身（AI へ送る指示文など）",
+                a.label
+            ),
             language: "json".into(),
             code: serde_json::to_string_pretty(a).unwrap_or_default(),
         });
     }
     for s in &p.added_site_styles {
         code.push(CodeBlock {
-            title: format!("見た目「{}」の CSS（対象: {}）", s.label, s.matches.join("、")),
+            title: tr!(
+                "cz_code_style",
+                "見た目「%1$s」の CSS（対象: %2$s）",
+                s.label,
+                s.matches.join(", ")
+            ),
             language: "css".into(),
             code: s.css.clone(),
         });
     }
     for s in &p.added_userscripts {
         let when = match s.run_at {
-            RunAt::DocumentStart => "読み込みの始め",
-            RunAt::DocumentEnd => "読み込みの終わり",
+            RunAt::DocumentStart => tr!("cz_when_start", "読み込みの始め"),
+            RunAt::DocumentEnd => tr!("cz_when_end", "読み込みの終わり"),
         };
         code.push(CodeBlock {
-            title: format!("スクリプト「{}」の中身（対象: {}・{when}に動く）", s.label, s.matches.join("、")),
+            title: tr!(
+                "cz_code_script",
+                "スクリプト「%1$s」の中身（対象: %2$s・%3$sに動く）",
+                s.label,
+                s.matches.join(", "),
+                when
+            ),
             language: "javascript".into(),
             code: s.js.clone(),
         });
@@ -479,7 +681,7 @@ fn now_secs() -> u64 {
 
 impl CustomizeState {
     /// `dir`（data_dir/ai）から読む。壊れていたら脇へ退けて空から（知らせを返す）。
-    pub(crate) fn open(dir: &Path) -> (Self, Vec<String>) {
+    pub(crate) fn open(dir: &Path) -> (Self, Vec<biwa_i18n::Msg>) {
         let rules_path = dir.join("site_rules.json");
         let mut notes = Vec::new();
         let rules = match std::fs::read_to_string(&rules_path) {
@@ -488,14 +690,24 @@ impl CustomizeState {
                     let dropped = r.drop_invalid();
                     if !dropped.is_empty() {
                         tracing::warn!("site rules dropped: {dropped:?}");
-                        notes.push(format!("検査に通らないサイト別の見た目・スクリプトを止めました: {}", dropped.join("、")));
+                        notes.push(biwa_i18n::msg!(
+                            "ai_site_rules_dropped",
+                            "検査に通らないサイト別の見た目・スクリプトを止めました: %1$s",
+                            dropped.join(", ")
+                        ));
                     }
                     r
                 }
                 Err(e) => {
                     tracing::error!("site rules broken, resetting: {e}");
-                    let _ = std::fs::rename(&rules_path, dir.join(format!("site_rules.json.broken-{}", now_secs())));
-                    notes.push("サイト別の見た目・スクリプトの保存が読めなかったので、空にしました".into());
+                    let _ = std::fs::rename(
+                        &rules_path,
+                        dir.join(format!("site_rules.json.broken-{}", now_secs())),
+                    );
+                    notes.push(biwa_i18n::msg!(
+                        "ai_site_rules_broken",
+                        "サイト別の見た目・スクリプトの保存が読めなかったので、空にしました"
+                    ));
                     SiteRules::default()
                 }
             },
@@ -588,7 +800,10 @@ impl AiEngine {
     pub fn customize_prompt(&self, instruction: &str, page_url: &str, page_title: &str) -> (String, String) {
         let cfg = self.config();
         let rules = self.customize.rules();
-        (prompt::SYSTEM_PROMPT.to_owned(), prompt::user_message(&cfg, &rules, instruction, page_url, page_title))
+        (
+            prompt::system_prompt(),
+            prompt::user_message(&cfg, &rules, instruction, page_url, page_title),
+        )
     }
 
     /// 提案づくりに使う接続先の鍵の参照名（SecretVault から出して customize_propose に渡す）。
@@ -624,13 +839,19 @@ impl AiEngine {
             sample_proposal(&cfg, &self.customize.rules(), &head.0, instruction, page_url)
         } else {
             let (system, user) = self.customize_prompt(instruction, page_url, page_title);
-            events.status("AI にカスタマイズの案を作ってもらっています");
-            let turns = [Turn { role: Role::User, text: user }];
+            events.status(&tr!(
+                "cz_status_asking",
+                "AI にカスタマイズの案を作ってもらっています"
+            ));
+            let turns = [Turn {
+                role: Role::User,
+                text: user,
+            }];
             let quiet = QuietWith(events);
             let (_, reply) = self.chat_with_fallback(http, &cfg, &chain, &system, &turns, secrets, &quiet, cancel).await?;
             reply
         };
-        events.status("案を調べています");
+        events.status(&tr!("cz_status_checking", "案を調べています"));
         self.customize_preview_text(&raw)
     }
 
@@ -651,10 +872,12 @@ impl AiEngine {
     /// 承認した提案を反映する。今の設定に対してもう一度調べ、直前の状態を履歴に残す。
     pub fn customize_apply(&self, proposal_id: &str) -> Result<String, AiError> {
         let _w = self.write_lock.lock().unwrap_or_else(|p| p.into_inner());
-        let p = self
-            .customize
-            .take(proposal_id)
-            .ok_or_else(|| bad("この案は見つかりません（時間がたったか、もう使いました）。もう一度作ってください"))?;
+        let p = self.customize.take(proposal_id).ok_or_else(|| {
+            bad(tr!(
+                "cz_proposal_not_found",
+                "この案は見つかりません（時間がたったか、もう使いました）。もう一度作ってください"
+            ))
+        })?;
         let cfg = self.config();
         let rules = self.customize.rules();
         let planned = plan(&cfg, &rules, &p, now_secs())?;
@@ -700,8 +923,13 @@ impl AiEngine {
             c.active_preset_id = k;
         }
         c.normalize();
-        c.validate()
-            .map_err(|e| bad(format!("元に戻せませんでした（その後に接続先を消したかもしれません）: {}", e.0.join(" / "))))?;
+        c.validate().map_err(|e| {
+            bad(tr!(
+                "cz_undo_failed",
+                "元に戻せませんでした（その後に接続先を消したかもしれません）: %1$s",
+                e.0.join(" / ")
+            ))
+        })?;
         let old_rules = self.customize.rules();
         self.customize.save_rules(b.rules)?;
         if let Err(e) = self.commit(c) {
@@ -758,7 +986,7 @@ impl AiEngine {
         let mut h = self.customize.load_history()?;
         h.push(HistoryEntry {
             id: format!("remove-{id}"),
-            summary_ja: format!("「{label}」を消しました"),
+            summary_ja: tr!("cz_history_removed", "「%1$s」を消しました", label),
             applied_at: now_secs(),
             risk: RiskLevel::Low,
             before: snapshot(&self.config(), &rules),
@@ -786,7 +1014,27 @@ fn sample_proposal(cfg: &BiwaConfig, rules: &SiteRules, profile_id: &str, instru
         .ok()
         .filter(|u| matches!(u.scheme(), "http" | "https"))
         .and_then(|u| u.host_str().map(str::to_ascii_lowercase));
-    let looks = ["文字", "見た目", "色", "CSS", "css", "大き", "読みやす", "暗", "隠"];
+    let looks = [
+        "文字",
+        "見た目",
+        "色",
+        "CSS",
+        "css",
+        "大き",
+        "読みやす",
+        "暗",
+        "隠",
+        "font",
+        "text",
+        "color",
+        "colour",
+        "style",
+        "dark",
+        "hide",
+        "bigger",
+        "larger",
+        "read",
+    ];
     let free_id = |base: &str, taken: &dyn Fn(&str) -> bool| {
         let mut n = 1;
         while taken(&format!("{base}_{n}")) {
@@ -797,10 +1045,10 @@ fn sample_proposal(cfg: &BiwaConfig, rules: &SiteRules, profile_id: &str, instru
     let v = match host {
         Some(h) if looks.iter().any(|w| instruction.contains(w)) => {
             serde_json::json!({
-                "summary_ja": format!("{h} の文字を少し大きく、行の間を広くして読みやすくします（見本の案です）"),
+                "summary_ja": tr!("cz_sample_style_summary", "%1$s の文字を少し大きく、行の間を広くして読みやすくします（見本の案です）", h),
                 "added_site_styles": [{
                     "id": free_id("sample_readable", &|x: &str| rules.contains_id(x)),
-                    "label": "読みやすくする（見本）",
+                    "label": tr!("cz_sample_style_label", "読みやすくする（見本）"),
                     "matches": [h],
                     "css": "body { font-size: 112% !important; line-height: 1.7 !important; }"
                 }]
@@ -816,16 +1064,16 @@ fn sample_proposal(cfg: &BiwaConfig, rules: &SiteRules, profile_id: &str, instru
                 ("floating_button.tap", Slot::Tap)
             };
             serde_json::json!({
-                "summary_ja": format!("「箇条書き要約」ボタンを作り、{}と動くようにします（見本の案です）", slot.label_ja(layout)),
+                "summary_ja": tr!("cz_sample_action_summary", "「箇条書き要約」ボタンを作り、%1$sと動くようにします（見本の案です）", slot.label_ja(layout)),
                 "added_actions": [{
                     "id": aid,
-                    "label": "箇条書き要約（見本）",
+                    "label": tr!("cz_sample_action_label", "箇条書き要約（見本）"),
                     "icon": "auto_awesome",
                     "spec": {
                         "type": "ai_prompt",
                         "profile_id": profile_id,
                         "context": { "sources": [{ "kind": "fallback", "candidates": ["selection", "current_page_md"] }], "max_chars": 12000, "truncate": "head_tail" },
-                        "prompt": { "system": "日本語で簡潔に答えてください。", "user": "次の内容を箇条書き3〜5点にまとめてください。\n{{context.primary}}" },
+                        "prompt": { "system": "Answer concisely in {{user.language}}.", "user": "Summarize the following as 3 to 5 bullet points.\n{{context.primary}}" },
                         "streaming": true
                     },
                     "guardrail": { "risk": "read_only", "confirm_before_run": false, "redact_pii": true },

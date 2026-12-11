@@ -8,6 +8,7 @@
 //! そのためスクリプトは「ページの中の部品を隠す・並べ替える・文字を変える」に要る書き方だけを許す
 //! 狭い作りにしている（名前の組み立て `x[k]`・大事な部品の別名・外を読み込む部品の作成は使えない）。
 
+use biwa_i18n::tr;
 use std::collections::BTreeSet;
 use std::sync::OnceLock;
 
@@ -57,11 +58,12 @@ impl RiskLevel {
         }
     }
 
-    pub fn label_ja(self) -> &'static str {
+    /// 画面に見せる名前（端末の言語）。
+    pub fn label_ja(self) -> String {
         match self {
-            Self::Low => "低",
-            Self::Medium => "中",
-            Self::High => "高",
+            Self::Low => tr!("ai_risk_level_low", "低"),
+            Self::Medium => tr!("ai_risk_level_medium", "中"),
+            Self::High => tr!("ai_risk_level_high", "高"),
         }
     }
 }
@@ -124,10 +126,10 @@ impl SitePattern {
     pub fn parse(raw: &str) -> Result<Self, String> {
         let t = raw.trim();
         if t.is_empty() {
-            return Err("対象サイトに空の項目があります".into());
+            return Err(tr!("cz_site_empty_item", "対象サイトに空の項目があります"));
         }
         if t.len() > 300 {
-            return Err("対象サイトの書き方が長すぎます".into());
+            return Err(tr!("cz_site_too_long", "対象サイトの書き方が長すぎます"));
         }
         let all = |scheme, path_prefix| Self {
             any_host: true,
@@ -145,7 +147,13 @@ impl SitePattern {
                 "*" => (SchemeRule::Any, rest),
                 "http" => (SchemeRule::Http, rest),
                 "https" => (SchemeRule::Https, rest),
-                _ => return Err(format!("対象サイト「{t}」は http・https だけ使えます")),
+                _ => {
+                    return Err(tr!(
+                        "cz_site_scheme",
+                        "対象サイト「%1$s」は http・https だけ使えます",
+                        t
+                    ));
+                }
             },
             None => (SchemeRule::Any, t),
         };
@@ -156,14 +164,24 @@ impl SitePattern {
         let host_port = host_port.to_ascii_lowercase();
         let (host, port) = match host_port.rsplit_once(':') {
             Some((h, p)) => {
-                let port = p.parse::<u16>().map_err(|_| format!("対象サイト「{t}」の番号（:の後ろ）が正しくありません"))?;
+                let port = p.parse::<u16>().map_err(|_| {
+                    tr!(
+                        "cz_site_port",
+                        "対象サイト「%1$s」の番号（:の後ろ）が正しくありません",
+                        t
+                    )
+                })?;
                 (h.to_owned(), Some(port))
             }
             None => (host_port, None),
         };
         let path_prefix = path.trim_end_matches('*').to_owned();
         if path_prefix.contains('*') {
-            return Err(format!("対象サイト「{t}」の「*」はパスの最後にだけ書けます"));
+            return Err(tr!(
+                "cz_site_path_star",
+                "対象サイト「%1$s」の「*」はパスの最後にだけ書けます",
+                t
+            ));
         }
         let path_prefix = if path_prefix == "/" { String::new() } else { path_prefix };
         if host == "*" {
@@ -174,14 +192,26 @@ impl SitePattern {
             None => (host, false),
         };
         if host.contains('*') {
-            return Err(format!("対象サイト「{t}」の「*」は名前の先頭（*.example.com）にだけ書けます"));
+            return Err(tr!(
+                "cz_site_host_star",
+                "対象サイト「%1$s」の「*」は名前の先頭（*.example.com）にだけ書けます",
+                t
+            ));
         }
         if !host.is_ascii() {
-            return Err(format!("対象サイト「{t}」は xn-- で始まる形で書いてください"));
+            return Err(tr!(
+                "cz_site_punycode",
+                "対象サイト「%1$s」は xn-- で始まる形で書いてください",
+                t
+            ));
         }
         let ok_chars = host.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-');
         if host.is_empty() || !ok_chars || host.split('.').any(str::is_empty) {
-            return Err(format!("対象サイト「{t}」の名前の形が正しくありません"));
+            return Err(tr!(
+                "cz_site_bad_host",
+                "対象サイト「%1$s」の名前の形が正しくありません",
+                t
+            ));
         }
         Ok(Self { any_host: false, host, subdomains, scheme, port, path_prefix })
     }
@@ -238,20 +268,52 @@ impl SitePattern {
 /// 対象サイトの一覧を読み、広さを調べる。`what` は「スクリプト「〜」」のような名前。
 pub fn check_matches(what: &str, matches: &[String], risk: &mut Assessment, base: RiskLevel) -> Result<Vec<SitePattern>, String> {
     if matches.is_empty() {
-        return Err(format!("{what}の対象サイトが空です（全サイトにしたいときも、はっきり書く必要があります）"));
+        return Err(tr!(
+            "cz_matches_empty",
+            "%1$sの対象サイトが空です（全サイトにしたいときも、はっきり書く必要があります）",
+            what
+        ));
     }
     if matches.len() > 20 {
-        return Err(format!("{what}の対象サイトが多すぎます（20まで）"));
+        return Err(tr!(
+            "cz_matches_too_many",
+            "%1$sの対象サイトが多すぎます（20まで）",
+            what
+        ));
     }
     let pats = matches.iter().map(|m| SitePattern::parse(m)).collect::<Result<Vec<_>, _>>()?;
     let sites: BTreeSet<String> = pats.iter().map(SitePattern::site_key).collect();
     let shown: Vec<&str> = sites.iter().map(String::as_str).take(4).collect();
     if pats.iter().any(SitePattern::is_broad) {
-        risk.raise(RiskLevel::High, format!("{what}が全サイト（または多くのサイト）に効きます"));
+        risk.raise(
+            RiskLevel::High,
+            tr!(
+                "cz_risk_all_sites",
+                "%1$sが全サイト（または多くのサイト）に効きます",
+                what
+            ),
+        );
     } else if sites.len() > MANY_SITES {
-        risk.raise(RiskLevel::High, format!("{what}が{}つのサイトに効きます（{}…）", sites.len(), shown.join("、")));
+        risk.raise(
+            RiskLevel::High,
+            tr!(
+                "cz_risk_many_sites",
+                "%1$sが%2$sつのサイトに効きます（%3$s…）",
+                what,
+                sites.len(),
+                shown.join(", ")
+            ),
+        );
     } else {
-        risk.raise(base, format!("{what}が {} で動きます", shown.join("、")));
+        risk.raise(
+            base,
+            tr!(
+                "cz_risk_runs_on",
+                "%1$sが %2$s で動きます",
+                what,
+                shown.join(", ")
+            ),
+        );
     }
     Ok(pats)
 }
@@ -502,14 +564,25 @@ const ALLOWED_TAGS: &[&str] = &[
 ];
 
 fn shape_hit(js: &str) -> Result<(), String> {
-    let (code, strs) = code_only(js).ok_or_else(|| "閉じていない文字列・コメントがあり、読めません".to_owned())?;
+    let (code, strs) = code_only(js).ok_or_else(|| {
+        tr!(
+            "cz_js_unclosed",
+            "閉じていない文字列・コメントがあり、読めません"
+        )
+    })?;
     let cb = code.as_bytes();
 
     // 0. 文字列の中で style を探す（<style> 部品を探して中身を書き換える書き方を止める）
     static STYLE: OnceLock<Regex> = OnceLock::new();
     let style = STYLE.get_or_init(|| Regex::new(r"(?i)\bstyle\b").expect("style regex"));
-    if strs.iter().any(|&(a, b)| js.get(a..b).is_some_and(|s| style.is_match(s))) {
-        return Err("見た目の部品（style）を探して書き換える書き方（見た目はサイト別の CSS を使ってください）".into());
+    if strs
+        .iter()
+        .any(|&(a, b)| js.get(a..b).is_some_and(|s| style.is_match(s)))
+    {
+        return Err(tr!(
+            "cz_js_style_lookup",
+            "見た目の部品（style）を探して書き換える書き方（見た目はサイト別の CSS を使ってください）"
+        ));
     }
     let next_sig = |from: usize| cb[from..].iter().position(|c| !c.is_ascii_whitespace()).map(|p| from + p);
     let prev_sig = |to: usize| cb[..to].iter().rposition(|c| !c.is_ascii_whitespace());
@@ -522,7 +595,11 @@ fn shape_hit(js: &str) -> Result<(), String> {
         let digits = rest.bytes().take_while(u8::is_ascii_digit).count();
         if digits == 0 || !rest[digits..].trim_start().starts_with(']') {
             let at: String = js[m.start()..].chars().take(20).collect();
-            return Err(format!("名前を組み立てて呼ぶ書き方（[ ] の中は数字だけ使えます）（「{}」）", at.trim()));
+            return Err(tr!(
+                "cz_js_computed_name",
+                "名前を組み立てて呼ぶ書き方（[ ] の中は数字だけ使えます）（「%1$s」）",
+                at.trim()
+            ));
         }
     }
 
@@ -533,14 +610,24 @@ fn shape_hit(js: &str) -> Result<(), String> {
         let is_property = prev_sig(m.start()).is_some_and(|p| cb[p] == b'.');
         let used_as_object = next_sig(m.end()).is_some_and(|p| cb[p] == b'.');
         if !is_property && !used_as_object {
-            return Err(format!("大事な部品「{}」を別の名前に移す・そのまま渡す書き方", m.as_str()));
+            return Err(tr!(
+                "cz_js_alias_global",
+                "大事な部品「%1$s」を別の名前に移す・そのまま渡す書き方",
+                m.as_str()
+            ));
         }
     }
 
     // 3. this（呼び出し方によってはページ全体を指す）
     static THIS: OnceLock<Regex> = OnceLock::new();
-    if THIS.get_or_init(|| Regex::new(r"\bthis\b").expect("this regex")).is_match(&code) {
-        return Err("this を使う書き方（引数の部品を使ってください）".into());
+    if THIS
+        .get_or_init(|| Regex::new(r"\bthis\b").expect("this regex"))
+        .is_match(&code)
+    {
+        return Err(tr!(
+            "cz_js_this",
+            "this を使う書き方（引数の部品を使ってください）"
+        ));
     }
 
     // 4. 部品を作るのは決まった種類だけ（外を読み込む部品は作らない）
@@ -555,7 +642,12 @@ fn shape_hit(js: &str) -> Result<(), String> {
         let ok = !m.as_str().contains("NS") && tag.as_deref().is_some_and(|t| ALLOWED_TAGS.contains(&t));
         if !ok {
             let at: String = js[m.start()..].chars().take(30).collect();
-            return Err(format!("作れない部品（{}）（「{}」）", ALLOWED_TAGS[..6].join("・") + " など", at.trim()));
+            return Err(tr!(
+                "cz_js_bad_element",
+                "作れない部品（%1$s など）（「%2$s」）",
+                ALLOWED_TAGS[..6].join(", "),
+                at.trim()
+            ));
         }
     }
     Ok(())
@@ -564,18 +656,35 @@ fn shape_hit(js: &str) -> Result<(), String> {
 /// スクリプトの検査。危なければ理由。
 pub fn check_js(what: &str, js: &str) -> Result<(), String> {
     if js.trim().is_empty() {
-        return Err(format!("{what}の中身が空です"));
+        return Err(tr!("cz_empty", "%1$sの中身が空です", what));
     }
     if js.len() > MAX_JS_BYTES {
-        return Err(format!("{what}が大きすぎます（32KBまで）"));
+        return Err(tr!(
+            "cz_js_too_large",
+            "%1$sが大きすぎます（32KBまで）",
+            what
+        ));
     }
     if js.contains('\0') {
-        return Err(format!("{what}に読めない文字が入っています"));
+        return Err(tr!("cz_js_nul", "%1$sに読めない文字が入っています", what));
     }
     if let Some((hit, why)) = first_hit(js, js_rules()) {
-        return Err(format!("{what}に使えない書き方があります: {why}（「{hit}」）"));
+        return Err(tr!(
+            "cz_forbidden_at",
+            "%1$sに使えない書き方があります: %2$s（「%3$s」）",
+            what,
+            why_text(why),
+            hit
+        ));
     }
-    shape_hit(js).map_err(|why| format!("{what}に使えない書き方があります: {why}"))
+    shape_hit(js).map_err(|why| {
+        tr!(
+            "cz_forbidden",
+            "%1$sに使えない書き方があります: %2$s",
+            what,
+            why
+        )
+    })
 }
 
 /// `url(data:image/...)` だけは許すので、先に取り除いてから調べる。
@@ -590,15 +699,103 @@ fn strip_data_images(css: &str) -> String {
 
 pub fn check_css(what: &str, css: &str) -> Result<(), String> {
     if css.trim().is_empty() {
-        return Err(format!("{what}の中身が空です"));
+        return Err(tr!("cz_empty", "%1$sの中身が空です", what));
     }
     if css.len() > MAX_CSS_BYTES {
-        return Err(format!("{what}が大きすぎます（16KBまで）"));
+        return Err(tr!(
+            "cz_css_too_large",
+            "%1$sが大きすぎます（16KBまで）",
+            what
+        ));
     }
     let rest = strip_data_images(css);
     match first_hit(&rest, css_rules()) {
-        Some((hit, why)) => Err(format!("{what}に使えない書き方があります: {why}（「{hit}」）")),
+        Some((hit, why)) => Err(tr!(
+            "cz_forbidden_at",
+            "%1$sに使えない書き方があります: %2$s（「%3$s」）",
+            what,
+            why_text(why),
+            hit
+        )),
         None => Ok(()),
+    }
+}
+
+/// 規則の表の理由（日本語のまま照らし合わせに使う）を、画面に見せる文にする。
+/// 表そのもの（どの書き方を止めるか）は変えない。
+fn why_text(why: &str) -> String {
+    match why {
+        "外との通信" => tr!("cz_why_network", "外との通信"),
+        "外のプログラムの読み込み" => {
+            tr!("cz_why_load_program", "外のプログラムの読み込み")
+        }
+        "Cookie の読み書き" => tr!("cz_why_cookie", "Cookie の読み書き"),
+        "サイトの保存データの読み書き" => {
+            tr!("cz_why_storage", "サイトの保存データの読み書き")
+        }
+        "文字からプログラムを作る書き方" => {
+            tr!("cz_why_eval", "文字からプログラムを作る書き方")
+        }
+        "HTML の文字を直接差し込む書き方（textContent を使ってください）" => {
+            tr!(
+                "cz_why_html_inject",
+                "HTML の文字を直接差し込む書き方（textContent を使ってください）"
+            )
+        }
+        "画像・音を使って外へ送る書き方" => {
+            tr!("cz_why_beacon_media", "画像・音を使って外へ送る書き方")
+        }
+        "読み込み先・移動先の書き換え" => {
+            tr!("cz_why_set_url", "読み込み先・移動先の書き換え")
+        }
+        "部品の属性の書き換え（classList・textContent を使ってください）" => {
+            tr!(
+                "cz_why_set_attribute",
+                "部品の属性の書き換え（classList・textContent を使ってください）"
+            )
+        }
+        "別のページへの移動" => tr!("cz_why_navigate", "別のページへの移動"),
+        "新しい画面を開く・フォームを送る" => {
+            tr!("cz_why_open_submit", "新しい画面を開く・フォームを送る")
+        }
+        "ほかの画面とのやりとり" => tr!("cz_why_cross_window", "ほかの画面とのやりとり"),
+        "端末・アカウントの情報への接続" => {
+            tr!("cz_why_device_api", "端末・アカウントの情報への接続")
+        }
+        "中身を隠した書き方" => tr!("cz_why_obfuscation", "中身を隠した書き方"),
+        "仕組みの抜け道になる書き方" => {
+            tr!("cz_why_reflection", "仕組みの抜け道になる書き方")
+        }
+        "見た目から外の画像を読み込める書き方（見た目はサイト別の CSS を使ってください）" =>
+        {
+            tr!(
+                "cz_why_style_js",
+                "見た目から外の画像を読み込める書き方（見た目はサイト別の CSS を使ってください）"
+            )
+        }
+        "見た目の部品を探して書き換える書き方" => {
+            tr!("cz_why_dom_walk", "見た目の部品を探して書き換える書き方")
+        }
+        "外のアドレス" => tr!("cz_why_external_url", "外のアドレス"),
+        "外の画像・CSS・アドレスの読み込み" => {
+            tr!("cz_why_external_load", "外の画像・CSS・アドレスの読み込み")
+        }
+        "外の CSS の読み込み" => tr!("cz_why_css_import", "外の CSS の読み込み"),
+        "外の画像・フォントの読み込み（data:image だけ使えます）" => {
+            tr!(
+                "cz_why_css_url",
+                "外の画像・フォントの読み込み（data:image だけ使えます）"
+            )
+        }
+        "外の画像の読み込み" => tr!("cz_why_css_image", "外の画像の読み込み"),
+        "CSS からプログラムを動かす古い書き方" => {
+            tr!("cz_why_css_script", "CSS からプログラムを動かす古い書き方")
+        }
+        "「\\」で中身を隠した書き方" => {
+            tr!("cz_why_css_escape", "「\\」で中身を隠した書き方")
+        }
+        "HTML の書き込み" => tr!("cz_why_css_html", "HTML の書き込み"),
+        other => other.to_owned(),
     }
 }
 

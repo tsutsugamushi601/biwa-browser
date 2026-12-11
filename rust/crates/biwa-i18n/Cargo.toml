@@ -1,0 +1,9 @@
+[package]
+name = "biwa-i18n"
+description = "画面に出る文言を端末の言語で出す（訳文は Kotlin が Android の文字列資源から渡す）"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]

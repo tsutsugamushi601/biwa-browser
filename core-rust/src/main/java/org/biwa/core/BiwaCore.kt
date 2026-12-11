@@ -17,9 +17,12 @@
 
 package org.biwa.core
 
+import android.content.ComponentCallbacks
 import android.content.Context
+import android.content.res.Configuration
 import org.biwa.core.ffi.BiwaRustCore
 import java.io.File
+import java.util.Locale
 
 /**
  * Rust コアをアプリで1つだけ作って配る。
@@ -49,6 +52,34 @@ object BiwaCore {
         FastAdblock.loadPublicSuffixes(app)
         val dataDir = File(app.noBackupFilesDir, "biwa_core")
         val cacheDir = File(app.cacheDir, "biwa_core")
-        return BiwaRustCore(dataDir.absolutePath, cacheDir.absolutePath)
+        val created = BiwaRustCore(dataDir.absolutePath, cacheDir.absolutePath)
+        sendUiLocale(app, created)
+        // 端末の言語が変わったら送り直す（アプリの言語設定を変えたときは再起動で読み直される）
+        app.registerComponentCallbacks(object : ComponentCallbacks {
+            override fun onConfigurationChanged(newConfig: Configuration) {
+                runCatching { sendUiLocale(app, created) }
+            }
+
+            @Deprecated("Deprecated in Java")
+            override fun onLowMemory() = Unit
+        })
+        return created
+    }
+
+    /**
+     * Rust コアが画面に出す文の訳（languages の strings_core.xml）と、AI に答えさせる言語の名前を渡す。
+     * 言語の名前は AI が読むので英語で書く（例: "Spanish (es-ES)"）。
+     */
+    private fun sendUiLocale(app: Context, core: BiwaRustCore) {
+        val res = app.resources
+        val locale = res.configuration.locales[0] ?: Locale.getDefault()
+        val messages = CoreMessages.IDS.associate { (key, id) -> key to res.getString(id) }
+        core.setUiLocale(languageName(locale), messages)
+    }
+
+    private fun languageName(locale: Locale): String {
+        val name = locale.getDisplayName(Locale.ENGLISH).ifEmpty { "English" }
+        val tag = locale.toLanguageTag()
+        return if (tag.isEmpty() || tag == "und") name else "$name ($tag)"
     }
 }
