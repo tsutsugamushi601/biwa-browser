@@ -424,8 +424,9 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
         }
         scrollSlop = ViewConfiguration.get(this).scaledPagingTouchSlop
 
-        // 初回の軽いセットアップ（飛ばせる）。プリセットを写したらブラウザの設定を読み直す
-        if (savedInstanceState == null) {
+        // 初回の軽いセットアップ（飛ばせる）。プリセットを写したらブラウザの設定を読み直す。
+        // 最初の言語選びで言語を変えると（Android 13 以降）画面が作り直されるので、セットアップが済むまでは作り直しでも続ける
+        if (savedInstanceState == null || !AiOnboarding.isDone(this)) {
             AiOnboarding.startIfNeeded(this) { reloadAllPreferences() }
         }
     }
