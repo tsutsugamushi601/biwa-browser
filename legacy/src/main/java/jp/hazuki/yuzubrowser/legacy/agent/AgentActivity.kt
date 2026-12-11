@@ -508,7 +508,7 @@ class AgentActivity : ThemeActivity() {
             setPadding(pad, pad / 2, pad, 0)
             setTextIsSelectable(true)
             // 画像・リンクは開かない・読み込まない表示（Rust でも画像は文字に置き換え済み）
-            setText(markdownToSpanned(answer))
+            setText(markdownToSpanned(answer, this@AgentActivity))
         }
         answerDialog = AlertDialog.Builder(this)
             .setTitle(R.string.agent_answer_title)
