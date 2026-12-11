@@ -49,10 +49,11 @@ jni = "0.22"
 #   "abort" だと受け止めが効かず、Rust の小さな不具合1つでブラウザごと落ちる。
 # - strip = "none" + debug = "line-tables-only": 削るのは AGP に任せる（APK に入る .so は AGP が削る）。
 #   ここで削ると、落ちたときの場所の復元（Play Console・simpleperf）に要る情報が消える。
-# - opt-level: 資料は「"s" と "z" を実測で比べて決める」。2026-12-08 の実測（arm64・削った後・panic=unwind）で
-#   "z" 14.1 MB / "s" 15.3 MB。"z" のままにする（"abort" のときは 12.4 MB。unwind で +1.8 MB）。
+# - opt-level: 資料は「"s" と "z" を実測で比べて決める」。2026-12-11 の実機（perf を各5回の中央値）で "s" は
+#   通信1件の判定が速い（net.adblock p95 1.42→0.76 ms・net.intercept p95 2.59→2.03 ms）。大きさは削った後で
+#   arm64 11.9→13.2 MB・armeabi-v7a 8.2→9.1 MB（+11%）。速さを取って "s" にする（予算は check_symbols.py）。
 [profile.release]
-opt-level = "z"
+opt-level = "s"
 lto = "fat"
 codegen-units = 1
 strip = "none"
