@@ -29,6 +29,12 @@ class MainSettingsFragment : YuzuPreferenceFragment() {
     override fun onCreateYuzuPreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.pref_main)
 
+        findPreference<Preference>("activity_guide")!!.setOnPreferenceClickListener {
+            // 構成を選んだらブラウザへ戻ったときに読み直す（設定画面は REQUEST_SETTING で開かれる）
+            (activity as? androidx.appcompat.app.AppCompatActivity)?.let { jp.hazuki.yuzubrowser.legacy.ai.Guide.showMenu(it) {} }
+            true
+        }
+
         findPreference<Preference>("fragment_browser")!!.setOnPreferenceClickListener {
             openFragment(BrowserSettingsFragment())
             true

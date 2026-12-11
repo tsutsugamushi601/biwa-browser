@@ -8,7 +8,7 @@
 //! - 外へ書き込む操作（MCP）は、取り込んだ設定に何と書かれていても必ず確認を出す。
 //! - 平文の http は自宅・端末内のアドレスだけ。
 
-use std::collections::HashSet;
+use std::collections::{BTreeMap, HashSet};
 use std::net::IpAddr;
 
 use indexmap::IndexMap;
@@ -27,6 +27,7 @@ pub const BUILTIN_ACTION_IDS: &[&str] = &[
     "builtin_home",
     "builtin_new_tab",
     "builtin_close_tab",
+    "builtin_restore_tab",
     "builtin_tabs",
     "builtin_tab_list",
     "builtin_settings",
@@ -49,6 +50,9 @@ const MAX_NAME_CHARS: usize = 80;
 const MAX_TEXT_CHARS: usize = 20_000;
 const MAX_ACTIONS: usize = 300;
 const MAX_PRESETS: usize = 50;
+
+/// 2026-12-09 に足した構成。前の版の設定には無いので、読み込むときに足す。
+const LATER_BUILTIN_PRESETS: &[&str] = &["qc_standard", "super_simple", "gesture_focus"];
 const MAX_PROFILES: usize = 50;
 const MAX_PIPELINE_STEPS: usize = 8;
 pub const MAX_CONTEXT_CHARS: u32 = 200_000;
@@ -221,6 +225,10 @@ pub struct McpServer {
     /// 呼んでよいツール。空なら一覧のどれでも（呼ぶ前の確認は必ず出る）。
     #[serde(default)]
     pub allowed_tools: Vec<String>,
+    /// 使ってよいと決めたときのツールの定義の指紋（ツール名 → SHA-256）。呼ぶたびに今の定義と比べ、
+    /// 変わっていたら止める（承認後にサーバーが説明や入力の形をすり替える「rug pull」対策）。
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub tool_digests: BTreeMap<String, String>,
     #[serde(default = "default_timeout")]
     pub timeout_ms: u32,
 }
@@ -577,6 +585,23 @@ impl BiwaConfig {
         Ok((c, warnings))
     }
 
+    /// あとから増やした組み込みの構成（プリセット）を、前の版から使っている設定にも足す。
+    /// 既にある ID には触れない（利用者や AI が直した中身を残す）。上限を超えるなら足さない。
+    pub fn add_missing_builtin_presets(&mut self) -> bool {
+        let mut added = false;
+        let builtin = Self::builtin_default();
+        for id in LATER_BUILTIN_PRESETS {
+            if self.presets.contains_key(*id) || self.presets.len() >= MAX_PRESETS {
+                continue;
+            }
+            if let Some(p) = builtin.presets.get(*id) {
+                self.presets.insert((*id).to_owned(), p.clone());
+                added = true;
+            }
+        }
+        added
+    }
+
     pub fn to_json(&self) -> String {
         // 直列化はこの型では失敗しない（キーは文字列、値は有限の数）。
         serde_json::to_string_pretty(self).unwrap_or_default()
@@ -919,6 +944,9 @@ pub fn endpoint_problem(endpoint: &str) -> Option<String> {
         k.contains("key") || k.contains("token") || k.contains("secret") || k.contains("password")
     }) {
         return Some("アドレスに鍵を入れないでください（鍵は別に保存します）".into());
+    }
+    if biwa_net::guard::classify_url(&url) == biwa_net::guard::HostClass::Forbidden {
+        return Some("この番地（クラウドのメタデータ・リンクローカルなど）は接続先にできません".into());
     }
     match url.scheme() {
         "https" => None,

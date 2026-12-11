@@ -436,8 +436,6 @@
         <item>ナビバーを隠す</item>
         <item>両方を隠す</item>
     </string-array>
-    <string name="pref_slow_rendering">スローレンダリング</string>
-    <string name="pref_slow_rendering_alert">警告\nこの機能を有効にするとフリーズが頻発する場合があります。\nまた、切り替えにはアプリ履歴から、ブラウザの再起動が必要です。\nスクリーンショットの全てキャプチャを使用する以外でのこの機能の利用はおすすめしません。</string>
     <string name="browser_settings">ブラウザ設定</string>
     <string name="pref_basic_settings">基本設定</string>
     <string name="pref_white_url_box">URLボックスを表示</string>
@@ -468,7 +466,6 @@
     <string name="pref_page_background_white">ブラウザの背景を白にする</string>
     <string name="pref_page_background_white_info">新しいタブを開くとき、またはタブを切り替えるときにちらつく時は、無効にして下さい。</string>
     <string name="pref_abp_update_wifi_only">Wi-Fi接続時のみフィルタを更新</string>
-    <string name="pref_ad_block_disable_cosmetic_filtering">要素隠蔽フィルタを無効にする</string>
     <string name="pref_ad_block_use_cosmetic_filtering">広告の枠を隠す</string>
     <string name="pref_ad_block_use_cosmetic_filtering_summary">止めた広告の跡に残る空の枠も隠します（要素隠蔽フィルタ）</string>
     <string name="pref_app_language">言語</string>

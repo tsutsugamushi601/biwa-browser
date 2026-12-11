@@ -17,6 +17,14 @@
 package jp.hazuki.yuzubrowser.legacy.ai
 
 import android.content.Context
+import android.graphics.Color
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.graphics.Typeface
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -24,11 +32,13 @@ import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import android.util.Log
 import androidx.core.content.edit
+import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.action.SingleAction
 import jp.hazuki.yuzubrowser.legacy.action.item.AiSingleAction
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.biwa.core.SecretVault
+import org.biwa.core.BiwaCore
 import org.biwa.core.CoreException
 
 internal const val AI_TAG = "BiwaAi"
@@ -70,6 +80,7 @@ object AiBuiltins {
         "builtin_home" to SingleAction.GO_HOME,
         "builtin_new_tab" to SingleAction.NEW_TAB,
         "builtin_close_tab" to SingleAction.CLOSE_TAB,
+        "builtin_restore_tab" to SingleAction.RESTORE_TAB,
         "builtin_tabs" to SingleAction.TAB_LIST,
         "builtin_tab_list" to SingleAction.TAB_LIST,
         "builtin_settings" to SingleAction.SHOW_SETTINGS,
@@ -87,10 +98,85 @@ object AiBuiltins {
         "builtin_ai_menu" to SingleAction.AI_MENU,
     )
 
+    /** 組み込みの操作の ID（AI のアクションでない物）。 */
+    val ids: Set<String> get() = map.keys
+
     /** 設定のアクション ID を Yuzu の操作にする（AI のアクションは AiSingleAction）。 */
     fun toSingleAction(id: String): SingleAction {
         val builtin = map[id]
         return if (builtin != null) SingleAction.makeInstance(builtin) else AiSingleAction(id)
+    }
+}
+
+/**
+ * AI のアクションのアイコン。設定の icon 名（Material の名前）から、機能ごとに少しずつ違う絵を選ぶ。
+ * どれも右上に AI の星が付く。知らない名前は星だけの絵（auto_awesome）。
+ */
+object AiIcons {
+    private val byName = mapOf(
+        "summarize" to R.drawable.ic_ai_summarize_white_24dp,
+        "lightbulb" to R.drawable.ic_ai_lightbulb_white_24dp,
+        "translate" to R.drawable.ic_ai_translate_white_24dp,
+        "compare" to R.drawable.ic_ai_compare_white_24dp,
+        "manage_search" to R.drawable.ic_ai_manage_search_white_24dp,
+        "send" to R.drawable.ic_ai_send_white_24dp,
+        "bolt" to R.drawable.ic_ai_bolt_white_24dp,
+        "edit" to R.drawable.ic_ai_edit_white_24dp,
+        "search" to R.drawable.ic_ai_search_white_24dp,
+    )
+
+    /** 前の版の設定では要約も星（auto_awesome）だったので、組み込みのアクションは ID からも選ぶ。 */
+    private val builtinById = mapOf(
+        "ai_quick_summary" to "summarize",
+        "ai_selection_explain" to "lightbulb",
+        "ai_translate" to "translate",
+        "ai_compare_tabs" to "compare",
+        "ai_ask_notes" to "manage_search",
+        "mcp_save_clip" to "send",
+        "pipe_summarize_and_save" to "bolt",
+    )
+
+    fun drawableFor(actionId: String): Int {
+        val icon = try {
+            BiwaCore.peek()?.aiActionInfo(actionId)?.icon
+        } catch (e: Exception) {
+            null
+        }
+        val name = icon?.takeIf { it.isNotEmpty() && it != "auto_awesome" } ?: builtinById[actionId]
+        return byName[name] ?: R.drawable.ic_ai_white_24dp
+    }
+}
+
+/** 左にアイコンが付く一覧（ダイアログの setAdapter 用）。白いアイコンは文字の色に染める。 */
+internal class IconListAdapter(
+    context: Context,
+    private val rows: List<Pair<Int, CharSequence>>,
+) : ArrayAdapter<CharSequence>(context, 0, rows.map { it.second }) {
+
+    private val tint: Int = run {
+        val a = context.obtainStyledAttributes(intArrayOf(android.R.attr.textColorSecondary))
+        val c = a.getColor(0, Color.GRAY)
+        a.recycle()
+        c
+    }
+
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+        val d = context.resources.displayMetrics.density
+        val row = convertView as? LinearLayout ?: LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = (52 * d).toInt()
+            setPadding((24 * d).toInt(), (6 * d).toInt(), (24 * d).toInt(), (6 * d).toInt())
+            addView(ImageView(context), LinearLayout.LayoutParams((24 * d).toInt(), (24 * d).toInt()).apply { marginEnd = (20 * d).toInt() })
+            addView(TextView(context).apply { textSize = 16f }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        val (icon, text) = rows[position]
+        (row.getChildAt(0) as ImageView).apply {
+            setImageResource(icon)
+            setColorFilter(tint)
+        }
+        (row.getChildAt(1) as TextView).text = text
+        return row
     }
 }
 

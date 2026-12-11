@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Biwa Browser contributors
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <!-- Opening another app from a page -->
+    <string name="external_app_title">Open in another app?</string>
+    <string name="external_app_message">This page wants to open another app.\n\n%1$s\n\nOnly continue if you trust this page.</string>
+    <string name="external_app_open">Open</string>
+
+    <!-- Downloads that can harm the device -->
+    <string name="download_dangerous_title">This file can harm your device</string>
+    <string name="download_dangerous_message">%1$s is an app or a program. Apps from websites can steal data or take over the phone.\n\nOnly download it if you trust where it came from.</string>
+    <string name="download_dangerous_continue">Download anyway</string>
+
+    <!-- HTTPS first -->
+    <string name="https_only_title">This connection is not encrypted</string>
+    <string name="https_only_message">%1$s does not seem to support an encrypted (https) connection. Over http, others on the network can read or change what you see and send.</string>
+    <string name="https_only_open_http">Open with http</string>
+    <string name="https_only_back">Go back</string>
+    <string name="pref_https_first">Try https first</string>
+    <string name="pref_https_first_summary">Open http pages over https when the site supports it. If it does not, the page opens over http.</string>
+    <string name="pref_https_only">https only (strict)</string>
+    <string name="pref_https_only_summary">Ask before opening a page that only works over http.</string>
+
+    <!-- Recommended security settings -->
+    <string name="pref_security_recommended">Use the recommended security settings</string>
+    <string name="pref_security_recommended_summary">Blocks cross-site cookies, pop-ups that open by themselves and insecure parts of secure pages, and turns on https first, warnings and Safe Browsing.</string>
+    <string name="pref_security_recommended_confirm">Change these settings to the recommended values?</string>
+    <string name="security_recommended_done">Switched to the recommended security settings</string>
+
+    <!-- Page blocked by a malware or phishing list -->
+    <string name="ad_block_blocked_dangerous">This page is on a list of sites that spread malware or steal information. Do not enter passwords or download files here.</string>
+</resources>

@@ -85,6 +85,9 @@ interface BrowserController : BrowserInfo {
     fun adjustBrowserPadding(tab: MainTabData)
     fun onPageFinished()
 
+    /** タブのページの読み込みが終わった（裏のタブも含む）。 */
+    fun onTabPageFinished(tab: MainTabData) {}
+
     /** ページを描く別プロセス（レンダラ）が落ちた。その WebView を捨てて、表示中なら作り直す。 */
     fun onRenderProcessGone(web: CustomWebView, didCrash: Boolean)
     suspend fun requestLocationPermission(): Boolean
@@ -94,6 +97,9 @@ interface BrowserController : BrowserInfo {
     val tabManager: TabManager
     val superFrameLayoutInfo: CoordinatorLayout
     val activity: AppCompatActivity
+
+    /** 設定を読み直して画面に写す（構成を選び直したあとなど）。 */
+    fun reloadAllPreferences()
     val toolbarManager: ToolbarManager
     val appBarLayout: AppBarLayout
     val currentTabNo: Int
@@ -102,6 +108,11 @@ interface BrowserController : BrowserInfo {
         get() = tabManager.size()
     override val currentTabData: MainTabData?
         get() = tabManager.currentTabData
+    override val currentTabDataIfLoaded: MainTabData?
+        get() = tabManager.currentTabDataIfLoaded
+
+    /** そのタブの WebView が生きていれば返す（無ければ作らない）。 */
+    fun getLoadedTabOrNull(target: Int): MainTabData? = tabManager.getIfLoaded(target)
     val pagePaddingHeight: Int
     val actionNameArray: ActionNameMap
     val webRtcRequest: WebRtcRequest

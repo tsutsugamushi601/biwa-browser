@@ -36,8 +36,6 @@
     <string name="action_start_activity_edit_intent">Editar intenção</string>
     <string name="action_start_activity_edit_url">Editar URL de consulta</string>
     <string name="action_screenshot_all">Capturar todas</string>
-    <string name="action_screenshot_path">Salvar no diretório</string>
-    <string name="action_screenshot_full_error">Renderização lenta deve ser ativada se você quiser usar \"Capturar todas\".</string>
     <string name="action_mousepointer_backfinish">Finalizar quando botão voltar for pressionado</string>
     <string name="action_translate_from">De</string>
     <string name="action_translate_to">Para</string>

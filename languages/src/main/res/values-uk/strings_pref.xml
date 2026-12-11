@@ -417,8 +417,6 @@
         <item>Сховати панель навігації</item>
         <item>Сховати обидві</item>
     </string-array>
-    <string name="pref_slow_rendering">Повільне відображення</string>
-    <string name="pref_slow_rendering_alert">УВАГА\nМоже часто відбуватися підвисання, якщо ця функція включена.\nКрім того, необхідно перезапустити браузер із останніх програм, щоб застосувати це налаштування.\nМи не рекомендуємо використовувати цю функцію, за винятком використання функції \"Захопити все\" при зберіганні знімка екрану.</string>
     <string name="browser_settings">Налаштування браузера</string>
     <string name="pref_basic_settings">Основні налаштування</string>
     <string name="pref_white_url_box">Показувати аресну панель</string>

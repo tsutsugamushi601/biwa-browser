@@ -36,8 +36,6 @@
     <string name="action_start_activity_edit_intent">Изменить намерение</string>
     <string name="action_start_activity_edit_url">Изменить адрес запроса</string>
     <string name="action_screenshot_all">Захватить всё</string>
-    <string name="action_screenshot_path">Папка сохранения</string>
-    <string name="action_screenshot_full_error">Если требуется использовать \"Захват всего\", необходимо включить медленную визуализацию.</string>
     <string name="action_mousepointer_backfinish">Закончить при нажатии кнопки возврата</string>
     <string name="action_translate_from">От</string>
     <string name="action_translate_to">Кому</string>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ヘルプの訳は HelpHelper.kt が getIdentifier("help_<ページ名>", "raw") で名前から引くので、
+     配布版の資源の削り込みに「使われていない」と捨てられないようにする -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/help_*" />

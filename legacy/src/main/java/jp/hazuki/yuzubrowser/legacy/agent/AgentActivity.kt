@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.legacy.agent
 
+import jp.hazuki.yuzubrowser.ui.extensions.asSensitive
 import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -515,7 +516,7 @@ class AgentActivity : ThemeActivity() {
             .setPositiveButton(R.string.agent_close, null)
             .setNeutralButton(R.string.agent_copy) { _, _ ->
                 val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                cm.setPrimaryClip(ClipData.newPlainText("agent", answer))
+                cm.setPrimaryClip(ClipData.newPlainText("agent", answer).asSensitive())
                 Toast.makeText(this, R.string.agent_copied, Toast.LENGTH_SHORT).show()
             }
             .show()

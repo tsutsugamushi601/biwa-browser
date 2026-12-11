@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.legacy.ai
 
+import jp.hazuki.yuzubrowser.ui.extensions.asSensitive
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -95,6 +96,9 @@ class AiSettingsActivity : ThemeActivity() {
         column.removeAllViews()
 
         header(R.string.ai_section_preset)
+        item(getString(R.string.ai_guide_item), getString(R.string.ai_guide_item_summary)) {
+            Tutorial.show(this, Tutorial.Kind.AI)
+        }
         val preset = s.presets.firstOrNull { it.id == s.activePresetId }
         item(getString(R.string.ai_preset_current), preset?.name ?: s.activePresetId) {
             AiSetup.choosePreset(this) { render(it) }
@@ -303,7 +307,7 @@ class AiSettingsActivity : ThemeActivity() {
 
     private fun exportToClipboard() {
         val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("biwa-ai-actions.json", core.aiExportConfig(exportWithProfiles)))
+        cm.setPrimaryClip(ClipData.newPlainText("biwa-ai-actions.json", core.aiExportConfig(exportWithProfiles)).asSensitive())
         Toast.makeText(this, R.string.ai_copied, Toast.LENGTH_SHORT).show()
     }
 

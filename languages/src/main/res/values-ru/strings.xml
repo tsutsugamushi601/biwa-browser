@@ -30,7 +30,6 @@
     <string name="confirm">Подтверждение</string>
     <string name="confirm_delete_action">Удалить это действие?</string>
     <string name="confirm_delete_history">Удалить эту историю?</string>
-    <string name="confirm_delete_all_history">Удалить всю историю?</string>
     <string name="confirm_delete_all_displayed_item">Удалить все отображаемые элементы?</string>
     <string name="confirm_delete_all_favicon">Удалить все значки?</string>
     <string name="confirm_delete_bookmark">Удалить эту закладку?</string>
@@ -39,7 +38,6 @@
     <string name="confirm_delete_gesture">Удалить этот жест?</string>
     <string name="confirm_delete_search_url">Удалить этот адрес поиска?</string>
     <string name="delete_history">Удалить историю</string>
-    <string name="delete_all_history">Удалить всю историю</string>
     <string name="delete_all_displayed_item">Удалить все отображаемые элементы</string>
     <string name="delete_all_favicon">Удалить все значки</string>
     <string name="delete_bookmark">Удалить закладку</string>
@@ -143,8 +141,6 @@
     <string name="cancel_download">Отменить загрузку</string>
     <string name="clear_download">Удалить из списка</string>
     <string name="delete_download">Удалить файл</string>
-    <string name="ssl_error_title">Угроза безопасности</string>
-    <string name="ssl_error_mes">\"Есть проблемы с сертификатом безопасности этого сайта:\n%1$s\nПродолжить?\"</string>
     <string name="ssl_error_certificate_date_invalid">Дата сертификата недействительна</string>
     <string name="ssl_error_certificate_expired">Срок действия сертификата истёк</string>
     <string name="ssl_error_certificate_expired_info">Окончание срока действия=</string>
@@ -269,8 +265,6 @@
     <string name="favicon_cache">Кеш значков</string>
     <string name="untitled">Без названия</string>
     <string name="loading_failed">Не удалось загрузить что-либо со страницы.</string>
-    <string name="font_not_found">Файл шрифта не найден</string>
-    <string name="font_error">Этот файл не является шрифтом</string>
     <string name="read_it_later">Отложенное</string>
     <string name="navigate_lock">Блокировка навигации</string>
     <string name="add_to_top">Добавить наверх</string>

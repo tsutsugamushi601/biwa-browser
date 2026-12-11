@@ -9,6 +9,8 @@
 
 use std::time::{Duration, Instant};
 
+pub mod guard;
+
 /// アプリ全体で使う User-Agent（Rust 側から出す通信だけに付く。WebView の UA とは別）。
 pub const USER_AGENT: &str = concat!("BiwaCore/", env!("CARGO_PKG_VERSION"));
 
@@ -57,11 +59,20 @@ impl HttpClient {
             // 全体の制限にすると長い AI の返事（流し読み）が途中で切れるので、「60 秒なにも届かない」で止める
             .read_timeout(Duration::from_secs(60))
             // https から http への転送は追わない（鍵や本文が平文で流れないように）
+            // 名前を引いたら、メタデータなどの特別な番地を外す（guard.rs）
+            .dns_resolver(guard::GuardedResolver)
             .redirect(reqwest::redirect::Policy::custom(|attempt| {
                 let downgrade = attempt.previous().last().is_some_and(|u| u.scheme() == "https")
                     && attempt.url().scheme() != "https";
+                // 外のサーバーから LAN・端末の中や特別な番地へ転送させない（SSRF）
+                let ssrf = attempt.previous().last().and_then(|from| {
+                    guard::redirect_problem(from, attempt.url())
+                        .or_else(|| guard::redirect_resolves_inside(from, attempt.url()))
+                });
                 if downgrade {
                     attempt.error("https から http への転送は止めました")
+                } else if let Some(why) = ssrf {
+                    attempt.error(why)
                 } else if attempt.previous().len() >= 10 {
                     attempt.error("転送が多すぎます")
                 } else {
@@ -205,6 +216,9 @@ fn parse_http_url(url: &str) -> Result<reqwest::Url, NetError> {
             "{} は使えません",
             parsed.scheme()
         )));
+    }
+    if guard::classify_url(&parsed) == guard::HostClass::Forbidden {
+        return Err(NetError::InvalidUrl("この番地（メタデータなど）にはつなげません".into()));
     }
     Ok(parsed)
 }

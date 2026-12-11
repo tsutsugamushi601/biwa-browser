@@ -31,7 +31,6 @@
     <string name="confirm">Confirm</string>
     <string name="confirm_delete_action">Delete this action?</string>
     <string name="confirm_delete_history">Delete this history?</string>
-    <string name="confirm_delete_all_history">Delete all history?</string>
     <string name="confirm_delete_all_displayed_item">Delete all displayed items?</string>
     <string name="confirm_delete_all_favicon">Delete all favicon?</string>
     <string name="confirm_delete_bookmark">Delete this bookmark?</string>
@@ -46,7 +45,6 @@
         <item quantity="other">Are you sure you wish to delete the selected items?</item>
     </plurals>
     <string name="delete_history">Delete history</string>
-    <string name="delete_all_history">Delete all history</string>
     <string name="delete_all_displayed_item">Delete all displayed items</string>
     <string name="delete_all_favicon">Delete all favicon</string>
     <string name="delete_bookmark">Delete bookmark</string>
@@ -151,8 +149,6 @@
     <string name="cancel_download">Cancel download</string>
     <string name="clear_download">Remove from list</string>
     <string name="delete_download">Delete file</string>
-    <string name="ssl_error_title">Security warning</string>
-    <string name="ssl_error_mes">There are problems with the security certificate for this site.\n%1$s\nContinue?</string>
     <string name="ssl_error_certificate_date_invalid">The date of the certificate is invalid</string>
     <string name="ssl_error_certificate_expired">The certificate has expired</string>
     <string name="ssl_error_certificate_expired_info">End of validity period=</string>
@@ -324,8 +320,6 @@
     <string name="favicon_cache">Favicon caches</string>
     <string name="untitled">Untitled</string>
     <string name="loading_failed">Couldn\'t load anything from the page.</string>
-    <string name="font_not_found">Font file not found</string>
-    <string name="font_error">This file is not a font</string>
     <string name="read_it_later">Read it later</string>
     <string name="navigate_lock">Navigate lock</string>
     <string name="add_to_top">Add to top</string>

@@ -1,5 +1,3 @@
 .css
-c twitter
-c facebook
 c apis.google
 c plugins.mixi

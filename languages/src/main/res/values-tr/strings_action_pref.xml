@@ -36,8 +36,6 @@
     <string name="action_start_activity_edit_intent">Amacı düzenle</string>
     <string name="action_start_activity_edit_url">Sorgu URL’sini düzenle</string>
     <string name="action_screenshot_all">Tümünü yakala</string>
-    <string name="action_screenshot_path">Dizini kaydet</string>
-    <string name="action_screenshot_full_error">\"Tümünü yakala\" özelliğini kullanmak istiyorsanız, yavaş oluşturma etkinleştirilmelidir.</string>
     <string name="action_mousepointer_backfinish">Geri düğmesine basıldığında bitir</string>
     <string name="action_translate_from">Şuradan</string>
     <string name="action_translate_to">Şuraya</string>

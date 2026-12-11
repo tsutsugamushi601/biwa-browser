@@ -149,9 +149,6 @@
     <string name="ai_confirm_message">よろしいですか？</string>
 
     <!-- 初回セットアップ -->
-    <string name="ai_onboarding_title">AI の機能を設定しますか？</string>
-    <string name="ai_onboarding_message">ブラウザの使い方と、つなぐ AI を選びます（1分ほど）。あとで「設定 → AI とツール」からでもできます。</string>
-    <string name="ai_onboarding_start">設定する</string>
     <string name="ai_conn_title">どの AI を使いますか？</string>
     <string name="ai_conn_later">あとで設定する</string>
     <string name="ai_conn_sample">見本で試す（通信しない）</string>

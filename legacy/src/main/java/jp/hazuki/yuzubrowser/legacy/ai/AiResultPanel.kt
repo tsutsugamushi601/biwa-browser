@@ -16,6 +16,7 @@
 
 package jp.hazuki.yuzubrowser.legacy.ai
 
+import jp.hazuki.yuzubrowser.ui.extensions.asSensitive
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -243,7 +244,7 @@ internal class AiResultPanel(
 
     private fun copy() {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText(titleView.text, raw.toString()))
+        cm.setPrimaryClip(ClipData.newPlainText(titleView.text, raw.toString()).asSensitive())
         Toast.makeText(context, R.string.ai_copied, Toast.LENGTH_SHORT).show()
     }
 

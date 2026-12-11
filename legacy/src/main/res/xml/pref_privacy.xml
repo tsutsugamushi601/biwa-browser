@@ -19,6 +19,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/pref_privacy_settings">
 
+    <Preference
+        android:key="security_recommended"
+        android:title="@string/pref_security_recommended"
+        android:summary="@string/pref_security_recommended_summary"
+        app:iconSpaceReserved="false" />
+
     <jp.hazuki.yuzubrowser.legacy.settings.preference.ClearBrowserDataAlertDialog
         android:title="@string/pref_clear_browser_data"
         app:iconSpaceReserved="false" />
@@ -140,6 +146,21 @@
         <SwitchPreference
             android:key="ssl_error_alert"
             android:title="@string/pref_ssl_error_alert"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreference
+            android:key="https_first"
+            android:defaultValue="true"
+            android:title="@string/pref_https_first"
+            android:summary="@string/pref_https_first_summary"
+            app:iconSpaceReserved="false" />
+
+        <SwitchPreference
+            android:key="https_only"
+            android:defaultValue="false"
+            android:dependency="https_first"
+            android:title="@string/pref_https_only"
+            android:summary="@string/pref_https_only_summary"
             app:iconSpaceReserved="false" />
     </PreferenceScreen>
 </PreferenceScreen>

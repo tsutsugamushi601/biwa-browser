@@ -52,6 +52,7 @@ open class CustomWebViewClient : WebViewClient() {
     open fun onPageFinished(web: CustomWebView, url: String) {}
 
     override fun onPageFinished(view: WebView, url: String) {
+        WebNavigation.forgetChain(view)
         if (view is CustomWebView)
             onPageFinished(view as CustomWebView, url)
     }
@@ -166,19 +167,29 @@ open class CustomWebViewClient : WebViewClient() {
 
     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
         if (view !is CustomWebView) return false
+        val byUser = WebNavigation.decide(view, request)
         if (request.isForMainFrame && shouldOpenExternally(view, request.url)) return true
         if (request.isForMainFrame) {
             rewriteMainFrameUrl(view, request.url.toString())?.let {
-                view.loadUrl(it)
+                // 同じ URL が返ってきたら、この移動を止める（開き直さない）。
+                // ここで直接 loadUrl すると、新しい窓（target=_blank rel=noopener）を作っている途中の WebView では
+                // Chromium の中で止まってアプリごと落ちる。この呼び出しを抜けてから開き直す
+                if (it != request.url.toString()) view.post { view.loadUrl(it) }
                 return true
             }
         }
-        return shouldOverrideUrlLoading(view, request.url.toString(), request.url)
+        WebNavigation.byUser = byUser
+        try {
+            return shouldOverrideUrlLoading(view, request.url.toString(), request.url)
+        } finally {
+            WebNavigation.byUser = null
+        }
     }
+
 
     /**
      * ページ全体の移動の URL を書き換えるなら、その URL を返す（この WebView で開き直す）。iframe の中では呼ばれない。
-     * 書き換えた URL でまた呼ばれるので、同じ URL を返し続けないこと。
+     * 書き換えた URL でまた呼ばれるので、同じ URL を返し続けないこと。元と同じ URL を返すと、その移動を止める。
      */
     open fun rewriteMainFrameUrl(web: CustomWebView, url: String): String? = null
 
@@ -194,5 +205,36 @@ open class CustomWebViewClient : WebViewClient() {
         if (view is CustomWebView && url != null) {
             onPageCommitVisible(view as CustomWebView, url)
         }
+    }
+}
+
+/**
+ * いま shouldOverrideUrlLoading で判定している移動が、人のタップ（とその転送）から来たか。
+ * ページのスクリプトが勝手に動かした移動なら false。アドレス欄・ブックマークなどアプリから開いたときは null（人の操作）。
+ * UI スレッドだけで読み書きする。包む側の client（CustomWebViewClientWrapper）を通っても同じ値が見えるよう、ここに置く。
+ */
+object WebNavigation {
+    @JvmStatic
+    var byUser: Boolean? = null
+        internal set
+
+    /** WebView ごとの、いま進んでいる移動がタップから始まったか（転送が続く間だけ覚える）。 */
+    private val chainByUser = java.util.WeakHashMap<WebView, Boolean>()
+
+    /**
+     * この移動を人が起こしたか。サーバーの転送（30x）ではタップの印が消えるので、転送の元になった移動の値を引き継ぐ
+     * （スクリプトが踏ませた URL を `302 Location: biwa:settings` などに転送させる抜け道を塞ぐ）。
+     * 元の移動をページが起こしていない（アプリが開いた・アドレス欄から開いた）転送は、人の操作の続きとして扱う。
+     */
+    internal fun decide(view: WebView, request: WebResourceRequest): Boolean {
+        if (request.isRedirect) return chainByUser[view] ?: true
+        val gesture = request.hasGesture()
+        chainByUser[view] = gesture
+        return gesture
+    }
+
+    /** 読み終わったら、前の移動の値は引き継がない。 */
+    internal fun forgetChain(view: WebView) {
+        chainByUser.remove(view)
     }
 }

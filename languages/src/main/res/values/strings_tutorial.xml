@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">How to use</string>
+    <string name="guide_title">How to use and screen layout</string>
+    <string name="guide_summary">See the short or full guide, or choose the screen layout again</string>
+
+    <string name="welcome_title">Welcome to Biwa</string>
+    <string name="welcome_message">Would you like a quick guide first?\n\nThe short guide takes about a minute, the full guide about three. After that you choose a screen layout.\n\nYou can open it later from the menu (How to use) or Settings → How to use and screen layout.</string>
+    <string name="welcome_skip_tutorial">Skip the guide</string>
+
+    <string name="tutorial_simple">Short guide</string>
+    <string name="tutorial_detailed">Full guide</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_finish">Done</string>
+    <string name="tutorial_close">Close</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+
+    <string name="layout_choose_title">Choose the screen layout</string>
+    <string name="layout_current_mark"> (current)</string>
+    <string name="layout_applied">Switched to \"%s\"</string>
+    <string name="layout_qc_name">Quick control (recommended)</string>
+    <string name="layout_qc_desc">Slide a finger in from the left or right edge to get two rings of common actions. Turn pages to go back and forward. The bottom bar still works.</string>
+    <string name="layout_simple_name">Super simple</string>
+    <string name="layout_simple_desc">Just tap buttons. No page turning or gestures, so mistakes are least likely.</string>
+    <string name="layout_gesture_name">Gestures first</string>
+    <string name="layout_gesture_desc">Turn pages to go back and forward, double-tap and flick to jump to the page ends or the next tab, flick the tab button on the bottom bar in four directions.</string>
+    <string name="layout_one_hand_name">One-handed</string>
+    <string name="layout_one_hand_desc">Only what one hand can reach: the bottom bar and the quick control at the screen edge.</string>
+
+    <string name="layout_ai_name">AI power (experimental)</string>
+
+    <string name="layout_ai_desc">Use AI to sum up, translate and explain pages, or save to external tools, from buttons and the edge rings. AI features are still experimental. Choosing it shows how to use AI.</string>
+
+    <string name="ai_guide_item">How to use AI</string>
+
+    <string name="ai_guide_item_summary">Experimental. What AI can do, how to connect it and how it keeps you safe</string>
+
+    <string-array name="tutorial_simple_titles">
+        <item>Welcome to Biwa</item>
+        <item>The button bar and the menu</item>
+        <item>Turn pages to go back and forward</item>
+        <item>Tabs</item>
+        <item>See this again any time</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa blocks ads and trackers so pages load light and fast.\n\nThis guide shows only what you use every day.</item>
+        <item>There is a bar of buttons at the bottom of the screen (at the top in some layouts).\n\n• Tap the address box to search or type a web address\n• The ⋮ menu opens bookmarks, history, read later, settings and more</item>
+        <item>You can turn pages like a book.\n\n• Swipe from left to right to go back\n• Swipe from right to left to go forward\n\nGoing back from the first page closes the tab.</item>
+        <item>Keep several pages open as tabs.\n\n• Tap the button showing the number of tabs to open the tab list\n• Tap a tab to switch, swipe it away to close it\n• Bring back a tab you closed by mistake from Recently closed tabs in the menu</item>
+        <item>Open this guide any time from the menu (How to use) or Settings → How to use and screen layout.\n\nYou can also choose the screen layout (quick control, super simple, gestures first and more) there as often as you like.</item>
+    </string-array>
+
+    <string-array name="tutorial_detailed_titles">
+        <item>Welcome to Biwa</item>
+        <item>The button bar and the menu</item>
+        <item>Turn pages to go back and forward</item>
+        <item>Quick control</item>
+        <item>Gestures</item>
+        <item>Tabs</item>
+        <item>Reader mode and read later</item>
+        <item>Ad blocking</item>
+        <item>If something goes wrong</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa blocks ads and trackers so pages load light and fast, and you can reshape the controls to suit you.\n\nThis guide walks through every feature. You can close it at any point.</item>
+        <item>There is a bar of buttons at the bottom of the screen (at the top in some layouts).\n\n• Tap the address box to search or type a web address\n• The ⋮ menu opens bookmarks, history, read later, settings and more\n• Change what the menu shows in Settings → Operation Settings</item>
+        <item>You can turn pages like a book.\n\n• Swipe from left to right to go back\n• Swipe from right to left to go forward\n\nGoing back from the first page closes the tab.</item>
+        <item>In the quick control layout, slide a finger in from the left or right edge to open a ring of actions. Keep your finger down, move to an action and lift to run it.\n\nRecommended order:\n• Inner ring: page top, find in page, reload, close tab, page bottom\n• Outer ring: tab list, reader mode, share, reopen closed tab, new tab\n\nBack and forward are not in the rings. Turn the page instead.\n\nLift without choosing anything and nothing happens.</item>
+        <item>In the gestures first layout you control things with finger moves.\n\n• Tap the page twice quickly and flick with the second tap: up for page top, down for page bottom, left or right for the next tab\n• Flick the tab button on the bottom bar: up for a new tab, down to close the tab, left or right for the next tab (long press for recently closed tabs)\n\nChange these in Settings → Operation Settings.</item>
+        <item>Keep several pages open as tabs.\n\n• Tap the button showing the number of tabs to open the tab list\n• Tap a tab to switch, swipe it away to close it\n• Bring back a tab you closed by mistake from Recently closed tabs in the menu</item>
+        <item>• Reader mode shows only the article text in large, easy-to-read type\n• Read later saves the page on the phone so you can read it offline\n\nBoth are in the menu.</item>
+        <item>Ads and trackers are blocked from the start, so pages are lighter and use less data.\n\nIf a site looks broken, you can stop blocking on just that site in Settings → Browser settings → Ad block settings.</item>
+        <item>Lost track of the controls? Choose the layout again in How to use and screen layout to get its original shape back.\n\nOpen this guide any time from How to use in the menu.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>What AI can do (experimental)</item>
+        <item>The AI menu</item>
+        <item>Where AI connects</item>
+        <item>Checks before sending</item>
+        <item>Customize with AI</item>
+        <item>External tools</item>
+        <item>Search saved pages</item>
+        <item>If something goes wrong</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>AI can sum up the page you are reading, translate foreign text, or explain hard sentences.\n\nThe button with a star on the bottom bar is the AI button. The edge rings also hold AI actions.\n\nNote: AI features are still experimental. AI answers can be wrong, so check important things on the original page. How it works and looks may change.</item>
+        <item>Tap the AI button to open the AI menu.\n\n• Summary: three to five key points of the page or the selected text\n• Explain selection: what a hard sentence means\n• Translate: translate a foreign page or text\n• Compare open tabs: a table of how pages differ\n\nEach action has a slightly different icon; the star in the corner marks AI.</item>
+        <item>To use AI, choose where to connect.\n\n• Cloud AI: use your own API key\n• Server on your home network: for example AI running on your PC\n• Try with the sample: sends nothing anywhere\n\nChange it later in Settings → AI and tools.</item>
+        <item>Only the page text an action needs is sent to AI. Keys are stored encrypted on the phone.\n\nImportant actions, such as sending several tabs or saving to an external tool, show you what will be sent and ask first.</item>
+        <item>In the AI menu, Customize with AI lets you ask in words, such as \"translate when I long-press the AI button\", and AI drafts changes to buttons and gestures.\n\nYou see and confirm the changes first, and you can undo them any time.</item>
+        <item>Connect external tools (MCP) to, for example, save the page you are reading to notes on your PC.\n\nAnything sent outside asks every time. Set this up in Settings → AI and tools.</item>
+        <item>Search the pages you saved with Read later, on the phone only. Nothing is sent to the internet.\n\nOpen it from Search saved pages in the AI menu.</item>
+        <item>AI settings in a mess? Settings → AI and tools → Reset AI settings puts them back.\n\nOpen this guide any time from Settings → AI and tools → How to use AI.</item>
+    </string-array>
+</resources>

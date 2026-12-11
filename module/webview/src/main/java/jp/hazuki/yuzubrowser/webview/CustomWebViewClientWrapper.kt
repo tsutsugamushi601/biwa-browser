@@ -74,6 +74,11 @@ open class CustomWebViewClientWrapper(private val customWebView: CustomWebView) 
         webViewClient?.onReceivedSslError(customWebView, handler, error)
     }
 
+    // ページ全体の読み込みの失敗も渡す（渡さないと、https に上げて開けなかったページが http に戻らず、エラーのまま止まる）
+    override fun onReceivedError(view: CustomWebView, errorCode: Int, description: CharSequence, url: Uri) {
+        webViewClient?.onReceivedError(customWebView, errorCode, description, url)
+    }
+
     override fun shouldInterceptRequest(web: CustomWebView, request: WebResourceRequest): WebResourceResponse? =
             webViewClient?.shouldInterceptRequest(customWebView, request)
 

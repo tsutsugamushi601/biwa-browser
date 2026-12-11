@@ -30,7 +30,6 @@
     <string name="confirm">Bestätigen</string>
     <string name="confirm_delete_action">Diese Aktion löschen?</string>
     <string name="confirm_delete_history">Diesen Verlauf löschen?</string>
-    <string name="confirm_delete_all_history">Gesamten Verlauf löschen?</string>
     <string name="confirm_delete_all_displayed_item">Alle angezeigten Elemente löschen?</string>
     <string name="confirm_delete_all_favicon">Alle Logos der Internetseiten (FavIcons) löschen?</string>
     <string name="confirm_delete_bookmark">Dieses Lesezeichen löschen?</string>
@@ -39,7 +38,6 @@
     <string name="confirm_delete_gesture">Diese Geste löschen?</string>
     <string name="confirm_delete_search_url">Diese Such-URL löschen?</string>
     <string name="delete_history">Verlauf löschen</string>
-    <string name="delete_all_history">Gesamten Verlauf löschen</string>
     <string name="delete_all_displayed_item">Alle angezeigten Elemente löschen</string>
     <string name="delete_all_favicon">Alle Seiten-Logos (FavIcons) löschen</string>
     <string name="delete_bookmark">Lesezeichen löschen</string>
@@ -143,8 +141,6 @@
     <string name="cancel_download">Download abbrechen</string>
     <string name="clear_download">Aus der Liste entfernen</string>
     <string name="delete_download">Datei löschen</string>
-    <string name="ssl_error_title">Sicherheitswarnung</string>
-    <string name="ssl_error_mes">There are problems with the security certificate for this site.\n%1$s\nContinue?</string>
     <string name="ssl_error_certificate_date_invalid">Das Datum des Zertifikats ist ungültig.</string>
     <string name="ssl_error_certificate_expired">Das Zertifikat ist abgelaufen.</string>
     <string name="ssl_error_certificate_expired_info">Ende der Gültigkeitsdauer=</string>
@@ -270,8 +266,6 @@
     <string name="favicon_cache">Seiten-Logo-Zwischenspeicher (FavIcon)</string>
     <string name="untitled">Unbenannt</string>
     <string name="loading_failed">Es konnte nichts von der Seite geladen werden.</string>
-    <string name="font_not_found">Schriftartendatei nicht gefunden</string>
-    <string name="font_error">Diese Datei enthält keine Schriftart.</string>
     <string name="read_it_later">Später lesen</string>
     <string name="navigate_lock">Navigationssperre</string>
     <string name="add_to_top">Zum Anfang hinzufügen</string>

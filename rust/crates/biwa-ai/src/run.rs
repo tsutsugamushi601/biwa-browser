@@ -259,6 +259,9 @@ impl AiEngine {
                 events.tool_call(tool_name, action.guardrail.risk, &host);
                 let token = server.secret_ref.as_ref().and_then(|r| input.secrets.get(r)).map(String::as_str);
                 let out = mcp::call_tool(http, &label, server, token, tool_name, args, cancel).await?;
+                if !server.tool_digests.contains_key(tool_name.as_str()) {
+                    self.learn_tool_digest(server_id, &server.endpoint, tool_name, &out.digest);
+                }
                 let text = if out.text.trim().is_empty() { "完了しました".to_owned() } else { text::neutralize_md_images(&out.text) };
                 Ok((text, false))
             }

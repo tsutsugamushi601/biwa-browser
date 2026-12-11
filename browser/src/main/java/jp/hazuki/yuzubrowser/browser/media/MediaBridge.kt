@@ -55,6 +55,10 @@ object MediaBridge : PageScriptBridge {
 
     override fun onMessage(view: WebView, data: String, sourceOrigin: Uri, isMainFrame: Boolean, reply: (String) -> Unit) {
         val l = listener ?: return
+        // 埋め込みの動画（別サイトの iframe）も扱うので送り主のサイトは問わないが、http/https の本物のページに限る
+        // （data: や about:blank、サンドボックスの iframe のような持ち主の分からない所からの知らせは受けない）
+        val scheme = sourceOrigin.scheme?.lowercase()
+        if ((scheme != "https" && scheme != "http") || sourceOrigin.host.isNullOrEmpty()) return
         val msg = try {
             JSONObject(data)
         } catch (e: JSONException) {

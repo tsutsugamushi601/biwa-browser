@@ -1,8 +1,32 @@
 {
   "schema_version": 1,
-  "active_preset_id": "standard_simple",
+  "active_preset_id": "qc_standard",
   "default_llm_profile_id": "main",
   "presets": {
+    "qc_standard": {
+      "name": "クイックコントロール（おすすめ）",
+      "description": "画面の端から指を入れると、よく使う操作が2列の輪で出る。戻る・進むはページめくりで。AIは使わない",
+      "ui_mode": "simple",
+      "enabled_action_ids": ["builtin_back", "builtin_forward", "builtin_reload", "builtin_close_tab", "builtin_restore_tab", "builtin_new_tab", "builtin_tab_list", "builtin_scroll_top", "builtin_scroll_bottom", "builtin_find", "builtin_reader_mode", "builtin_share"],
+      "gesture_sensitivity": 1.0,
+      "features": { "quick_control": true, "flick": false, "multi_finger_gesture": false, "toolbar_bottom": true }
+    },
+    "super_simple": {
+      "name": "超シンプル",
+      "description": "ボタンを押すだけ。ジェスチャーやクイックコントロールは使わず、誤操作がいちばん起きにくい",
+      "ui_mode": "simple",
+      "enabled_action_ids": ["builtin_back", "builtin_tabs"],
+      "gesture_sensitivity": 0.8,
+      "features": { "quick_control": false, "flick": false, "multi_finger_gesture": false, "toolbar_bottom": true }
+    },
+    "gesture_focus": {
+      "name": "ジェスチャー重視",
+      "description": "ページを本のようにめくって戻る・進む、ダブルタップしてはじいてタブを切り替える、下のバーのタブボタンを上下左右にはじく。指の動きで操作する",
+      "ui_mode": "full_custom",
+      "enabled_action_ids": ["builtin_back", "builtin_forward", "builtin_reload", "builtin_home", "builtin_new_tab", "builtin_close_tab", "builtin_tab_list", "builtin_scroll_top", "builtin_scroll_bottom", "builtin_find", "builtin_share", "builtin_bookmarks", "builtin_history", "builtin_reader_mode", "builtin_read_later", "builtin_read_later_list", "builtin_local_search", "builtin_menu", "builtin_settings"],
+      "gesture_sensitivity": 1.0,
+      "features": { "quick_control": false, "flick": false, "multi_finger_gesture": false, "toolbar_bottom": true }
+    },
     "standard_simple": {
       "name": "標準（シンプル）",
       "description": "迷わずすぐ使える基本操作と厳選AIアクション",
@@ -21,7 +45,7 @@
       "name": "片手で閲覧",
       "description": "下のバーと画面の端のクイックコントロールで、片手で届く操作だけ",
       "ui_mode": "simple",
-      "enabled_action_ids": ["builtin_back", "builtin_tab_list", "ai_quick_summary", "ai_selection_explain"],
+      "enabled_action_ids": ["builtin_back", "builtin_forward", "builtin_reload", "builtin_tab_list", "builtin_new_tab", "builtin_close_tab", "builtin_restore_tab", "builtin_scroll_top", "builtin_scroll_bottom", "builtin_find"],
       "gesture_sensitivity": 0.8,
       "features": { "quick_control": true, "toolbar_bottom": true }
     },
@@ -34,7 +58,7 @@
     },
     "ai_power": {
       "name": "AI・外部ツール活用",
-      "description": "全AIアクション・外部ツール連携・パイプラインをボタンとジェスチャーに",
+      "description": "（実験的）全AIアクション・外部ツール連携・パイプラインをボタンとジェスチャーに",
       "ui_mode": "full_custom",
       "enabled_action_ids": ["*"],
       "gesture_sensitivity": 1.0
@@ -75,7 +99,7 @@
     {
       "id": "ai_quick_summary",
       "label": "要点まとめ",
-      "icon": "auto_awesome",
+      "icon": "summarize",
       "spec": {
         "type": "ai_prompt",
         "context": {
@@ -218,9 +242,8 @@
     "quick_controls": {
       "right_edge": {
         "columns": [
-          ["builtin_back", "builtin_reload", "builtin_close_tab"],
-          ["ai_quick_summary", "ai_compare_tabs", "pipe_summarize_and_save"],
-          ["builtin_tab_list", "builtin_settings"]
+          ["builtin_scroll_top", "builtin_find", "builtin_reload", "builtin_close_tab", "builtin_scroll_bottom"],
+          ["builtin_tab_list", "builtin_reader_mode", "builtin_share", "builtin_restore_tab", "builtin_new_tab"]
         ]
       }
     },

@@ -33,7 +33,8 @@ import java.util.zip.ZipInputStream
 internal fun importTheme(context: Context, uri: Uri):Result {
     val root = context.getExternalFilesDir(THEME_DIR)!!
     val tmpFolder = File(root, System.currentTimeMillis().toString())
-    val tmpFolderPath = tmpFolder.absolutePath
+    // 正規化した形で比べ、区切り文字まで見る（"…/123" と "…/1234" を取り違えない）
+    val tmpFolderPath = tmpFolder.canonicalPath + File.separator
 
     try {
         ZipInputStream(context.contentResolver.openInputStream(uri)).use { zis ->

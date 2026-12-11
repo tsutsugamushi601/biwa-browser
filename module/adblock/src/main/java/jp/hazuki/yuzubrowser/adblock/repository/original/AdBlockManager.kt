@@ -228,6 +228,16 @@ class AdBlockManager internal constructor(private val context: Context) {
                 // 最初から入っていた許可リストの google-analytics.com を外し、計測の送信を止める（2026-12-07 決定）
                 db.delete(ALLOW_TABLE_NAME, "$COLUMN_MATCH = ?", arrayOf("google-analytics.com"))
             }
+            if (oldVersion < 4) {
+                // 「facebook を含む通信はすべて通す」を外し、Facebook ピクセル（追跡）を内蔵フィルタで止める（2026-12-09 決定）。
+                // ログイン（facebook.com のページ）と SDK（sdk.js）は内蔵フィルタが止めないので、これまでどおり使える
+                db.delete(ALLOW_TABLE_NAME, "$COLUMN_MATCH = ?", arrayOf("c facebook"))  // 一覧の1行のまま入っている
+            }
+            if (oldVersion < 5) {
+                // 同じく「twitter を含む通信はすべて通す」を外し、X の広告・追跡（ads-twitter.com など）を止める（2026-12-09 決定）。
+                // 埋め込みのポスト（platform.twitter.com）と動画（video.twimg.com）は内蔵フィルタが止めない
+                db.delete(ALLOW_TABLE_NAME, "$COLUMN_MATCH = ?", arrayOf("c twitter"))
+            }
         }
 
         companion object {
@@ -243,7 +253,7 @@ class AdBlockManager internal constructor(private val context: Context) {
 
     companion object {
         private const val DB_NAME = "adblock.db"
-        private const val DB_VERSION = 2
+        private const val DB_VERSION = 5
 
         internal const val DENY_TABLE_NAME = "black"
         internal const val ALLOW_TABLE_NAME = "white"

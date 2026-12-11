@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">使い方の案内</string>
+    <string name="guide_title">使い方の案内と画面の構成</string>
+    <string name="guide_summary">簡単な案内・詳しい案内を見る、画面の構成を選び直す</string>
+
+    <string name="welcome_title">Biwa へようこそ</string>
+    <string name="welcome_message">はじめに使い方の案内を見ますか？\n\n簡単な案内は1分ほど、詳しい案内は3分ほどです。そのあと画面の構成を選びます。\n\nあとからでも、メニューの「使い方の案内」か「設定 → 使い方の案内と画面の構成」で見られます。</string>
+    <string name="welcome_skip_tutorial">案内は飛ばす</string>
+
+    <string name="tutorial_simple">簡単な案内</string>
+    <string name="tutorial_detailed">詳しい案内</string>
+    <string name="tutorial_next">次へ</string>
+    <string name="tutorial_finish">おわり</string>
+    <string name="tutorial_close">閉じる</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+
+    <string name="layout_choose_title">画面の構成を選ぶ</string>
+    <string name="layout_current_mark">（今の構成）</string>
+    <string name="layout_applied">「%s」にしました</string>
+    <string name="layout_qc_name">クイックコントロール（おすすめ）</string>
+    <string name="layout_qc_desc">画面の左右の端から指を入れると、よく使う操作が2列の輪で出ます。戻る・進むはページをめくって。下のバーも使えます。</string>
+    <string name="layout_simple_name">超シンプル</string>
+    <string name="layout_simple_desc">ボタンを押すだけ。めくりやジェスチャーは使わないので、誤操作がいちばん起きにくい構成です。</string>
+    <string name="layout_gesture_name">ジェスチャー重視</string>
+    <string name="layout_gesture_desc">ページをめくって戻る・進む、ダブルタップしてはじいて上下の端やとなりのタブへ、下のバーのタブボタンを上下左右にはじく。指の動きで操作します。</string>
+    <string name="layout_one_hand_name">片手で閲覧</string>
+    <string name="layout_one_hand_desc">下のバーと画面の端のクイックコントロールで、片手で届く操作だけにします。</string>
+
+    <string name="layout_ai_name">AI 活用（実験的）</string>
+
+    <string name="layout_ai_desc">AI でページの要点をまとめる・訳す・説明する、外部ツールへ保存する、などをボタンと画面の端の輪から使えます。AI の機能はまだ実験的な機能です。選ぶと AI の使い方を案内します。</string>
+
+    <string name="ai_guide_item">AI の使い方の案内</string>
+
+    <string name="ai_guide_item_summary">実験的な機能です。AI でできること・つなぎ方・安全のしくみを順に見る</string>
+
+    <string-array name="tutorial_simple_titles">
+        <item>Biwa へようこそ</item>
+        <item>ボタンのバーとメニュー</item>
+        <item>めくって戻る・進む</item>
+        <item>タブ</item>
+        <item>いつでも見直せます</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa は、広告や追跡を止めて、軽く速くページを読めるブラウザです。\n\nここでは、毎日使う操作だけを紹介します。</item>
+        <item>画面の下（構成によっては上）に、ボタンが並んだバーがあります。\n\n・アドレス欄を押すと、検索やページの住所（URL）を入力できます\n・「⋮」のメニューから、ブックマーク・履歴・あとで読む・設定などを開けます</item>
+        <item>ページを本のようにめくれます。\n\n・左から右へめくる → ひとつ前のページへ戻る\n・右から左へめくる → 次のページへ進む\n\n最初のページでさらに戻ると、そのタブを閉じます。</item>
+        <item>いくつものページを、タブにして同時に開いておけます。\n\n・タブの数が書かれたボタンを押すと、タブの一覧が開きます\n・一覧で押すと切り替え、指ではらうと閉じます\n・間違えて閉じたタブは、メニューの「最近閉じたタブ」から戻せます</item>
+        <item>この案内は、メニューの「使い方の案内」か「設定 → 使い方の案内と画面の構成」から、いつでも開けます。\n\n画面の構成（クイックコントロール・超シンプル・ジェスチャー重視など）も、そこで何度でも選び直せます。</item>
+    </string-array>
+
+    <string-array name="tutorial_detailed_titles">
+        <item>Biwa へようこそ</item>
+        <item>ボタンのバーとメニュー</item>
+        <item>めくって戻る・進む</item>
+        <item>クイックコントロール</item>
+        <item>ジェスチャー</item>
+        <item>タブ</item>
+        <item>読みやすく表示・あとで読む</item>
+        <item>広告ブロック</item>
+        <item>困ったとき</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa は、広告や追跡を止めて、軽く速くページを読めるブラウザです。操作の仕方を自分好みに変えることもできます。\n\nここでは、ひととおりの機能を順に紹介します。途中で「閉じる」を押しても大丈夫です。</item>
+        <item>画面の下（構成によっては上）に、ボタンが並んだバーがあります。\n\n・アドレス欄を押すと、検索やページの住所（URL）を入力できます\n・「⋮」のメニューから、ブックマーク・履歴・あとで読む・設定などを開けます\n・メニューに並ぶ項目は「設定 → 操作設定」で入れ替えられます</item>
+        <item>ページを本のようにめくれます。\n\n・左から右へめくる → ひとつ前のページへ戻る\n・右から左へめくる → 次のページへ進む\n\n最初のページでさらに戻ると、そのタブを閉じます。</item>
+        <item>クイックコントロールの構成では、画面の左右の端から指を内側へ入れると、操作の輪が出ます。指を離さずに使いたい操作まで動かし、そこで離すと実行します。\n\nおすすめの並び:\n・内側の輪 … ページの先頭・ページ内検索・再読込・タブを閉じる・ページの末尾\n・外側の輪 … タブ一覧・本文だけ表示・共有・閉じたタブを戻す・新しいタブ\n\n戻る・進むは輪に入れていません。ページをめくって使います。\n\n何も選ばずに離せば、何も起きません。</item>
+        <item>ジェスチャー重視の構成では、指の動きで操作できます。\n\n・ページを2回すばやく押し、2回目の指をそのまま上下左右にはじく … 上でページの先頭、下で末尾、左右でとなりのタブへ\n・下のバーのタブボタンをはじく … 上で新しいタブ、下でタブを閉じる、左右でとなりのタブへ（長押しで最近閉じたタブ）\n\n割り当ては「設定 → 操作設定」で変えられます。</item>
+        <item>いくつものページを、タブにして同時に開いておけます。\n\n・タブの数が書かれたボタンを押すと、タブの一覧が開きます\n・一覧で押すと切り替え、指ではらうと閉じます\n・間違えて閉じたタブは、メニューの「最近閉じたタブ」から戻せます</item>
+        <item>・リーダーモード … 本文だけを抜き出して、大きな文字で読みやすく表示します\n・あとで読む … ページを端末に保存します。電波がない所でも読めます\n\nどちらもメニューから使えます。</item>
+        <item>広告と追跡は、はじめから止めています。ページが軽くなり、通信量も減ります。\n\n表示が崩れるサイトがあれば、「設定 → ブラウザ設定 → 広告ブロック設定」から、そのサイトだけ止めないようにできます。</item>
+        <item>操作が分からなくなったら、「使い方の案内と画面の構成」で構成を選び直すと、その構成の形に戻ります。\n\nこの案内は、メニューの「使い方の案内」からいつでも見られます。</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>AI でできること（実験的な機能）</item>
+        <item>AI メニュー</item>
+        <item>AI のつなぐ先</item>
+        <item>送る前の確認</item>
+        <item>AI でカスタマイズ</item>
+        <item>外部ツール</item>
+        <item>端末内メモ検索</item>
+        <item>困ったとき</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>AI を使うと、読んでいるページの要点をまとめたり、外国語を日本語に訳したり、難しい文を説明させたりできます。\n\n下のバーの、星のマークが付いたボタンが AI ボタンです。画面の端から出る輪にも AI の操作が入ります。\n\n※ AI の機能はまだ実験的な機能です。AI の答えは間違うことがあるので、大事なことは元のページで確かめてください。使い方や画面は、これから変わることがあります。</item>
+        <item>AI ボタンを押すと AI メニューが開きます。\n\n・要点まとめ … ページや選んだ文の要点を3〜5点に\n・選んだ文を解説 … 難しい文の意味を説明\n・日本語に訳す … 外国語のページや文を翻訳\n・開いているタブを比較 … 複数のページの違いを表に\n\nアイコンは機能ごとに少しずつ違い、右上の星が AI の印です。</item>
+        <item>AI を使うには、つなぐ先を選びます。\n\n・クラウドの AI … 自分の API キーを入れて使います\n・家の LAN のサーバー … 自分の PC で動かす AI など\n・見本で試す … どこにも送らずに動きだけ試せます\n\nあとから「設定 → AI とツール」で変えられます。</item>
+        <item>AI へ送るのは、その操作に要るページの文だけです。キーは端末の中に暗号化して保存します。\n\n複数のタブを送る、外部ツールへ保存する、などの大事な操作の前には、送る中身を見せて確認します。</item>
+        <item>AI メニューの「AI でカスタマイズ」で、「AI ボタンを長押ししたら翻訳」のように言葉で頼むと、ボタンや操作の割り当てを変える案を AI が作ります。\n\n変える前に中身を見せて確認します。気に入らなければ、いつでも元に戻せます。</item>
+        <item>外部ツール（MCP）をつなぐと、読んでいるページを PC のメモへ保存する、などができます。\n\n外へ送る操作は毎回確認します。つなぎ方は「設定 → AI とツール」で決めます。</item>
+        <item>「あとで読む」で保存したページを、端末の中だけで探せます。インターネットには何も送りません。\n\nAI メニューの「端末内メモ検索」から開きます。</item>
+        <item>AI の設定がおかしくなったら、「設定 → AI とツール → AI の設定を初めに戻す」で元に戻せます。\n\nこの案内は「設定 → AI とツール → AI の使い方の案内」からいつでも見られます。</item>
+    </string-array>
+</resources>

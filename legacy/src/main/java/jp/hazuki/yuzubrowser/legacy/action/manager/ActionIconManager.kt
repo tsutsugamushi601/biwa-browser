@@ -22,9 +22,11 @@ import jp.hazuki.yuzubrowser.bookmark.repository.BookmarkManager
 import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.action.Action
 import jp.hazuki.yuzubrowser.legacy.action.SingleAction
+import jp.hazuki.yuzubrowser.legacy.action.item.AiSingleAction
 import jp.hazuki.yuzubrowser.legacy.action.item.CustomSingleAction
 import jp.hazuki.yuzubrowser.legacy.action.item.WebScrollSingleAction
 import jp.hazuki.yuzubrowser.legacy.action.item.startactivity.StartActivitySingleAction
+import jp.hazuki.yuzubrowser.legacy.ai.AiIcons
 import jp.hazuki.yuzubrowser.legacy.browser.BrowserInfo
 import jp.hazuki.yuzubrowser.legacy.utils.graphics.SimpleLayerDrawable
 import jp.hazuki.yuzubrowser.legacy.utils.graphics.TabListActionTextDrawable
@@ -40,21 +42,21 @@ class ActionIconManager(val info: BrowserInfo) {
 
         when (action.id) {
             SingleAction.GO_BACK -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (tab.mWebView.canGoBack())
                     info.resourcesByInfo.getDrawable(R.drawable.ic_arrow_back_white_24dp, info.themeByInfo)
                 else
                     info.resourcesByInfo.getDrawable(R.drawable.ic_arrow_back_disable_white_24dp, info.themeByInfo)
             }
             SingleAction.GO_FORWARD -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (tab.mWebView.canGoForward())
                     info.resourcesByInfo.getDrawable(R.drawable.ic_arrow_forward_white_24dp, info.themeByInfo)
                 else
                     info.resourcesByInfo.getDrawable(R.drawable.ic_arrow_forward_disable_white_24dp, info.themeByInfo)
             }
             SingleAction.WEB_RELOAD_STOP -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (tab.isInPageLoad)
                     info.resourcesByInfo.getDrawable(R.drawable.ic_clear_white_24dp, info.themeByInfo)
                 else
@@ -84,21 +86,21 @@ class ActionIconManager(val info: BrowserInfo) {
             SingleAction.FOCUS_RIGHT -> return info.resourcesByInfo.getDrawable(R.drawable.ic_label_right_white_24px, info.themeByInfo)
             SingleAction.FOCUS_CLICK -> return info.resourcesByInfo.getDrawable(R.drawable.ic_fiber_manual_record_white_24dp, info.themeByInfo)
             SingleAction.TOGGLE_JS -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (tab.mWebView.webSettings.javaScriptEnabled)
                     info.resourcesByInfo.getDrawable(R.drawable.ic_memory_white_24dp, info.themeByInfo)
                 else
                     info.resourcesByInfo.getDrawable(R.drawable.ic_memory_white_disable_24px, info.themeByInfo)
             }
             SingleAction.TOGGLE_IMAGE -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (tab.mWebView.webSettings.loadsImagesAutomatically)
                     info.resourcesByInfo.getDrawable(R.drawable.ic_crop_original_white_24px, info.themeByInfo)
                 else
                     info.resourcesByInfo.getDrawable(R.drawable.ic_crop_original_disable_white_24px, info.themeByInfo)
             }
             SingleAction.TOGGLE_COOKIE -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (tab.isEnableCookie)
                     info.resourcesByInfo.getDrawable(R.drawable.ic_cookie_24dp, info.themeByInfo)
                 else
@@ -111,7 +113,7 @@ class ActionIconManager(val info: BrowserInfo) {
                     info.resourcesByInfo.getDrawable(R.drawable.ic_memory_white_disable_24px, info.themeByInfo)
             }
             SingleAction.TOGGLE_NAV_LOCK -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (tab.isNavLock)
                     info.resourcesByInfo.getDrawable(R.drawable.ic_lock_outline_white_24px, info.themeByInfo)
                 else
@@ -157,7 +159,7 @@ class ActionIconManager(val info: BrowserInfo) {
             SingleAction.SHOW_SETTINGS -> return info.resourcesByInfo.getDrawable(R.drawable.ic_settings_white_24dp, info.themeByInfo)
             SingleAction.OPEN_SPEED_DIAL -> return info.resourcesByInfo.getDrawable(R.drawable.ic_speed_dial_white_24dp, info.themeByInfo)
             SingleAction.ADD_BOOKMARK -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (BookmarkManager.getInstance(info.applicationContextInfo).isBookmarked(tab.url))
                     info.resourcesByInfo.getDrawable(R.drawable.ic_star_white_24px, info.themeByInfo)
                 else
@@ -234,7 +236,7 @@ class ActionIconManager(val info: BrowserInfo) {
             SingleAction.VIEW_SOURCE -> return info.resourcesByInfo.getDrawable(R.drawable.ic_view_source_white_24dp, info.themeByInfo)
             SingleAction.PRINT -> return info.resourcesByInfo.getDrawable(R.drawable.ic_print_white_24dp, info.themeByInfo)
             SingleAction.TAB_PINNING -> {
-                val tab = info.currentTabData ?: return null
+                val tab = info.currentTabDataIfLoaded ?: return null
                 return if (tab.isPinning)
                     info.resourcesByInfo.getDrawable(R.drawable.ic_pin_24dp, info.themeByInfo)
                 else
@@ -245,9 +247,13 @@ class ActionIconManager(val info: BrowserInfo) {
             SingleAction.READ_IT_LATER -> return info.resourcesByInfo.getDrawable(R.drawable.ic_watch_later_white_24dp, info.themeByInfo)
             SingleAction.READ_IT_LATER_LIST -> return info.resourcesByInfo.getDrawable(R.drawable.ic_read_it_list_white_24px, info.themeByInfo)
             SingleAction.WEB_THEME -> return info.resourcesByInfo.getDrawable(R.drawable.ic_baseline_dark_mode_24, info.themeByInfo)
-            SingleAction.AI_ACTION -> return info.resourcesByInfo.getDrawable(R.drawable.ic_ai_white_24dp, info.themeByInfo)
+            SingleAction.AI_ACTION -> {
+                val res = (action as? AiSingleAction)?.let { AiIcons.drawableFor(it.actionId) } ?: R.drawable.ic_ai_white_24dp
+                return info.resourcesByInfo.getDrawable(res, info.themeByInfo)
+            }
             SingleAction.AI_MENU -> return info.resourcesByInfo.getDrawable(R.drawable.ic_ai_menu_white_24dp, info.themeByInfo)
             SingleAction.LOCAL_SEARCH -> return info.resourcesByInfo.getDrawable(R.drawable.ic_search_white_24dp, info.themeByInfo)
+            SingleAction.GUIDE -> return info.resourcesByInfo.getDrawable(R.drawable.ic_help_outline_white_24dp, info.themeByInfo)
             else -> {
                 Toast.makeText(info.applicationContextInfo, "Unknown action:" + action.id, Toast.LENGTH_LONG).show()
                 return null

@@ -130,5 +130,6 @@
         <item>@string/action_ai_action</item>
         <item>@string/action_ai_menu</item>
         <item>@string/local_search</item>
+        <item>@string/action_guide</item>
     </string-array>
 </resources>

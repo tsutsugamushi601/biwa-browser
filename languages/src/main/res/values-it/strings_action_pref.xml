@@ -36,8 +36,6 @@
     <string name="action_start_activity_edit_intent">Modifica intento</string>
     <string name="action_start_activity_edit_url">Modifica l\'URL della query</string>
     <string name="action_screenshot_all">Cattura tutto</string>
-    <string name="action_screenshot_path">Salva directory</string>
-    <string name="action_screenshot_full_error">Il rendering lento deve essere abilitato se si desidera utilizzare \"Cattura tutto\".</string>
     <string name="action_mousepointer_backfinish">Esci quando si preme il pulsante Indietro</string>
     <string name="action_translate_from">Da</string>
     <string name="action_translate_to">A</string>

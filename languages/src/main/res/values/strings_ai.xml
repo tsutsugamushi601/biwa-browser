@@ -149,9 +149,6 @@
     <string name="ai_confirm_message">Are you sure?</string>
 
     <!-- first-time setup -->
-    <string name="ai_onboarding_title">Set up AI features?</string>
-    <string name="ai_onboarding_message">Choose how to use the browser and which AI to connect. It takes about a minute. You can skip it and do it later in Settings → AI and tools.</string>
-    <string name="ai_onboarding_start">Set up</string>
     <string name="ai_conn_title">Which AI do you use?</string>
     <string name="ai_conn_later">Set up later</string>
     <string name="ai_conn_sample">Try with the sample (no network)</string>

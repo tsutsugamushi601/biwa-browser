@@ -24,9 +24,11 @@ import org.biwa.core.BiwaCore
 
 /**
  * 初回の軽いセットアップ（どこでも飛ばせる）。
- * 1. 使い方のプリセットを選ぶ
- * 2. AI の接続先を選ぶ（あとで / 見本で試す / 家の LAN のサーバー / クラウド）
- * 飛ばしても既定のプリセット（シンプル）のまま使える。あとから設定の「AI とツール」でやり直せる。
+ * 1. ようこそ: 使い方の案内（簡単 / 詳しい。AI の話はしない）を見るか選ぶ
+ * 2. 画面の構成を選ぶ（クイックコントロール・超シンプル・ジェスチャー重視・AI 活用 など。LayoutPresets）
+ * 3. AI を使う構成を選んだときだけ: AI の案内 → AI の接続先（あとで / 見本で試す / 家の LAN のサーバー / クラウド）
+ * 飛ばしても既定の構成（クイックコントロール）のまま使える。
+ * あとから設定の「使い方の案内と画面の構成」・「AI とツール」でやり直せる。
  */
 object AiOnboarding {
 
@@ -45,25 +47,32 @@ object AiOnboarding {
             AiPrefs.setOnboarded(activity)
             showNotices(activity)
         }
+        // 途中で閉じても次の起動でまた出さない（やり直しは設定から）
+        AiPrefs.setOnboarded(activity)
+        val toLayout = { chooseLayout(activity, reload, finish) }
         try {
             AlertDialog.Builder(activity)
-                .setTitle(R.string.ai_onboarding_title)
-                .setMessage(R.string.ai_onboarding_message)
-                .setPositiveButton(R.string.ai_onboarding_start) { _, _ ->
-                    // 途中で閉じても次の起動でまた出さない（やり直しは設定から）
-                    AiPrefs.setOnboarded(activity)
-                    AiSetup.choosePreset(activity, onSkip = { chooseConnection(activity, finish) }) {
-                        reload()
-                        chooseConnection(activity, finish)
-                    }
-                }
-                .setNegativeButton(R.string.ai_skip) { _, _ -> finish() }
+                .setTitle(R.string.welcome_title)
+                .setMessage(R.string.welcome_message)
+                .setPositiveButton(R.string.tutorial_simple) { _, _ -> Tutorial.show(activity, Tutorial.Kind.SIMPLE, toLayout) }
+                .setNeutralButton(R.string.tutorial_detailed) { _, _ -> Tutorial.show(activity, Tutorial.Kind.DETAILED, toLayout) }
+                .setNegativeButton(R.string.welcome_skip_tutorial) { _, _ -> toLayout() }
                 .setCancelable(false)
                 .show()
         } catch (e: Exception) {
             // セットアップが出せなくてもブラウザは使えるようにする
             Log.e(AI_TAG, "onboarding", e)
             finish()
+        }
+    }
+
+    private fun chooseLayout(activity: AppCompatActivity, reload: () -> Unit, finish: () -> Unit) {
+        showOrFinish(activity, finish) {
+            // AI を使う構成のときだけ、AI の案内とつなぐ先へ進む（それ以外では AI の話をしない）
+            LayoutPresets.choose(activity, onSkip = finish) { l ->
+                reload()
+                if (l.ai) Tutorial.show(activity, Tutorial.Kind.AI) { chooseConnection(activity, finish) } else finish()
+            }
         }
     }
 

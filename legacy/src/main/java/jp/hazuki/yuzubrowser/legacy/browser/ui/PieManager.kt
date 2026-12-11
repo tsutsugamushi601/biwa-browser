@@ -41,14 +41,18 @@ class PieManager(private val context: Context, private val actionController: Act
     val isOpen: Boolean
         get() = pie.isOpen
 
+    private var attached = false
+
     fun attachToLayout(layout: ViewGroup) {
         layout.addView(pie)
         makeItems()
+        attached = true
     }
 
     fun detachFromLayout(layout: ViewGroup) {
         layout.removeView(pie)
         pie.clearItems()
+        attached = false
     }
 
     private fun makeItems() {
@@ -68,7 +72,16 @@ class PieManager(private val context: Context, private val actionController: Act
         return item
     }
 
+    /**
+     * 最後に開いた時刻（SystemClock.uptimeMillis）。開いたまま指を遠くへ動かすと閉じて、
+     * その位置から触れ直した形でページへ指を渡す（元の触れた時刻はそのまま）。
+     * その続きをフリックにしないよう、フリックの判定がこれと触れた時刻を比べる。
+     */
+    var lastOpenedAt = 0L
+        private set
+
     override fun onOpen(): Boolean {
+        lastOpenedAt = android.os.SystemClock.uptimeMillis()
         BiwaProbe.event("gesture", "quick_control_open")
         pie.notifyChangeState()
         return true
@@ -86,6 +99,11 @@ class PieManager(private val context: Context, private val actionController: Act
         get() = if (position != 1) slop else 0
 
     fun onPreferenceReset() {
+        // 構成を選び直した・AI でカスタマイズした などで中身が変わっていることがあるので、並べ直す
+        if (attached) {
+            pie.clearItems()
+            makeItems()
+        }
         val density = context.density
         slop = (AppPrefs.qc_slop.get() * density + 0.5f).toInt()
         position = AppPrefs.qc_position.get()

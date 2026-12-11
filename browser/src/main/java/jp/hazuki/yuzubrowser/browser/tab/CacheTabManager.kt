@@ -52,7 +52,16 @@ class CacheTabManager internal constructor(
     private var mCurrentNo = -1
     private var currentId: Long = 0
     private var cleared = false
-    private val mTabCache: TabCache<MainTabData> = TabCache(liveTabLimit(mWebBrowser), this)
+    // 数が上限を超えたら、ふつうのタブ → 読み込みを待っている裏のタブ（外しても開けば URL から読む）
+    // → 固定したタブ の順に、古く使った物から外す。今のタブは外さない
+    private val mTabCache: TabCache<MainTabData> = TabCache(liveTabLimit(mWebBrowser), this) {
+        when {
+            it.id == currentId -> TabCache.NEVER
+            it.isPinning -> 2
+            it.pendingUrl != null -> 1
+            else -> 0
+        }
+    }
     private val mTabStorage: TabStorage = TabStorage(mWebBrowser, factory)
     private val mTabView: MutableList<View> = ArrayList()
     private val thumbnailManager: ThumbnailManager = ThumbnailManager(mWebBrowser)
@@ -175,6 +184,15 @@ class CacheTabManager internal constructor(
             }
             return get(mCurrentNo)
         }
+
+    override val currentTabDataIfLoaded: MainTabData?
+        get() = getIfLoaded(if (mCurrentNo >= mTabStorage.size()) mTabStorage.indexOf(currentId) else mCurrentNo)
+
+    override fun getIfLoaded(no: Int): MainTabData? {
+        if (no < 0 || no >= mTabStorage.size()) return null
+        val id = mTabStorage.getIndexData(no).id
+        return synchronized(mTabCache) { mTabCache[id] }
+    }
 
     override fun get(no: Int): MainTabData? {
         var index = no
@@ -364,6 +382,7 @@ class CacheTabManager internal constructor(
         synchronized(mTabCache) {
             mTabCache.remove(tab.id)
         }
+        tab.pendingUrl = null
         // 表示のプロセスが落ちても、行き来の記録はアプリ側に残っている。作り直したときに
         // 古い保存（前にタブを切り替えた時点など）ではなく、落ちた時点のページに戻れるよう書いておく
         try {
@@ -383,12 +402,15 @@ class CacheTabManager internal constructor(
         val evict = ArrayList<MainTabData>()
         synchronized(mTabCache) {
             var over = mTabCache.size - maxOf(1, keep)
-            // 古く使ったものから（TabCache は使った順に並ぶ）
-            for (tab in mTabCache.values) {
-                if (over <= 0) break
-                if (tab.id == currentId) continue
-                evict.add(tab)
-                over--
+            // 古く使ったものから（TabCache は使った順に並ぶ）。固定したタブは後回しにする
+            for (pinnedPass in listOf(false, true)) {
+                for (tab in mTabCache.values) {
+                    if (over <= 0) break
+                    // 読み込みを待っている裏のタブも外してよい（待ちをやめ、開いたときに URL から読む）
+                    if (tab.id == currentId || tab.isPinning != pinnedPass) continue
+                    evict.add(tab)
+                    over--
+                }
             }
             for (tab in evict) mTabCache.remove(tab.id)
         }
@@ -396,6 +418,8 @@ class CacheTabManager internal constructor(
     }
 
     override fun onCacheOverflow(tabData: MainTabData) {
+        // 読み込みを待っていたタブを外すときは待ちをやめる（URL は一覧に書いてあるので、開けばそこから読む）
+        tabData.pendingUrl = null
         mTabStorage.saveWebView(tabData) // 一覧（index）の保存もこの中でする
         tabData.mWebView.setEmbeddedTitleBarMethod(null)
         tabData.mWebView.destroy()

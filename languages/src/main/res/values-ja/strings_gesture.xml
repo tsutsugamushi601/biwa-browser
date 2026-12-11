@@ -40,6 +40,7 @@
     <string name="gesture_debug_too_short">不成立: 距離が足りない（%1$d / 必要 %2$d px）</string>
     <string name="gesture_debug_too_long">不成立: 時間がかかりすぎ（%1$d ms / 上限 %2$d ms）</string>
     <string name="gesture_debug_not_edge">不成立: 緑の範囲から始まっていない</string>
+    <string name="gesture_debug_qc_edge">不成立: 画面の端から始まった（クイックコントロールが開くため）</string>
     <string name="gesture_debug_turn_back">めくり: 戻る</string>
     <string name="gesture_debug_turn_close_tab">めくり: タブを閉じる</string>
     <string name="gesture_debug_turn_no_back">めくり: 戻る先がありません</string>

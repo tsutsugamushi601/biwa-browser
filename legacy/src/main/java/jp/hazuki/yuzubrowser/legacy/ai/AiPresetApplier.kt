@@ -33,7 +33,8 @@ import kotlin.math.roundToInt
  * 選んだプリセットを Yuzu の設定へ写す。
  * - 入り切り: クイックコントロール・ボタンのフリック・複数指ジェスチャー（書いていなければ ui_mode で決める）
  * - フルカスタマイズ・クイックコントロールありなら、クイックコントロールの3段を設定の triggers で置き換える
- * - 下のバーに「AI ボタン」を1つ置く（シンプル: 押すと AI メニュー / フル: 押す・長押し・上下左右のフリック）
+ * - AI を使うプリセットなら、下のバーに「AI ボタン」を1つ置く（シンプル: 押すと AI メニュー / フル: 押す・長押し・上下左右のフリック）。
+ *   AI を使わないプリセット（使うアクションが組み込みの操作だけ）なら、AI ボタンは外す
  * - ジェスチャーの感度（小さいほど誤爆しにくい）
  *
  * 写したあとはブラウザ画面で設定を読み直すこと（AppData.init → onPreferenceReset）。
@@ -53,6 +54,9 @@ object AiPresetApplier {
         if (names.isNotEmpty()) lines += context.getString(jp.hazuki.yuzubrowser.legacy.R.string.ai_preset_preview_actions, names.joinToString("、"))
         return lines.filter { it.isNotBlank() }.joinToString("\n\n")
     }
+
+    /** AI のアクション（組み込みの操作でない物）を1つでも使うプリセットか。"*" は全部なので使う。 */
+    fun usesAi(p: AiPresetInfo): Boolean = p.enabledActionIds.any { it == "*" || !it.startsWith("builtin_") }
 
     private fun enabledLabels(s: AiConfigSummary, p: AiPresetInfo): List<String> {
         val all = "*" in p.enabledActionIds
@@ -92,7 +96,7 @@ object AiPresetApplier {
 
         if (qc) writeQuickControl(context, s, enabled)
 
-        placeAiButton(context, s, full, enabled)
+        placeAiButton(context, s, preset, full, enabled)
     }
 
     /**
@@ -106,7 +110,7 @@ object AiPresetApplier {
             "*" in preset.enabledActionIds || id in preset.enabledActionIds || id == "builtin_ai_menu"
         }
         if (preset.quickControl ?: full) writeQuickControl(context, s, enabled)
-        placeAiButton(context, s, full, enabled)
+        placeAiButton(context, s, preset, full, enabled)
     }
 
     /**
@@ -136,13 +140,17 @@ object AiPresetApplier {
         val enabled: (String) -> Boolean = { id ->
             "*" in preset.enabledActionIds || id in preset.enabledActionIds || id == "builtin_ai_menu"
         }
-        placeAiButton(context, s, full, enabled)
+        placeAiButton(context, s, preset, full, enabled)
     }
 
-    /** 下のバーの AI ボタン（なければ足す。あれば中身を置き換える）。 */
-    private fun placeAiButton(context: Context, s: AiConfigSummary, full: Boolean, enabled: (String) -> Boolean) {
+    /** 下のバーの AI ボタン（なければ足す。あれば中身を置き換える）。AI を使わないプリセットなら外す。 */
+    private fun placeAiButton(context: Context, s: AiConfigSummary, preset: AiPresetInfo, full: Boolean, enabled: (String) -> Boolean) {
         val m = ToolbarActionManager.getInstance(context)
         val bar = m.custombar1
+        if (!usesAi(preset)) {
+            if (bar.list.removeAll { isAiButton(it) }) m.save(context)
+            return
+        }
         var button = bar.list.firstOrNull { isAiButton(it) }
         if (button == null) {
             button = SoftButtonActionFile()

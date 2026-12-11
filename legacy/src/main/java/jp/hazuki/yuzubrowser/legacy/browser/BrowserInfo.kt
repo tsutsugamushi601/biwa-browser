@@ -24,6 +24,10 @@ interface BrowserInfo {
     val resourcesByInfo: Resources
     val themeByInfo: Resources.Theme
     val currentTabData: MainTabData?
+
+    /** 今のタブ。WebView がまだ無ければ作らずに null（表示を整えるだけの所で、保存したページを読み込ませない）。 */
+    val currentTabDataIfLoaded: MainTabData?
+        get() = currentTabData
     val applicationContextInfo: Context
     val tabSize: Int
     val isImeShown: Boolean

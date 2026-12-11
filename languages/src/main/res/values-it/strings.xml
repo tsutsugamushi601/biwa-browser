@@ -30,7 +30,6 @@
     <string name="confirm">Conferma</string>
     <string name="confirm_delete_action">Eliminare questa azione?</string>
     <string name="confirm_delete_history">Eliminare questa cronologia?</string>
-    <string name="confirm_delete_all_history">Eliminare tutta la cronologia?</string>
     <string name="confirm_delete_all_displayed_item">Eliminare tutti gli oggetti visualizzati?</string>
     <string name="confirm_delete_all_favicon">Eliminare tutti i favicon?</string>
     <string name="confirm_delete_bookmark">Eliminare questo segnalibro?</string>
@@ -39,7 +38,6 @@
     <string name="confirm_delete_gesture">Eliminare questa gestualità?</string>
     <string name="confirm_delete_search_url">Eliminare questo URL di ricerca?</string>
     <string name="delete_history">Elimina cronologia</string>
-    <string name="delete_all_history">Elimina tutta la cronologia</string>
     <string name="delete_all_displayed_item">Elimina tutti gli elementi visualizzati</string>
     <string name="delete_all_favicon">Elimina tutti i favicon</string>
     <string name="delete_bookmark">Elimina segnalibro</string>
@@ -143,8 +141,6 @@
     <string name="cancel_download">Annulla download</string>
     <string name="clear_download">Rimuovere dalla lista</string>
     <string name="delete_download">Elimina il file</string>
-    <string name="ssl_error_title">Avviso di sicurezza</string>
-    <string name="ssl_error_mes">Ci sono problemi con il certificato di sicurezza di questo sito.\n%1$s\nContinuare?</string>
     <string name="ssl_error_certificate_date_invalid">La data del certificato non è valida</string>
     <string name="ssl_error_certificate_expired">Il certificato è scaduto</string>
     <string name="ssl_error_certificate_domain_mismatch">Mancata corrispondenza del nome host</string>
@@ -266,8 +262,6 @@
     <string name="favicon_cache">Cache dei favicon</string>
     <string name="untitled">Senza titolo</string>
     <string name="loading_failed">Impossibile caricare nulla dalla pagina.</string>
-    <string name="font_not_found">File font non trovato</string>
-    <string name="font_error">Questo file non è un font</string>
     <string name="read_it_later">Leggi più tardi</string>
     <string name="navigate_lock">Blocco navigazione</string>
     <string name="add_to_top">Aggiungi in alto</string>

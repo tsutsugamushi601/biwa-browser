@@ -19,6 +19,7 @@
                   android:title="@string/pref_ad_block">
 
     <SwitchPreferenceCompat
+        android:defaultValue="true"
         android:key="ad_block"
         android:title="@string/pref_ad_block_enable" />
 

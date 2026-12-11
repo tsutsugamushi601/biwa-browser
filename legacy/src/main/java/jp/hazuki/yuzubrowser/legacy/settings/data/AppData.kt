@@ -55,7 +55,7 @@ import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import jp.hazuki.yuzubrowser.ui.utils.PackageUtils
 
 object AppData {
-    private const val PREF_VERSION = 8
+    private const val PREF_VERSION = 10
     private const val TAG = "AppData"
 
     @JvmStatic
@@ -112,6 +112,7 @@ object AppData {
                 list.add(SingleAction.makeInstance(SingleAction.READ_IT_LATER_LIST))
                 list.add(SingleAction.makeInstance(SingleAction.READER_MODE))
                 list.add(SingleAction.makeInstance(SingleAction.ALL_ACTION))
+                list.add(SingleAction.makeInstance(SingleAction.GUIDE))
                 list.add(SingleAction.makeInstance(SingleAction.SHOW_SETTINGS))
                 list.add(FinishSingleAction(SingleAction.FINISH, true, false))
                 menuManager.save(context)
@@ -274,6 +275,14 @@ object AppData {
                 addAdGuardJapaneseList(abpDatabase)
             }
 
+            if (prefVersionCode < 9) {
+                addMaliciousUrlList(abpDatabase)
+            }
+
+            if (prefVersionCode < 10) {
+                addGuideToMenu(context)
+            }
+
             AppPrefs.lastLaunchPrefVersion.set(PREF_VERSION)
             modified = true
         }
@@ -307,6 +316,17 @@ object AppData {
         val history = list.indexOfFirst { action -> action.any { it.id == SingleAction.SHOW_HISTORY } }
         val item = jp.hazuki.yuzubrowser.legacy.action.Action(SingleAction.makeInstance(SingleAction.CLOSED_TAB_LIST))
         if (history >= 0) list.add(history + 1, item) else list.add(item)
+        manager.save(context)
+    }
+
+    /** 今までの端末のメニューにも「使い方の案内」を足す（「設定」の手前。無ければ末尾） */
+    private fun addGuideToMenu(context: Context) {
+        val manager = MenuActionManager.getInstance(context)
+        val list = manager.browser_activity.list
+        if (list.any { action -> action.any { it.id == SingleAction.GUIDE } }) return
+        val settings = list.indexOfFirst { action -> action.any { it.id == SingleAction.SHOW_SETTINGS } }
+        val item = jp.hazuki.yuzubrowser.legacy.action.Action(SingleAction.makeInstance(SingleAction.GUIDE))
+        if (settings >= 0) list.add(settings, item) else list.add(item)
         manager.save(context)
     }
 

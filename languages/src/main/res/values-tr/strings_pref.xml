@@ -417,8 +417,6 @@
         <item>Gezinme çubuğunu gizle</item>
         <item>Her ikisini de gizle</item>
     </string-array>
-    <string name="pref_slow_rendering">Yavaş oluşturma</string>
-    <string name="pref_slow_rendering_alert">Uyarı\nBu işlev etkinse donma sık sık gerçekleşebilir.\nAyrıca, bu ayarı değiştirmek için tarayıcıyı en son uygulamalardan yeniden başlatmak gerekir.\nTüm ekran görüntüleri yakalama kullanımı dışında bu işlevi kullanmanızı önermeyiz.</string>
     <string name="browser_settings">Tarayıcı ayarları</string>
     <string name="pref_basic_settings">Temel ayarlar</string>
     <string name="pref_white_url_box">URL kutusunu göster</string>

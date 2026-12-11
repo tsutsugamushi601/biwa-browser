@@ -66,6 +66,7 @@ import jp.hazuki.yuzubrowser.legacy.browser.BrowserManager
 import jp.hazuki.yuzubrowser.legacy.browser.Scripts
 import jp.hazuki.yuzubrowser.legacy.pattern.url.PatternUrlActivity
 import jp.hazuki.yuzubrowser.legacy.ai.AiRunner
+import jp.hazuki.yuzubrowser.legacy.ai.Guide
 import jp.hazuki.yuzubrowser.legacy.action.item.AiSingleAction
 import jp.hazuki.yuzubrowser.legacy.localsearch.PageHtmlHolder
 import jp.hazuki.yuzubrowser.legacy.localsearch.readOuterHtml
@@ -508,13 +509,18 @@ class ActionExecutor(
             }
             SingleAction.WEB_RELOAD_STOP -> {
                 val tab = controller.getTab(actionTarget)
-                if (tab.isInPageLoad)
+                if (tab.isInPageLoad) {
+                    HttpsFirst.forget(tab.mWebView.identityId) // 止めた後で http に開き直さない
                     tab.mWebView.stopLoading()
-                else
+                } else {
                     tab.mWebView.reload()
+                }
             }
             SingleAction.WEB_RELOAD -> controller.getTab(actionTarget).mWebView.reload()
-            SingleAction.WEB_STOP -> controller.getTab(actionTarget).mWebView.stopLoading()
+            SingleAction.WEB_STOP -> controller.getTab(actionTarget).mWebView.let {
+                HttpsFirst.forget(it.identityId) // 止めた後で http に開き直さない
+                it.stopLoading()
+            }
             SingleAction.GO_HOME -> controller.loadUrl(controller.getTab(actionTarget), AppPrefs.home_page.get())
             SingleAction.ZOOM_IN -> controller.getTab(actionTarget).mWebView.zoomIn()
             SingleAction.ZOOM_OUT -> controller.getTab(actionTarget).mWebView.zoomOut()
@@ -1006,6 +1012,7 @@ class ActionExecutor(
             SingleAction.READ_IT_LATER_LIST -> startActivity(Intent(controller.activity, ReadItLaterActivity::class.java))
             SingleAction.AI_ACTION -> AiRunner.of(controller).run((action as AiSingleAction).actionId, actionTarget)
             SingleAction.AI_MENU -> AiRunner.of(controller).showMenu(actionTarget)
+            SingleAction.GUIDE -> Guide.showMenu(controller.activity) { controller.reloadAllPreferences() }
             SingleAction.LOCAL_SEARCH -> startActivity(Intent(controller.activity, LocalSearchActivity::class.java))
             SingleAction.WEB_THEME -> {
                 val settings = controller.getTab(actionTarget).mWebView.webSettings

@@ -61,6 +61,9 @@ pub struct ActionInfo {
     pub ready: bool,
 }
 
+/// 一覧で見せた外部ツール: (接続先のアドレス, ツール名 → 指紋)。
+type SeenTools = (String, HashMap<String, String>);
+
 pub struct AiEngine {
     path: PathBuf,
     config: RwLock<Arc<BiwaConfig>>,
@@ -71,6 +74,9 @@ pub struct AiEngine {
     pub(crate) customize: customize::CustomizeState,
     /// 設定を書き換える処理を1つずつにする。
     write_lock: Mutex<()>,
+    /// 直前に画面へ見せた外部ツールの一覧（接続先 ID → (アドレス, ツール名 → 指紋)）。
+    /// 人が「使ってよい」を選んで保存したとき、そのとき見た定義の指紋を覚えるのに使う。
+    mcp_seen: Mutex<HashMap<String, SeenTools>>,
 }
 
 impl AiEngine {
@@ -82,7 +88,10 @@ impl AiEngine {
         let mut notes = Vec::new();
         let cfg = match std::fs::read_to_string(&path) {
             Ok(s) => match BiwaConfig::parse(&s) {
-                Ok((c, _)) => c,
+                Ok((mut c, _)) => {
+                    c.add_missing_builtin_presets();
+                    c
+                }
                 Err(e) => {
                     tracing::error!("ai config broken, resetting: {e}");
                     let ts = std::time::SystemTime::now()
@@ -106,6 +115,7 @@ impl AiEngine {
             agents: agent::AgentSessions::default(),
             customize,
             write_lock: Mutex::new(()),
+            mcp_seen: Mutex::new(HashMap::new()),
         };
         Ok((engine, notes))
     }
@@ -177,11 +187,46 @@ impl AiEngine {
         })
     }
 
-    pub fn set_mcp_server(&self, id: &str, s: McpServer) -> Result<(), AiError> {
+    /// 外部ツールの接続先を保存する。使ってよいツールの指紋は、直前に見せた一覧（同じアドレスのとき）から付け、
+    /// 一覧を見ていないツールは前に覚えた指紋を引き継ぐ（アドレスが変わったら引き継がない）。
+    pub fn set_mcp_server(&self, id: &str, mut s: McpServer) -> Result<(), AiError> {
+        let seen = self.mcp_seen.lock().unwrap_or_else(|p| p.into_inner()).get(id).cloned();
         self.update(|c| {
+            let old = c.profiles.mcp_servers.get(id);
+            let same_endpoint = |e: &str| e.trim() == s.endpoint.trim();
+            let mut digests = std::collections::BTreeMap::new();
+            for tool in &s.allowed_tools {
+                let fresh = seen
+                    .as_ref()
+                    .filter(|(e, _)| same_endpoint(e))
+                    .and_then(|(_, m)| m.get(tool).cloned());
+                let kept = old
+                    .filter(|o| same_endpoint(&o.endpoint))
+                    .and_then(|o| o.tool_digests.get(tool).cloned());
+                if let Some(d) = fresh.or(kept) {
+                    digests.insert(tool.clone(), d);
+                }
+            }
+            s.tool_digests = digests;
             c.profiles.mcp_servers.insert(id.to_owned(), s);
             Ok(())
         })
+    }
+
+    /// まだ指紋を覚えていなかったツールの指紋を覚える（最初に呼んだときの定義を正とする）。
+    pub(crate) fn learn_tool_digest(&self, server_id: &str, endpoint: &str, tool: &str, digest: &str) {
+        let r = self.update(|c| {
+            if let Some(s) = c.profiles.mcp_servers.get_mut(server_id)
+                && s.endpoint.trim() == endpoint.trim()
+                && s.tool_allowed(tool)
+            {
+                s.tool_digests.entry(tool.to_owned()).or_insert_with(|| digest.to_owned());
+            }
+            Ok(())
+        });
+        if let Err(e) = r {
+            tracing::warn!("could not save mcp tool digest: {e}");
+        }
     }
 
     /// プリセットで使うアクションを置き換える。
@@ -273,7 +318,13 @@ impl AiEngine {
             .ok_or_else(|| AiError::NotConfigured(server_id.to_owned()))?;
         let label = s.name.clone().unwrap_or_else(|| server_id.to_owned());
         let token = s.secret_ref.as_ref().and_then(|r| secrets.get(r)).map(String::as_str);
-        mcp::list_tools(http, &label, s, token, cancel).await
+        let tools = mcp::list_tools(http, &label, s, token, cancel).await?;
+        let digests = tools.iter().map(|t| (t.name.clone(), t.digest.clone())).collect();
+        self.mcp_seen
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .insert(server_id.to_owned(), (s.endpoint.clone(), digests));
+        Ok(tools)
     }
 }
 

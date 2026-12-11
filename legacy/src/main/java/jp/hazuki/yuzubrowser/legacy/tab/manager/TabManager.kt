@@ -52,6 +52,12 @@ interface TabManager {
 
     val currentTabData: MainTabData?
 
+    /** 今のタブ。ただし WebView がまだ無ければ作らずに null（作ると保存したページを読み込み始める）。 */
+    val currentTabDataIfLoaded: MainTabData?
+
+    /** その番号のタブ。WebView がまだ無ければ作らずに null。 */
+    fun getIfLoaded(no: Int): MainTabData?
+
     operator fun get(no: Int): MainTabData?
 
     operator fun get(web: CustomWebView): MainTabData?

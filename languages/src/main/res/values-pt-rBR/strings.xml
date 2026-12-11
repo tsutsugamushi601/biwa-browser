@@ -30,7 +30,6 @@
     <string name="confirm">Confirmar</string>
     <string name="confirm_delete_action">Excluir esta ação?</string>
     <string name="confirm_delete_history">Excluir este histórico?</string>
-    <string name="confirm_delete_all_history">Excluir todo histórico?</string>
     <string name="confirm_delete_all_displayed_item">Excluir todos itens mostrados?</string>
     <string name="confirm_delete_all_favicon">Excluir todos ícones de favoritos?</string>
     <string name="confirm_delete_bookmark">Excluir este marcador?</string>
@@ -39,7 +38,6 @@
     <string name="confirm_delete_gesture">Excluir este gesto?</string>
     <string name="confirm_delete_search_url">Excluir este URL de pesquisa?</string>
     <string name="delete_history">Excluir histórico</string>
-    <string name="delete_all_history">Excluir todo histórico</string>
     <string name="delete_all_displayed_item">Excluir todos itens mostrados</string>
     <string name="delete_all_favicon">Excluir todos ícones de favoritos</string>
     <string name="delete_bookmark">Excluir marcador</string>
@@ -143,8 +141,6 @@
     <string name="cancel_download">Cancelar download</string>
     <string name="clear_download">Remover da lista</string>
     <string name="delete_download">Excluir arquivo</string>
-    <string name="ssl_error_title">Aviso de segurança</string>
-    <string name="ssl_error_mes">Existem problemas com o certificado de segurança deste site.\n%1$s\nContinuar?</string>
     <string name="ssl_error_certificate_date_invalid">A data do certificado é inválida</string>
     <string name="ssl_error_certificate_expired">O certificado expirou</string>
     <string name="ssl_error_certificate_expired_info">Fim do período de validade=</string>
@@ -270,8 +266,6 @@
     <string name="favicon_cache">Caches de ícones de favoritos</string>
     <string name="untitled">Sem título</string>
     <string name="loading_failed">Não foi possível carregar nada da página.</string>
-    <string name="font_not_found">Arquivo de fonte não encontrado</string>
-    <string name="font_error">Este arquivo não é uma fonte</string>
     <string name="read_it_later">Ler mais tarde</string>
     <string name="navigate_lock">Bloqueio de navegação</string>
     <string name="add_to_top">Adicionar no topo</string>

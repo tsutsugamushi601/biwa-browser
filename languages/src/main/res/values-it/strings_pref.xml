@@ -413,8 +413,6 @@
         <item>Nascondi barra di navigazione</item>
         <item>Nascondi entrambe</item>
     </string-array>
-    <string name="pref_slow_rendering">Rendering lento</string>
-    <string name="pref_slow_rendering_alert">Avvertenza\nPotrebbero verificarsi blocchi frequenti se questa funzione è abilitata.\nInoltre, è necessario riavviare il browser dalle app recenti per cambiare questa impostazione.\nSi consiglia di non utilizzare questa funzione se non utilizzando tutte le schermate di acquisizione.</string>
     <string name="browser_settings">Impostazioni Browser</string>
     <string name="pref_basic_settings">Impostazioni di base</string>
     <string name="pref_white_url_box">Mostra casella URL</string>
