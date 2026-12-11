@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_title">Agen web (beta)</string>
+    <string name="agent_goal_hint">Apa yang harus dilakukan agen di situs ini?</string>
+    <string name="agent_start">Mulai</string>
+    <string name="agent_stop">Hentikan</string>
+    <string name="agent_isolated_note">Berjalan di profil browser terpisah yang kosong (tanpa login atau cookie dari tab Anda). Mengirim, membeli, memposting, menghapus, dan meninggalkan situs ini selalu meminta konfirmasi Anda terlebih dahulu.</string>
+    <string name="agent_pinned">Situs: %1$s</string>
+    <string name="agent_step_status">Langkah %1$d/%2$d</string>
+    <string name="agent_sample_note">Mode contoh (tidak ada yang dikirim ke AI): menjalankan langkah yang Anda tulis, satu per baris: click 3 / type 5 teks / enter 5 teks / select 7 item / scroll down / open URL / back / tool nama {json} / done jawaban.</string>
+    <string name="agent_no_profile">WebView perangkat ini tidak dapat mengisolasi agen di profilnya sendiri, sehingga agen dinonaktifkan. Harap perbarui Android System WebView.</string>
+    <string name="agent_only_web">Agen hanya berfungsi di halaman http/https.</string>
+    <string name="agent_need_goal">Masukkan hal yang harus dilakukan agen.</string>
+    <string name="agent_unreadable_page">Tidak dapat membaca halaman.</string>
+    <string name="agent_approval_title">Konfirmasi tindakan agen</string>
+    <string name="agent_allow_once">Izinkan kali ini</string>
+    <string name="agent_deny">Hentikan</string>
+    <string name="agent_target">Target: %1$s</string>
+    <string name="agent_answer_title">Hasil agen</string>
+    <string name="agent_copy">Salin</string>
+    <string name="agent_close">Tutup</string>
+    <string name="agent_copied">Disalin</string>
+    <string name="agent_download_blocked">Download diblokir</string>
+    <string name="agent_page_dialog">Mengabaikan dialog dari halaman: %1$s</string>
+    <string name="agent_renderer_gone">Halaman mengalami crash, sehingga agen berhenti.</string>
+    <string name="agent_blocked_link">Memblokir pembukaan tautan non-web: %1$s</string>
+    <string name="agent_waiting_approval">Menunggu konfirmasi Anda…</string>
+</resources>

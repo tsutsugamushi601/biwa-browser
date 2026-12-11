@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_title">Agent web (bêta)</string>
+    <string name="agent_goal_hint">Que doit faire l\'agent sur ce site ?</string>
+    <string name="agent_start">Démarrer</string>
+    <string name="agent_stop">Arrêter</string>
+    <string name="agent_isolated_note">Fonctionne dans un profil de navigateur séparé et vide (sans connexions ni cookies de vos onglets). Envoyer, acheter, publier, supprimer et quitter ce site vous demandent toujours confirmation d\'abord.</string>
+    <string name="agent_pinned">Site : %1$s</string>
+    <string name="agent_step_status">Étape %1$d/%2$d</string>
+    <string name="agent_sample_note">Mode exemple (rien n\'est envoyé à une IA) : exécute les étapes que vous écrivez, une par ligne : click 3 / type 5 texte / enter 5 texte / select 7 élément / scroll down / open URL / back / tool nom {json} / done réponse.</string>
+    <string name="agent_no_profile">Le WebView de cet appareil ne peut pas isoler l\'agent dans son propre profil, l\'agent est donc désactivé. Veuillez mettre à jour Android System WebView.</string>
+    <string name="agent_only_web">L\'agent fonctionne uniquement sur les pages http/https.</string>
+    <string name="agent_need_goal">Indiquez ce que l\'agent doit faire.</string>
+    <string name="agent_unreadable_page">Impossible de lire la page.</string>
+    <string name="agent_approval_title">Confirmer l\'action de l\'agent</string>
+    <string name="agent_allow_once">Autoriser cette fois</string>
+    <string name="agent_deny">Arrêter</string>
+    <string name="agent_target">Cible : %1$s</string>
+    <string name="agent_answer_title">Résultat de l\'agent</string>
+    <string name="agent_copy">Copier</string>
+    <string name="agent_close">Fermer</string>
+    <string name="agent_copied">Copié</string>
+    <string name="agent_download_blocked">Téléchargement bloqué</string>
+    <string name="agent_page_dialog">Boîte de dialogue de la page ignorée : %1$s</string>
+    <string name="agent_renderer_gone">La page a planté, l\'agent s\'est donc arrêté.</string>
+    <string name="agent_blocked_link">Ouverture d\'un lien non web bloquée : %1$s</string>
+    <string name="agent_waiting_approval">En attente de votre confirmation…</string>
+</resources>

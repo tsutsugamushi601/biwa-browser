@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Anleitung</string>
+    <string name="guide_title">Anleitung und Bildschirmaufbau</string>
+    <string name="guide_summary">Kurzanleitung oder ausführliche Anleitung ansehen oder den Bildschirmaufbau neu wählen</string>
+    <string name="welcome_title">Willkommen bei Biwa</string>
+    <string name="welcome_message">Möchten Sie zuerst eine kurze Einführung ansehen?\n\nDie Kurzanleitung dauert etwa eine Minute, die ausführliche Anleitung etwa drei. Danach wählen Sie einen Bildschirmaufbau.\n\nSie können die Anleitung später jederzeit über das Menü (Anleitung) oder unter Einstellungen → Anleitung und Bildschirmaufbau öffnen.</string>
+    <string name="welcome_skip_tutorial">Anleitung überspringen</string>
+    <string name="tutorial_simple">Kurzanleitung</string>
+    <string name="tutorial_detailed">Ausführliche Anleitung</string>
+    <string name="tutorial_next">Weiter</string>
+    <string name="tutorial_finish">Fertig</string>
+    <string name="tutorial_close">Schließen</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Bildschirmaufbau wählen</string>
+    <string name="layout_current_mark"> (aktuell)</string>
+    <string name="layout_applied">Zu \"%s\" gewechselt</string>
+    <string name="layout_qc_name">Schnellsteuerung (empfohlen)</string>
+    <string name="layout_qc_desc">Wischen Sie vom linken oder rechten Rand nach innen, um zwei Ringe mit häufigen Aktionen zu öffnen. Blättern Sie zum Zurück- und Vorwärtsgehen. Die untere Leiste funktioniert weiterhin.</string>
+    <string name="layout_simple_name">Supereinfach</string>
+    <string name="layout_simple_desc">Einfach Schaltflächen antippen. Kein Umblättern und keine Gesten, sodass Fehlbedienungen am unwahrscheinlichsten sind.</string>
+    <string name="layout_gesture_name">Gesten-Fokus</string>
+    <string name="layout_gesture_desc">Blättern Sie zum Zurück- und Vorwärtsgehen, doppeltippen und wischen Sie für Seitenanfang/-ende oder den nächsten Tab und wischen Sie die Tab-Schaltfläche unten in vier Richtungen.</string>
+    <string name="layout_one_hand_name">Einhändig</string>
+    <string name="layout_one_hand_desc">Nur das, was mit einer Hand erreichbar ist: die untere Leiste und die Schnellsteuerung am Bildschirmrand.</string>
+    <string name="layout_ai_name">KI-Power (experimentell)</string>
+    <string name="layout_ai_desc">Nutzen Sie KI über Schaltflächen und Randringe, um Seiten zusammenzufassen, zu übersetzen, zu erklären oder in externen Tools zu speichern. KI-Funktionen sind noch experimentell. Bei Auswahl wird eine KI-Anleitung angezeigt.</string>
+    <string name="ai_guide_item">KI-Anleitung</string>
+    <string name="ai_guide_item_summary">Experimentell. Was KI kann, wie Sie sie verbinden und wie Ihre Sicherheit gewahrt bleibt</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Willkommen bei Biwa</item>
+        <item>Schaltflächenleiste und Menü</item>
+        <item>Umblättern für Zurück und Vorwärts</item>
+        <item>Tabs</item>
+        <item>Jederzeit erneut ansehen</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa blockiert Werbung und Tracker, damit Seiten leicht und schnell laden.\n\nDiese Anleitung zeigt nur das, was Sie jeden Tag brauchen.</item>
+        <item>Am unteren Bildschirmrand (bei manchen Aufbauten oben) befindet sich eine Leiste mit Schaltflächen.\n\n• Tippen Sie auf das Adressfeld, um zu suchen oder eine Webadresse einzugeben\n• Das ⋮-Menü öffnet Lesezeichen, Verlauf, Später lesen, Einstellungen und mehr</item>
+        <item>Sie können Seiten wie ein Buch umblättern.\n\n• Von links nach rechts wischen, um zurückzugehen\n• Von rechts nach links wischen, um vorwärtszugehen\n\nWenn Sie auf der ersten Seite zurückgehen, wird der Tab geschlossen.</item>
+        <item>Halten Sie mehrere Seiten als Tabs geöffnet.\n\n• Tippen Sie auf die Schaltfläche mit der Tab-Anzahl, um die Tab-Liste zu öffnen\n• Tippen Sie auf einen Tab zum Wechseln und wischen Sie ihn weg, um ihn zu schließen\n• Versehentlich geschlossene Tabs holen Sie über „Kürzlich geschlossene Tabs“ im Menü zurück</item>
+        <item>Öffnen Sie diese Anleitung jederzeit über das Menü (Anleitung) oder unter Einstellungen → Anleitung und Bildschirmaufbau.\n\nDort können Sie auch den Bildschirmaufbau (Schnellsteuerung, Supereinfach, Gesten-Fokus usw.) beliebig oft neu wählen.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Willkommen bei Biwa</item>
+        <item>Schaltflächenleiste und Menü</item>
+        <item>Umblättern für Zurück und Vorwärts</item>
+        <item>Schnellsteuerung</item>
+        <item>Gesten</item>
+        <item>Tabs</item>
+        <item>Lesemodus und Später lesen</item>
+        <item>Werbeblocker</item>
+        <item>Falls etwas nicht stimmt</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa blockiert Werbung und Tracker, damit Seiten leicht und schnell laden, und Sie können die Bedienung ganz an Ihre Wünsche anpassen.\n\nDiese Anleitung führt durch alle Funktionen. Sie können sie jederzeit schließen.</item>
+        <item>Am unteren Bildschirmrand (bei manchen Aufbauten oben) befindet sich eine Leiste mit Schaltflächen.\n\n• Tippen Sie auf das Adressfeld, um zu suchen oder eine Webadresse einzugeben\n• Das ⋮-Menü öffnet Lesezeichen, Verlauf, Später lesen, Einstellungen und mehr\n• Was im Menü angezeigt wird, ändern Sie unter Einstellungen → Bedienungseinstellungen</item>
+        <item>Sie können Seiten wie ein Buch umblättern.\n\n• Von links nach rechts wischen, um zurückzugehen\n• Von rechts nach links wischen, um vorwärtszugehen\n\nWenn Sie auf der ersten Seite zurückgehen, wird der Tab geschlossen.</item>
+        <item>Beim Aufbau „Schnellsteuerung“ wischen Sie vom linken oder rechten Rand nach innen, um einen Aktionsring zu öffnen. Halten Sie den Finger gedrückt, bewegen Sie ihn zu einer Aktion und heben Sie ihn an, um sie auszuführen.\n\nEmpfohlene Reihenfolge:\n• Innerer Ring: Seitenanfang, Auf der Seite suchen, Neu laden, Tab schließen, Seitenende\n• Äußerer Ring: Tab-Liste, Lesemodus, Teilen, Geschlossenen Tab wiederherstellen, Neuer Tab\n\nZurück und Vorwärts sind nicht in den Ringen – blättern Sie stattdessen einfach um.\n\nWenn Sie den Finger anheben, ohne etwas zu wählen, passiert nichts.</item>
+        <item>Beim Aufbau „Gesten-Fokus“ steuern Sie alles mit Fingerbewegungen.\n\n• Tippen Sie zweimal kurz auf die Seite und wischen Sie beim zweiten Tippen: nach oben für den Seitenanfang, nach unten für das Seitenende, nach links oder rechts für den nächsten Tab\n• Wischen Sie die Tab-Schaltfläche in der unteren Leiste: nach oben für einen neuen Tab, nach unten zum Schließen des Tabs, nach links oder rechts für den nächsten Tab (langes Drücken für kürzlich geschlossene Tabs)\n\nÄndern Sie dies unter Einstellungen → Bedienungseinstellungen.</item>
+        <item>Halten Sie mehrere Seiten als Tabs geöffnet.\n\n• Tippen Sie auf die Schaltfläche mit der Tab-Anzahl, um die Tab-Liste zu öffnen\n• Tippen Sie auf einen Tab zum Wechseln und wischen Sie ihn weg, um ihn zu schließen\n• Versehentlich geschlossene Tabs holen Sie über „Kürzlich geschlossene Tabs“ im Menü zurück</item>
+        <item>• Der Lesemodus zeigt nur den Artikeltext in großer, gut lesbarer Schrift\n• „Später lesen“ speichert die Seite auf dem Smartphone, damit Sie sie offline lesen können\n\nBeides finden Sie im Menü.</item>
+        <item>Werbung und Tracker werden von Anfang an blockiert, sodass Seiten leichter laden und weniger Datenvolumen verbrauchen.\n\nWenn eine Website fehlerhaft aussieht, können Sie die Blockierung nur für diese Seite unter Einstellungen → Browser-Einstellungen → Werbeblocker-Einstellungen deaktivieren.</item>
+        <item>Die Übersicht über die Steuerung verloren? Wählen Sie den Aufbau unter „Anleitung und Bildschirmaufbau“ erneut, um die ursprüngliche Form wiederherzustellen.\n\nÖffnen Sie diese Anleitung jederzeit über „Anleitung“ im Menü.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>Was KI kann (experimentell)</item>
+        <item>Das KI-Menü</item>
+        <item>Womit sich KI verbindet</item>
+        <item>Prüfung vor dem Senden</item>
+        <item>Mit KI anpassen</item>
+        <item>Externe Tools</item>
+        <item>Gespeicherte Seiten durchsuchen</item>
+        <item>Falls etwas nicht stimmt</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>KI kann die Seite, die Sie gerade lesen, zusammenfassen, fremdsprachige Texte übersetzen oder schwierige Sätze erklären.\n\nDie Schaltfläche mit dem Stern in der unteren Leiste ist die KI-Schaltfläche. Auch die Randringe enthalten KI-Aktionen.\n\nHinweis: KI-Funktionen sind noch experimentell. KI-Antworten können falsch sein – prüfen Sie wichtige Dinge daher auf der Originalseite. Funktionsweise und Aussehen können sich noch ändern.</item>
+        <item>Tippen Sie auf die KI-Schaltfläche, um das KI-Menü zu öffnen.\n\n• Zusammenfassung: Drei bis fünf Kernpunkte der Seite oder des markierten Textes\n• Auswahl erklären: Was ein schwieriger Satz bedeutet\n• Übersetzen: Eine fremdsprachige Seite oder Textstelle übersetzen\n• Geöffnete Tabs vergleichen: Eine Tabelle mit den Unterschieden der Seiten\n\nJede Aktion hat ein etwas anderes Symbol; der Stern in der Ecke kennzeichnet KI.</item>
+        <item>Um KI zu nutzen, wählen Sie das Verbindungsziel.\n\n• Cloud-KI: Eigenen API-Schlüssel verwenden\n• Server im Heimnetzwerk: Zum Beispiel eine auf Ihrem PC laufende KI\n• Mit Beispiel testen: Sendet nichts nach außen\n\nSpäter änderbar unter Einstellungen → KI und Tools.</item>
+        <item>Nur der für eine Aktion benötigte Seitentext wird an die KI gesendet. Schlüssel werden verschlüsselt auf dem Smartphone gespeichert.\n\nWichtige Aktionen, wie das Senden mehrerer Tabs oder das Speichern in einem externen Tool, zeigen Ihnen vorab, was gesendet wird, und fragen nach.</item>
+        <item>Im KI-Menü können Sie unter „Mit KI anpassen“ in eigenen Worten Wünsche äußern, etwa \"übersetzen, wenn ich lange auf die KI-Schaltfläche tippe\", und die KI entwirft Änderungen für Schaltflächen und Gesten.\n\nSie sehen und bestätigen die Änderungen zuerst und können sie jederzeit rückgängig machen.</item>
+        <item>Verbinden Sie externe Tools (MCP), um zum Beispiel die gelesene Seite in Notizen auf Ihrem PC zu speichern.\n\nAlles, was nach außen gesendet wird, fragt jedes Mal nach. Richten Sie dies unter Einstellungen → KI und Tools ein.</item>
+        <item>Durchsuchen Sie die mit „Später lesen“ gespeicherten Seiten nur auf dem Smartphone. Es wird nichts ins Internet gesendet.\n\nÖffnen Sie dies über „Gespeicherte Seiten durchsuchen“ im KI-Menü.</item>
+        <item>KI-Einstellungen durcheinander? Einstellungen → KI und Tools → KI-Einstellungen zurücksetzen stellt sie wieder her.\n\nÖffnen Sie diese Anleitung jederzeit über Einstellungen → KI und Tools → KI-Anleitung.</item>
+    </string-array>
+</resources>

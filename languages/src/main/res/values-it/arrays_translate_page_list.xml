@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="translate_language_list">
+        <item>Afrikaans</item>
+        <item>Albanese</item>
+        <item>Arabo</item>
+        <item>Azero</item>
+        <item>Basco</item>
+        <item>Bengalese</item>
+        <item>Bielorusso</item>
+        <item>Bulgaro</item>
+        <item>Catalano</item>
+        <item>Cinese (semplificato)</item>
+        <item>Cinese (tradizionale)</item>
+        <item>Croato</item>
+        <item>Ceco</item>
+        <item>Danese</item>
+        <item>Olandese</item>
+        <item>Inglese</item>
+        <item>Esperanto</item>
+        <item>Estone</item>
+        <item>Filippino</item>
+        <item>Finlandese</item>
+        <item>Francese</item>
+        <item>Galiziano</item>
+        <item>Georgiano</item>
+        <item>Tedesco</item>
+        <item>Greco</item>
+        <item>Gujarati</item>
+        <item>Creolo haitiano</item>
+        <item>Ebraico</item>
+        <item>Hindi</item>
+        <item>Ungherese</item>
+        <item>Islandese</item>
+        <item>Indonesiano</item>
+        <item>Irlandese</item>
+        <item>Italiano</item>
+        <item>Giapponese</item>
+        <item>Kannada</item>
+        <item>Coreano</item>
+        <item>Latino</item>
+        <item>Lettone</item>
+        <item>Lituano</item>
+        <item>Macedone</item>
+        <item>Malese</item>
+        <item>Maltese</item>
+        <item>Norvegese</item>
+        <item>Persiano</item>
+        <item>Polacco</item>
+        <item>Portoghese</item>
+        <item>Rumeno</item>
+        <item>Russo</item>
+        <item>Serbo</item>
+        <item>Slovacco</item>
+        <item>Sloveno</item>
+        <item>Spagnolo</item>
+        <item>Swahili</item>
+        <item>Svedese</item>
+        <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Thailandese</item>
+        <item>Turco</item>
+        <item>Ucraino</item>
+        <item>Urdu</item>
+        <item>Vietnamita</item>
+        <item>Gallese</item>
+        <item>Yiddish</item>
+    </string-array>
+</resources>

@@ -122,4 +122,6 @@
     <string name="action_reader_mode">읽기 모드</string>
     <string name="action_read_it_later">나중에 읽기</string>
     <string name="action_read_it_later_list">나중에 읽기 목록</string>
+    <string name="action_closed_tab_list">최근에 닫은 탭</string>
+    <string name="action_all_rendering">렌더링 모드(모든 탭)</string>
 </resources>

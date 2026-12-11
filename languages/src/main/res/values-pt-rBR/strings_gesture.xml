@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Virar página</string>
+    <string name="pref_page_turn_enable_summary">Na borda lateral da página, continue deslizando para o lado para virar a página: deslize para a direita para voltar (na primeira página, fecha a guia; na última guia, vai para a página inicial) e para a esquerda para avançar. O deslize rápido fica pausado enquanto esta opção estiver ativada.</string>
+    <string name="pref_gesture_debug_overlay">Mostrar áreas de toque (depuração)</string>
+    <string name="pref_gesture_debug_overlay_summary">Mostra onde cada gesto é aceito e por que o último foi executado ou não</string>
+    <string name="gesture_debug_qc">Controle rápido</string>
+    <string name="gesture_debug_flick_edge">Área de início do deslize</string>
+    <string name="gesture_debug_flick_anywhere">Deslize: qualquer lugar</string>
+    <string name="gesture_debug_flick_off">Deslize: desativado</string>
+    <string name="gesture_debug_flick_paused">Deslize: pausado (virar página está ativado)</string>
+    <string name="gesture_debug_page_turn_on">Virar página: deslize além da borda da página (direita = voltar, esquerda = avançar)</string>
+    <string name="gesture_debug_flick_left">Deslize para a esquerda: executar</string>
+    <string name="gesture_debug_flick_right">Deslize para a direita: executar</string>
+    <string name="gesture_debug_scrolled">Não executado: a página rolou para o lado</string>
+    <string name="gesture_debug_inner_scroll">Não executado: algo dentro da página se moveu para o lado</string>
+    <string name="gesture_debug_vertical">Não executado: moveu mais na vertical do que para o lado</string>
+    <string name="gesture_debug_too_slow">Não executado: muito devagar (%1$d de %2$d px/s)</string>
+    <string name="gesture_debug_too_short">Não executado: muito curto (%1$d de %2$d px)</string>
+    <string name="gesture_debug_too_long">Não executado: demorou muito (%1$d ms, limite de %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Não executado: não começou na área verde</string>
+    <string name="gesture_debug_qc_edge">Não executado: começou na borda da tela, o que abre o controle rápido</string>
+    <string name="gesture_debug_turn_back">Virar página: voltar</string>
+    <string name="gesture_debug_turn_close_tab">Virar página: fechar a guia</string>
+    <string name="gesture_debug_turn_no_back">Virar página: não há página para voltar</string>
+    <string name="gesture_debug_turn_forward">Virar página: avançar</string>
+    <string name="gesture_debug_turn_no_forward">Virar página: não há página para avançar</string>
+    <string name="gesture_debug_turn_short">Virar página: cancelado (%1$d%% do caminho até a linha)</string>
+    <string name="gesture_debug_turn_not_started">Virar página: não iniciado (a página ainda podia rolar ou usou o próprio deslize)</string>
+</resources>

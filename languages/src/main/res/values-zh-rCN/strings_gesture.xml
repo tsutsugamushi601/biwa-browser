@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">翻页操作</string>
+    <string name="pref_page_turn_enable_summary">在页面左右边缘继续横向滑动即可翻页：向右滑返回（在第一页时会关闭标签页，最后一个标签页则会回到主页），向左滑前进。开启时将暂停轻滑手势。</string>
+    <string name="pref_gesture_debug_overlay">显示触控区域（调试）</string>
+    <string name="pref_gesture_debug_overlay_summary">在屏幕上显示各手势的触发区域，以及上次手势成功或未触发的原因</string>
+    <string name="gesture_debug_qc">快捷控制</string>
+    <string name="gesture_debug_flick_edge">轻滑起始区域</string>
+    <string name="gesture_debug_flick_anywhere">轻滑：任意位置</string>
+    <string name="gesture_debug_flick_off">轻滑：关闭</string>
+    <string name="gesture_debug_flick_paused">轻滑：已暂停（已开启翻页操作）</string>
+    <string name="gesture_debug_page_turn_on">翻页：滑过页面边缘（右滑=返回，左滑=前进）</string>
+    <string name="gesture_debug_flick_left">向左轻滑：已执行</string>
+    <string name="gesture_debug_flick_right">向右轻滑：已执行</string>
+    <string name="gesture_debug_scrolled">未执行：页面已横向滚动</string>
+    <string name="gesture_debug_inner_scroll">未执行：页面内元素已横向移动</string>
+    <string name="gesture_debug_vertical">未执行：上下移动距离大于左右移动</string>
+    <string name="gesture_debug_too_slow">未执行：速度过慢（%1$d / 需达到 %2$d px/秒）</string>
+    <string name="gesture_debug_too_short">未执行：距离过短（%1$d / 需达到 %2$d px）</string>
+    <string name="gesture_debug_too_long">未执行：耗时过长（%1$d ms，上限 %2$d ms）</string>
+    <string name="gesture_debug_not_edge">未执行：未从绿色区域开始</string>
+    <string name="gesture_debug_qc_edge">未执行：从屏幕边缘开始（将打开快捷控制）</string>
+    <string name="gesture_debug_turn_back">翻页：返回</string>
+    <string name="gesture_debug_turn_close_tab">翻页：关闭标签页</string>
+    <string name="gesture_debug_turn_no_back">翻页：没有可返回的页面</string>
+    <string name="gesture_debug_turn_forward">翻页：前进</string>
+    <string name="gesture_debug_turn_no_forward">翻页：没有可前进的页面</string>
+    <string name="gesture_debug_turn_short">翻页：已取消（距触发线 %1$d%%）</string>
+    <string name="gesture_debug_turn_not_started">翻页：未触发（页面仍可横向滚动，或页面本身占用了滑动）</string>
+</resources>

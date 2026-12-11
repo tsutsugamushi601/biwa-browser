@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Balik halaman</string>
+    <string name="pref_page_turn_enable_summary">Di tepi samping halaman, terus geser ke samping untuk membalik halaman: geser ke kanan untuk kembali (di halaman pertama, ini menutup tab; tab terakhir akan menuju beranda), ke kiri untuk maju. Jentik dijeda saat fitur ini aktif.</string>
+    <string name="pref_gesture_debug_overlay">Tampilkan area sentuh (debug)</string>
+    <string name="pref_gesture_debug_overlay_summary">Menampilkan tempat setiap gestur diterima, serta alasan gestur terakhir berjalan atau tidak</string>
+    <string name="gesture_debug_qc">Kontrol cepat</string>
+    <string name="gesture_debug_flick_edge">Area mulai jentik</string>
+    <string name="gesture_debug_flick_anywhere">Jentik: di mana saja</string>
+    <string name="gesture_debug_flick_off">Jentik: nonaktif</string>
+    <string name="gesture_debug_flick_paused">Jentik: dijeda (balik halaman aktif)</string>
+    <string name="gesture_debug_page_turn_on">Balik halaman: geser melewati tepi halaman (kanan = kembali, kiri = maju)</string>
+    <string name="gesture_debug_flick_left">Jentik ke kiri: jalankan</string>
+    <string name="gesture_debug_flick_right">Jentik ke kanan: jalankan</string>
+    <string name="gesture_debug_scrolled">Tidak berjalan: halaman bergulir ke samping</string>
+    <string name="gesture_debug_inner_scroll">Tidak berjalan: sesuatu di dalam halaman bergerak ke samping</string>
+    <string name="gesture_debug_vertical">Tidak berjalan: bergerak lebih banyak ke atas/bawah daripada ke samping</string>
+    <string name="gesture_debug_too_slow">Tidak berjalan: terlalu lambat (%1$d dari %2$d px/dtk)</string>
+    <string name="gesture_debug_too_short">Tidak berjalan: terlalu pendek (%1$d dari %2$d px)</string>
+    <string name="gesture_debug_too_long">Tidak berjalan: terlalu lama (%1$d ms, batas %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Tidak berjalan: tidak dimulai di area hijau</string>
+    <string name="gesture_debug_qc_edge">Tidak berjalan: dimulai di tepi layar, yang membuka kontrol cepat</string>
+    <string name="gesture_debug_turn_back">Balik halaman: kembali</string>
+    <string name="gesture_debug_turn_close_tab">Balik halaman: tutup tab</string>
+    <string name="gesture_debug_turn_no_back">Balik halaman: tidak ada halaman untuk kembali</string>
+    <string name="gesture_debug_turn_forward">Balik halaman: maju</string>
+    <string name="gesture_debug_turn_no_forward">Balik halaman: tidak ada halaman untuk maju</string>
+    <string name="gesture_debug_turn_short">Balik halaman: dibatalkan (%1$d%% menuju garis)</string>
+    <string name="gesture_debug_turn_not_started">Balik halaman: tidak dimulai (halaman masih bisa digulir, atau menggunakan geseran itu sendiri)</string>
+</resources>

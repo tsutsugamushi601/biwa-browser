@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_title">웹 에이전트 (베타)</string>
+    <string name="agent_goal_hint">이 사이트에서 에이전트가 할 작업</string>
+    <string name="agent_start">시작</string>
+    <string name="agent_stop">중지</string>
+    <string name="agent_isolated_note">별도의 비어 있는 브라우저 프로필에서 실행됩니다 (탭의 로그인 정보나 쿠키를 공유하지 않음). 전송, 구매, 게시, 삭제 및 다른 사이트로의 이동은 항상 먼저 확인합니다.</string>
+    <string name="agent_pinned">사이트: %1$s</string>
+    <string name="agent_step_status">단계 %1$d/%2$d</string>
+    <string name="agent_sample_note">샘플 모드 (AI로 전송하지 않음): 입력한 단계를 한 줄씩 실행합니다: click 3 / type 5 text / enter 5 text / select 7 item / scroll down / open URL / back / tool name {json} / done answer.</string>
+    <string name="agent_no_profile">이 기기의 WebView가 에이전트를 별도 프로필로 격리할 수 없어 에이전트가 비활성화되었습니다. Android System WebView를 업데이트해 주세요.</string>
+    <string name="agent_only_web">에이전트는 http/https 페이지에서만 작동합니다.</string>
+    <string name="agent_need_goal">에이전트가 할 작업을 입력해 주세요.</string>
+    <string name="agent_unreadable_page">페이지를 읽을 수 없습니다.</string>
+    <string name="agent_approval_title">에이전트 작업 확인</string>
+    <string name="agent_allow_once">이번만 허용</string>
+    <string name="agent_deny">중지</string>
+    <string name="agent_target">대상: %1$s</string>
+    <string name="agent_answer_title">에이전트 결과</string>
+    <string name="agent_copy">복사</string>
+    <string name="agent_close">닫기</string>
+    <string name="agent_copied">복사됨</string>
+    <string name="agent_download_blocked">다운로드 차단됨</string>
+    <string name="agent_page_dialog">페이지 대화상자를 무시했습니다: %1$s</string>
+    <string name="agent_renderer_gone">페이지에 오류가 발생해 에이전트가 중지되었습니다.</string>
+    <string name="agent_blocked_link">웹이 아닌 링크 열기를 차단했습니다: %1$s</string>
+    <string name="agent_waiting_approval">확인을 기다리는 중…</string>
+</resources>

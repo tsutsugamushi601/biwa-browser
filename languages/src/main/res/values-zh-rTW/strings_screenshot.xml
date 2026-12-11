@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">圖片格式</string>
+    <string name="action_screenshot_format_png">PNG（畫質清晰、檔案較大）</string>
+    <string name="action_screenshot_format_jpeg">JPEG（檔案較小）</string>
+    <string name="action_screenshot_preview">擷取後顯示預覽畫面（可裁切、儲存或分享）</string>
+    <string name="screenshot_capturing">正在擷取螢幕畫面…</string>
+    <string name="screenshot_saved">已儲存至 Pictures/BiwaBrowser 資料夾</string>
+    <string name="screenshot_saved_parts">已分割為 %d 張圖片並儲存至 Pictures/BiwaBrowser 資料夾</string>
+    <string name="screenshot_open">開啟</string>
+    <string name="screenshot_failed">無法擷取螢幕畫面</string>
+    <string name="screenshot_save_failed">無法儲存螢幕截圖</string>
+    <string name="screenshot_truncated">頁面過長，僅擷取上方部分</string>
+    <string name="screenshot_inner_scroll">此頁面僅內部區塊可捲動，因此僅擷取目前顯示的範圍</string>
+    <string name="screenshot_part">第 %1$d 張，共 %2$d 張</string>
+    <string name="screenshot_title">螢幕截圖</string>
+    <string name="screenshot_save">儲存</string>
+    <string name="screenshot_share">分享</string>
+    <string name="screenshot_edit">編輯</string>
+    <string name="screenshot_discard">捨棄</string>
+    <string name="screenshot_reset_crop">重設</string>
+    <string name="screenshot_crop_hint">拖曳上下邊線即可選擇要保留的範圍</string>
+    <string name="screenshot_no_editor">沒有可編輯圖片的應用程式</string>
+    <string name="screenshot_working">準備中…</string>
+</resources>

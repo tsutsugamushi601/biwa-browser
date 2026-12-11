@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_title">Web ajanı (beta)</string>
+    <string name="agent_goal_hint">Ajan bu sitede ne yapmalı?</string>
+    <string name="agent_start">Başlat</string>
+    <string name="agent_stop">Durdur</string>
+    <string name="agent_isolated_note">Ayrı ve boş bir tarayıcı profilinde çalışır (sekmelerinizdeki oturum açma bilgileri veya çerezler kullanılmaz). Gönderme, satın alma, paylaşma, silme ve bu siteden ayrılma işlemlerinde her zaman önce size sorulur.</string>
+    <string name="agent_pinned">Site: %1$s</string>
+    <string name="agent_step_status">Adım %1$d/%2$d</string>
+    <string name="agent_sample_note">Örnek modu (AI\'ya hiçbir şey gönderilmez): yazdığınız adımları satır satır çalıştırır: click 3 / type 5 metin / enter 5 metin / select 7 öğe / scroll down / open URL / back / tool ad {json} / done yanıt.</string>
+    <string name="agent_no_profile">Bu cihazın WebView\'i ajanı kendi profiline izole edemediği için ajan devre dışı bırakıldı. Lütfen Android System WebView\'i güncelleyin.</string>
+    <string name="agent_only_web">Ajan yalnızca http/https sayfalarında çalışır.</string>
+    <string name="agent_need_goal">Ajanın ne yapması gerektiğini girin.</string>
+    <string name="agent_unreadable_page">Sayfa okunamadı.</string>
+    <string name="agent_approval_title">Ajanın işlemini onayla</string>
+    <string name="agent_allow_once">Bu sefer izin ver</string>
+    <string name="agent_deny">Durdur</string>
+    <string name="agent_target">Hedef: %1$s</string>
+    <string name="agent_answer_title">Ajan sonucu</string>
+    <string name="agent_copy">Kopyala</string>
+    <string name="agent_close">Kapat</string>
+    <string name="agent_copied">Kopyalandı</string>
+    <string name="agent_download_blocked">İndirme engellendi</string>
+    <string name="agent_page_dialog">Sayfadan gelen iletişim kutusu yoksayıldı: %1$s</string>
+    <string name="agent_renderer_gone">Sayfa çöktüğü için ajan durdu.</string>
+    <string name="agent_blocked_link">Web dışı bağlantı açılması engellendi: %1$s</string>
+    <string name="agent_waiting_approval">Onayınız bekleniyor…</string>
+</resources>

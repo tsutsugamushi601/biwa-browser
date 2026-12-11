@@ -122,4 +122,6 @@
     <string name="action_reader_mode">Modalità lettura</string>
     <string name="action_read_it_later">Leggi più tardi</string>
     <string name="action_read_it_later_list">Elenco \"leggi più tardi\"</string>
+    <string name="action_closed_tab_list">Schede chiuse di recente</string>
+    <string name="action_all_rendering">Modalità di rendering (Tutte le schede)</string>
 </resources>

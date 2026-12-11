@@ -122,4 +122,6 @@
     <string name="action_reader_mode">Lesemodus</string>
     <string name="action_read_it_later">Später-Lesen</string>
     <string name="action_read_it_later_list">Später-Lesen-Liste</string>
+    <string name="action_closed_tab_list">Kürzlich geschlossene Reiter</string>
+    <string name="action_all_rendering">Rendering-Modus (alle Reiter)</string>
 </resources>

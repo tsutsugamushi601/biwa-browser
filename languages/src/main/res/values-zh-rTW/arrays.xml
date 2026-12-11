@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="resblock_res_type_list">
+        <item>空字串</item>
+        <item>空白 PNG 圖片</item>
+    </string-array>
+    <string-array name="edit_user_agent">
+        <item>編輯</item>
+        <item>刪除</item>
+    </string-array>
+    <string-array name="new_speed_dial_mode">
+        <item>直接輸入</item>
+        <item>書籤</item>
+        <item>瀏覽紀錄</item>
+        <item>應用程式清單</item>
+        <item>捷徑清單</item>
+    </string-array>
+    <string-array name="add_bookmark_option">
+        <item>新增書籤</item>
+        <item>刪除書籤</item>
+    </string-array>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="external_app_title">Открыть в другом приложении?</string>
+    <string name="external_app_message">Эта страница хочет открыть другое приложение.\n\n%1$s\n\nПродолжайте, только если доверяете этой странице.</string>
+    <string name="external_app_open">Открыть</string>
+    <string name="download_dangerous_title">Этот файл может навредить устройству</string>
+    <string name="download_dangerous_message">%1$s — это приложение или программа. Приложения с сайтов могут красть данные или захватить управление телефоном.\n\nЗагружайте его, только если доверяете источнику.</string>
+    <string name="download_dangerous_continue">Всё равно загрузить</string>
+    <string name="https_only_title">Это подключение не зашифровано</string>
+    <string name="https_only_message">%1$s, похоже, не поддерживает шифрованное подключение (https). По http другие пользователи в сети могут видеть или изменять то, что вы просматриваете и отправляете.</string>
+    <string name="https_only_open_http">Открыть по http</string>
+    <string name="https_only_back">Назад</string>
+    <string name="pref_https_first">Сначала пробовать https</string>
+    <string name="pref_https_first_summary">Открывать страницы http через https, если сайт это поддерживает. Если нет — страница откроется по http.</string>
+    <string name="pref_https_only">Только https (строго)</string>
+    <string name="pref_https_only_summary">Спрашивать перед открытием страницы, которая работает только по http.</string>
+    <string name="pref_security_recommended">Применить рекомендуемые настройки безопасности</string>
+    <string name="pref_security_recommended_summary">Блокирует межсайтовые cookies, всплывающие окна и небезопасные элементы на защищённых страницах, а также включает приоритет https, предупреждения и Безопасный просмотр.</string>
+    <string name="pref_security_recommended_confirm">Изменить эти настройки на рекомендуемые значения?</string>
+    <string name="security_recommended_done">Включены рекомендуемые настройки безопасности</string>
+    <string name="ad_block_blocked_dangerous">Эта страница находится в списке сайтов, распространяющих вредоносное ПО или крадущих данные. Не вводите здесь пароли и не загружайте файлы.</string>
+</resources>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Гортання сторінок</string>
+    <string name="pref_page_turn_enable_summary">Проводьте далі вбік біля бокового краю сторінки, щоб перегорнути її: вправо — назад (на першій сторінці закриває вкладку; остання вкладка переходить на домашню сторінку), вліво — вперед. Поки це ввімкнено, різкий жест призупиняється.</string>
+    <string name="pref_gesture_debug_overlay">Показувати області дотику (налагодження)</string>
+    <string name="pref_gesture_debug_overlay_summary">Показує, де приймається кожен жест і чому останній із них спрацював або не спрацював</string>
+    <string name="gesture_debug_qc">Швидке управління</string>
+    <string name="gesture_debug_flick_edge">Область початку різкого жесту</string>
+    <string name="gesture_debug_flick_anywhere">Різкий жест: будь-де</string>
+    <string name="gesture_debug_flick_off">Різкий жест: вимкнено</string>
+    <string name="gesture_debug_flick_paused">Різкий жест: призупинено (увімкнено гортання сторінок)</string>
+    <string name="gesture_debug_page_turn_on">Гортання сторінок: проведіть за край сторінки (вправо = назад, вліво = вперед)</string>
+    <string name="gesture_debug_flick_left">Різкий жест вліво: виконано</string>
+    <string name="gesture_debug_flick_right">Різкий жест вправо: виконано</string>
+    <string name="gesture_debug_scrolled">Не виконано: сторінка прокрутилася вбік</string>
+    <string name="gesture_debug_inner_scroll">Не виконано: елемент усередині сторінки змістився вбік</string>
+    <string name="gesture_debug_vertical">Не виконано: рух вгору/вниз був більшим, ніж убік</string>
+    <string name="gesture_debug_too_slow">Не виконано: занадто повільно (%1$d з %2$d px/с)</string>
+    <string name="gesture_debug_too_short">Не виконано: занадто коротко (%1$d з %2$d px)</string>
+    <string name="gesture_debug_too_long">Не виконано: занадто довго (%1$d мс, межа %2$d мс)</string>
+    <string name="gesture_debug_not_edge">Не виконано: початок не в зеленій області</string>
+    <string name="gesture_debug_qc_edge">Не виконано: початок від краю екрана, що відкриває швидке управління</string>
+    <string name="gesture_debug_turn_back">Гортання сторінок: назад</string>
+    <string name="gesture_debug_turn_close_tab">Гортання сторінок: закрити вкладку</string>
+    <string name="gesture_debug_turn_no_back">Гортання сторінок: немає сторінки для повернення назад</string>
+    <string name="gesture_debug_turn_forward">Гортання сторінок: вперед</string>
+    <string name="gesture_debug_turn_no_forward">Гортання сторінок: немає сторінки для переходу вперед</string>
+    <string name="gesture_debug_turn_short">Гортання сторінок: скасовано (%1$d%% шляху до лінії)</string>
+    <string name="gesture_debug_turn_not_started">Гортання сторінок: не почалося (сторінка ще могла прокручуватися або сама використала жест)</string>
+</resources>

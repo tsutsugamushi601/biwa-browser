@@ -86,4 +86,5 @@
 
     <string name="action_bottom_search_bar">Mostrar barra de pesquisa no rodapé</string>
     <string name="show_toast">Mostrar toast</string>
+    <string name="auto_close">Fechar automaticamente</string>
 </resources>

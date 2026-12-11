@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Tourner la page</string>
+    <string name="pref_page_turn_enable_summary">Au bord latéral d\'une page, continuez à glisser sur le côté pour tourner la page : glissez vers la droite pour revenir en arrière (sur la première page, cela ferme l\'onglet ; le dernier onglet mène à la page d\'accueil), vers la gauche pour avancer. Le balayage est suspendu tant que cette option est activée.</string>
+    <string name="pref_gesture_debug_overlay">Afficher les zones tactiles (débogage)</string>
+    <string name="pref_gesture_debug_overlay_summary">Affiche où chaque geste est accepté et pourquoi le dernier a fonctionné ou non</string>
+    <string name="gesture_debug_qc">Contrôle rapide</string>
+    <string name="gesture_debug_flick_edge">Zone de départ du balayage</string>
+    <string name="gesture_debug_flick_anywhere">Balayage : n\'importe où</string>
+    <string name="gesture_debug_flick_off">Balayage : désactivé</string>
+    <string name="gesture_debug_flick_paused">Balayage : en pause (tourner la page est activé)</string>
+    <string name="gesture_debug_page_turn_on">Tourner la page : glissez au-delà du bord (droite = retour, gauche = suivant)</string>
+    <string name="gesture_debug_flick_left">Balayage gauche : exécuter</string>
+    <string name="gesture_debug_flick_right">Balayage droite : exécuter</string>
+    <string name="gesture_debug_scrolled">Non exécuté : la page a défilé latéralement</string>
+    <string name="gesture_debug_inner_scroll">Non exécuté : un élément de la page a bougé latéralement</string>
+    <string name="gesture_debug_vertical">Non exécuté : mouvement plus vertical que latéral</string>
+    <string name="gesture_debug_too_slow">Non exécuté : trop lent (%1$d sur %2$d px/s)</string>
+    <string name="gesture_debug_too_short">Non exécuté : trop court (%1$d sur %2$d px)</string>
+    <string name="gesture_debug_too_long">Non exécuté : trop long (%1$d ms, limite %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Non exécuté : n\'a pas commencé dans la zone verte</string>
+    <string name="gesture_debug_qc_edge">Non exécuté : a commencé au bord de l\'écran, ce qui ouvre le contrôle rapide</string>
+    <string name="gesture_debug_turn_back">Tourner la page : retour</string>
+    <string name="gesture_debug_turn_close_tab">Tourner la page : fermer l\'onglet</string>
+    <string name="gesture_debug_turn_no_back">Tourner la page : aucune page précédente</string>
+    <string name="gesture_debug_turn_forward">Tourner la page : suivant</string>
+    <string name="gesture_debug_turn_no_forward">Tourner la page : aucune page suivante</string>
+    <string name="gesture_debug_turn_short">Tourner la page : annulé (%1$d%% du trajet jusqu\'à la ligne)</string>
+    <string name="gesture_debug_turn_not_started">Tourner la page : non démarré (la page pouvait encore défiler ou a utilisé le glissement)</string>
+</resources>

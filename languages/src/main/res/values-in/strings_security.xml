@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="external_app_title">Buka di aplikasi lain?</string>
+    <string name="external_app_message">Halaman ini ingin membuka aplikasi lain.\n\n%1$s\n\nLanjutkan hanya jika Anda memercayai halaman ini.</string>
+    <string name="external_app_open">Buka</string>
+    <string name="download_dangerous_title">File ini dapat membahayakan perangkat Anda</string>
+    <string name="download_dangerous_message">%1$s adalah aplikasi atau program. Aplikasi dari situs web dapat mencuri data atau mengambil alih ponsel.\n\nUnduh hanya jika Anda memercayai sumbernya.</string>
+    <string name="download_dangerous_continue">Tetap unduh</string>
+    <string name="https_only_title">Koneksi ini tidak terenkripsi</string>
+    <string name="https_only_message">%1$s tampaknya tidak mendukung koneksi terenkripsi (https). Melalui http, pihak lain di jaringan dapat membaca atau mengubah apa yang Anda lihat dan kirim.</string>
+    <string name="https_only_open_http">Buka dengan http</string>
+    <string name="https_only_back">Kembali</string>
+    <string name="pref_https_first">Coba https terlebih dahulu</string>
+    <string name="pref_https_first_summary">Buka halaman http melalui https jika situs mendukungnya. Jika tidak, halaman dibuka melalui http.</string>
+    <string name="pref_https_only">Hanya https (ketat)</string>
+    <string name="pref_https_only_summary">Tanyakan sebelum membuka halaman yang hanya berfungsi melalui http.</string>
+    <string name="pref_security_recommended">Gunakan setelan keamanan yang disarankan</string>
+    <string name="pref_security_recommended_summary">Memblokir cookie lintas situs, pop-up yang terbuka sendiri, dan bagian tidak aman dari halaman aman, serta mengaktifkan coba https dulu, peringatan, dan Penjelajahan Aman.</string>
+    <string name="pref_security_recommended_confirm">Ubah setelan ini ke nilai yang disarankan?</string>
+    <string name="security_recommended_done">Dialihkan ke setelan keamanan yang disarankan</string>
+    <string name="ad_block_blocked_dangerous">Halaman ini ada dalam daftar situs yang menyebarkan malware atau mencuri informasi. Jangan masukkan sandi atau mengunduh file di sini.</string>
+</resources>

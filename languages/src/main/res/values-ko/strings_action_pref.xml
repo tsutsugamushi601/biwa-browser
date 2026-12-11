@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">설정</string>
+    <string name="action_tab_loop">탭 순환</string>
+    <string name="action_action_cant_back">기록이 없을 때의 액션</string>
+    <string name="action_finish_alert">알림 표시</string>
+    <string name="action_finish_close_tab">종료 시 탭 닫기</string>
+    <string name="action_action_cant_close_tab">마지막 탭에서의 액션</string>
+    <string name="action_select_menu">메뉴 선택</string>
+    <string name="action_target_tab">대상 탭</string>
+    <string-array name="action_start_activity_template">
+        <item>애플리케이션</item>
+        <item>바로가기</item>
+        <item>페이지 공유</item>
+        <item>다른 앱에서 열기</item>
+    </string-array>
+    <string name="action_start_activity_edit_intent">인텐트 편집</string>
+    <string name="action_start_activity_edit_url">쿼리 URL 편집</string>
+    <string name="action_screenshot_all">전체 페이지 캡처</string>
+    <string name="action_mousepointer_backfinish">뒤로 버튼을 누르면 종료</string>
+    <string name="action_translate_from">원본 언어</string>
+    <string name="action_translate_to">번역 언어</string>
+    <string name="action_translate_auto_select">자동 선택</string>
+    <string name="action_translate_select_each">매번 선택</string>
+    <string name="action_web_scroll_x_coordinate">X 좌표</string>
+    <string name="action_web_scroll_y_coordinate">Y 좌표</string>
+    <string name="action_web_scroll_x_y_zero">오류 : X 또는 Y는 0이 아니어야 합니다</string>
+    <string-array name="action_web_scroll_type_list">
+        <item>빠른 스크롤</item>
+        <item>플링 스크롤</item>
+    </string-array>
+    <string name="action_useragent_setting">UserAgent 설정</string>
+    <string name="action_custom_setting">커스텀 액션 설정</string>
+    <string name="action_start_activity_setting">Activity 설정</string>
+    <string name="action_web_encode_setting">텍스트 인코딩 설정</string>
+    <string name="action_vibration_setting">시간 (밀리초)</string>
+    <string name="action_auto_scroll_speed">자동 스크롤 속도</string>
+    <string name="action_auto_scroll_speed_zero">오류 : 속도는 0이 아니어야 합니다</string>
+    <string-array name="action_tab_list_pref">
+        <item>세로 목록</item>
+        <item>세로 역순 목록</item>
+        <item>가로 목록</item>
+    </string-array>
+    <string-array name="action_tab_list_button">
+        <item>오른쪽</item>
+        <item>왼쪽</item>
+    </string-array>
+    <string-array name="action_tab_list_last_tab">
+        <item>없음</item>
+        <item>새 탭</item>
+        <item>종료</item>
+        <item>알림 후 종료</item>
+    </string-array>
+    <string name="action_open_menu">메뉴 표시 위치</string>
+    <string-array name="action_open_menu_list">
+        <item>왼쪽</item>
+        <item>가운데</item>
+        <item>오른쪽</item>
+    </string-array>
+    <string name="action_bottom_search_bar">검색창을 아래에 표시</string>
+    <string name="show_toast">토스트 표시</string>
+    <string name="auto_close">자동으로 닫기</string>
+</resources>

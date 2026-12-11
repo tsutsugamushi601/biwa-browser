@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">图片格式</string>
+    <string name="action_screenshot_format_png">PNG（画质清晰，文件较大）</string>
+    <string name="action_screenshot_format_jpeg">JPEG（文件较小）</string>
+    <string name="action_screenshot_preview">截图后显示预览（支持裁剪、保存和分享）</string>
+    <string name="screenshot_capturing">正在截图…</string>
+    <string name="screenshot_saved">已保存至 Pictures/BiwaBrowser</string>
+    <string name="screenshot_saved_parts">已分 %d 张图片保存至 Pictures/BiwaBrowser</string>
+    <string name="screenshot_open">打开</string>
+    <string name="screenshot_failed">无法截图</string>
+    <string name="screenshot_save_failed">无法保存截图</string>
+    <string name="screenshot_truncated">页面过长，仅截取了上方部分</string>
+    <string name="screenshot_inner_scroll">此页面仅在内部区域滚动，因此只截取了当前可见部分</string>
+    <string name="screenshot_part">第 %1$d / %2$d 张</string>
+    <string name="screenshot_title">屏幕截图</string>
+    <string name="screenshot_save">保存</string>
+    <string name="screenshot_share">分享</string>
+    <string name="screenshot_edit">编辑</string>
+    <string name="screenshot_discard">放弃</string>
+    <string name="screenshot_reset_crop">重置</string>
+    <string name="screenshot_crop_hint">拖动上下两条线以选择要保留的区域</string>
+    <string name="screenshot_no_editor">没有可用于编辑图片的应用</string>
+    <string name="screenshot_working">正在准备…</string>
+</resources>

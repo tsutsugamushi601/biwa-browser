@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_title">Вебагент (бета)</string>
+    <string name="agent_goal_hint">Що агент має зробити на цьому сайті?</string>
+    <string name="agent_start">Почати</string>
+    <string name="agent_stop">Зупинити</string>
+    <string name="agent_isolated_note">Працює в окремому порожньому профілі браузера (без входів і куків із ваших вкладок). Надсилання, купівля, публікація, видалення та перехід з цього сайту завжди запитують ваш дозвіл.</string>
+    <string name="agent_pinned">Сайт: %1$s</string>
+    <string name="agent_step_status">Крок %1$d/%2$d</string>
+    <string name="agent_sample_note">Зразковий режим (нічого не надсилається до ШІ): виконує написані вами кроки по одному на рядок: click 3 / type 5 текст / enter 5 текст / select 7 пункт / scroll down / open URL / back / tool назва {json} / done відповідь.</string>
+    <string name="agent_no_profile">WebView цього пристрою не може ізолювати агента в окремому профілі, тому агента вимкнено. Оновіть Android System WebView.</string>
+    <string name="agent_only_web">Агент працює лише на сторінках http/https.</string>
+    <string name="agent_need_goal">Уведіть, що має зробити агент.</string>
+    <string name="agent_unreadable_page">Не вдалося прочитати сторінку.</string>
+    <string name="agent_approval_title">Підтвердити дію агента</string>
+    <string name="agent_allow_once">Дозволити цього разу</string>
+    <string name="agent_deny">Зупинити</string>
+    <string name="agent_target">Ціль: %1$s</string>
+    <string name="agent_answer_title">Результат агента</string>
+    <string name="agent_copy">Копіювати</string>
+    <string name="agent_close">Закрити</string>
+    <string name="agent_copied">Скопійовано</string>
+    <string name="agent_download_blocked">Завантаження заблоковано</string>
+    <string name="agent_page_dialog">Проігноровано діалог зі сторінки: %1$s</string>
+    <string name="agent_renderer_gone">Сторінка аварійно завершила роботу, тому агент зупинився.</string>
+    <string name="agent_blocked_link">Заблоковано відкриття не-вебпосилання: %1$s</string>
+    <string name="agent_waiting_approval">Очікування вашого підтвердження…</string>
+</resources>

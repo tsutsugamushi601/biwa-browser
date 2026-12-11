@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="translate_language_list">
+        <item>Afrikaans</item>
+        <item>Albania</item>
+        <item>Arab</item>
+        <item>Azerbaijan</item>
+        <item>Basque</item>
+        <item>Bengali</item>
+        <item>Belarusia</item>
+        <item>Bulgaria</item>
+        <item>Katalan</item>
+        <item>Mandarin (Sederhana)</item>
+        <item>Mandarin (Tradisional)</item>
+        <item>Kroasia</item>
+        <item>Ceko</item>
+        <item>Denmark</item>
+        <item>Belanda</item>
+        <item>Inggris</item>
+        <item>Esperanto</item>
+        <item>Estonia</item>
+        <item>Filipino</item>
+        <item>Finlandia</item>
+        <item>Prancis</item>
+        <item>Galisia</item>
+        <item>Georgia</item>
+        <item>Jerman</item>
+        <item>Yunani</item>
+        <item>Gujarat</item>
+        <item>Kreol Haiti</item>
+        <item>Ibrani</item>
+        <item>Hindi</item>
+        <item>Hungaria</item>
+        <item>Islandia</item>
+        <item>Indonesia</item>
+        <item>Irlandia</item>
+        <item>Italia</item>
+        <item>Jepang</item>
+        <item>Kannada</item>
+        <item>Korea</item>
+        <item>Latin</item>
+        <item>Latvia</item>
+        <item>Lituania</item>
+        <item>Makedonia</item>
+        <item>Melayu</item>
+        <item>Malta</item>
+        <item>Norwegia</item>
+        <item>Persia</item>
+        <item>Polandia</item>
+        <item>Portugis</item>
+        <item>Rumania</item>
+        <item>Rusia</item>
+        <item>Serbia</item>
+        <item>Slovakia</item>
+        <item>Slovenia</item>
+        <item>Spanyol</item>
+        <item>Swahili</item>
+        <item>Swedia</item>
+        <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Thai</item>
+        <item>Turki</item>
+        <item>Ukraina</item>
+        <item>Urdu</item>
+        <item>Vietnam</item>
+        <item>Wales</item>
+        <item>Yiddi</item>
+    </string-array>
+</resources>

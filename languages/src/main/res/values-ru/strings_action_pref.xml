@@ -86,4 +86,5 @@
 
     <string name="action_bottom_search_bar">Показывать панель поиска внизу</string>
     <string name="show_toast">Показать всплывающее уведомление</string>
+    <string name="auto_close">Закрывать автоматически</string>
 </resources>

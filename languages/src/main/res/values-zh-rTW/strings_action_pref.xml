@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">設定</string>
+    <string name="action_tab_loop">分頁循環切換</string>
+    <string name="action_action_cant_back">無上一頁紀錄時的動作</string>
+    <string name="action_finish_alert">顯示確認對話方塊</string>
+    <string name="action_finish_close_tab">結束時關閉分頁</string>
+    <string name="action_action_cant_close_tab">關閉最後一個分頁時的動作</string>
+    <string name="action_select_menu">選擇選單</string>
+    <string name="action_target_tab">目標分頁</string>
+    <string-array name="action_start_activity_template">
+        <item>應用程式</item>
+        <item>捷徑</item>
+        <item>分享網頁</item>
+        <item>以其他應用程式開啟</item>
+    </string-array>
+    <string name="action_start_activity_edit_intent">編輯 Intent</string>
+    <string name="action_start_activity_edit_url">編輯查詢 URL</string>
+    <string name="action_screenshot_all">擷取整個頁面</string>
+    <string name="action_mousepointer_backfinish">按下返回鍵時結束</string>
+    <string name="action_translate_from">來源語言</string>
+    <string name="action_translate_to">目標語言</string>
+    <string name="action_translate_auto_select">自動偵測</string>
+    <string name="action_translate_select_each">每次手動選擇</string>
+    <string name="action_web_scroll_x_coordinate">X 座標</string>
+    <string name="action_web_scroll_y_coordinate">Y 座標</string>
+    <string name="action_web_scroll_x_y_zero">錯誤：X 或 Y 不可同時為 0</string>
+    <string-array name="action_web_scroll_type_list">
+        <item>快速捲動</item>
+        <item>慣性捲動</item>
+    </string-array>
+    <string name="action_useragent_setting">UserAgent 設定</string>
+    <string name="action_custom_setting">自訂動作設定</string>
+    <string name="action_start_activity_setting">Activity 設定</string>
+    <string name="action_web_encode_setting">文字編碼設定</string>
+    <string name="action_vibration_setting">時間長度（毫秒）</string>
+    <string name="action_auto_scroll_speed">自動捲動速度</string>
+    <string name="action_auto_scroll_speed_zero">錯誤：速度不可為 0</string>
+    <string-array name="action_tab_list_pref">
+        <item>垂直清單</item>
+        <item>垂直反轉清單</item>
+        <item>水平清單</item>
+    </string-array>
+    <string-array name="action_tab_list_button">
+        <item>右</item>
+        <item>左</item>
+    </string-array>
+    <string-array name="action_tab_list_last_tab">
+        <item>無</item>
+        <item>新分頁</item>
+        <item>結束</item>
+        <item>顯示確認對話方塊後結束</item>
+    </string-array>
+    <string name="action_open_menu">選單顯示位置</string>
+    <string-array name="action_open_menu_list">
+        <item>靠左</item>
+        <item>置中</item>
+        <item>靠右</item>
+    </string-array>
+    <string name="action_bottom_search_bar">在底部顯示搜尋列</string>
+    <string name="show_toast">顯示提示訊息</string>
+    <string name="auto_close">自動關閉</string>
+</resources>

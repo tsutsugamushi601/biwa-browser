@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Sfoglia pagina</string>
+    <string name="pref_page_turn_enable_summary">Dal bordo laterale di una pagina, continua a scorrere lateralmente per cambiare pagina: scorri a destra per tornare indietro (sulla prima pagina chiude la scheda; l\'ultima scheda va alla homepage), a sinistra per andare avanti. Lo sfioramento è in pausa mentre questa opzione è attiva.</string>
+    <string name="pref_gesture_debug_overlay">Mostra aree di tocco (debug)</string>
+    <string name="pref_gesture_debug_overlay_summary">Mostra dove ogni gesto viene accettato e perché l\'ultimo è stato eseguito o meno</string>
+    <string name="gesture_debug_qc">Controllo rapido</string>
+    <string name="gesture_debug_flick_edge">Area di inizio sfioramento</string>
+    <string name="gesture_debug_flick_anywhere">Sfioramento: ovunque</string>
+    <string name="gesture_debug_flick_off">Sfioramento: disattivato</string>
+    <string name="gesture_debug_flick_paused">Sfioramento: in pausa (sfoglia pagina attivo)</string>
+    <string name="gesture_debug_page_turn_on">Sfoglia pagina: scorri oltre il bordo (destra = indietro, sinistra = avanti)</string>
+    <string name="gesture_debug_flick_left">Sfioramento a sinistra: eseguito</string>
+    <string name="gesture_debug_flick_right">Sfioramento a destra: eseguito</string>
+    <string name="gesture_debug_scrolled">Non eseguito: la pagina ha scorso lateralmente</string>
+    <string name="gesture_debug_inner_scroll">Non eseguito: un elemento nella pagina si è mosso lateralmente</string>
+    <string name="gesture_debug_vertical">Non eseguito: movimento più verticale che laterale</string>
+    <string name="gesture_debug_too_slow">Non eseguito: troppo lento (%1$d su %2$d px/s)</string>
+    <string name="gesture_debug_too_short">Non eseguito: troppo corto (%1$d su %2$d px)</string>
+    <string name="gesture_debug_too_long">Non eseguito: troppo tempo (%1$d ms, limite %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Non eseguito: non iniziato nell\'area verde</string>
+    <string name="gesture_debug_qc_edge">Non eseguito: iniziato sul bordo dello schermo, che apre il controllo rapido</string>
+    <string name="gesture_debug_turn_back">Sfoglia pagina: indietro</string>
+    <string name="gesture_debug_turn_close_tab">Sfoglia pagina: chiudi la scheda</string>
+    <string name="gesture_debug_turn_no_back">Sfoglia pagina: nessuna pagina a cui tornare</string>
+    <string name="gesture_debug_turn_forward">Sfoglia pagina: avanti</string>
+    <string name="gesture_debug_turn_no_forward">Sfoglia pagina: nessuna pagina a cui avanzare</string>
+    <string name="gesture_debug_turn_short">Sfoglia pagina: annullato (%1$d%% del percorso verso la linea)</string>
+    <string name="gesture_debug_turn_not_started">Sfoglia pagina: non iniziato (la pagina poteva ancora scorrere o ha usato lo scorrimento)</string>
+</resources>

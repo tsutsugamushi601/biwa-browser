@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Setelan</string>
+    <string name="action_tab_loop">Putar tab</string>
+    <string name="action_action_cant_back">Tindakan saat tidak ada riwayat</string>
+    <string name="action_finish_alert">Tampilkan peringatan</string>
+    <string name="action_finish_close_tab">Tutup tab saat selesai</string>
+    <string name="action_action_cant_close_tab">Tindakan pada tab terakhir</string>
+    <string name="action_select_menu">Pilih menu</string>
+    <string name="action_target_tab">Tab target</string>
+    <string-array name="action_start_activity_template">
+        <item>Aplikasi</item>
+        <item>Pintasan</item>
+        <item>Bagikan halaman</item>
+        <item>Buka di aplikasi lain</item>
+    </string-array>
+    <string name="action_start_activity_edit_intent">Edit intent</string>
+    <string name="action_start_activity_edit_url">Edit URL kueri</string>
+    <string name="action_screenshot_all">Tangkap seluruh halaman</string>
+    <string name="action_mousepointer_backfinish">Selesai saat tombol kembali ditekan</string>
+    <string name="action_translate_from">Dari</string>
+    <string name="action_translate_to">Ke</string>
+    <string name="action_translate_auto_select">Pilih otomatis</string>
+    <string name="action_translate_select_each">Pilih setiap kali</string>
+    <string name="action_web_scroll_x_coordinate">Koordinat X</string>
+    <string name="action_web_scroll_y_coordinate">Koordinat Y</string>
+    <string name="action_web_scroll_x_y_zero">Kesalahan: X atau Y tidak boleh 0</string>
+    <string-array name="action_web_scroll_type_list">
+        <item>Gulir cepat</item>
+        <item>Gulir inersia</item>
+    </string-array>
+    <string name="action_useragent_setting">Setelan UserAgent</string>
+    <string name="action_custom_setting">Setelan tindakan kustom</string>
+    <string name="action_start_activity_setting">Setelan Activity</string>
+    <string name="action_web_encode_setting">Setelan pengkodean teks</string>
+    <string name="action_vibration_setting">Durasi (ms)</string>
+    <string name="action_auto_scroll_speed">Kecepatan gulir otomatis</string>
+    <string name="action_auto_scroll_speed_zero">Kesalahan: Kecepatan tidak boleh 0</string>
+    <string-array name="action_tab_list_pref">
+        <item>Daftar vertikal</item>
+        <item>Daftar vertikal terbalik</item>
+        <item>Daftar horizontal</item>
+    </string-array>
+    <string-array name="action_tab_list_button">
+        <item>Kanan</item>
+        <item>Kiri</item>
+    </string-array>
+    <string-array name="action_tab_list_last_tab">
+        <item>Tidak ada</item>
+        <item>Tab baru</item>
+        <item>Selesai</item>
+        <item>Selesai dengan peringatan</item>
+    </string-array>
+    <string name="action_open_menu">Posisi tampilan menu</string>
+    <string-array name="action_open_menu_list">
+        <item>Kiri</item>
+        <item>Tengah</item>
+        <item>Kanan</item>
+    </string-array>
+    <string name="action_bottom_search_bar">Tampilkan bilah pencarian di bawah</string>
+    <string name="show_toast">Tampilkan toast</string>
+    <string name="auto_close">Tutup otomatis</string>
+</resources>

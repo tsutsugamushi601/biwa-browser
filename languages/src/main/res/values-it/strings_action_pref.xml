@@ -86,4 +86,5 @@
 
     <string name="action_bottom_search_bar">Mostra barra di ricerca in basso</string>
     <string name="show_toast">Mostra toast</string>
+    <string name="auto_close">Chiudi automaticamente</string>
 </resources>

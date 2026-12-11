@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Umblättern</string>
+    <string name="pref_page_turn_enable_summary">Wischen Sie am seitlichen Rand einer Seite weiter zur Seite, um umzublättern: nach rechts für Zurück (auf der ersten Seite wird der Tab geschlossen; beim letzten Tab öffnet sich die Startseite), nach links für Vorwärts. Wischgesten (Flick) sind pausiert, solange dies aktiv ist.</string>
+    <string name="pref_gesture_debug_overlay">Berührungsbereiche anzeigen (Debug)</string>
+    <string name="pref_gesture_debug_overlay_summary">Zeigt an, wo welche Geste erkannt wird und warum die letzte Geste ausgeführt wurde oder nicht</string>
+    <string name="gesture_debug_qc">Schnellsteuerung</string>
+    <string name="gesture_debug_flick_edge">Startbereich für Wischgesten</string>
+    <string name="gesture_debug_flick_anywhere">Wischgeste: überall</string>
+    <string name="gesture_debug_flick_off">Wischgeste: aus</string>
+    <string name="gesture_debug_flick_paused">Wischgeste: pausiert (Umblättern ist aktiv)</string>
+    <string name="gesture_debug_page_turn_on">Umblättern: über den Seitenrand hinaus wischen (rechts = Zurück, links = Vorwärts)</string>
+    <string name="gesture_debug_flick_left">Nach links wischen: ausgeführt</string>
+    <string name="gesture_debug_flick_right">Nach rechts wischen: ausgeführt</string>
+    <string name="gesture_debug_scrolled">Nicht ausgeführt: Die Seite hat seitlich gescrollt</string>
+    <string name="gesture_debug_inner_scroll">Nicht ausgeführt: Ein Element auf der Seite hat sich seitlich bewegt</string>
+    <string name="gesture_debug_vertical">Nicht ausgeführt: Mehr vertikal als seitlich bewegt</string>
+    <string name="gesture_debug_too_slow">Nicht ausgeführt: Zu langsam (%1$d von %2$d px/s)</string>
+    <string name="gesture_debug_too_short">Nicht ausgeführt: Zu kurz (%1$d von %2$d px)</string>
+    <string name="gesture_debug_too_long">Nicht ausgeführt: Zu lange gedauert (%1$d ms, Limit %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Nicht ausgeführt: Nicht im grünen Bereich begonnen</string>
+    <string name="gesture_debug_qc_edge">Nicht ausgeführt: Am Bildschirmrand begonnen, was die Schnellsteuerung öffnet</string>
+    <string name="gesture_debug_turn_back">Umblättern: Zurück</string>
+    <string name="gesture_debug_turn_close_tab">Umblättern: Tab schließen</string>
+    <string name="gesture_debug_turn_no_back">Umblättern: Keine vorherige Seite vorhanden</string>
+    <string name="gesture_debug_turn_forward">Umblättern: Vorwärts</string>
+    <string name="gesture_debug_turn_no_forward">Umblättern: Keine nächste Seite vorhanden</string>
+    <string name="gesture_debug_turn_short">Umblättern: Abgebrochen (%1$d%% des Weges bis zur Linie)</string>
+    <string name="gesture_debug_turn_not_started">Umblättern: Nicht gestartet (Seite konnte noch scrollen oder hat die Bewegung selbst genutzt)</string>
+</resources>

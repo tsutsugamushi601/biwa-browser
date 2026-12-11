@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="resblock_res_type_list">
+        <item>String kosong</item>
+        <item>Gambar PNG kosong</item>
+    </string-array>
+    <string-array name="edit_user_agent">
+        <item>Edit</item>
+        <item>Hapus</item>
+    </string-array>
+    <string-array name="new_speed_dial_mode">
+        <item>Input langsung</item>
+        <item>Bookmark</item>
+        <item>Histori</item>
+        <item>Daftar aplikasi</item>
+        <item>Daftar pintasan</item>
+    </string-array>
+    <string-array name="add_bookmark_option">
+        <item>Tambahkan bookmark</item>
+        <item>Hapus bookmark</item>
+    </string-array>
+</resources>

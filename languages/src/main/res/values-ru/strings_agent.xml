@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_title">Веб-агент (бета)</string>
+    <string name="agent_goal_hint">Что агент должен сделать на этом сайте?</string>
+    <string name="agent_start">Начать</string>
+    <string name="agent_stop">Остановить</string>
+    <string name="agent_isolated_note">Работает в отдельном пустом профиле браузера (без ваших входов и cookie). Перед отправкой, покупкой, публикацией, удалением и переходом на другой сайт всегда запрашивается подтверждение.</string>
+    <string name="agent_pinned">Сайт: %1$s</string>
+    <string name="agent_step_status">Шаг %1$d/%2$d</string>
+    <string name="agent_sample_note">Демо-режим (в ИИ ничего не отправляется): выполняет шаги из поля цели по одному на строку: click 3 / type 5 текст / enter 5 текст / select 7 пункт / scroll down / open URL / back / tool имя {json} / done ответ.</string>
+    <string name="agent_no_profile">WebView на этом устройстве не поддерживает изоляцию агента в отдельном профиле, поэтому агент отключён. Обновите Android System WebView.</string>
+    <string name="agent_only_web">Агент работает только на страницах http/https.</string>
+    <string name="agent_need_goal">Укажите, что должен сделать агент.</string>
+    <string name="agent_unreadable_page">Не удалось прочитать страницу.</string>
+    <string name="agent_approval_title">Подтвердите действие агента</string>
+    <string name="agent_allow_once">Разрешить на этот раз</string>
+    <string name="agent_deny">Остановить</string>
+    <string name="agent_target">Цель: %1$s</string>
+    <string name="agent_answer_title">Результат агента</string>
+    <string name="agent_copy">Копировать</string>
+    <string name="agent_close">Закрыть</string>
+    <string name="agent_copied">Скопировано</string>
+    <string name="agent_download_blocked">Загрузка заблокирована</string>
+    <string name="agent_page_dialog">Проигнорирован диалог страницы: %1$s</string>
+    <string name="agent_renderer_gone">Произошёл сбой страницы, агент остановлен.</string>
+    <string name="agent_blocked_link">Заблокирован переход по не-веб-ссылке: %1$s</string>
+    <string name="agent_waiting_approval">Ожидание вашего подтверждения…</string>
+</resources>

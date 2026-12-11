@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">使用指南</string>
+    <string name="guide_title">使用指南与界面布局</string>
+    <string name="guide_summary">查看简版或完整版指南，或重新选择界面布局</string>
+    <string name="welcome_title">欢迎使用 Biwa</string>
+    <string name="welcome_message">需要先查看使用指南吗？\n\n简版指南约需 1 分钟，完整版约需 3 分钟。之后您可以选择界面布局。\n\n日后也可随时通过菜单中的“使用指南”或“设置 → 使用指南与界面布局”再次打开。</string>
+    <string name="welcome_skip_tutorial">跳过指南</string>
+    <string name="tutorial_simple">简版指南</string>
+    <string name="tutorial_detailed">完整版指南</string>
+    <string name="tutorial_next">下一步</string>
+    <string name="tutorial_finish">完成</string>
+    <string name="tutorial_close">关闭</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">选择界面布局</string>
+    <string name="layout_current_mark">（当前布局）</string>
+    <string name="layout_applied">已切换为“%s”</string>
+    <string name="layout_qc_name">快捷控制（推荐）</string>
+    <string name="layout_qc_desc">从屏幕左边缘或右边缘向内滑动，即可呼出两圈常用操作。通过翻页进行返回和前进，底栏按钮也可正常使用。</string>
+    <string name="layout_simple_name">极简模式</string>
+    <string name="layout_simple_desc">只需点击按钮即可操作。不使用翻页或手势，最不容易误触。</string>
+    <string name="layout_gesture_name">手势优先</string>
+    <string name="layout_gesture_desc">通过翻页返回和前进，双击并轻滑跳转至页面顶部/底部或相邻标签页，还可向四个方向轻滑底栏上的标签页按钮。</string>
+    <string name="layout_one_hand_name">单手操作</string>
+    <string name="layout_one_hand_desc">仅保留底栏和屏幕边缘的快捷控制，让单手即可轻松触及所有操作。</string>
+    <string name="layout_ai_name">AI 增强（实验性）</string>
+    <string name="layout_ai_desc">可通过按钮和边缘圆环使用 AI 总结、翻译和解释网页，或保存至外部工具。AI 功能仍处于实验阶段。选择此布局将为您介绍 AI 的使用方法。</string>
+    <string name="ai_guide_item">AI 使用指南</string>
+    <string name="ai_guide_item_summary">实验性功能。依次了解 AI 的功能、连接方式及安全保障机制</string>
+    <string-array name="tutorial_simple_titles">
+        <item>欢迎使用 Biwa</item>
+        <item>按钮栏与菜单</item>
+        <item>翻页返回与前进</item>
+        <item>标签页</item>
+        <item>随时再次查看</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa 可拦截广告和跟踪器，让网页加载更轻快。\n\n本指南仅介绍日常最常用的操作。</item>
+        <item>屏幕底部（部分布局中为顶部）有一排按钮栏。\n\n• 点击地址框即可搜索或输入网页地址\n• 点击 ⋮ 菜单可打开书签、历史记录、稍后阅读、设置等功能</item>
+        <item>您可以像翻书一样翻动网页。\n\n• 从左向右滑动 → 返回上一页\n• 从右向左滑动 → 前进下一页\n\n在第一页继续向右滑返回，将会关闭当前标签页。</item>
+        <item>您可以使用标签页同时打开多个网页。\n\n• 点击显示标签页数量的按钮即可打开标签页列表\n• 点击标签页可切换，横向滑走可关闭\n• 不小心关闭的标签页，可通过菜单中的“最近关闭的标签页”找回</item>
+        <item>您可以随时从菜单中的“使用指南”或“设置 → 使用指南与界面布局”重新打开本指南。\n\n也可以在那里随时重新选择界面布局（快捷控制、极简模式、手势优先等）。</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>欢迎使用 Biwa</item>
+        <item>按钮栏与菜单</item>
+        <item>翻页返回与前进</item>
+        <item>快捷控制</item>
+        <item>手势</item>
+        <item>标签页</item>
+        <item>阅读模式与稍后阅读</item>
+        <item>广告拦截</item>
+        <item>遇到问题时</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa 可拦截广告和跟踪器，让网页加载更轻快，您还可以按自己的习惯自由调整操作方式。\n\n本指南将带您了解各项功能，随时都可以点击“关闭”退出。</item>
+        <item>屏幕底部（部分布局中为顶部）有一排按钮栏。\n\n• 点击地址框即可搜索或输入网页地址\n• 点击 ⋮ 菜单可打开书签、历史记录、稍后阅读、设置等功能\n• 可在“设置 → 操作设置”中调整菜单显示的项目</item>
+        <item>您可以像翻书一样翻动网页。\n\n• 从左向右滑动 → 返回上一页\n• 从右向左滑动 → 前进下一页\n\n在第一页继续向右滑返回，将会关闭当前标签页。</item>
+        <item>在快捷控制布局中，从屏幕左边缘或右边缘向内滑动即可打开操作圆环。保持手指按住，移动至所需操作后松开即可执行。\n\n推荐排列：\n• 内圈：滚动至顶部、在页面中查找、刷新、关闭标签页、滚动至底部\n• 外圈：标签页列表、阅读模式、分享、恢复标签页、新建标签页\n\n圆环中未放入返回和前进，请直接通过翻页操作。\n\n若未选择任何项目直接松手，则不会执行任何操作。</item>
+        <item>在手势优先布局中，您可以通过手指手势来操作浏览器。\n\n• 快速双击页面并在第二次点击时顺势轻滑：向上滑至页面顶部，向下滑至页面底部，向左或向右滑切换至相邻标签页\n• 轻滑底栏的标签页按钮：向上新建标签页，向下关闭标签页，向左或向右切换至相邻标签页（长按查看最近关闭的标签页）\n\n可在“设置 → 操作设置”中修改这些分配。</item>
+        <item>您可以使用标签页同时打开多个网页。\n\n• 点击显示标签页数量的按钮即可打开标签页列表\n• 点击标签页可切换，横向滑走可关闭\n• 不小心关闭的标签页，可通过菜单中的“最近关闭的标签页”找回</item>
+        <item>• 阅读模式：仅提取正文内容，以清晰的大字号排版方便阅读\n• 稍后阅读：将网页保存在手机本地，即使没有网络也能随时阅读\n\n两项功能均可在菜单中找到。</item>
+        <item>默认即拦截广告和跟踪器，让网页更轻量，同时减少流量消耗。\n\n如果某个网站显示异常，可在“设置 → 浏览器设置 → 广告拦截设置”中仅为该网站关闭拦截。</item>
+        <item>如果忘记了操作方式，只需在“使用指南与界面布局”中重新选择一次布局，即可恢复该布局的初始设置。\n\n本指南可随时通过菜单中的“使用指南”再次查看。</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>AI 的功能（实验性）</item>
+        <item>AI 菜单</item>
+        <item>AI 连接方式</item>
+        <item>发送前确认</item>
+        <item>用 AI 自定义</item>
+        <item>外部工具</item>
+        <item>搜索已保存的页面</item>
+        <item>遇到问题时</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>使用 AI 可以总结正在阅读的网页要点、翻译外文内容或解释难懂的句子。\n\n底栏带有星标图标的按钮就是 AI 按钮，屏幕边缘的操作圆环中也包含 AI 功能。\n\n注意：AI 功能仍处于实验阶段。AI 的回答可能会有误，重要信息请以原网页为准。功能与界面今后可能会有所调整。</item>
+        <item>点击 AI 按钮即可打开 AI 菜单。\n\n• 要点总结：将网页或选中文本提炼为 3 至 5 个要点\n• 解释选中内容：说明难懂句子的含义\n• 翻译：翻译外文网页或文本\n• 对比打开的标签页：以表格形式比较多个页面的差异\n\n各项功能的图标略有不同，右上角的星标代表 AI 功能。</item>
+        <item>使用 AI 前，请先选择连接方式。\n\n• 云端 AI：填入您自己的 API 密钥即可使用\n• 家庭局域网服务器：例如在您电脑上运行的本地 AI\n• 使用示例试用：不向任何外部发送数据，仅体验效果\n\n日后可在“设置 → AI 与工具”中更改。</item>
+        <item>仅会向 AI 发送完成该操作所需的网页文本。密钥会加密保存在本机中。\n\n执行发送多个标签页或保存至外部工具等重要操作前，都会先向您展示即将发送的内容并征求确认。</item>
+        <item>在 AI 菜单的“用 AI 自定义”中，您可以用自然语言提出需求，例如“长按 AI 按钮时翻译”，AI 便会生成按钮和手势的修改方案。\n\n修改前会先展示方案供您确认，不满意也可以随时撤销。</item>
+        <item>连接外部工具（MCP）后，即可实现将正在阅读的网页保存到电脑笔记等操作。\n\n每次向外发送数据时都会弹窗确认。具体连接方式可在“设置 → AI 与工具”中设置。</item>
+        <item>仅在本机范围内搜索通过“稍后阅读”保存的网页，不会向互联网发送任何数据。\n\n可通过 AI 菜单中的“搜索已保存的页面”打开。</item>
+        <item>如果 AI 设置出现异常，可通过“设置 → AI 与工具 → 重置 AI 设置”恢复默认。\n\n本指南可随时通过“设置 → AI 与工具 → AI 使用指南”查看。</item>
+    </string-array>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Come si usa</string>
+    <string name="guide_title">Come si usa e layout dello schermo</string>
+    <string name="guide_summary">Vedi la guida breve o completa, oppure scegli di nuovo il layout dello schermo</string>
+    <string name="welcome_title">Benvenuto in Biwa</string>
+    <string name="welcome_message">Vuoi vedere prima una guida rapida?\n\nLa guida breve richiede circa un minuto, quella completa circa tre. Dopodiché scegli un layout dello schermo.\n\nPuoi aprirla più tardi dal menu (Come si usa) o da Impostazioni → Come si usa e layout dello schermo.</string>
+    <string name="welcome_skip_tutorial">Salta la guida</string>
+    <string name="tutorial_simple">Guida breve</string>
+    <string name="tutorial_detailed">Guida completa</string>
+    <string name="tutorial_next">Avanti</string>
+    <string name="tutorial_finish">Fine</string>
+    <string name="tutorial_close">Chiudi</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Scegli il layout dello schermo</string>
+    <string name="layout_current_mark"> (attuale)</string>
+    <string name="layout_applied">Passato a \"%s\"</string>
+    <string name="layout_qc_name">Controllo rapido (consigliato)</string>
+    <string name="layout_qc_desc">Scorri un dito verso l\'interno dal bordo sinistro o destro per aprire due anelli di azioni comuni. Sfoglia le pagine per andare indietro e avanti. La barra in basso funziona comunque.</string>
+    <string name="layout_simple_name">Super semplice</string>
+    <string name="layout_simple_desc">Tocca solo i pulsanti. Nessuno sfoglio pagina o gesto, così gli errori sono meno probabili.</string>
+    <string name="layout_gesture_name">Prima i gesti</string>
+    <string name="layout_gesture_desc">Sfoglia le pagine per andare indietro e avanti, tocca due volte e sfiora per saltare alle estremità della pagina o alla scheda successiva, sfiora il pulsante scheda nella barra in basso in quattro direzioni.</string>
+    <string name="layout_one_hand_name">Con una mano</string>
+    <string name="layout_one_hand_desc">Solo ciò che una mano può raggiungere: la barra in basso e il controllo rapido sul bordo dello schermo.</string>
+    <string name="layout_ai_name">Potenza IA (sperimentale)</string>
+    <string name="layout_ai_desc">Usa l\'IA per riassumere, tradurre e spiegare pagine, o salvare su strumenti esterni, dai pulsanti e dagli anelli ai bordi. Le funzioni IA sono ancora sperimentali. Scegliendolo vedi come usare l\'IA.</string>
+    <string name="ai_guide_item">Come usare l\'IA</string>
+    <string name="ai_guide_item_summary">Sperimentale. Cosa può fare l\'IA, come collegarla e come ti protegge</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Benvenuto in Biwa</item>
+        <item>La barra dei pulsanti e il menu</item>
+        <item>Sfoglia le pagine per tornare indietro e andare avanti</item>
+        <item>Schede</item>
+        <item>Rivedi questa guida quando vuoi</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa blocca annunci e tracciatori così le pagine si caricano leggere e veloci.\n\nQuesta guida mostra solo ciò che usi ogni giorno.</item>
+        <item>C\'è una barra di pulsanti nella parte inferiore dello schermo (in alto in alcuni layout).\n\n• Tocca la casella dell\'indirizzo per cercare o digitare un indirizzo web\n• Il menu ⋮ apre segnalibri, cronologia, leggi più tardi, impostazioni e altro</item>
+        <item>Puoi sfogliare le pagine come un libro.\n\n• Scorri da sinistra a destra per tornare indietro\n• Scorri da destra a sinistra per andare avanti\n\nTornare indietro dalla prima pagina chiude la scheda.</item>
+        <item>Tieni aperte più pagine come schede.\n\n• Tocca il pulsante con il numero di schede per aprire l\'elenco delle schede\n• Tocca una scheda per passare, scorri via per chiuderla\n• Recupera una scheda chiusa per errore da Schede chiuse di recente nel menu</item>
+        <item>Apri questa guida quando vuoi dal menu (Come si usa) o da Impostazioni → Come si usa e layout dello schermo.\n\nPuoi anche scegliere lì il layout dello schermo (controllo rapido, super semplice, prima i gesti e altri) tutte le volte che vuoi.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Benvenuto in Biwa</item>
+        <item>La barra dei pulsanti e il menu</item>
+        <item>Sfoglia le pagine per tornare indietro e andare avanti</item>
+        <item>Controllo rapido</item>
+        <item>Gesti</item>
+        <item>Schede</item>
+        <item>Modalità lettura e leggi più tardi</item>
+        <item>Blocco annunci</item>
+        <item>Se qualcosa non va</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa blocca annunci e tracciatori così le pagine si caricano leggere e veloci, e puoi adattare i controlli alle tue esigenze.\n\nQuesta guida illustra ogni funzione. Puoi chiuderla in qualsiasi momento.</item>
+        <item>C\'è una barra di pulsanti nella parte inferiore dello schermo (in alto in alcuni layout).\n\n• Tocca la casella dell\'indirizzo per cercare o digitare un indirizzo web\n• Il menu ⋮ apre segnalibri, cronologia, leggi più tardi, impostazioni e altro\n• Cambia ciò che mostra il menu in Impostazioni → Impostazioni delle azioni</item>
+        <item>Puoi sfogliare le pagine come un libro.\n\n• Scorri da sinistra a destra per tornare indietro\n• Scorri da destra a sinistra per andare avanti\n\nTornare indietro dalla prima pagina chiude la scheda.</item>
+        <item>Nel layout Controllo rapido, scorri un dito verso l\'interno dal bordo sinistro o destro per aprire un anello di azioni. Tieni il dito premuto, spostati su un\'azione e solleva per eseguirla.\n\nOrdine consigliato:\n• Anello interno: inizio pagina, trova nella pagina, aggiorna, chiudi scheda, fine pagina\n• Anello esterno: elenco schede, modalità lettura, condividi, riapri scheda chiusa, nuova scheda\n\nIndietro e avanti non sono negli anelli. Sfoglia invece la pagina.\n\nSolleva senza scegliere nulla e non succede niente.</item>
+        <item>Nel layout Prima i gesti controlli tutto con i movimenti delle dita.\n\n• Tocca la pagina due volte rapidamente e sfiora al secondo tocco: su per inizio pagina, giù per fine pagina, sinistra o destra per la scheda successiva\n• Sfiora il pulsante scheda nella barra in basso: su per nuova scheda, giù per chiudere la scheda, sinistra o destra per la scheda successiva (pressione lunga per le schede chiuse di recente)\n\nModifica questi gesti in Impostazioni → Impostazioni delle azioni.</item>
+        <item>Tieni aperte più pagine come schede.\n\n• Tocca il pulsante con il numero di schede per aprire l\'elenco delle schede\n• Tocca una scheda per passare, scorri via per chiuderla\n• Recupera una scheda chiusa per errore da Schede chiuse di recente nel menu</item>
+        <item>• Modalità lettura mostra solo il testo dell\'articolo con caratteri grandi e facili da leggere\n• Leggi più tardi salva la pagina sul telefono così puoi leggerla offline\n\nEntrambe sono nel menu.</item>
+        <item>Annunci e tracciatori sono bloccati fin dall\'inizio, così le pagine sono più leggere e consumano meno dati.\n\nSe un sito sembra rovinato, puoi interrompere il blocco solo su quel sito in Impostazioni → Impostazioni Browser → Impostazioni Ad block.</item>
+        <item>Hai perso il controllo dei comandi? Scegli di nuovo il layout in Come si usa e layout dello schermo per ripristinare la configurazione originale.\n\nApri questa guida quando vuoi da Come si usa nel menu.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>Cosa può fare l\'IA (sperimentale)</item>
+        <item>Il menu IA</item>
+        <item>Dove si collega l\'IA</item>
+        <item>Controlli prima dell\'invio</item>
+        <item>Personalizza con l\'IA</item>
+        <item>Strumenti esterni</item>
+        <item>Cerca pagine salvate</item>
+        <item>Se qualcosa non va</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>L\'IA può riassumere la pagina che stai leggendo, tradurre testi stranieri o spiegare frasi difficili.\n\nIl pulsante con una stella sulla barra in basso è il pulsante IA. Anche gli anelli ai bordi contengono azioni IA.\n\nNota: le funzioni IA sono ancora sperimentali. Le risposte IA possono essere errate, quindi verifica le cose importanti sulla pagina originale. Il funzionamento e l\'aspetto possono cambiare.</item>
+        <item>Tocca il pulsante IA per aprire il menu IA.\n\n• Riassunto: da tre a cinque punti chiave della pagina o del testo selezionato\n• Spiega selezione: cosa significa una frase difficile\n• Traduci: traduci una pagina o un testo straniero\n• Confronta schede aperte: una tabella delle differenze tra le pagine\n\nOgni azione ha un\'icona leggermente diversa; la stella nell\'angolo indica l\'IA.</item>
+        <item>Per usare l\'IA, scegli dove collegarti.\n\n• Cloud IA: usa la tua chiave API\n• Server sulla rete domestica: ad esempio un\'IA in esecuzione sul tuo PC\n• Prova con l\'esempio: non invia nulla da nessuna parte\n\nModificalo in seguito in Impostazioni → IA e strumenti.</item>
+        <item>Solo il testo della pagina necessario per un\'azione viene inviato all\'IA. Le chiavi sono salvate crittografate sul telefono.\n\nLe azioni importanti, come l\'invio di più schede o il salvataggio su uno strumento esterno, mostrano cosa verrà inviato e chiedono conferma prima.</item>
+        <item>Nel menu IA, Personalizza con l\'IA ti permette di chiedere a parole, ad esempio \"traduci quando tengo premuto il pulsante IA\", e l\'IA prepara le modifiche a pulsanti e gesti.\n\nPrima vedi e confermi le modifiche, e puoi annullarle in qualsiasi momento.</item>
+        <item>Collega strumenti esterni (MCP) per, ad esempio, salvare la pagina che stai leggendo nelle note sul tuo PC.\n\nQualsiasi invio all\'esterno chiede conferma ogni volta. Configuralo in Impostazioni → IA e strumenti.</item>
+        <item>Cerca nelle pagine salvate con Leggi più tardi, solo sul telefono. Nulla viene inviato a internet.\n\nAprilo da Cerca pagine salvate nel menu IA.</item>
+        <item>Impostazioni IA in disordine? Impostazioni → IA e strumenti → Ripristina impostazioni IA le riporta allo stato iniziale.\n\nApri questa guida quando vuoi da Impostazioni → IA e strumenti → Come usare l\'IA.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Como usar</string>
+    <string name="guide_title">Como usar e layout da tela</string>
+    <string name="guide_summary">Ver o guia rápido ou completo, ou escolher o layout da tela novamente</string>
+    <string name="welcome_title">Boas-vindas ao Biwa</string>
+    <string name="welcome_message">Você gostaria de ver um guia rápido primeiro?\n\nO guia rápido leva cerca de um minuto, e o guia completo cerca de três. Depois disso, você escolhe um layout da tela.\n\nVocê pode abri-lo mais tarde pelo menu (Como usar) ou em Configurações → Como usar e layout da tela.</string>
+    <string name="welcome_skip_tutorial">Pular o guia</string>
+    <string name="tutorial_simple">Guia rápido</string>
+    <string name="tutorial_detailed">Guia completo</string>
+    <string name="tutorial_next">Próximo</string>
+    <string name="tutorial_finish">Concluir</string>
+    <string name="tutorial_close">Fechar</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Escolher o layout da tela</string>
+    <string name="layout_current_mark"> (atual)</string>
+    <string name="layout_applied">Alterado para \"%s\"</string>
+    <string name="layout_qc_name">Controle rápido (recomendado)</string>
+    <string name="layout_qc_desc">Deslize o dedo a partir da borda esquerda ou direita para abrir dois anéis de ações comuns. Vire páginas para voltar e avançar. A barra inferior continua funcionando.</string>
+    <string name="layout_simple_name">Super simples</string>
+    <string name="layout_simple_desc">Apenas toque nos botões. Sem virar páginas nem gestos, para reduzir ao máximo os toques acidentais.</string>
+    <string name="layout_gesture_name">Gestos primeiro</string>
+    <string name="layout_gesture_desc">Vire páginas para voltar e avançar, toque duas vezes e deslize para ir ao topo/fim da página ou à próxima guia, e deslize o botão de guia na barra inferior em quatro direções.</string>
+    <string name="layout_one_hand_name">Com uma mão</string>
+    <string name="layout_one_hand_desc">Apenas o que uma mão alcança: a barra inferior e o controle rápido na borda da tela.</string>
+    <string name="layout_ai_name">Poder de IA (experimental)</string>
+    <string name="layout_ai_desc">Use IA para resumir, traduzir e explicar páginas, ou salvar em ferramentas externas, a partir dos botões e dos anéis na borda. Os recursos de IA ainda são experimentais. Ao escolher esta opção, você verá como usar a IA.</string>
+    <string name="ai_guide_item">Como usar a IA</string>
+    <string name="ai_guide_item_summary">Experimental. O que a IA pode fazer, como conectá-la e como ela mantém você seguro</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Boas-vindas ao Biwa</item>
+        <item>A barra de botões e o menu</item>
+        <item>Vire páginas para voltar e avançar</item>
+        <item>Guias</item>
+        <item>Veja isto novamente a qualquer momento</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>O Biwa bloqueia anúncios e rastreadores para que as páginas carreguem leves e rápidas.\n\nEste guia mostra apenas o que você usa todos os dias.</item>
+        <item>Há uma barra de botões na parte inferior da tela (na parte superior em alguns layouts).\n\n• Toque na barra de endereço para pesquisar ou digitar um endereço da web\n• O menu ⋮ abre marcadores, histórico, ler mais tarde, configurações e muito mais</item>
+        <item>Você pode virar páginas como um livro.\n\n• Deslize da esquerda para a direita para voltar\n• Deslize da direita para a esquerda para avançar\n\nVoltar a partir da primeira página fecha a guia.</item>
+        <item>Mantenha várias páginas abertas como guias.\n\n• Toque no botão que mostra o número de guias para abrir a lista de guias\n• Toque em uma guia para alternar, deslize para o lado para fechá-la\n• Recupere uma guia fechada por engano em Guias fechadas recentemente no menu</item>
+        <item>Abra este guia a qualquer momento pelo menu (Como usar) ou em Configurações → Como usar e layout da tela.\n\nVocê também pode escolher o layout da tela (controle rápido, super simples, gestos primeiro e mais) lá quantas vezes quiser.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Boas-vindas ao Biwa</item>
+        <item>A barra de botões e o menu</item>
+        <item>Vire páginas para voltar e avançar</item>
+        <item>Controle rápido</item>
+        <item>Gestos</item>
+        <item>Guias</item>
+        <item>Modo de leitura e ler mais tarde</item>
+        <item>Bloqueio de anúncios</item>
+        <item>Se algo der errado</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>O Biwa bloqueia anúncios e rastreadores para que as páginas carreguem leves e rápidas, e você pode ajustar os controles ao seu gosto.\n\nEste guia apresenta todos os recursos. Você pode fechá-lo a qualquer momento.</item>
+        <item>Há uma barra de botões na parte inferior da tela (na parte superior em alguns layouts).\n\n• Toque na barra de endereço para pesquisar ou digitar um endereço da web\n• O menu ⋮ abre marcadores, histórico, ler mais tarde, configurações e muito mais\n• Altere o que aparece no menu em Configurações → Configurações de operação</item>
+        <item>Você pode virar páginas como um livro.\n\n• Deslize da esquerda para a direita para voltar\n• Deslize da direita para a esquerda para avançar\n\nVoltar a partir da primeira página fecha a guia.</item>
+        <item>No layout Controle rápido, deslize o dedo a partir da borda esquerda ou direita para abrir um anel de ações. Mantenha o dedo pressionado, mova até uma ação e solte para executá-la.\n\nOrdem recomendada:\n• Anel interno: início da página, localizar na página, recarregar, fechar guia, fim da página\n• Anel externo: lista de guias, modo de leitura, compartilhar, reabrir guia fechada, nova guia\n\nVoltar e avançar não ficam nos anéis. Em vez disso, vire a página.\n\nSe você soltar sem escolher nada, nada acontece.</item>
+        <item>No layout Gestos primeiro, você controla tudo com movimentos dos dedos.\n\n• Toque duas vezes rapidamente na página e deslize no segundo toque: para cima vai ao início da página, para baixo vai ao fim, para a esquerda ou direita vai à próxima guia\n• Deslize o botão de guia na barra inferior: para cima abre uma nova guia, para baixo fecha a guia, para a esquerda ou direita vai à próxima guia (toque longo para guias fechadas recentemente)\n\nAltere essas opções em Configurações → Configurações de operação.</item>
+        <item>Mantenha várias páginas abertas como guias.\n\n• Toque no botão que mostra o número de guias para abrir a lista de guias\n• Toque em uma guia para alternar, deslize para o lado para fechá-la\n• Recupere uma guia fechada por engano em Guias fechadas recentemente no menu</item>
+        <item>• O modo de leitura mostra apenas o texto do artigo em fonte grande e fácil de ler\n• Ler mais tarde salva a página no celular para que você possa ler offline\n\nAmbos estão no menu.</item>
+        <item>Anúncios e rastreadores são bloqueados desde o início, para que as páginas fiquem mais leves e usem menos dados.\n\nSe um site parecer quebrado, você pode desativar o bloqueio apenas nesse site em Configurações → Configurações de navegador → Configurações de bloqueio de anúncio.</item>
+        <item>Perdeu o controle das configurações? Escolha o layout novamente em Como usar e layout da tela para restaurar o formato original.\n\nAbra este guia a qualquer momento em Como usar no menu.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>O que a IA pode fazer (experimental)</item>
+        <item>O menu de IA</item>
+        <item>Onde a IA se conecta</item>
+        <item>Verificações antes de enviar</item>
+        <item>Personalizar com IA</item>
+        <item>Ferramentas externas</item>
+        <item>Pesquisar páginas salvas</item>
+        <item>Se algo der errado</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>A IA pode resumir a página que você está lendo, traduzir textos estrangeiros ou explicar frases difíceis.\n\nO botão com uma estrela na barra inferior é o botão de IA. Os anéis nas bordas também contêm ações de IA.\n\nObservação: os recursos de IA ainda são experimentais. As respostas da IA podem estar erradas, então confira informações importantes na página original. O funcionamento e a aparência ainda podem mudar.</item>
+        <item>Toque no botão de IA para abrir o menu de IA.\n\n• Resumo: três a cinco pontos principais da página ou do texto selecionado\n• Explicar seleção: o que significa uma frase difícil\n• Traduzir: traduz uma página ou texto em outro idioma\n• Comparar guias abertas: uma tabela mostrando as diferenças entre as páginas\n\nCada ação tem um ícone ligeiramente diferente; a estrela no canto indica IA.</item>
+        <item>Para usar a IA, escolha onde se conectar.\n\n• IA na nuvem: use sua própria chave de API\n• Servidor na rede doméstica: por exemplo, IA rodando no seu PC\n• Testar com o exemplo: não envia nada para lugar nenhum\n\nAltere depois em Configurações → IA e ferramentas.</item>
+        <item>Apenas o texto da página necessário para a ação é enviado para a IA. As chaves ficam armazenadas criptografadas no celular.\n\nAções importantes, como enviar várias guias ou salvar em uma ferramenta externa, mostram o que será enviado e pedem confirmação antes.</item>
+        <item>No menu de IA, Personalizar com IA permite pedir com palavras, como \"traduzir quando eu tocar e segurar o botão de IA\", e a IA prepara alterações para botões e gestos.\n\nVocê vê e confirma as alterações antes, e pode desfazê-las a qualquer momento.</item>
+        <item>Conecte ferramentas externas (MCP) para, por exemplo, salvar a página que você está lendo em notas no seu PC.\n\nTudo o que for enviado para fora pede confirmação toda vez. Configure isso em Configurações → IA e ferramentas.</item>
+        <item>Pesquise nas páginas que você salvou com Ler mais tarde, apenas no celular. Nada é enviado para a internet.\n\nAbra em Pesquisar páginas salvas no menu de IA.</item>
+        <item>As configurações de IA ficaram bagunçadas? Configurações → IA e ferramentas → Redefinir configurações de IA restaura tudo.\n\nAbra este guia a qualquer momento em Configurações → IA e ferramentas → Como usar a IA.</item>
+    </string-array>
+</resources>
