@@ -20,10 +20,12 @@ import android.util.Log
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import jp.hazuki.yuzubrowser.legacy.R
+import jp.hazuki.yuzubrowser.legacy.settings.AppLanguage
 import org.biwa.core.BiwaCore
 
 /**
  * 初回の軽いセットアップ（どこでも飛ばせる）。
+ * 0. 画面の言語を選ぶ（AppLanguage。端末の言語に近い物が選ばれた状態で出る）
  * 1. ようこそ: 使い方の案内（簡単 / 詳しい。AI の話はしない）を見るか選ぶ
  * 2. 画面の構成を選ぶ（クイックコントロール・超シンプル・ジェスチャー重視・AI 活用 など。LayoutPresets）
  * 3. AI を使う構成を選んだときだけ: AI の案内 → AI の接続先（あとで / 見本で試す / 家の LAN のサーバー / クラウド）
@@ -32,11 +34,19 @@ import org.biwa.core.BiwaCore
  */
 object AiOnboarding {
 
+    /** 初回のセットアップが始まったか（ようこそまで進んだか）。言語選びの途中はまだ */
+    fun isDone(activity: AppCompatActivity): Boolean = AiPrefs.isOnboarded(activity)
+
     /** まだなら始める。`reload` はブラウザ側の設定を読み直す処理。 */
     fun startIfNeeded(activity: AppCompatActivity, reload: () -> Unit) {
         // 測る版（.bench）は初回の案内を出さない（ダイアログがページの上に乗ると測れない）
         if (AiPrefs.isOnboarded(activity) || activity.packageName.endsWith(".bench")) {
             showNotices(activity)
+            return
+        }
+        // いちばん最初に画面の言語を選ぶ。言語を変えたときは画面が作り直され、そこからまたここへ来る
+        if (!AppLanguage.isChosen(activity)) {
+            AppLanguage.chooseOnFirstRun(activity) { start(activity, reload) }
             return
         }
         start(activity, reload)
