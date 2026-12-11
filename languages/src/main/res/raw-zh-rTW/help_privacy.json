@@ -1,0 +1,18 @@
+{
+  "title": "隱私權設定",
+  "private": "隱私模式",
+  "private_info": "可停用所有隱私權相關的記錄功能",
+  "cookie": "允許 Cookie",
+  "cookie_info": "允許使用 Cookie<br>若未啟用，部分網頁可能無法正常顯示",
+  "third_cookie": "允許第三方 Cookie",
+  "third_cookie_info": "允許使用第三方 Cookie<br>若未啟用，部分網頁可能無法正常顯示",
+  "database": "啟用資料庫",
+  "database_info": "啟用 HTML5 資料庫 API<br>若未啟用，部分網頁可能無法正常顯示",
+  "dom": "啟用 DOM 儲存空間",
+  "dom_info": "啟用 HTML5 DOM 儲存空間 API<br>若未啟用，部分網頁可能無法正常顯示",
+  "geolocation": "啟用地理位置",
+  "geolocation_info": "啟用 HTML5 地理位置資訊 API",
+  "app_cache": "啟用應用程式快取",
+  "app_cache_info": "啟用 HTML5 應用程式快取 API",
+  "security_settings": "安全性設定"
+}

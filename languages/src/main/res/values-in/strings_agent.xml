@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">Halaman mengalami crash, sehingga agen berhenti.</string>
     <string name="agent_blocked_link">Memblokir pembukaan tautan non-web: %1$s</string>
     <string name="agent_waiting_approval">Menunggu konfirmasi Anda…</string>
+    <string name="agent_step_confirmed">%1$s (dikonfirmasi)</string>
+    <string name="agent_res_opened">Halaman dibuka</string>
+    <string name="agent_res_went_back">Kembali</string>
+    <string name="agent_res_no_back">Tidak ada halaman untuk kembali</string>
+    <string name="agent_res_unknown_op">Operasi tidak dikenal</string>
+    <string name="agent_res_bad_args">Tidak dapat membaca argumen</string>
+    <string name="agent_res_done">Selesai</string>
+    <string name="agent_res_tool_no_reply">Alat halaman tidak merespons</string>
+    <string name="agent_res_scrolled">Digulir</string>
+    <string name="agent_res_form_sent">Formulir “%1$s” dikirim</string>
+    <string name="agent_res_no_tools">Halaman ini tidak memiliki alat yang dapat digunakan agen</string>
+    <string name="agent_res_tool_missing">Halaman ini tidak memiliki alat bernama “%1$s”</string>
+    <string name="agent_res_element_missing">[%1$s] tidak ditemukan (halaman berubah)</string>
+    <string name="agent_res_clicked">Diketuk</string>
+    <string name="agent_res_typed">Teks dimasukkan</string>
+    <string name="agent_res_typed_enter">Teks dimasukkan dan Enter ditekan</string>
+    <string name="agent_res_not_select">Ini bukan daftar tarik-turun</string>
+    <string name="agent_res_option_missing">Tidak ada opsi “%1$s”</string>
+    <string name="agent_res_selected">Memilih “%1$s”</string>
+    <string name="agent_res_page_error">Halaman gagal: %1$s</string>
 </resources>

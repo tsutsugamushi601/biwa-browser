@@ -1,0 +1,23 @@
+{
+  "title": "Setelan keamanan",
+  "content_access": "Izinkan akses konten",
+  "content_access_info": "Izinkan akses ke URL yang diawali dengan content://",
+  "local_file": "Setelan akses file lokal",
+  "local_file_info_info": "Izinkan akses ke URL yang diawali dengan file://",
+  "local_file_info_disable": "Nonaktifkan",
+  "local_file_info_disable_info": "Akses dilarang sepenuhnya.",
+  "local_file_info_sandbox": "Aktifkan di sandbox",
+  "local_file_info_sandbox_info": "Izinkan akses hanya di penyimpanan eksternal dan /data/data/org.biwa.browser/app_public_html.",
+  "local_file_info_enable": "Aktifkan",
+  "local_file_info_enable_info": "Izinkan akses ke semua jalur yang dapat diakses.",
+  "insecure": "Setelan konten tidak aman di https",
+  "insecure_info_info": "Mengizinkan pemuatan skrip, gambar, dll. melalui http di halaman https",
+  "insecure_info_never": "Jangan pernah izinkan",
+  "insecure_info_never_info": "Tidak dimuat",
+  "insecure_info_compatibility": "Kompatibilitas",
+  "insecure_info_compatibility_info": "Menentukan secara otomatis apakah akan dimuat<br>Keputusan dapat berubah tergantung pembaruan WebView/Chrome",
+  "insecure_info_allow": "Selalu izinkan",
+  "insecure_info_allow_info": "Muat semua konten",
+  "security_warn": "Tampilkan peringatan keamanan",
+  "security_warn_info": "Tampilkan peringatan jika ada masalah dengan sertifikat SSL dan konfirmasi apakah akan melanjutkan pemuatan.<br>Jika dinonaktifkan, pemuatan otomatis dibatalkan."
+}

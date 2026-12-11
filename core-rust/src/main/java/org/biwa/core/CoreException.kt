@@ -51,7 +51,7 @@ sealed class CoreException(message: String) : Exception(message) {
     ) : CoreException(userMessage)
 
     /** 取り消しで止まった。案内は出さない。 */
-    class Cancelled : CoreException("取り消しました")
+    class Cancelled : CoreException("cancelled")
 
     companion object {
         /** Rust から呼ばれる（名前と引数を変えるときは Rust の fail.rs も合わせる）。code が負なら取り消し。 */

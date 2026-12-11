@@ -294,7 +294,7 @@
     <string name="confirm_delete_download">Excluir este arquivo do dispositivo?</string>
     <string name="confirm_delete_download_list">Excluir este arquivo da lista?</string>
     <plurals name="confirm_delete_multiple">
-        <item quantity="one">Tem certeza de que deseja excluir o item selecionado?</item>
+        <item quantity="one">Tem certeza de que deseja excluir %d item selecionado?</item>
         <item quantity="other">Tem certeza de que deseja excluir os itens selecionados?</item>
     </plurals>
     <string name="open_current">Abrir na guia atual</string>

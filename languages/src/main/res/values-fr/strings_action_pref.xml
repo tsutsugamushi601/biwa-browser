@@ -60,4 +60,7 @@
     <string name="action_bottom_search_bar">Afficher la barre de recherche en bas</string>
     <string name="show_toast">Afficher une notification toast</string>
     <string name="auto_close">Fermer automatiquement</string>
+    <string name="action_tab_list_pref">Mode de la liste des onglets</string>
+    <string name="action_tab_list_button">Position du bouton Nouvel onglet</string>
+    <string name="action_tab_list_last_tab">Comportement à la fermeture du dernier onglet</string>
 </resources>

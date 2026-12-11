@@ -60,4 +60,7 @@
     <string name="action_bottom_search_bar">Mostrar barra de búsqueda abajo</string>
     <string name="show_toast">Mostrar aviso</string>
     <string name="auto_close">Cerrar automáticamente</string>
+    <string name="action_tab_list_pref">Modo de lista de pestañas</string>
+    <string name="action_tab_list_button">Posición del botón de nueva pestaña</string>
+    <string name="action_tab_list_last_tab">Qué hacer al cerrar la última pestaña</string>
 </resources>

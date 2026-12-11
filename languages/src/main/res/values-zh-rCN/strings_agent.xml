@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">页面崩溃，代理已停止。</string>
     <string name="agent_blocked_link">已阻止打开非网页链接：%1$s</string>
     <string name="agent_waiting_approval">正在等待您的确认…</string>
+    <string name="agent_step_confirmed">%1$s（已确认）</string>
+    <string name="agent_res_opened">已打开页面</string>
+    <string name="agent_res_went_back">已返回</string>
+    <string name="agent_res_no_back">没有可返回的页面</string>
+    <string name="agent_res_unknown_op">未知操作</string>
+    <string name="agent_res_bad_args">无法读取参数</string>
+    <string name="agent_res_done">已完成</string>
+    <string name="agent_res_tool_no_reply">页面工具未响应</string>
+    <string name="agent_res_scrolled">已滚动</string>
+    <string name="agent_res_form_sent">已提交表单“%1$s”</string>
+    <string name="agent_res_no_tools">此页面没有代理可用的工具</string>
+    <string name="agent_res_tool_missing">此页面没有名为“%1$s”的工具</string>
+    <string name="agent_res_element_missing">未找到 [%1$s]（页面已更改）</string>
+    <string name="agent_res_clicked">已点击</string>
+    <string name="agent_res_typed">已输入文本</string>
+    <string name="agent_res_typed_enter">已输入文本并按 Enter</string>
+    <string name="agent_res_not_select">这不是下拉列表</string>
+    <string name="agent_res_option_missing">没有“%1$s”选项</string>
+    <string name="agent_res_selected">已选择“%1$s”</string>
+    <string name="agent_res_page_error">页面出错：%1$s</string>
 </resources>

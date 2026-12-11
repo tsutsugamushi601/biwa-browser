@@ -86,4 +86,5 @@
 
     <string name="action_bottom_search_bar">Keresési sáv megjelenítése alul</string>
     <string name="show_toast">\"Toast értesítés\" megjelenítése</string>
+    <string name="auto_close">Automatikus bezárás</string>
 </resources>

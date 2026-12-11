@@ -1,0 +1,18 @@
+{
+  "title": "Ajustes de privacidad",
+  "private": "Modo privado",
+  "private_info": "Puedes desactivar todos los ajustes de privacidad",
+  "cookie": "Aceptar cookies",
+  "cookie_info": "Permite el uso de cookies<br>Algunas páginas no se mostrarán correctamente si está desactivado",
+  "third_cookie": "Aceptar cookies de terceros",
+  "third_cookie_info": "Permite el uso de cookies de terceros<br>Algunas páginas no se mostrarán correctamente si está desactivado",
+  "database": "Habilitar base de datos",
+  "database_info": "Activa la API de base de datos de HTML5<br>Algunas páginas no se mostrarán correctamente si está desactivado",
+  "dom": "Habilitar almacenamiento DOM",
+  "dom_info": "Activa la API de almacenamiento DOM de HTML5<br>Algunas páginas no se mostrarán correctamente si está desactivado",
+  "geolocation": "Habilitar geolocalización",
+  "geolocation_info": "Activa la API de ubicación de HTML5",
+  "app_cache": "Habilitar caché de aplicación",
+  "app_cache_info": "Activa la API de caché de aplicación de HTML5",
+  "security_settings": "Ajustes de seguridad"
+}

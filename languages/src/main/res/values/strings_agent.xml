@@ -26,4 +26,25 @@
     <string name="agent_renderer_gone">The page crashed, so the agent stopped.</string>
     <string name="agent_blocked_link">Blocked opening a non-web link: %1$s</string>
     <string name="agent_waiting_approval">Waiting for your confirmation…</string>
+    <!-- Web エージェントの1手の結果（agent.js・webmcp_shim.js が返す記号を AgentActivity が文にする） -->
+    <string name="agent_step_confirmed">%1$s (confirmed)</string>
+    <string name="agent_res_opened">Opened the page</string>
+    <string name="agent_res_went_back">Went back</string>
+    <string name="agent_res_no_back">There is no page to go back to</string>
+    <string name="agent_res_unknown_op">Unknown operation</string>
+    <string name="agent_res_bad_args">Could not read the arguments</string>
+    <string name="agent_res_done">Done</string>
+    <string name="agent_res_tool_no_reply">The page\'s tool did not respond</string>
+    <string name="agent_res_scrolled">Scrolled</string>
+    <string name="agent_res_form_sent">Submitted the form “%1$s”</string>
+    <string name="agent_res_no_tools">This page has no tools the agent can use</string>
+    <string name="agent_res_tool_missing">This page has no tool named “%1$s”</string>
+    <string name="agent_res_element_missing">[%1$s] was not found (the page changed)</string>
+    <string name="agent_res_clicked">Tapped</string>
+    <string name="agent_res_typed">Entered the text</string>
+    <string name="agent_res_typed_enter">Entered the text and pressed Enter</string>
+    <string name="agent_res_not_select">This is not a drop-down list</string>
+    <string name="agent_res_option_missing">There is no option “%1$s”</string>
+    <string name="agent_res_selected">Selected “%1$s”</string>
+    <string name="agent_res_page_error">The page failed: %1$s</string>
 </resources>

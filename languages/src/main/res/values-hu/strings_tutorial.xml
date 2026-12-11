@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Használati útmutató</string>
+    <string name="guide_title">Használati útmutató és elrendezés</string>
+    <string name="guide_summary">Rövid vagy részletes útmutató megtekintése, vagy a képernyő elrendezésének újbóli kiválasztása</string>
+    <string name="welcome_title">Üdvözöl a Biwa</string>
+    <string name="welcome_message">Szeretnél először egy gyors útmutatót?\n\nA rövid útmutató körülbelül egy perc, a részletes pedig három. Utána kiválaszthatod a képernyő elrendezését.\n\nKésőbb is megnyithatod a menüből (Használati útmutató) vagy a Beállítások → Használati útmutató és elrendezés menüpontból.</string>
+    <string name="welcome_skip_tutorial">Útmutató kihagyása</string>
+    <string name="tutorial_simple">Rövid útmutató</string>
+    <string name="tutorial_detailed">Részletes útmutató</string>
+    <string name="tutorial_next">Tovább</string>
+    <string name="tutorial_finish">Kész</string>
+    <string name="tutorial_close">Bezárás</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Válaszd ki a képernyő elrendezését</string>
+    <string name="layout_current_mark"> (jelenlegi)</string>
+    <string name="layout_applied">Átváltva erre: \"%s\"</string>
+    <string name="layout_qc_name">Gyorsvezérlés (ajánlott)</string>
+    <string name="layout_qc_desc">Húzd be az ujjad a bal vagy a jobb szélről a gyakori műveletek két gyűrűjének eléréséhez. Lapozz a vissza- és előrelépéshez. Az alsó sáv is működik.</string>
+    <string name="layout_simple_name">Szuper egyszerű</string>
+    <string name="layout_simple_desc">Csak koppints a gombokra. Nincs lapozás vagy kézmozdulat, így a legkisebb a tévedés esélye.</string>
+    <string name="layout_gesture_name">Kézmozdulatok előtérben</string>
+    <string name="layout_gesture_desc">Lapozz a vissza- és előrelépéshez, koppints duplán és pöccints az oldal tetejére/aljára vagy a következő lapra ugráshoz, és pöccintsd az alsó sáv lapgombját négy irányba.</string>
+    <string name="layout_one_hand_name">Egykezes</string>
+    <string name="layout_one_hand_desc">Csak az, amit egy kézzel elérsz: az alsó sáv és a gyorsvezérlés a képernyő szélén.</string>
+    <string name="layout_ai_name">MI-eszközök (kísérleti)</string>
+    <string name="layout_ai_desc">Használd az MI-t oldalak összegzésére, fordítására és magyarázatára, vagy külső eszközökbe mentésre a gombokból és a szélső gyűrűkből. Az MI-funkciók még kísérletiek. A kiválasztásakor megjelenik az MI használati útmutatója.</string>
+    <string name="ai_guide_item">Az MI használata</string>
+    <string name="ai_guide_item_summary">Kísérleti. Mire képes az MI, hogyan csatlakoztathatod, és hogyan véd téged</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Üdvözöl a Biwa</item>
+        <item>A gombsor és a menü</item>
+        <item>Lapozás a vissza- és előrelépéshez</item>
+        <item>Lapok</item>
+        <item>Bármikor megnézheted újra</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>A Biwa blokkolja a hirdetéseket és a nyomkövetőket, így az oldalak könnyedén és gyorsan töltődnek be.\n\nEz az útmutató csak a mindennap használt funkciókat mutatja be.</item>
+        <item>A képernyő alján (egyes elrendezésekben felül) egy gombsor található.\n\n• Koppints a címsorra kereséshez vagy webcím beírásához\n• A ⋮ menü nyitja meg a könyvjelzőket, előzményeket, az elolvasás később listát, a beállításokat és egyebeket</item>
+        <item>Az oldalakat úgy lapozhatod, mint egy könyvet.\n\n• Csúsztass balról jobbra a visszalépéshez\n• Csúsztass jobbról balra az előrelépéshez\n\nAz első oldalról visszalépve bezáródik a lap.</item>
+        <item>Több oldalt is nyitva tarthatsz lapokként.\n\n• Koppints a lapok számát mutató gombra a laplista megnyitásához\n• Koppints egy lapra a váltáshoz, csúsztasd el a bezárásához\n• A véletlenül bezárt lapot visszahozhatod a menü Legutóbb bezárt lapok pontjából</item>
+        <item>Ezt az útmutatót bármikor megnyithatod a menüből (Használati útmutató) vagy a Beállítások → Használati útmutató és elrendezés menüpontból.\n\nOtt a képernyő elrendezését (gyorsvezérlés, szuper egyszerű, kézmozdulatok előtérben és mások) is bármikor újraválaszthatod.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Üdvözöl a Biwa</item>
+        <item>A gombsor és a menü</item>
+        <item>Lapozás a vissza- és előrelépéshez</item>
+        <item>Gyorsvezérlés</item>
+        <item>Kézmozdulatok</item>
+        <item>Lapok</item>
+        <item>Olvasómód és elolvasás később</item>
+        <item>Reklámblokkolás</item>
+        <item>Ha valami nem működik</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>A Biwa blokkolja a hirdetéseket és a nyomkövetőket, így az oldalak könnyedén és gyorsan töltődnek be, a vezérlőket pedig kedvedre alakíthatod.\n\nEz az útmutató minden funkción végigvezet. Bármikor bezárhatod.</item>
+        <item>A képernyő alján (egyes elrendezésekben felül) egy gombsor található.\n\n• Koppints a címsorra kereséshez vagy webcím beírásához\n• A ⋮ menü nyitja meg a könyvjelzőket, előzményeket, az elolvasás később listát, a beállításokat és egyebeket\n• A menü tartalmát a Beállítások → Műveleti beállítások alatt módosíthatod</item>
+        <item>Az oldalakat úgy lapozhatod, mint egy könyvet.\n\n• Csúsztass balról jobbra a visszalépéshez\n• Csúsztass jobbról balra az előrelépéshez\n\nAz első oldalról visszalépve bezáródik a lap.</item>
+        <item>A gyorsvezérlés elrendezésben húzd be az ujjad a bal vagy a jobb szélről egy műveleti gyűrű megnyitásához. Tartsd lent az ujjad, mozgasd egy műveletre, majd emeld fel a futtatásához.\n\nAjánlott sorrend:\n• Belső gyűrű: oldal teteje, keresés az oldalon, frissítés, lap bezárása, oldal alja\n• Külső gyűrű: laplista, olvasómód, megosztás, bezárt lap újranyitása, új lap\n\nA vissza és az előre nincs a gyűrűkben. Helyette lapozz.\n\nHa választás nélkül emeled fel az ujjad, nem történik semmi.</item>
+        <item>A kézmozdulatok előtérben elrendezésben ujjmozdulatokkal irányíthatsz.\n\n• Koppints duplán gyorsan az oldalra, és a második koppintással pöccints: felfelé az oldal tetejére, lefelé az aljára, balra vagy jobbra a következő lapra\n• Pöccintsd az alsó sáv lapgombját: felfelé új lapért, lefelé a lap bezárásához, balra vagy jobbra a következő lapra (hosszú nyomással a legutóbb bezárt lapokhoz)\n\nEzeket a Beállítások → Műveleti beállítások alatt módosíthatod.</item>
+        <item>Több oldalt is nyitva tarthatsz lapokként.\n\n• Koppints a lapok számát mutató gombra a laplista megnyitásához\n• Koppints egy lapra a váltáshoz, csúsztasd el a bezárásához\n• A véletlenül bezárt lapot visszahozhatod a menü Legutóbb bezárt lapok pontjából</item>
+        <item>• Az olvasómód csak a cikk szövegét jeleníti meg nagy, könnyen olvasható betűkkel\n• Az elolvasás később elmenti az oldalt a telefonra, hogy internetkapcsolat nélkül is elolvashasd\n\nMindkettő megtalálható a menüben.</item>
+        <item>A hirdetések és a nyomkövetők kezdettől fogva blokkolva vannak, így az oldalak könnyebbek és kevesebb adatot használnak.\n\nHa egy webhely hibásan jelenik meg, csak azon az oldalon kikapcsolhatod a blokkolást a Beállítások → Böngésző beállításai → Reklámblokkolás beállításai alatt.</item>
+        <item>Elvesztetted a fonalat a vezérlők között? Válaszd ki újra az elrendezést a Használati útmutató és elrendezés menüpontban az eredeti forma visszaállításához.\n\nEzt az útmutatót bármikor megnyithatod a menü Használati útmutató pontjából.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>Mire képes az MI (kísérleti)</item>
+        <item>Az MI-menü</item>
+        <item>Hová csatlakozik az MI</item>
+        <item>Ellenőrzés küldés előtt</item>
+        <item>Testreszabás MI-vel</item>
+        <item>Külső eszközök</item>
+        <item>Keresés a mentett oldalakban</item>
+        <item>Ha valami nem működik</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>Az MI össze tudja foglalni az éppen olvasott oldalt, lefordítja az idegen nyelvű szöveget, vagy elmagyarázza a nehéz mondatokat.\n\nAz alsó sávon a csillagos gomb az MI-gomb. A szélső gyűrűkben is találhatók MI-műveletek.\n\nMegjegyzés: Az MI-funkciók még kísérletiek. Az MI válaszai tévesek lehetnek, ezért a fontos dolgokat ellenőrizd az eredeti oldalon. A működése és a kinézete még változhat.</item>
+        <item>Koppints az MI-gombra az MI-menü megnyitásához.\n\n• Összegzés: az oldal vagy a kijelölt szöveg 3–5 legfontosabb pontja\n• Kijelölés magyarázata: mit jelent egy nehéz mondat\n• Fordítás: idegen nyelvű oldal vagy szöveg lefordítása\n• Nyitott lapok összehasonlítása: táblázat az oldalak különbségeiről\n\nMinden műveletnek kissé eltérő ikonja van; a sarokban lévő csillag jelzi az MI-t.</item>
+        <item>Az MI használatához válaszd ki, hová csatlakozzon.\n\n• Felhőalapú MI: saját API-kulccsal\n• Otthoni hálózati szerver: például a számítógépeden futó MI\n• Kipróbálás mintával: nem küld adatot sehová\n\nKésőbb módosíthatod a Beállítások → MI és eszközök menüpontban.</item>
+        <item>Csak az adott művelethez szükséges oldalszöveg kerül elküldésre az MI-nek. A kulcsokat titkosítva tároljuk a telefonon.\n\nA fontos műveletek – például több lap elküldése vagy külső eszközbe mentése – előtt megmutatjuk, mi kerül elküldésre, és rákérdezünk.</item>
+        <item>Az MI-menü Testreszabás MI-vel pontjában szavakkal kérhetsz módosítást, például: \"fordítson, ha hosszan nyomom az MI-gombot\", és az MI elkészíti a gombok és kézmozdulatok módosításának tervét.\n\nElőbb láthatod és jóváhagyhatod a változtatásokat, és bármikor visszavonhatod őket.</item>
+        <item>Csatlakoztass külső eszközöket (MCP), például hogy az éppen olvasott oldalt elmentsd a számítógépeden lévő jegyzetek közé.\n\nMinden kifelé irányuló küldés előtt rákérdezünk. Ezt a Beállítások → MI és eszközök menüpontban állíthatod be.</item>
+        <item>Keress az Elolvasás később funkcióval mentett oldalak között, kizárólag a telefonon. Semmi sem kerül ki az internetre.\n\nNyisd meg az MI-menü Keresés a mentett oldalakban pontjából.</item>
+        <item>Összekuszálódtak az MI-beállítások? A Beállítások → MI és eszközök → MI-beállítások visszaállítása helyreállítja őket.\n\nEzt az útmutatót bármikor megnyithatod a Beállítások → MI és eszközök → Az MI használata menüpontból.</item>
+    </string-array>
+</resources>

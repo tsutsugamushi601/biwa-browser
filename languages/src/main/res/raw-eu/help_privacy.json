@@ -1,0 +1,18 @@
+{
+  "title": "Pribatutasun-ezarpenak",
+  "private": "Modu pribatua",
+  "private_info": "Pribatutasun-ezarpen guztiak desgai ditzakezu",
+  "cookie": "Onartu cookieak",
+  "cookie_info": "Onartu cookieen erabilera<br>Orri batzuk ezin dira behar bezala bistaratu gaituta egon ezean",
+  "third_cookie": "Onartu hirugarrenen cookieak",
+  "third_cookie_info": "Onartu hirugarrenen cookieen erabilera<br>Orri batzuk ezin dira behar bezala bistaratu gaituta egon ezean",
+  "database": "Gaitu datu-basea",
+  "database_info": "Gaitu HTML5 datu-basearen APIa<br>Orri batzuk ezin dira behar bezala bistaratu gaituta egon ezean",
+  "dom": "Gaitu DOM biltegiratzea",
+  "dom_info": "Gaitu HTML5 DOM biltegiratzearen APIa<br>Orri batzuk ezin dira behar bezala bistaratu gaituta egon ezean",
+  "geolocation": "Gaitu geokokapena",
+  "geolocation_info": "Gaitu HTML5 kokapen-informazioaren APIa",
+  "app_cache": "Gaitu aplikazioaren cachea",
+  "app_cache_info": "Gaitu HTML5 aplikazioaren cache-APIa",
+  "security_settings": "Segurtasun-ezarpenak"
+}

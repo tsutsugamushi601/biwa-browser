@@ -1,0 +1,18 @@
+{
+  "title": "Araç çubuğu ayarları",
+  "snap": "Araç Çubuğunu Yasla",
+  "snap_info": "Kaydırma bittiğinde araç çubuğu yalnızca kısmen görünüyorsa en yakın kenara yaslanarak kaydırılır.<br>Örneğin, araç çubuğunun yalnızca alt %25'lik kısmı görünüyorsa tamamen ekrandan gizlenir. Tersine, alt %75'lik kısmı görünüyorsa araç çubuğu tamamen açılır.",
+  "alpha_bottom": "Alt çubuğun alfa kanalı",
+  "alpha_bottom_info": "Saydamlık aralığını 0 ile 255 arasında ayarlayabilirsiniz",
+  "common": "Ortak çubuk ayarları",
+  "common_info_positioning": "Konumlandırma önceliği",
+  "common_info_positioning_info": "Sayı ne kadar küçükse öncelik o kadar yüksek olur",
+  "common_info_size": "Boyut",
+  "common_info_size_info": "Dikey boyut",
+  "specific": "Sekme çubuğuna özel ayarlar",
+  "specific_info_type": "Sekme türü",
+  "specific_info_scrollable": "Kaydırılabilir",
+  "specific_info_full": "Tam",
+  "specific_info_tab_size": "Sekme boyutu",
+  "specific_info_tab_width": "Sekme genişliği"
+}

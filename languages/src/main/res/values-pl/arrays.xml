@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="resblock_res_type_list">
+        <item>Pusty ciąg znaków</item>
+        <item>Pusty obraz PNG</item>
+    </string-array>
+    <string-array name="edit_user_agent">
+        <item>Edytuj</item>
+        <item>Usuń</item>
+    </string-array>
+    <string-array name="new_speed_dial_mode">
+        <item>Bezpośrednie wprowadzanie</item>
+        <item>Zakładki</item>
+        <item>Historia</item>
+        <item>Lista aplikacji</item>
+        <item>Lista skrótów</item>
+    </string-array>
+    <string-array name="add_bookmark_option">
+        <item>Dodaj zakładkę</item>
+        <item>Usuń zakładkę</item>
+    </string-array>
+</resources>

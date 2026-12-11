@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">Die Seite ist abgestürzt, daher wurde der Agent gestoppt.</string>
     <string name="agent_blocked_link">Öffnen eines Nicht-Web-Links blockiert: %1$s</string>
     <string name="agent_waiting_approval">Warte auf Ihre Bestätigung…</string>
+    <string name="agent_step_confirmed">%1$s (bestätigt)</string>
+    <string name="agent_res_opened">Seite geöffnet</string>
+    <string name="agent_res_went_back">Zurückgegangen</string>
+    <string name="agent_res_no_back">Keine vorherige Seite vorhanden</string>
+    <string name="agent_res_unknown_op">Unbekannter Vorgang</string>
+    <string name="agent_res_bad_args">Argumente konnten nicht gelesen werden</string>
+    <string name="agent_res_done">Fertig</string>
+    <string name="agent_res_tool_no_reply">Das Tool der Seite hat nicht geantwortet</string>
+    <string name="agent_res_scrolled">Gescrollt</string>
+    <string name="agent_res_form_sent">Formular „%1$s“ gesendet</string>
+    <string name="agent_res_no_tools">Diese Seite hat keine Tools für den Agenten</string>
+    <string name="agent_res_tool_missing">Diese Seite hat kein Tool namens „%1$s“</string>
+    <string name="agent_res_element_missing">[%1$s] wurde nicht gefunden (die Seite hat sich geändert)</string>
+    <string name="agent_res_clicked">Angetippt</string>
+    <string name="agent_res_typed">Text eingegeben</string>
+    <string name="agent_res_typed_enter">Text eingegeben und Enter gedrückt</string>
+    <string name="agent_res_not_select">Dies ist keine Auswahlliste</string>
+    <string name="agent_res_option_missing">Option „%1$s“ nicht vorhanden</string>
+    <string name="agent_res_selected">„%1$s“ ausgewählt</string>
+    <string name="agent_res_page_error">Seitenfehler: %1$s</string>
 </resources>

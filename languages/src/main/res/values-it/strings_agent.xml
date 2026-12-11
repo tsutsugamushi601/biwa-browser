@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">La pagina si è arrestata in modo anomalo, quindi l\'agente si è fermato.</string>
     <string name="agent_blocked_link">Bloccata l\'apertura di un link non web: %1$s</string>
     <string name="agent_waiting_approval">In attesa di conferma…</string>
+    <string name="agent_step_confirmed">%1$s (confermato)</string>
+    <string name="agent_res_opened">Pagina aperta</string>
+    <string name="agent_res_went_back">Tornato indietro</string>
+    <string name="agent_res_no_back">Nessuna pagina a cui tornare</string>
+    <string name="agent_res_unknown_op">Operazione sconosciuta</string>
+    <string name="agent_res_bad_args">Impossibile leggere gli argomenti</string>
+    <string name="agent_res_done">Fatto</string>
+    <string name="agent_res_tool_no_reply">Lo strumento della pagina non ha risposto</string>
+    <string name="agent_res_scrolled">Scorrimento eseguito</string>
+    <string name="agent_res_form_sent">Modulo “%1$s” inviato</string>
+    <string name="agent_res_no_tools">Questa pagina non ha strumenti utilizzabili dall\'agente</string>
+    <string name="agent_res_tool_missing">Questa pagina non ha uno strumento chiamato “%1$s”</string>
+    <string name="agent_res_element_missing">[%1$s] non trovato (la pagina è cambiata)</string>
+    <string name="agent_res_clicked">Toccato</string>
+    <string name="agent_res_typed">Testo inserito</string>
+    <string name="agent_res_typed_enter">Testo inserito e Invio premuto</string>
+    <string name="agent_res_not_select">Questo non è un elenco a discesa</string>
+    <string name="agent_res_option_missing">Nessuna opzione “%1$s”</string>
+    <string name="agent_res_selected">Selezionato “%1$s”</string>
+    <string name="agent_res_page_error">Errore della pagina: %1$s</string>
 </resources>

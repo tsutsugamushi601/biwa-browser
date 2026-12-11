@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Ezarpenak</string>
+    <string name="action_tab_loop">Fitxen begizta</string>
+    <string name="action_action_cant_back">Historiarik ez dagoenean ekintza</string>
+    <string name="action_finish_alert">Erakutsi abisua</string>
+    <string name="action_finish_close_tab">Itxi fitxa amaitzean</string>
+    <string name="action_action_cant_close_tab">Azken fitxako ekintza</string>
+    <string name="action_select_menu">Hautatu menua</string>
+    <string name="action_target_tab">Helburuko fitxa</string>
+    <string-array name="action_start_activity_template">
+        <item>Aplikazioa</item>
+        <item>Lasterbidea</item>
+        <item>Partekatu orria</item>
+        <item>Ireki beste aplikazio batean</item>
+    </string-array>
+    <string name="action_start_activity_edit_intent">Editatu intent-a</string>
+    <string name="action_start_activity_edit_url">Editatu kontsulta-URLa</string>
+    <string name="action_screenshot_all">Hartu orri osoaren argazkia</string>
+    <string name="action_mousepointer_backfinish">Amaitu atzera botoia sakatzean</string>
+    <string name="action_translate_from">Jatorrizkoa</string>
+    <string name="action_translate_to">Helburukoa</string>
+    <string name="action_translate_auto_select">Hautaketa automatikoa</string>
+    <string name="action_translate_select_each">Hautatu bakoitzean</string>
+    <string name="action_web_scroll_x_coordinate">X koordenatua</string>
+    <string name="action_web_scroll_y_coordinate">Y koordenatua</string>
+    <string name="action_web_scroll_x_y_zero">Errorea: X edo Y ezin da 0 izan</string>
+    <string-array name="action_web_scroll_type_list">
+        <item>Korritze azkarra</item>
+        <item>Inertzia-korritzea</item>
+    </string-array>
+    <string name="action_useragent_setting">UserAgent ezarpena</string>
+    <string name="action_custom_setting">Ekintza pertsonalizatuaren ezarpena</string>
+    <string name="action_start_activity_setting">Jarduera-ezarpena</string>
+    <string name="action_web_encode_setting">Testu-kodeketaren ezarpena</string>
+    <string name="action_vibration_setting">Iraupena (ms)</string>
+    <string name="action_auto_scroll_speed">Korritze automatikoaren abiadura</string>
+    <string name="action_auto_scroll_speed_zero">Errorea: abiadura ezin da 0 izan</string>
+    <string-array name="action_tab_list_pref">
+        <item>Zerrenda bertikala</item>
+        <item>Alderantzizko zerrenda bertikala</item>
+        <item>Zerrenda horizontala</item>
+    </string-array>
+    <string-array name="action_tab_list_button">
+        <item>Eskuina</item>
+        <item>Ezkerra</item>
+    </string-array>
+    <string-array name="action_tab_list_last_tab">
+        <item>Bat ere ez</item>
+        <item>Fitxa berria</item>
+        <item>Amaitu</item>
+        <item>Amaitu abisuarekin</item>
+    </string-array>
+    <string name="action_open_menu">Menuaren bistaratze-posizioa</string>
+    <string-array name="action_open_menu_list">
+        <item>Ezkerrean</item>
+        <item>Erdian</item>
+        <item>Eskuinean</item>
+    </string-array>
+    <string name="action_bottom_search_bar">Erakutsi bilaketa-barra behean</string>
+    <string name="show_toast">Erakutsi oharra</string>
+    <string name="auto_close">Itxi automatikoki</string>
+    <string name="action_tab_list_pref">Fitxen zerrendaren modua</string>
+    <string name="action_tab_list_button">Fitxa berria botoiaren kokapena</string>
+    <string name="action_tab_list_last_tab">Azken fitxa ixtean zer egin</string>
+</resources>

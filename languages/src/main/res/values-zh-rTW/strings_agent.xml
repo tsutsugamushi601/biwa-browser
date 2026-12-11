@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">網頁發生當機，代理人已停止。</string>
     <string name="agent_blocked_link">已封鎖開啟非網頁連結：%1$s</string>
     <string name="agent_waiting_approval">正在等待您的確認…</string>
+    <string name="agent_step_confirmed">%1$s（已確認）</string>
+    <string name="agent_res_opened">已開啟頁面</string>
+    <string name="agent_res_went_back">已返回</string>
+    <string name="agent_res_no_back">沒有可返回的頁面</string>
+    <string name="agent_res_unknown_op">未知操作</string>
+    <string name="agent_res_bad_args">無法讀取參數</string>
+    <string name="agent_res_done">已完成</string>
+    <string name="agent_res_tool_no_reply">頁面工具沒有回應</string>
+    <string name="agent_res_scrolled">已捲動</string>
+    <string name="agent_res_form_sent">已送出表單「%1$s」</string>
+    <string name="agent_res_no_tools">此頁面沒有代理人可使用的工具</string>
+    <string name="agent_res_tool_missing">此頁面沒有名為「%1$s」的工具</string>
+    <string name="agent_res_element_missing">找不到 [%1$s]（頁面已變更）</string>
+    <string name="agent_res_clicked">已點擊</string>
+    <string name="agent_res_typed">已輸入文字</string>
+    <string name="agent_res_typed_enter">已輸入文字並按下 Enter</string>
+    <string name="agent_res_not_select">這不是下拉式選單</string>
+    <string name="agent_res_option_missing">沒有「%1$s」這個選項</string>
+    <string name="agent_res_selected">已選取「%1$s」</string>
+    <string name="agent_res_page_error">頁面失敗：%1$s</string>
 </resources>

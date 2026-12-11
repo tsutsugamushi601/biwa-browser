@@ -122,4 +122,7 @@
     <string name="action_reader_mode">Olvasómód</string>
     <string name="action_read_it_later">Oldal tárolása</string>
     <string name="action_read_it_later_list">Tárolt oldalak listája</string>
+    <string name="action_closed_tab_list">Nemrég bezárt lapok</string>
+    <string name="action_all_rendering">Megjelenítési mód (minden lap)</string>
+    <string name="action_unknown">Ismeretlen művelet: %1$s</string>
 </resources>

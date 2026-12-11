@@ -60,4 +60,7 @@
     <string name="action_bottom_search_bar">검색창을 아래에 표시</string>
     <string name="show_toast">토스트 표시</string>
     <string name="auto_close">자동으로 닫기</string>
+    <string name="action_tab_list_pref">탭 목록 모드</string>
+    <string name="action_tab_list_button">새 탭 버튼 위치</string>
+    <string name="action_tab_list_last_tab">마지막 탭을 닫을 때 동작</string>
 </resources>

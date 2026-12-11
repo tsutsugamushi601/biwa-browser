@@ -121,4 +121,320 @@
     <string name="pref_save_tab_for_crash">Lapok nagy gyakoriságú mentése</string>
 
     <string name="pref_translators">windanesz</string>
+    <string name="pref_toolbar_settings">Eszköztár beállításai</string>
+    <string name="pref_btn_volume_default_play">Hangerő módosítása videólejátszás közben</string>
+    <string name="pref_btn_camera_press">Kamera gomb</string>
+    <string name="pref_btn_menu_press">Menü gomb</string>
+    <string name="pref_load_overview">Betöltés áttekintő módban</string>
+    <string name="pref_web_wideview">Széles nézetablak használata</string>
+    <string name="pref_oritentation">Tájolás</string>
+    <string name="pref_web_customview_oritentation">Teljes képernyős videó tájolása</string>
+    <string name="pref_oritentation_unspecified">Automatikus</string>
+    <string name="pref_oritentation_landscape">Fekvő</string>
+    <string name="pref_oritentation_portrait">Álló</string>
+    <string name="pref_oritentation_sensor">Érzékelő</string>
+    <string name="pref_oritentation_no_sensor">Érzékelő figyelmen kívül hagyása</string>
+    <string name="pref_oritentation_match_video">Igazodás a videóhoz</string>
+    <string name="pref_web_video_pip">Kép a képben teljes képernyős videónál</string>
+    <string name="pref_web_video_pip_summary">Folytasd a lejátszást egy kis ablakban, ha teljes képernyős videó közben a kezdőképernyőre lépsz</string>
+    <string name="pref_web_video_gesture">Érintéses vezérlés teljes képernyős videóhoz</string>
+    <string name="pref_web_video_gesture_summary">Koppints duplán a bal vagy jobb oldalra 10 másodperc ugrásához. Csúsztass fel vagy le a bal oldalon a fényerőhöz, a jobb oldalon a hangerőhöz</string>
+    <string name="pref_web_media_background">Lejátszás folytatása az alkalmazás bezárása után</string>
+    <string name="pref_web_media_background_summary">Az aktuális lap hangjának folytatása az alkalmazás elhagyása után, vezérlőkkel az értesítésben</string>
+    <string name="pref_search_url">Keresőmotor URL-beállításai</string>
+    <string name="pref_search_url_error">%s nem található</string>
+    <string name="pref_lpress_settings">Hosszú nyomás beállításai</string>
+    <string name="pref_lpress_link">Link</string>
+    <string name="pref_lpress_image">Kép</string>
+    <string name="pref_lpress_linkimage">Képes link</string>
+    <string name="pref_tab_size_x">Lap megjelenítési szélessége</string>
+    <string name="pref_tab_font_size">Lap betűmérete</string>
+    <string name="pref_action_settings">Műveletek beállításai</string>
+    <string name="pref_tab_action">Lapműveletek</string>
+    <string name="pref_show_zoom_button">Nagyítás gombok megjelenítése</string>
+    <string name="pref_pdf_viewer">PDF megnyitása a Biwa alkalmazásban</string>
+    <string name="pref_pdf_viewer_summary">PDF-linkek és letöltött PDF-ek megjelenítése a beépített megjelenítőben</string>
+    <string name="pref_video_player">Beépített videólejátszó</string>
+    <string name="pref_video_player_summary">Letöltött videók lejátszása az alkalmazáson belül</string>
+    <string name="pref_web_geolocation">Helymeghatározás engedélyezése</string>
+    <string name="pref_privacy_settings">Adatvédelmi beállítások</string>
+    <string name="pref_clear_browser_data">Adatok törlése</string>
+    <string name="pref_layout_algorithm">Elrendezési algoritmus</string>
+    <string-array name="pref_layout_algorithm_list">
+        <item>Normál</item>
+        <item>Automatikus szövegméretezés</item>
+    </string-array>
+    <string name="pref_save_history">Előzmények mentése</string>
+    <string name="pref_newtab_settings">Új lap beállításai</string>
+    <string-array name="pref_newtab_list">
+        <item>Jelenlegi lap</item>
+        <item>Új lap</item>
+        <item>Háttérlap</item>
+        <item>Új lap jobbra</item>
+        <item>Háttérlap jobbra</item>
+    </string-array>
+    <string name="pref_newtab_link">Link</string>
+    <string name="pref_newtab_bookmark">Könyvjelző</string>
+    <string name="pref_newtab_history">Előzmények</string>
+    <string name="pref_newtab_blank">target=\"_blank\"</string>
+    <string name="pref_proxy_settings">Proxy beállításai</string>
+    <string name="pref_ssl_error_alert">Biztonsági figyelmeztetések megjelenítése</string>
+    <string name="pref_gesture_settings">Gesztusbeállítások</string>
+    <string name="pref_web_gesture_settings">Webes gesztusbeállítások</string>
+    <string name="pref_sub_gesture_settings">Algesztus-beállítások</string>
+    <string name="pref_clear_data_at_finish">Adatok törlése kilépéskor</string>
+    <string name="pref_security_settings">Biztonsági beállítások</string>
+    <string name="pref_mixed_content">Nem biztonságos tartalom beállításai https-en</string>
+    <string-array name="pref_mixed_content_list">
+        <item>Soha ne engedélyezd (legbiztonságosabb)</item>
+        <item>Kompatibilis (alapértelmezett)</item>
+        <item>Mindig engedélyezd (nem biztonságos)</item>
+    </string-array>
+    <string name="pref_toolbar_visibility">Láthatóság</string>
+    <string-array name="pref_toolbar_visibility_list">
+        <item>Látható</item>
+        <item>Elrejtés teljes képernyőn</item>
+        <item>Elrejtés betöltés után</item>
+        <item>Elrejtés álló módban</item>
+        <item>Elrejtés fekvő módban</item>
+        <item>Elrejtés az elrendezés zsugorodásakor</item>
+    </string-array>
+    <string name="pref_web_swipe_settings">Kétujjas csúsztatás beállításai</string>
+    <string name="pref_web_swipe_enable">Kétujjas csúsztatás engedélyezése</string>
+    <string name="pref_flick_settings">Pöccintés beállításai</string>
+    <string name="pref_flick_left">Pöccintés balra</string>
+    <string name="pref_flick_right">Pöccintés jobbra</string>
+    <string name="pref_flick_up">Pöccintés felfelé</string>
+    <string name="pref_flick_down">Pöccintés lefelé</string>
+    <string name="pref_sensitivity_speed">Érzékenység (sebesség)</string>
+    <string name="pref_flick_enable">Pöccintési művelet engedélyezése</string>
+    <string name="pref_flick_disable_scrolling">Pöccintés letiltása vízszintes görgetés közben</string>
+    <string name="pref_qc_settings">Gyorsvezérlő beállításai</string>
+    <string name="pref_qc_enable">Gyorsvezérlő engedélyezése</string>
+    <string name="pref_qc_rad_start">Sugár</string>
+    <string name="pref_qc_rad_inc">Sugár növekménye</string>
+    <string name="pref_qc_slop">Tűrés</string>
+    <string name="pref_qc_r_pos">Reakció pozíciója</string>
+    <string-array name="pref_qc_r_pos_list">
+        <item>Bal és jobb</item>
+        <item>Bal</item>
+        <item>Jobb</item>
+    </string-array>
+    <string name="pref_qc_level1">1. szint</string>
+    <string name="pref_qc_level2">2. szint</string>
+    <string name="pref_qc_level3">3. szint</string>
+    <string name="pref_overlay_bottom_alpha">Alsó sáv átlátszósága</string>
+    <string name="pref_save_last_tabs">Lapok mentése kilépéskor</string>
+    <string name="pref_save_pinned_tabs">Rögzített lapok mentése kilépéskor</string>
+    <string name="pref_save_closed_tab">Bezárt lapok mentése</string>
+    <string name="pref_flick_edge">Szélérzékelés</string>
+    <string name="pref_import_export">Importálás/Exportálás</string>
+    <string name="pref_import_bookmark">Könyvjelzők visszaállítása</string>
+    <string name="pref_export_bookmark">Könyvjelzők biztonsági mentése</string>
+    <string name="pref_import_html_bookmark">HTML könyvjelzők importálása</string>
+    <string name="pref_export_html_bookmark">HTML könyvjelzők exportálása</string>
+    <string name="pref_export_html_bookmark_confirm">Biztosan exportálni szeretnéd a könyvjelzőket?</string>
+    <string name="pref_fast_back">Gyors visszalépés</string>
+    <string name="pref_fast_back_cache_size">Gyors visszalépés gyorsítótárának mérete</string>
+    <string name="pref_fast_back_cache_size_comment">0 = korlátlan</string>
+    <string name="pref_userjs_settings">UserScript beállításai</string>
+    <string name="pref_userjs_enable">UserScript engedélyezése</string>
+    <string name="pref_userjs_manage">UserScript kezelése</string>
+    <string name="pref_rendering">Megjelenítési mód</string>
+    <string name="pref_auto_tab_save_delay">Automatikus mentés időköze (mp)</string>
+    <string name="pref_resblock_settings">Erőforrás-megszakítás beállításai</string>
+    <string name="pref_resblock_enable">Erőforrás-megszakítás engedélyezése</string>
+    <string name="pref_resblock_manage">Erőforrás-megszakítás kezelése</string>
+    <string name="pref_minimum_font">Minimális betűméret</string>
+    <string name="pref_app_settings">Alkalmazás beállításai</string>
+    <string name="pref_search_suggest">Keresési javaslatok típusa</string>
+    <string-array name="pref_search_suggest_list">
+        <item>Hálózat</item>
+        <item>Legutóbbi lekérdezések</item>
+        <item>Mindkettő</item>
+        <item>Nincs</item>
+    </string-array>
+    <string name="pref_history_settings">Előzmények beállításai</string>
+    <string name="pref_history_max_day">Előzmények megőrzési ideje (nap)</string>
+    <string name="pref_history_max_count">Előzmények maximális száma</string>
+    <string name="open_source_license">Nyílt forráskódú licenc</string>
+    <string name="pref_log">Napló</string>
+    <string name="pref_detailed_log">Részletes napló írása</string>
+    <string name="pref_delete_all_logs">Összes napló törlése</string>
+    <string name="pref_delete_log_mes">Biztosan törölni szeretnéd az összes naplót?</string>
+    <string name="backup_settings">Beállítások biztonsági mentése</string>
+    <string name="restore_settings">Beállítások visszaállítása</string>
+    <string name="pref_backup_settings_confirm">Biztosan biztonsági mentést készítesz a beállításokról?</string>
+    <string name="version">Verzió</string>
+    <string name="build">Build</string>
+    <string name="build_time">Build ideje</string>
+    <string name="theme_setting">Témabeállítások</string>
+    <string name="reflect_setting">Beállítások alkalmazása most</string>
+    <string name="reflect_setting_mes">Egyes módosítások csak az alkalmazás újraindítása után lépnek életbe.</string>
+    <string name="pref_close_auto_select">Lapbezárás megkülönböztetésének beállításai</string>
+    <string name="pref_close_default">Alapértelmezett</string>
+    <string name="pref_close_intent">Intentből</string>
+    <string name="pref_close_window">Új ablak (target=_blank)</string>
+    <string name="pref_pull_to_refresh">Húzás a frissítéshez</string>
+    <string name="pref_share_unkown_scheme">Ismeretlen séma megosztása</string>
+    <string name="pref_share_unkown_scheme_summary">Ismeretlen URL-séma megnyitása másik alkalmazásban</string>
+    <string name="pref_speed_dial_setting">GyorsIndító beállításai</string>
+    <string name="pref_edit_speeddial">GyorsIndító szerkesztése</string>
+    <string name="pref_speeddial_ui_settings">GyorsIndító felületének beállításai</string>
+    <string name="pref_speeddial_show_header">Fejléc megjelenítése</string>
+    <string name="pref_speeddial_show_search_bar">Keresősáv megjelenítése</string>
+    <string name="pref_speeddial_show_icon">Ikon megjelenítése</string>
+    <string name="pref_speeddial_column">Oszlopok száma álló módban</string>
+    <string name="pref_speeddial_column_landscape">Oszlopok száma fekvő módban</string>
+    <string name="pref_speeddial_column_max_width">Maximális oszlopszélesség</string>
+    <string name="pref_speeddial_dark_theme">Sötét téma használata</string>
+    <string name="pref_double_tap_flick_settings">Dupla koppintásos pöccintés beállításai</string>
+    <string name="pref_double_tap_flick_enable">Dupla koppintásos pöccintés engedélyezése</string>
+    <string name="pref_operation_settings">Működési beállítások</string>
+    <string name="open_bookmark_new_tab">Könyvjelző ikon művelete</string>
+    <string name="open_bookmark_new_tab_info">A webhely ikonjára koppintva megnyitás egy másik lapon</string>
+    <string name="open_bookmark_new_tab_action">Ikon művelete</string>
+    <string name="save_bookmark_folder">Könyvjelzőmappa helyének megjegyzése</string>
+    <string name="pref_search_suggest_engine">Keresési javaslatok motorja</string>
+    <string name="pref_number_of_tab_to_cache">Gyorsítótárazott lapok száma</string>
+    <string name="pref_system_theme">Eszköz beállításának követése</string>
+    <string name="pref_dark_theme">Sötét téma</string>
+    <string name="pref_light_theme">Világos téma</string>
+    <string name="pref_web_theme_mode">Webes téma</string>
+    <string name="pref_navigation_bar_color">Navigációs sáv színe</string>
+    <string name="pref_same_as_toolbar">Azonos az eszköztár színével</string>
+    <string name="pref_same_as_status_bar">Azonos az állapotsor színével</string>
+    <string name="black">Fekete</string>
+    <string name="pref_force_dark_mode">Sötét mód kényszerítése</string>
+    <string name="pref_force_web_dark_mode">Webes téma előnyben részesítése a kényszerített sötét móddal szemben</string>
+    <string-array name="pref_rendering_list">
+        <item>Normál</item>
+        <item>Invertálás</item>
+        <item>Szürkeárnyalatos</item>
+        <item>Invertált szürkeárnyalatos</item>
+        <item>Éjszakai mód</item>
+    </string-array>
+    <string name="pref_night_mode_settings">Éjszakai mód beállításai</string>
+    <string name="pref_color_temperature">Színhőmérséklet</string>
+    <string name="pref_warm_color">Meleg szín</string>
+    <string name="pref_cool_color">Hideg szín</string>
+    <string name="pref_brightness">Fényerő</string>
+    <string name="pref_dark">Sötét</string>
+    <string name="pref_bright">Világos</string>
+    <string name="pref_move_to_parent">Ugrás a szülő lapra bezáráskor</string>
+    <string name="pref_move_to_left_tab">Ugrás a bal oldali lapra bezáráskor</string>
+    <string name="pref_multi_finger_gesture_settings">Többujjas gesztusok beállításai</string>
+    <string name="pref_multi_finger_gesture_enable">Többujjas gesztusok engedélyezése</string>
+    <string name="pref_multi_finger_gesture_name_enable">Művelet nevének megjelenítése</string>
+    <string name="pref_number_of_fingers">Ujjak száma</string>
+    <string name="pref_sensitivity">Érzékenység</string>
+    <string name="pref_help">Súgó</string>
+    <string name="pref_block_images">Képek blokkolása</string>
+    <string name="pref_ad_block">Reklámblokkolás beállításai</string>
+    <string name="pref_ad_block_enable">Reklámblokkolás engedélyezése</string>
+    <string name="pref_ad_block_black">Tiltólista</string>
+    <string name="pref_ad_block_white">Engedélyezési lista</string>
+    <string name="pref_ad_block_white_page">Engedélyezett oldalak listája</string>
+    <string name="exclude_comment">Megjegyzéssorok kihagyása</string>
+    <string name="pref_edit">Szerkesztés</string>
+    <string name="pref_delete">Törlés</string>
+    <string name="pref_select_all">Összes kijelölése</string>
+    <string name="pref_ad_block_delete_confirm">Biztosan törölni szeretnéd a következőt: \"%1$s\"?</string>
+    <string name="pref_ad_block_delete_selected_confirm">Biztosan törölni szeretnéd a kijelölt elemeket?</string>
+    <string name="pref_export">Exportálás</string>
+    <string name="pref_exported">Exportálás kész</string>
+    <string name="pref_delete_all">Összes törlése</string>
+    <string name="pref_delete_all_confirm">Biztosan törölni szeretnéd az összes elemet?</string>
+    <string name="pref_sort">Rendezés</string>
+    <string name="pref_sort_name">Név szerint</string>
+    <string name="pref_sort_registration">Regisztráció szerint</string>
+    <string name="pref_sort_name_reverse">Név szerint (fordított)</string>
+    <string name="pref_sort_registration_reverse">Regisztráció szerint (fordított)</string>
+    <string name="pref_show_divider">Elválasztók megjelenítése</string>
+    <string-array name="pref_show_divider_list">
+        <item>Automatikus</item>
+        <item>Megjelenítés</item>
+        <item>Elrejtés</item>
+    </string-array>
+    <string name="pref_speed_dial">GyorsIndító</string>
+    <string name="pref_restore_speed_dial">GyorsIndító visszaállítása</string>
+    <string name="pref_backup_speed_dial">GyorsIndító biztonsági mentése</string>
+    <string name="pref_backup_speed_dial_confirm">Biztosan biztonsági mentést készítesz a GyorsIndítóról?</string>
+    <string name="pref_snap_toolbar">Eszköztár igazítása</string>
+    <string name="pref_toolbar_show_loading">Eszköztár megjelenítése betöltéskor</string>
+    <string name="pref_enable_safe_browsing">Biztonságos böngészés engedélyezése</string>
+    <string name="pref_always_show_url">URL állandó megjelenítése</string>
+    <string name="pref_show_favicon">Favicon megjelenítése</string>
+    <string name="pref_touch_scrollbar">Érintős görgetősáv beállításai</string>
+    <string name="pref_display_position">Megjelenítési pozíció</string>
+    <string name="pref_touch_scrollbar_do_not_move_toolbar">Ne mozgassa az eszköztárat</string>
+    <string-array name="pref_touch_scrollbar_list">
+        <item>Elrejtés</item>
+        <item>Jobb</item>
+        <item>Bal</item>
+    </string-array>
+    <string name="pref_reader_settings">Olvasómód beállításai</string>
+    <string name="pref_reader_text_size">Szövegméret</string>
+    <string name="pref_reader_text_font">Szövegtörzs betűtípusa</string>
+    <string name="pref_reader_theme">Olvasómód témája</string>
+    <string name="pref_reader_theme_same_as">Azonos az alkalmazás beállításával</string>
+    <string name="pref_font_size">Betűméret beállításai</string>
+    <string name="pref_font_menu">Beállítások menü</string>
+    <string name="pref_font_history">Előzmények</string>
+    <string name="pref_font_bookmark">Könyvjelző</string>
+    <string name="pref_speeddial_item_text_size">Elem szövegmérete</string>
+    <string-array name="pref_text_size_list">
+        <item>Alapértelmezett</item>
+        <item>Apró</item>
+        <item>Kicsi</item>
+        <item>Közepes</item>
+        <item>Nagy</item>
+        <item>Óriási</item>
+    </string-array>
+    <string name="pref_search_settings">Keresési beállítások</string>
+    <string name="pref_search_url_settings">Keresőmotor beállításai</string>
+    <string name="pref_search_url_show_icon">Váltóikon megjelenítése a keresősávban</string>
+    <string name="pref_search_url_save_switching">Keresőmotor-váltás mentése</string>
+    <string name="pref_search_cat_search">Keresőmotor</string>
+    <string name="pref_search_cat_suggest">Keresési javaslatok</string>
+    <string name="pref_fullscreen_mode">Teljes képernyős mód</string>
+    <string-array name="pref_fullscreen_mode_list">
+        <item>Állapotsor elrejtése</item>
+        <item>Navigációs sáv elrejtése</item>
+        <item>Mindkettő elrejtése</item>
+    </string-array>
+    <string name="browser_settings">Böngésző beállításai</string>
+    <string name="pref_basic_settings">Alapbeállítások</string>
+    <string name="pref_white_url_box">URL-mező megjelenítése</string>
+    <string name="pref_enable_web_rtc">WebRTC engedélyezése</string>
+    <string name="pref_content_settings">Webhely tartalmi beállításai</string>
+    <string name="pref_speeddial_layout">Elrendezés</string>
+    <string-array name="pref_speeddial_layout_list">
+        <item>Nagy ikon</item>
+        <item>Kis ikon</item>
+    </string-array>
+    <string name="pref_privacy_policy">Adatvédelmi irányelvek</string>
+    <string name="privacy_policy_text">A Biwa Browser nem gyűjt és nem küld használati statisztikát, összeomlási jelentést, hirdetési azonosítót vagy bármilyen más személyes adatot. Az előzmények, könyvjelzők, jelszavak és beállítások kizárólag ezen az eszközön tárolódnak, és csak akkor hagyják el azt, ha te magad exportálod vagy osztod meg őket. A megnyitott oldalak természetesen a saját szervereikről töltődnek be, az adott webhelyek saját adatvédelmi irányelvei szerint.</string>
+    <string name="pref_google_signin_handoff">Google-bejelentkezés megnyitása másik böngészőben</string>
+    <string name="pref_google_signin_handoff_summary">A Google letiltja a bejelentkezést az ehhez hasonló alkalmazáson belüli böngészőkben, ezért a Google-bejelentkezési oldalakat egy másik böngészőnek (például a Chrome-nak) adja át.</string>
+    <string name="google_signin_handoff_toast">A Google-bejelentkezés másik böngészőben nyílt meg. A Google itt nem engedélyezi a bejelentkezést.</string>
+    <string name="mining_protect">No Coin</string>
+    <string name="mining_protect_summary">Kriptovaluta-bányászat elleni védelem</string>
+    <string name="pref_fake_chrome">Álcázás Chrome-ként</string>
+    <string name="pref_fake_chrome_summary">Az alapértelmezett UserAgent álcázása Chrome-ként</string>
+    <string name="pref_toolbar_small_icon">Hosszan nyomott ikon megjelenítése</string>
+    <string name="pref_show_icon">Ikon megjelenítése</string>
+    <string name="pref_translation">Fordítás</string>
+    <string name="adblock_file_large_mes">A fájl mérete nagyobb 1 MB-nál, ezért nem tekinthető meg előnézetben és nem szerkeszthető.\nSzeretnéd importálni?</string>
+    <string name="pref_abp_filter">Reklámblokkoló szűrők</string>
+    <string name="pref_bookmark">Könyvjelző beállításai</string>
+    <string name="pref_bookmark_overflow">Elem beállításmenüjének beállításai</string>
+    <string name="pref_page_background_white">Böngésző hátterének fehérre állítása</string>
+    <string name="pref_page_background_white_info">Ha villódzást tapasztalsz új lap megnyitásakor vagy lapváltáskor, kapcsold ki.</string>
+    <string name="pref_abp_update_wifi_only">Szűrők automatikus frissítése csak Wi-Fi-n</string>
+    <string name="pref_ad_block_use_cosmetic_filtering">Hirdetési helyek elrejtése</string>
+    <string name="pref_ad_block_use_cosmetic_filtering_summary">A blokkolt hirdetések után maradó üres keretek elrejtése is (elemelrejtő szűrők)</string>
+    <string name="pref_app_language">Nyelv</string>
+    <string name="pref_strip_tracking_params">Követési paraméterek eltávolítása</string>
+    <string name="pref_strip_tracking_params_summary">Linkek megnyitásakor eltávolítja az olyan részeket, mint az utm_source és az fbclid, amelyek jelzik a webhelyeknek, honnan érkeztél</string>
 </resources>

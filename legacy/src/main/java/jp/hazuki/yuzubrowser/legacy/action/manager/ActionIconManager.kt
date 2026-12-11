@@ -255,7 +255,7 @@ class ActionIconManager(val info: BrowserInfo) {
             SingleAction.LOCAL_SEARCH -> return info.resourcesByInfo.getDrawable(R.drawable.ic_search_white_24dp, info.themeByInfo)
             SingleAction.GUIDE -> return info.resourcesByInfo.getDrawable(R.drawable.ic_help_outline_white_24dp, info.themeByInfo)
             else -> {
-                Toast.makeText(info.applicationContextInfo, "Unknown action:" + action.id, Toast.LENGTH_LONG).show()
+                Toast.makeText(info.applicationContextInfo, info.applicationContextInfo.getString(R.string.action_unknown, action.id.toString()), Toast.LENGTH_LONG).show()
                 return null
             }
 

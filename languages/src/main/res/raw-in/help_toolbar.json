@@ -1,0 +1,18 @@
+{
+  "title": "Setelan bilah alat",
+  "snap": "Tempelkan bilah alat",
+  "snap_info": "Saat pengguliran berakhir, jika bilah alat hanya terlihat sebagian, bilah alat akan menempel dan bergulir ke tepi terdekat.<br>Misalnya, jika hanya 25% bagian bawah bilah alat yang terlihat, bilah alat akan digulir keluar layar sepenuhnya. Sebaliknya, jika 75% terlihat, bilah alat akan ditampilkan penuh.",
+  "alpha_bottom": "Saluran alfa bilah bawah",
+  "alpha_bottom_info": "Anda dapat mengatur tingkat transparansi dari 0 hingga 255",
+  "common": "Setelan umum bilah",
+  "common_info_positioning": "Prioritas posisi",
+  "common_info_positioning_info": "Semakin kecil angkanya, semakin tinggi prioritasnya",
+  "common_info_size": "Ukuran",
+  "common_info_size_info": "Ukuran vertikal",
+  "specific": "Setelan khusus bilah tab",
+  "specific_info_type": "Jenis tab",
+  "specific_info_scrollable": "Dapat digulir",
+  "specific_info_full": "Penuh",
+  "specific_info_tab_size": "Ukuran tab",
+  "specific_info_tab_width": "Lebar tab"
+}

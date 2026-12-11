@@ -1,0 +1,18 @@
+{
+  "title": "Ajustes de barra de herramientas",
+  "snap": "Ajustar barra de herramientas",
+  "snap_info": "Al terminar de desplazarse, si la barra de herramientas queda parcialmente visible, se ajustará desplazándose hacia el borde más cercano.<br>Por ejemplo, si solo se muestra el 25% inferior de la barra, se ocultará por completo. Por el contrario, si se ve el 75% inferior, se mostrará por completo.",
+  "alpha_bottom": "Canal alfa de la barra inferior",
+  "alpha_bottom_info": "Puedes ajustar el rango de transparencia de 0 a 255",
+  "common": "Ajustes comunes de barras",
+  "common_info_positioning": "Prioridad de posición",
+  "common_info_positioning_info": "Cuanto menor sea el número, mayor será la prioridad",
+  "common_info_size": "Tamaño",
+  "common_info_size_info": "Tamaño vertical",
+  "specific": "Ajustes específicos de la barra de pestañas",
+  "specific_info_type": "Tipo de pestaña",
+  "specific_info_scrollable": "Desplazable",
+  "specific_info_full": "Completa",
+  "specific_info_tab_size": "Tamaño de pestaña",
+  "specific_info_tab_width": "Ancho de pestaña"
+}

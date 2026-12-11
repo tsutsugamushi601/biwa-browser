@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Erabilera-gida</string>
+    <string name="guide_title">Erabilera-gida eta pantaila-diseinua</string>
+    <string name="guide_summary">Ikusi gida laburra edo osoa, edo aukeratu berriro pantaila-diseinua</string>
+    <string name="welcome_title">Ongi etorri Biwa-ra</string>
+    <string name="welcome_message">Gida azkar bat ikusi nahi duzu lehenik?\n\nGida laburrak minutu bat inguru irauten du, eta gida osoak hiru inguru. Ondoren, pantaila-diseinua aukeratuko duzu.\n\nGeroago ireki dezakezu menutik (Erabilera-gida) edo Ezarpenak → Erabilera-gida eta pantaila-diseinua ataletik.</string>
+    <string name="welcome_skip_tutorial">Saltatu gida</string>
+    <string name="tutorial_simple">Gida laburra</string>
+    <string name="tutorial_detailed">Gida osoa</string>
+    <string name="tutorial_next">Hurrengoa</string>
+    <string name="tutorial_finish">Eginda</string>
+    <string name="tutorial_close">Itxi</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Aukeratu pantaila-diseinua</string>
+    <string name="layout_current_mark"> (oraingoa)</string>
+    <string name="layout_applied">\"%s\" diseinura aldatu da</string>
+    <string name="layout_qc_name">Kontrol azkarra (gomendatua)</string>
+    <string name="layout_qc_desc">Irristatu hatza ezkerreko edo eskuineko ertzetik barrura ekintza ohikoenen bi eraztun irekitzeko. Pasatu orriak atzera eta aurrera egiteko. Beheko barrak ere badabil.</string>
+    <string name="layout_simple_name">Oso sinplea</string>
+    <string name="layout_simple_desc">Sakatu botoiak besterik gabe. Ez dago orri-pasatzerik edo keinurik, beraz akatsak egitea zailagoa da.</string>
+    <string name="layout_gesture_name">Keinuak lehenik</string>
+    <string name="layout_gesture_desc">Pasatu orriak atzera eta aurrera egiteko, sakatu birritan eta irristatu azkar orriaren muturretara edo hurrengo fitxara joateko, irristatu azkar beheko barrako fitxa-botoia lau norabideetan.</string>
+    <string name="layout_one_hand_name">Esku bakarrarekin</string>
+    <string name="layout_one_hand_desc">Esku bakar batekin iristen dena soilik: beheko barra eta pantailaren ertzeko kontrol azkarra.</string>
+    <string name="layout_ai_name">AA indarra (esperimentala)</string>
+    <string name="layout_ai_desc">Erabili AA orriak laburbiltzeko, itzultzeko eta azaltzeko, edo kanpoko tresnetan gordetzeko, botoietatik eta ertzeko eraztunetatik. AA eginbideak esperimentalak dira oraindik. Hau aukeratzean, AA nola erabili erakutsiko da.</string>
+    <string name="ai_guide_item">AA nola erabili</string>
+    <string name="ai_guide_item_summary">Esperimentala. AAk zer egin dezakeen, nola konektatu eta nola babesten zaituen</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Ongi etorri Biwa-ra</item>
+        <item>Botoi-barra eta menua</item>
+        <item>Pasatu orriak atzera eta aurrera</item>
+        <item>Fitxak</item>
+        <item>Ikusi hau berriro edonoiz</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa-k iragarkiak eta jarraitzaileak blokeatzen ditu, orriak arin eta azkar karga daitezen.\n\nGida honek egunero erabiltzen duzuna bakarrik erakusten du.</item>
+        <item>Pantailaren behealdean botoi-barra bat dago (goialdean diseinu batzuetan).\n\n• Sakatu helbide-kutxa bilatzeko edo web-helbide bat idazteko\n• ⋮ menuak gogokoak, historiala, gero irakurtzekoak, ezarpenak eta gehiago irekitzen ditu</item>
+        <item>Orriak liburu bat bezala pasa ditzakezu.\n\n• Irristatu ezkerretik eskuinera atzera egiteko\n• Irristatu eskuinetik ezkerrera aurrera egiteko\n\nLehen orritik atzera egiteak fitxa ixten du.</item>
+        <item>Eduki hainbat orri irekita fitxa gisa.\n\n• Sakatu fitxa kopurua erakusten duen botoia fitxa-zerrenda irekitzeko\n• Sakatu fitxa bat aldatzeko, irristatu albo batera ixteko\n• Berreskuratu nahi gabe itxitako fitxa bat menuko Azkenaldian itxitako fitxak ataletik</item>
+        <item>Ireki gida hau edonoiz menutik (Erabilera-gida) edo Ezarpenak → Erabilera-gida eta pantaila-diseinua ataletik.\n\nPantaila-diseinua (kontrol azkarra, oso sinplea, keinuak lehenik eta gehiago) ere nahi adina aldiz aukera dezakezu bertan.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Ongi etorri Biwa-ra</item>
+        <item>Botoi-barra eta menua</item>
+        <item>Pasatu orriak atzera eta aurrera</item>
+        <item>Kontrol azkarra</item>
+        <item>Keinuak</item>
+        <item>Fitxak</item>
+        <item>Irakurketa modua eta gero irakurtzeko</item>
+        <item>Iragarkien blokeoa</item>
+        <item>Zerbait gaizki badoa</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa-k iragarkiak eta jarraitzaileak blokeatzen ditu orriak arin eta azkar karga daitezen, eta kontrolak zure neurrira molda ditzakezu.\n\nGida honek eginbide guztiak azaltzen ditu. Edozein unetan itxi dezakezu.</item>
+        <item>Pantailaren behealdean botoi-barra bat dago (goialdean diseinu batzuetan).\n\n• Sakatu helbide-kutxa bilatzeko edo web-helbide bat idazteko\n• ⋮ menuak gogokoak, historiala, gero irakurtzekoak, ezarpenak eta gehiago irekitzen ditu\n• Aldatu menuak erakusten duena Ezarpenak → Ekintza-ezarpenak atalean</item>
+        <item>Orriak liburu bat bezala pasa ditzakezu.\n\n• Irristatu ezkerretik eskuinera atzera egiteko\n• Irristatu eskuinetik ezkerrera aurrera egiteko\n\nLehen orritik atzera egiteak fitxa ixten du.</item>
+        <item>Kontrol azkarreko diseinuan, irristatu hatza ezkerreko edo eskuineko ertzetik barrura ekintza-eraztun bat irekitzeko. Mantendu hatza sakatuta, mugitu ekintza batera eta altxatu exekutatzeko.\n\nGomendatutako ordena:\n• Barruko eraztuna: orriaren goialdea, bilatu orrian, birkargatu, itxi fitxa, orriaren behealdea\n• Kanpoko eraztuna: fitxa-zerrenda, irakurketa modua, partekatu, ireki berriro itxitako fitxa, fitxa berria\n\nAtzera eta aurrera ez daude eraztunetan. Horretarako, pasatu orria.\n\nEzer aukeratu gabe altxatzen baduzu, ez da ezer gertatuko.</item>
+        <item>Keinuak lehenik diseinuan hatz-mugimenduekin kontrolatzen duzu dena.\n\n• Sakatu orria birritan azkar eta irristatu bigarren ukipenarekin: gora orriaren goialdera joateko, behera behealdera, ezkerrera edo eskuinera hurrengo fitxara\n• Irristatu azkar beheko barrako fitxa-botoia: gora fitxa berri baterako, behera fitxa ixteko, ezkerrera edo eskuinera hurrengo fitxara joateko (sakatu luze azkenaldian itxitako fitxetarako)\n\nAldatu hauek Ezarpenak → Ekintza-ezarpenak atalean.</item>
+        <item>Eduki hainbat orri irekita fitxa gisa.\n\n• Sakatu fitxa kopurua erakusten duen botoia fitxa-zerrenda irekitzeko\n• Sakatu fitxa bat aldatzeko, irristatu albo batera ixteko\n• Berreskuratu nahi gabe itxitako fitxa bat menuko Azkenaldian itxitako fitxak ataletik</item>
+        <item>• Irakurketa moduak artikuluaren testua bakarrik erakusten du, letra handi eta irakurterrazetan\n• Gero irakurtzekoak orria telefonoan gordetzen du, konexiorik gabe irakur dezazun\n\nBiak menuan daude.</item>
+        <item>Iragarkiak eta jarraitzaileak hasieratik blokeatzen dira; beraz, orriak arinagoak dira eta datu gutxiago kontsumitzen dute.\n\nWebgune bat gaizki ikusten bada, webgune horretan blokeoa gelditu dezakezu Ezarpenak → Nabigatzailearen ezarpenak → Iragarkiak blokeatzeko ezarpenak atalean.</item>
+        <item>Kontrolekin nahastu zara? Aukeratu berriro diseinua Erabilera-gida eta pantaila-diseinua atalean jatorrizko itxura berreskuratzeko.\n\nIreki gida hau edonoiz menuko Erabilera-gida ataletik.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>AAk zer egin dezakeen (esperimentala)</item>
+        <item>AA menua</item>
+        <item>AA nora konektatzen den</item>
+        <item>Bidali aurreko egiaztapenak</item>
+        <item>Pertsonalizatu AArekin</item>
+        <item>Kanpoko tresnak</item>
+        <item>Bilatu gordetako orrietan</item>
+        <item>Zerbait gaizki badoa</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>AAk irakurtzen ari zaren orria laburbildu, atzerriko testuak itzuli edo esaldi zailak azal ditzake.\n\nBeheko barrako izarra duen botoia AA botoia da. Ertzeko eraztunek ere AA ekintzak dituzte.\n\nOharra: AA eginbideak esperimentalak dira oraindik. AAren erantzunak okerrak izan daitezke; beraz, egiaztatu gauza garrantzitsuak jatorrizko orrian. Funtzionamendua eta itxura alda daitezke.</item>
+        <item>Sakatu AA botoia AA menua irekitzeko.\n\n• Laburpena: orriaren edo hautatutako testuaren hiru-bost puntu nagusi\n• Azaldu hautapena: esaldi zail batek zer esan nahi duen\n• Itzuli: atzerriko orri edo testu bat itzuli\n• Konparatu irekitako fitxak: orrien arteko aldeen taula bat\n\nEkintza bakoitzak ikono apur bat desberdina du; izkinako izarrak AA adierazten du.</item>
+        <item>AA erabiltzeko, aukeratu nora konektatu.\n\n• Hodeiko AA: erabili zure API gakoa\n• Etxeko sareko zerbitzaria: adibidez, zure ordenagailuan dabilen AA\n• Probatu adibidearekin: ez du ezer inora bidaltzen\n\nAldatu geroago Ezarpenak → AA eta tresnak atalean.</item>
+        <item>Ekintza batek behar duen orriaren testua bakarrik bidaltzen da AAra. Gakoak enkriptatuta gordetzen dira telefonoan.\n\nEkintza garrantzitsuek, hala nola hainbat fitxa bidaltzeak edo kanpoko tresna batean gordetzeak, zer bidaliko den erakusten dizute eta galdetu egiten dute lehenik.</item>
+        <item>AA menuan, Pertsonalizatu AArekin aukerak hitzez eskatzeko aukera ematen dizu, adibidez \"itzuli AA botoia luze sakatzean\", eta AAk botoien eta keinuen aldaketen zirriborroa egiten du.\n\nAldaketak ikusi eta berretsiko dituzu lehenik, eta edonoiz desegin ditzakezu.</item>
+        <item>Konektatu kanpoko tresnak (MCP), adibidez, irakurtzen ari zaren orria zure ordenagailuko oharretan gordetzeko.\n\nKanpora bidaltzen den edozerk aldi bakoitzean galdetzen du. Konfiguratu hau Ezarpenak → AA eta tresnak atalean.</item>
+        <item>Bilatu Gero irakurtzeko aukerarekin gordetako orrietan, telefonoan bertan soilik. Ez da ezer internetera bidaltzen.\n\nIreki AA menuko Bilatu gordetako orrietan aukeratik.</item>
+        <item>AA ezarpenak nahastuta daude? Ezarpenak → AA eta tresnak → Berrezarri AA ezarpenak aukerak lehengoratzen ditu.\n\nIreki gida hau edonoiz Ezarpenak → AA eta tresnak → AA nola erabili ataletik.</item>
+    </string-array>
+</resources>

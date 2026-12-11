@@ -60,4 +60,7 @@
     <string name="action_bottom_search_bar">在底部顯示搜尋列</string>
     <string name="show_toast">顯示提示訊息</string>
     <string name="auto_close">自動關閉</string>
+    <string name="action_tab_list_pref">分頁清單模式</string>
+    <string name="action_tab_list_button">新增分頁按鈕的位置</string>
+    <string name="action_tab_list_last_tab">關閉最後一個分頁時的動作</string>
 </resources>

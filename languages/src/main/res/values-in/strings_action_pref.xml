@@ -60,4 +60,7 @@
     <string name="action_bottom_search_bar">Tampilkan bilah pencarian di bawah</string>
     <string name="show_toast">Tampilkan toast</string>
     <string name="auto_close">Tutup otomatis</string>
+    <string name="action_tab_list_pref">Mode daftar tab</string>
+    <string name="action_tab_list_button">Posisi tombol tab baru</string>
+    <string name="action_tab_list_last_tab">Perilaku saat menutup tab terakhir</string>
 </resources>

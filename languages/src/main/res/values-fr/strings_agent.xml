@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">La page a planté, l\'agent s\'est donc arrêté.</string>
     <string name="agent_blocked_link">Ouverture d\'un lien non web bloquée : %1$s</string>
     <string name="agent_waiting_approval">En attente de votre confirmation…</string>
+    <string name="agent_step_confirmed">%1$s (confirmé)</string>
+    <string name="agent_res_opened">Page ouverte</string>
+    <string name="agent_res_went_back">Page précédente affichée</string>
+    <string name="agent_res_no_back">Aucune page précédente disponible</string>
+    <string name="agent_res_unknown_op">Opération inconnue</string>
+    <string name="agent_res_bad_args">Impossible de lire les arguments</string>
+    <string name="agent_res_done">Terminé</string>
+    <string name="agent_res_tool_no_reply">L\'outil de la page n\'a pas répondu</string>
+    <string name="agent_res_scrolled">Page fait défiler</string>
+    <string name="agent_res_form_sent">Formulaire « %1$s » envoyé</string>
+    <string name="agent_res_no_tools">Cette page ne dispose d\'aucun outil utilisable par l\'agent</string>
+    <string name="agent_res_tool_missing">Cette page ne dispose d\'aucun outil nommé « %1$s »</string>
+    <string name="agent_res_element_missing">[%1$s] introuvable (la page a changé)</string>
+    <string name="agent_res_clicked">Appuyé</string>
+    <string name="agent_res_typed">Texte saisi</string>
+    <string name="agent_res_typed_enter">Texte saisi et touche Entrée pressée</string>
+    <string name="agent_res_not_select">Ce n\'est pas une liste déroulante</string>
+    <string name="agent_res_option_missing">L\'option « %1$s » n\'existe pas</string>
+    <string name="agent_res_selected">« %1$s » sélectionné</string>
+    <string name="agent_res_page_error">Échec de la page : %1$s</string>
 </resources>

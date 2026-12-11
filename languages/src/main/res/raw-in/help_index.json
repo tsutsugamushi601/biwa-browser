@@ -1,0 +1,12 @@
+{
+  "help": "Bantuan setelan Biwa Browser",
+  "comment": "Terima kasih telah menggunakan Biwa Browser!<br>Semoga bantuan ini bermanfaat bagi Anda.<br><br>",
+  "browser": "Setelan browser",
+  "page": "Setelan halaman",
+  "privacy": "Setelan privasi",
+  "ui": "Setelan tampilan",
+  "action": "Setelan operasi",
+  "action_list": "Daftar tindakan",
+  "regex": "Spesifikasi pola (Wildcard)",
+  "faq": "FAQ"
+}

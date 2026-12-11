@@ -1025,7 +1025,7 @@ class ActionExecutor(
                     .show()
             }
             else -> {
-                Toast.makeText(controller.applicationContextInfo, "Unknown action:" + action.id, Toast.LENGTH_LONG).show()
+                Toast.makeText(controller.applicationContextInfo, controller.applicationContextInfo.getString(R.string.action_unknown, action.id.toString()), Toast.LENGTH_LONG).show()
                 return false
             }
         }

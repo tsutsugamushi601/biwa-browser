@@ -35,7 +35,7 @@
 
   function add(t) {
     if (!t || typeof t.name !== 'string' || !t.name || typeof t.execute !== 'function') {
-      throw new TypeError('registerTool: name と execute が要ります');
+      throw new TypeError('registerTool: name and execute are required');
     }
     // 登録のときの姿で固定する（あとから annotations や execute を書き換えても効かない）
     var schema = null;
@@ -65,7 +65,7 @@
       var token = 'r' + (++seq);
       var t = mget(tools, name);
       if (!t) {
-        mset(results, token, { ok: false, msg: '機能「' + name + '」がありません' });
+        mset(results, token, { ok: false, code: 'tool_missing', arg: name });
         return token;
       }
       var client = { requestUserInteraction: function () { return Promise.reject(new Error('not supported')); } };

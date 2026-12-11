@@ -1,0 +1,18 @@
+{
+  "title": "Ustawienia paska narzędzi",
+  "snap": "Przyciąganie paska narzędzi",
+  "snap_info": "Po zakończeniu przewijania, jeśli pasek narzędzi jest widoczny tylko częściowo, zostanie płynnie dosunięty do najbliższej krawędzi.<br>Na przykład, jeśli widoczne jest tylko dolne 25% paska narzędzi, zostanie on całkowicie schowany poza ekranem. Z kolei jeśli widoczne jest dolne 75%, pasek zostanie wysunięty w całości.",
+  "alpha_bottom": "Przezroczystość dolnego paska narzędzi",
+  "alpha_bottom_info": "Możesz ustawić poziom przezroczystości w zakresie od 0 do 255",
+  "common": "Wspólne ustawienia pasków",
+  "common_info_positioning": "Priorytet rozmieszczenia",
+  "common_info_positioning_info": "Im mniejsza liczba, tym wyższy priorytet",
+  "common_info_size": "Rozmiar",
+  "common_info_size_info": "Rozmiar pionowy",
+  "specific": "Szczegółowe ustawienia paska kart",
+  "specific_info_type": "Typ kart",
+  "specific_info_scrollable": "Przewijany",
+  "specific_info_full": "Pełny",
+  "specific_info_tab_size": "Rozmiar karty",
+  "specific_info_tab_width": "Szerokość karty"
+}

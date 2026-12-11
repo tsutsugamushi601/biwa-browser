@@ -1,0 +1,12 @@
+{
+  "help": "Ayuda de configuración de Biwa Browser",
+  "comment": "¡Gracias por usar Biwa Browser!<br>Espero que esta ayuda te sea útil.<br><br>",
+  "browser": "Ajustes del navegador",
+  "page": "Ajustes de página",
+  "privacy": "Ajustes de privacidad",
+  "ui": "Ajustes de interfaz",
+  "action": "Configuración de operación",
+  "action_list": "Lista de acciones",
+  "regex": "Especificación de patrones (comodines)",
+  "faq": "Preguntas frecuentes"
+}

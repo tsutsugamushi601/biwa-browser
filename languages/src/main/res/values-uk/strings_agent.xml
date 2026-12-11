@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">Сторінка аварійно завершила роботу, тому агент зупинився.</string>
     <string name="agent_blocked_link">Заблоковано відкриття не-вебпосилання: %1$s</string>
     <string name="agent_waiting_approval">Очікування вашого підтвердження…</string>
+    <string name="agent_step_confirmed">%1$s (підтверджено)</string>
+    <string name="agent_res_opened">Сторінку відкрито</string>
+    <string name="agent_res_went_back">Повернуто назад</string>
+    <string name="agent_res_no_back">Немає сторінки, на яку можна повернутися</string>
+    <string name="agent_res_unknown_op">Невідома операція</string>
+    <string name="agent_res_bad_args">Не вдалося прочитати аргументи</string>
+    <string name="agent_res_done">Готово</string>
+    <string name="agent_res_tool_no_reply">Інструмент сторінки не відповів</string>
+    <string name="agent_res_scrolled">Прокручено</string>
+    <string name="agent_res_form_sent">Форму «%1$s» надіслано</string>
+    <string name="agent_res_no_tools">На цій сторінці немає інструментів, якими може скористатися агент</string>
+    <string name="agent_res_tool_missing">На цій сторінці немає інструмента «%1$s»</string>
+    <string name="agent_res_element_missing">Елемент [%1$s] не знайдено (сторінка змінилася)</string>
+    <string name="agent_res_clicked">Натиснуто</string>
+    <string name="agent_res_typed">Текст введено</string>
+    <string name="agent_res_typed_enter">Текст введено та натиснуто Enter</string>
+    <string name="agent_res_not_select">Це не розкривний список</string>
+    <string name="agent_res_option_missing">Варіанта «%1$s» немає</string>
+    <string name="agent_res_selected">Вибрано «%1$s»</string>
+    <string name="agent_res_page_error">Помилка сторінки: %1$s</string>
 </resources>

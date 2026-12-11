@@ -426,7 +426,7 @@
     if (c.op === 'snapshot') return snapshot();
     if (c.op === 'scroll') {
       win.scrollBy(0, (c.down ? 1 : -1) * Math.round(win.innerHeight * 0.8));
-      return { ok: true, msg: 'スクロールしました' };
+      return { ok: true, code: 'scrolled' };
     }
     if (c.op === 'tool') {
       var reg = registry();
@@ -444,9 +444,9 @@
           }
         });
         if (typeof form.requestSubmit === 'function') form.requestSubmit(); else form.submit();
-        return { ok: true, msg: 'フォーム「' + c.name + '」を送りました' };
+        return { ok: true, code: 'form_sent', arg: c.name };
       }
-      if (!reg) return { ok: false, msg: 'ページの機能が見つかりません' };
+      if (!reg) return { ok: false, code: 'no_tools' };
       return { ok: true, token: reg.call(c.name, args) };
     }
     if (c.op === 'tool_result') {
@@ -454,12 +454,12 @@
       return r || { pending: true };
     }
     var el = findById(c.id);
-    if (!el) return { ok: false, msg: '[' + c.id + '] が見つかりません（ページが変わった）' };
+    if (!el) return { ok: false, code: 'element_missing', arg: String(c.id) };
     if (c.op === 'click') {
       prepare(el);
       if (el.tagName === 'A' && el.target) el.removeAttribute('target');
       el.click();
-      return { ok: true, msg: '押しました' };
+      return { ok: true, code: 'clicked' };
     }
     if (c.op === 'type') {
       prepare(el);
@@ -471,24 +471,24 @@
         nativeSetValue(el, c.text);
       }
       if (c.enter) pressEnter(el);
-      return { ok: true, msg: c.enter ? '入力して Enter を押しました' : '入力しました' };
+      return { ok: true, code: c.enter ? 'typed_enter' : 'typed' };
     }
     if (c.op === 'select') {
       prepare(el);
-      if (el.tagName !== 'SELECT') return { ok: false, msg: '選ぶ欄ではありません' };
+      if (el.tagName !== 'SELECT') return { ok: false, code: 'not_select' };
       var want = String(c.text || '').trim();
       var opt = Array.prototype.find.call(el.options, function (o) { return o.text.trim() === want || o.value === want; })
         || Array.prototype.find.call(el.options, function (o) { return o.text.indexOf(want) >= 0; });
-      if (!opt) return { ok: false, msg: '「' + want + '」という項目がありません' };
+      if (!opt) return { ok: false, code: 'option_missing', arg: want };
       nativeSetValue(el, opt.value);
-      return { ok: true, msg: '「' + opt.text.trim() + '」を選びました' };
+      return { ok: true, code: 'selected', arg: opt.text.trim() };
     }
-    return { ok: false, msg: '知らない操作です' };
+    return { ok: false, code: 'unknown_op' };
   }
 
   try {
     return call(nStringify, JSON, [run(cmd)]);
   } catch (e) {
-    return call(nStringify, JSON, [{ ok: false, msg: 'ページで失敗しました: ' + String(e && e.message || e).slice(0, 200) }]);
+    return call(nStringify, JSON, [{ ok: false, code: 'page_error', arg: String(e && e.message || e).slice(0, 200) }]);
   }
 })(__BIWA_CMD__);

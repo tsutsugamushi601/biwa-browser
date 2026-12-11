@@ -293,7 +293,7 @@
     <string name="confirm_delete_download">Удалить этот файл с устройства?</string>
     <string name="confirm_delete_download_list">Удалить этот файл из списка?</string>
     <plurals name="confirm_delete_multiple">
-        <item quantity="one">Удалить выбранный элемент?</item>
+        <item quantity="one">Удалить %d выбранный элемент?</item>
         <item quantity="few">Удалить выбранные элементы?</item>
         <item quantity="many">Удалить выбранные элементы?</item>
         <item quantity="other">Удалить выбранные элементы?</item>

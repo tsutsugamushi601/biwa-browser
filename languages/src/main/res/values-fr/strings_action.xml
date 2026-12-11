@@ -108,4 +108,5 @@
     <string name="action_reader_mode">Mode lecture</string>
     <string name="action_read_it_later">Lire plus tard</string>
     <string name="action_read_it_later_list">Liste Lire plus tard</string>
+    <string name="action_unknown">Action inconnue : %1$s</string>
 </resources>

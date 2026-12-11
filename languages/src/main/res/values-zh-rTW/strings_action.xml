@@ -108,4 +108,5 @@
     <string name="action_reader_mode">閱讀器模式</string>
     <string name="action_read_it_later">稍後閱讀</string>
     <string name="action_read_it_later_list">稍後閱讀清單</string>
+    <string name="action_unknown">未知操作：%1$s</string>
 </resources>

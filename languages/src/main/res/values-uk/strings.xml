@@ -294,7 +294,7 @@
     <string name="confirm_delete_download">Видалити цей файл із пристрою?</string>
     <string name="confirm_delete_download_list">Видалити цей файл зі списку?</string>
     <plurals name="confirm_delete_multiple">
-        <item quantity="one">Ви впевнені, що хочете видалити вибраний елемент?</item>
+        <item quantity="one">Ви впевнені, що хочете видалити %d вибраний елемент?</item>
         <item quantity="few">Ви впевнені, що хочете видалити вибрані елементи?</item>
         <item quantity="many">Ви впевнені, що хочете видалити вибрані елементи?</item>
         <item quantity="other">Ви впевнені, що хочете видалити вибрані елементи?</item>

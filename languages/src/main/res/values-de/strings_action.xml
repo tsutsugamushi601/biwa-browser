@@ -124,4 +124,5 @@
     <string name="action_read_it_later_list">Später-Lesen-Liste</string>
     <string name="action_closed_tab_list">Kürzlich geschlossene Reiter</string>
     <string name="action_all_rendering">Rendering-Modus (alle Reiter)</string>
+    <string name="action_unknown">Unbekannte Aktion: %1$s</string>
 </resources>

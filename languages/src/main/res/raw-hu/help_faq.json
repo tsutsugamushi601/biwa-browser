@@ -24,5 +24,6 @@
   "toolbar_scrolling_ans": "Felugró (\"toast\") üzetetet akarok megjeleníteni ha egy művelet végrehajtódik.",
   "toast": "Erre használhatod a <a href=\"action_list.html#toast\">Toast mutatása</a> akciót",
   "toast_ans": "Megváltoztattam a gyorsműveletek ikonját, de nem változott meg",
-  "speed_dial_icon": "A következő laptól kezdve meg fog változni.<br>Vagy változtasd meg úgy, hogy URL címet írsz be vagy navigálsz (pl könyvjelzőkre stb.)<br>Megj.: A lapfrissítéstől nem fog megváltozni!"
+  "speed_dial_icon": "A következő laptól kezdve meg fog változni.<br>Vagy változtasd meg úgy, hogy URL címet írsz be vagy navigálsz (pl könyvjelzőkre stb.)<br>Megj.: A lapfrissítéstől nem fog megváltozni!",
+  "speed_dial_icon_ans": "A következő új laptól kezdve fog megváltozni.<br>Vagy változtasd meg úgy, hogy beírsz egy URL-t és megnyitod (beleértve a könyvjelzőket stb.).<br>Megjegyzés: Az oldal frissítésével nem változik meg."
 }

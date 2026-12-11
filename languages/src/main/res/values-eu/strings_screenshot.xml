@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">Irudiaren formatua</string>
+    <string name="action_screenshot_format_png">PNG (garbia, fitxategi handiagoa)</string>
+    <string name="action_screenshot_format_jpeg">JPEG (fitxategi txikiagoa)</string>
+    <string name="action_screenshot_preview">Erakutsi aurrebista moztu, gorde edo partekatzeko</string>
+    <string name="screenshot_capturing">Pantaila-argazkia ateratzen…</string>
+    <string name="screenshot_saved">Pictures/BiwaBrowser karpetan gordeta</string>
+    <string name="screenshot_saved_parts">%d irudi gisa gordeta Pictures/BiwaBrowser karpetan</string>
+    <string name="screenshot_open">Ireki</string>
+    <string name="screenshot_failed">Ezin izan da pantaila-argazkia atera</string>
+    <string name="screenshot_save_failed">Ezin izan da pantaila-argazkia gorde</string>
+    <string name="screenshot_truncated">Orria oso luzea denez, goiko aldea bakarrik atera da</string>
+    <string name="screenshot_inner_scroll">Orri honek kutxa baten barruan egiten du korritzea; beraz, ikusgai dagoen zatia bakarrik atera da</string>
+    <string name="screenshot_part">%1$d. irudia, %2$d(e)tik</string>
+    <string name="screenshot_title">Pantaila-argazkia</string>
+    <string name="screenshot_save">Gorde</string>
+    <string name="screenshot_share">Partekatu</string>
+    <string name="screenshot_edit">Editatu</string>
+    <string name="screenshot_discard">Baztertu</string>
+    <string name="screenshot_reset_crop">Berrezarri</string>
+    <string name="screenshot_crop_hint">Arrastatu goiko eta beheko lerroak zer gorde aukeratzeko</string>
+    <string name="screenshot_no_editor">Ez dago irudiak editatzeko aplikaziorik</string>
+    <string name="screenshot_working">Prestatzen…</string>
+</resources>

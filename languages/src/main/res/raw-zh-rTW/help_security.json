@@ -1,0 +1,23 @@
+{
+  "title": "安全性設定",
+  "content_access": "允許存取 content",
+  "content_access_info": "允許存取以 content:// 開頭的 URL",
+  "local_file": "本機檔案存取設定",
+  "local_file_info_info": "允許存取以 file:// 開頭的 URL",
+  "local_file_info_disable": "停用",
+  "local_file_info_disable_info": "完全禁止存取。",
+  "local_file_info_sandbox": "在沙箱內啟用",
+  "local_file_info_sandbox_info": "僅允許存取外部儲存空間與 /data/data/org.biwa.browser/app_public_html 內的檔案。",
+  "local_file_info_enable": "啟用",
+  "local_file_info_enable_info": "允許存取所有可存取的路徑。",
+  "insecure": "https 頁面的不安全內容設定",
+  "insecure_info_info": "允許在 https 頁面中載入位於 http 上的指令碼與圖片等內容",
+  "insecure_info_never": "永不允許",
+  "insecure_info_never_info": "不載入不安全內容",
+  "insecure_info_compatibility": "相容模式",
+  "insecure_info_compatibility_info": "自動判斷是否載入<br>判斷標準可能會因 WebView/Chrome 的更新而改變",
+  "insecure_info_allow": "一律允許",
+  "insecure_info_allow_info": "載入所有內容",
+  "security_warn": "顯示安全性警告",
+  "security_warn_info": "當 SSL 憑證發生問題時顯示警告，並確認是否繼續載入。<br>若停用此項，將自動取消載入。"
+}

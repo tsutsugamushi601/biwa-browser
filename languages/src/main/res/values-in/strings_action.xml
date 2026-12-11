@@ -108,4 +108,5 @@
     <string name="action_reader_mode">Mode baca</string>
     <string name="action_read_it_later">Baca nanti</string>
     <string name="action_read_it_later_list">Daftar baca nanti</string>
+    <string name="action_unknown">Tindakan tidak dikenal: %1$s</string>
 </resources>

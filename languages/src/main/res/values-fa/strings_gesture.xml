@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">ورق زدن صفحه</string>
+    <string name="pref_page_turn_enable_summary">در لبهٔ کناری صفحه، کشیدن به پهلو را ادامه دهید تا صفحه ورق بخورد: کشیدن به راست برای بازگشت (در صفحهٔ اول، زبانه بسته می‌شود؛ آخرین زبانه به صفحهٔ خانه می‌رود)، به چپ برای جلو رفتن. هنگام روشن بودن، تندکشیدن متوقف می‌شود.</string>
+    <string name="pref_gesture_debug_overlay">نمایش محدوده‌های لمس (اشکال‌زدایی)</string>
+    <string name="pref_gesture_debug_overlay_summary">نشان می‌دهد هر ژست کجا پذیرفته می‌شود و چرا آخرین ژست اجرا شد یا نشد</string>
+    <string name="gesture_debug_qc">کنترل سریع</string>
+    <string name="gesture_debug_flick_edge">محدودهٔ شروع تندکشیدن</string>
+    <string name="gesture_debug_flick_anywhere">تندکشیدن: همه‌جا</string>
+    <string name="gesture_debug_flick_off">تندکشیدن: خاموش</string>
+    <string name="gesture_debug_flick_paused">تندکشیدن: متوقف (ورق زدن صفحه روشن است)</string>
+    <string name="gesture_debug_page_turn_on">ورق زدن صفحه: از لبهٔ صفحه به پهلو بکشید (راست = بازگشت، چپ = جلو)</string>
+    <string name="gesture_debug_flick_left">تندکشیدن به چپ: اجرا</string>
+    <string name="gesture_debug_flick_right">تندکشیدن به راست: اجرا</string>
+    <string name="gesture_debug_scrolled">اجرا نشد: صفحه به پهلو اسکرول شد</string>
+    <string name="gesture_debug_inner_scroll">اجرا نشد: بخشی درون صفحه به پهلو حرکت کرد</string>
+    <string name="gesture_debug_vertical">اجرا نشد: حرکت عمودی بیشتر از حرکت افقی بود</string>
+    <string name="gesture_debug_too_slow">اجرا نشد: خیلی کند (%1$d از %2$d px/s)</string>
+    <string name="gesture_debug_too_short">اجرا نشد: خیلی کوتاه (%1$d از %2$d px)</string>
+    <string name="gesture_debug_too_long">اجرا نشد: بیش از حد طول کشید (%1$d ms، سقف %2$d ms)</string>
+    <string name="gesture_debug_not_edge">اجرا نشد: از محدودهٔ سبز شروع نشد</string>
+    <string name="gesture_debug_qc_edge">اجرا نشد: از لبهٔ صفحه شروع شد که کنترل سریع را باز می‌کند</string>
+    <string name="gesture_debug_turn_back">ورق زدن صفحه: بازگشت</string>
+    <string name="gesture_debug_turn_close_tab">ورق زدن صفحه: بستن زبانه</string>
+    <string name="gesture_debug_turn_no_back">ورق زدن صفحه: صفحه‌ای برای بازگشت نیست</string>
+    <string name="gesture_debug_turn_forward">ورق زدن صفحه: جلو</string>
+    <string name="gesture_debug_turn_no_forward">ورق زدن صفحه: صفحه‌ای برای جلو رفتن نیست</string>
+    <string name="gesture_debug_turn_short">ورق زدن صفحه: لغو شد (%1$d%% مسیر تا خط)</string>
+    <string name="gesture_debug_turn_not_started">ورق زدن صفحه: شروع نشد (صفحه هنوز می‌توانست اسکرول شود یا خودش از کشیدن استفاده کرد)</string>
+</resources>

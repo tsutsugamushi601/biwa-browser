@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">تنظیمات</string>
+    <string name="action_tab_loop">چرخش زبانه‌ها</string>
+    <string name="action_action_cant_back">اقدام هنگام نبود سابقه</string>
+    <string name="action_finish_alert">نمایش هشدار</string>
+    <string name="action_finish_close_tab">بستن زبانه هنگام خروج</string>
+    <string name="action_action_cant_close_tab">اقدام روی آخرین زبانه</string>
+    <string name="action_select_menu">انتخاب منو</string>
+    <string name="action_target_tab">زبانه هدف</string>
+    <string-array name="action_start_activity_template">
+        <item>برنامه</item>
+        <item>میان‌بر</item>
+        <item>هم‌رسانی صفحه</item>
+        <item>باز کردن در برنامه دیگر</item>
+    </string-array>
+    <string name="action_start_activity_edit_intent">ویرایش intent</string>
+    <string name="action_start_activity_edit_url">ویرایش URL پرس‌وجو</string>
+    <string name="action_screenshot_all">گرفتن نماگرفت از کل صفحه</string>
+    <string name="action_mousepointer_backfinish">پایان هنگام فشردن دکمه بازگشت</string>
+    <string name="action_translate_from">از</string>
+    <string name="action_translate_to">به</string>
+    <string name="action_translate_auto_select">انتخاب خودکار</string>
+    <string name="action_translate_select_each">انتخاب در هر بار</string>
+    <string name="action_web_scroll_x_coordinate">مختصات X</string>
+    <string name="action_web_scroll_y_coordinate">مختصات Y</string>
+    <string name="action_web_scroll_x_y_zero">خطا: X یا Y نباید 0 باشد</string>
+    <string-array name="action_web_scroll_type_list">
+        <item>پیمایش سریع</item>
+        <item>پیمایش با رها کردن</item>
+    </string-array>
+    <string name="action_useragent_setting">تنظیمات UserAgent</string>
+    <string name="action_custom_setting">تنظیمات اقدام سفارشی</string>
+    <string name="action_start_activity_setting">تنظیمات Activity</string>
+    <string name="action_web_encode_setting">تنظیمات کدگذاری متن</string>
+    <string name="action_vibration_setting">مدت زمان (میلی‌ثانیه)</string>
+    <string name="action_auto_scroll_speed">سرعت پیمایش خودکار</string>
+    <string name="action_auto_scroll_speed_zero">خطا: سرعت نباید 0 باشد</string>
+    <string-array name="action_tab_list_pref">
+        <item>فهرست عمودی</item>
+        <item>فهرست عمودی معکوس</item>
+        <item>فهرست افقی</item>
+    </string-array>
+    <string-array name="action_tab_list_button">
+        <item>راست</item>
+        <item>چپ</item>
+    </string-array>
+    <string-array name="action_tab_list_last_tab">
+        <item>هیچ‌کدام</item>
+        <item>زبانه جدید</item>
+        <item>پایان</item>
+        <item>پایان با هشدار</item>
+    </string-array>
+    <string name="action_open_menu">موقعیت نمایش منو</string>
+    <string-array name="action_open_menu_list">
+        <item>چپ</item>
+        <item>وسط</item>
+        <item>راست</item>
+    </string-array>
+    <string name="action_bottom_search_bar">نمایش نوار جستجو در پایین</string>
+    <string name="show_toast">نمایش پیام کوتاه</string>
+    <string name="auto_close">بستن خودکار</string>
+    <string name="action_tab_list_pref">حالت فهرست برگه‌ها</string>
+    <string name="action_tab_list_button">جای دکمهٔ برگهٔ جدید</string>
+    <string name="action_tab_list_last_tab">رفتار هنگام بستن آخرین برگه</string>
+</resources>

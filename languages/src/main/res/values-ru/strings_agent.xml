@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">Произошёл сбой страницы, агент остановлен.</string>
     <string name="agent_blocked_link">Заблокирован переход по не-веб-ссылке: %1$s</string>
     <string name="agent_waiting_approval">Ожидание вашего подтверждения…</string>
+    <string name="agent_step_confirmed">%1$s (подтверждено)</string>
+    <string name="agent_res_opened">Страница открыта</string>
+    <string name="agent_res_went_back">Выполнен возврат</string>
+    <string name="agent_res_no_back">Нет страницы для возврата</string>
+    <string name="agent_res_unknown_op">Неизвестная операция</string>
+    <string name="agent_res_bad_args">Не удалось прочитать аргументы</string>
+    <string name="agent_res_done">Готово</string>
+    <string name="agent_res_tool_no_reply">Инструмент страницы не ответил</string>
+    <string name="agent_res_scrolled">Прокручено</string>
+    <string name="agent_res_form_sent">Форма «%1$s» отправлена</string>
+    <string name="agent_res_no_tools">На этой странице нет инструментов для агента</string>
+    <string name="agent_res_tool_missing">На этой странице нет инструмента «%1$s»</string>
+    <string name="agent_res_element_missing">Элемент [%1$s] не найден (страница изменилась)</string>
+    <string name="agent_res_clicked">Нажато</string>
+    <string name="agent_res_typed">Текст введён</string>
+    <string name="agent_res_typed_enter">Текст введён и нажата клавиша Enter</string>
+    <string name="agent_res_not_select">Это не раскрывающийся список</string>
+    <string name="agent_res_option_missing">Нет варианта «%1$s»</string>
+    <string name="agent_res_selected">Выбрано «%1$s»</string>
+    <string name="agent_res_page_error">Ошибка страницы: %1$s</string>
 </resources>

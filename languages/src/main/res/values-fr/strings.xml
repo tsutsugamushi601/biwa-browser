@@ -25,7 +25,7 @@
     <string name="confirm_delete_gesture">Supprimer ce geste ?</string>
     <string name="confirm_delete_search_url">Supprimer cette URL de recherche ?</string>
     <plurals name="confirm_delete_multiple">
-        <item quantity="one">Voulez-vous vraiment supprimer l\'élément sélectionné ?</item>
+        <item quantity="one">Voulez-vous vraiment supprimer %d élément sélectionné ?</item>
         <item quantity="other">Voulez-vous vraiment supprimer les éléments sélectionnés ?</item>
     </plurals>
     <string name="delete_history">Supprimer l\'historique</string>

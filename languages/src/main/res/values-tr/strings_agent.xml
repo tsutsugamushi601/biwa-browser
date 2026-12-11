@@ -25,4 +25,24 @@
     <string name="agent_renderer_gone">Sayfa çöktüğü için ajan durdu.</string>
     <string name="agent_blocked_link">Web dışı bağlantı açılması engellendi: %1$s</string>
     <string name="agent_waiting_approval">Onayınız bekleniyor…</string>
+    <string name="agent_step_confirmed">%1$s (onaylandı)</string>
+    <string name="agent_res_opened">Sayfa açıldı</string>
+    <string name="agent_res_went_back">Geri gidildi</string>
+    <string name="agent_res_no_back">Geri gidilecek sayfa yok</string>
+    <string name="agent_res_unknown_op">Bilinmeyen işlem</string>
+    <string name="agent_res_bad_args">Bağımsız değişkenler okunamadı</string>
+    <string name="agent_res_done">Tamamlandı</string>
+    <string name="agent_res_tool_no_reply">Sayfanın aracı yanıt vermedi</string>
+    <string name="agent_res_scrolled">Kaydırıldı</string>
+    <string name="agent_res_form_sent">“%1$s” formu gönderildi</string>
+    <string name="agent_res_no_tools">Bu sayfada ajanın kullanabileceği bir araç yok</string>
+    <string name="agent_res_tool_missing">Bu sayfada “%1$s” adlı bir araç yok</string>
+    <string name="agent_res_element_missing">[%1$s] bulunamadı (sayfa değişti)</string>
+    <string name="agent_res_clicked">Dokunuldu</string>
+    <string name="agent_res_typed">Metin girildi</string>
+    <string name="agent_res_typed_enter">Metin girildi ve Enter tuşuna basıldı</string>
+    <string name="agent_res_not_select">Bu bir açılır liste değil</string>
+    <string name="agent_res_option_missing">“%1$s” seçeneği yok</string>
+    <string name="agent_res_selected">“%1$s” seçildi</string>
+    <string name="agent_res_page_error">Sayfa hatası: %1$s</string>
 </resources>

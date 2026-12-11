@@ -1,0 +1,23 @@
+{
+  "title": "Paramètres de sécurité",
+  "content_access": "Autoriser l'accès au contenu",
+  "content_access_info": "Autoriser l'accès aux URL commençant par content://.",
+  "local_file": "Paramètres d'accès aux fichiers locaux",
+  "local_file_info_info": "Autoriser l'accès aux URL commençant par file://.",
+  "local_file_info_disable": "Désactiver",
+  "local_file_info_disable_info": "L'accès est totalement interdit.",
+  "local_file_info_sandbox": "Activer dans le bac à sable",
+  "local_file_info_sandbox_info": "Autoriser l'accès uniquement dans le stockage externe et /data/data/org.biwa.browser/app_public_html.",
+  "local_file_info_enable": "Activer",
+  "local_file_info_enable_info": "Autoriser l'accès à tous les chemins accessibles.",
+  "insecure": "Paramètres de contenu non sécurisé sur https",
+  "insecure_info_info": "Permet de charger des scripts, des images, etc. en http sur une page https.",
+  "insecure_info_never": "Ne jamais autoriser",
+  "insecure_info_never_info": "Ne charge pas le contenu.",
+  "insecure_info_compatibility": "Compatibilité",
+  "insecure_info_compatibility_info": "Décide automatiquement s'il faut charger.<br>Ce choix peut varier selon les mises à jour de WebView/Chrome.",
+  "insecure_info_allow": "Toujours autoriser",
+  "insecure_info_allow_info": "Charge tout le contenu.",
+  "security_warn": "Afficher les avertissements de sécurité",
+  "security_warn_info": "Affiche un avertissement en cas de problème avec le certificat SSL et vous demande si vous souhaitez poursuivre le chargement.<br>Si cette option est désactivée, le chargement est automatiquement annulé."
+}

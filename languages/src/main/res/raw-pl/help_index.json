@@ -1,0 +1,12 @@
+{
+  "help": "Pomoc ustawień Biwa Browser",
+  "comment": "Dziękujemy za korzystanie z przeglądarki Biwa Browser!<br>Mamy nadzieję, że ta pomoc będzie dla Ciebie przydatna.<br><br>",
+  "browser": "Ustawienia przeglądarki",
+  "page": "Ustawienia strony",
+  "privacy": "Ustawienia prywatności",
+  "ui": "Ustawienia interfejsu",
+  "action": "Ustawienia obsługi",
+  "action_list": "Lista akcji",
+  "regex": "Specyfikacja wzorców (symboli wieloznacznych)",
+  "faq": "FAQ"
+}
