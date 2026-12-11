@@ -11,6 +11,7 @@ name = "biwa_core"
 crate-type = ["cdylib", "lib"]
 
 [dependencies]
+biwa-i18n.workspace = true
 biwa-net.workspace = true
 biwa-adblock.workspace = true
 tokio.workspace = true

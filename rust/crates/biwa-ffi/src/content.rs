@@ -4,6 +4,7 @@
 //! 本文抽出・浄化・端末内検索の窓口（Kotlin へ見せる型と変換）。中身は biwa-content / biwa-rag。
 
 use biwa_content::ContentError;
+use biwa_i18n::tr;
 use biwa_net::NetError;
 use biwa_rag::RagError;
 
@@ -160,12 +161,18 @@ impl From<ContentError> for CoreError {
         match e {
             ContentError::NotReadable => CoreError::user(
                 UserFriendlyErrorCode::ContentNotReadable,
-                "このページから本文を見つけられませんでした",
+                tr!(
+                    "ffi_content_not_found",
+                    "このページから本文を見つけられませんでした"
+                ),
                 "元のページで読む",
             ),
             ContentError::TooLarge(_) => CoreError::user(
                 UserFriendlyErrorCode::ContentNotReadable,
-                "ページが大きすぎるため本文を取り出せませんでした",
+                tr!(
+                    "ffi_content_too_large",
+                    "ページが大きすぎるため本文を取り出せませんでした"
+                ),
                 "元のページで読む",
             ),
             ContentError::Rewrite(detail) => CoreError::internal(format!("sanitize: {detail}")),
@@ -179,17 +186,26 @@ impl From<RagError> for CoreError {
         match e {
             RagError::Net(NetError::Status(401 | 403)) => CoreError::user(
                 C::MissingApiKey,
-                "埋め込みの接続先で、API キーが無いか正しくありません",
+                tr!(
+                    "ffi_embed_auth",
+                    "埋め込みの接続先で、API キーが無いか正しくありません"
+                ),
                 "設定を開く",
             ),
             RagError::Net(NetError::Status(429)) => CoreError::user(
                 C::RateLimitedOrQuota,
-                "埋め込みの接続先の利用上限に達しました。しばらく待ってから試してください",
+                tr!(
+                    "ffi_embed_rate",
+                    "埋め込みの接続先の利用上限に達しました。しばらく待ってから試してください"
+                ),
                 "再試行",
             ),
             RagError::Net(NetError::Status(404)) => CoreError::user(
                 C::InvalidConfigJson,
-                "埋め込みの接続先が見つかりません（アドレスかモデル名が違うかもしれません）",
+                tr!(
+                    "ffi_embed_404",
+                    "埋め込みの接続先が見つかりません（アドレスかモデル名が違うかもしれません）"
+                ),
                 "設定を開く",
             ),
             RagError::Net(n) => n.into(),
@@ -198,13 +214,19 @@ impl From<RagError> for CoreError {
                 tracing::warn!("embedding response: {detail}");
                 CoreError::user(
                     C::ModelTimeoutOrError,
-                    "埋め込みの接続先から読めない応答が返りました（モデルの設定を確かめてください）",
+                    tr!(
+                        "ffi_embed_bad_response",
+                        "埋め込みの接続先から読めない応答が返りました（モデルの設定を確かめてください）"
+                    ),
                     "設定を開く",
                 )
             }
             RagError::EmbeddingModelChanged { .. } => CoreError::user(
                 C::InvalidConfigJson,
-                "意味で探すためのモデルが前と違います。保存済みの準備を作り直してください",
+                tr!(
+                    "ffi_embed_model_changed",
+                    "意味で探すためのモデルが前と違います。保存済みの準備を作り直してください"
+                ),
                 "作り直す",
             ),
             RagError::InvalidInput(detail) => CoreError::internal(format!("rag input: {detail}")),
@@ -219,6 +241,6 @@ impl From<RagError> for CoreError {
 pub(crate) fn notice(e: RagError) -> String {
     match CoreError::from(e) {
         CoreError::UserFacing { user_message, .. } => user_message,
-        CoreError::Cancelled => "取り消しました".to_owned(),
+        CoreError::Cancelled => tr!("ffi_cancelled", "取り消しました"),
     }
 }

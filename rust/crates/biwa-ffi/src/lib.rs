@@ -136,7 +136,7 @@ pub struct BiwaRustCore {
     rag: Arc<biwa_rag::RagStore>,
     ai: Arc<biwa_ai::AiEngine>,
     /// 起動時の知らせ（設定を初期状態に戻した等）。1回だけ渡す。
-    ai_notices: std::sync::Mutex<Vec<String>>,
+    ai_notices: std::sync::Mutex<Vec<biwa_i18n::Msg>>,
 }
 
 impl BiwaRustCore {
@@ -174,6 +174,16 @@ impl BiwaRustCore {
             ai: Arc::new(ai),
             ai_notices: std::sync::Mutex::new(ai_notices),
         }))
+    }
+
+    /// 画面の言語を入れる。`language` は AI へ伝える言語名（英語。例 "Spanish (es-ES)"）、
+    /// `messages` は番号 → 訳文（Android の文字列資源 core_<番号>）。起動時と言語が変わったときに呼ぶ。
+    pub fn set_ui_locale(
+        &self,
+        language: String,
+        messages: std::collections::HashMap<String, String>,
+    ) {
+        biwa_i18n::set_locale(&language, messages);
     }
 
     /// Rust コアの版。
@@ -537,7 +547,13 @@ impl BiwaRustCore {
             rag.set_synonym_groups(&parsed.groups)?;
             Ok(SynonymsReport {
                 groups: parsed.groups.len() as u32,
-                skipped: parsed.skipped.into_iter().map(|(line, reason)| format!("{line}行目: {reason}")).collect(),
+                skipped: parsed
+                    .skipped
+                    .into_iter()
+                    .map(|(line, reason)| {
+                        biwa_i18n::tr!("ffi_synonym_line", "%1$s行目: %2$s", line, reason)
+                    })
+                    .collect(),
             })
         }))
         .await
@@ -558,6 +574,9 @@ impl BiwaRustCore {
     /// 起動時の知らせ（設定が壊れていて初期状態に戻した等）。1回だけ返す。
     pub fn ai_take_notices(&self) -> Vec<String> {
         std::mem::take(&mut *self.ai_notices.lock().unwrap_or_else(|p| p.into_inner()))
+            .into_iter()
+            .map(|m| m.to_string())
+            .collect()
     }
 
     /// 設定の JSON 全体（鍵は入っていない。参照名だけ）。実機テストが中身を確かめるのに使う。

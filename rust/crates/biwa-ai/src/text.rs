@@ -3,6 +3,7 @@
 
 //! 指示文の差し込み・文字数の切り詰め・個人情報の伏せ字。
 
+use biwa_i18n::tr;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -65,7 +66,11 @@ pub fn char_count(s: &str) -> usize {
 /// 先頭から `max` 文字。
 pub fn head(s: &str, max: usize) -> String {
     match s.char_indices().nth(max) {
-        Some((i, _)) => format!("{}\n…（以下略）", &s[..i]),
+        Some((i, _)) => format!(
+            "{}\n{}",
+            &s[..i],
+            tr!("ai_text_rest_omitted", "…（以下略）")
+        ),
         None => s.to_owned(),
     }
 }
@@ -80,7 +85,12 @@ pub fn head_tail(s: &str, max: usize) -> String {
     let tail_n = max - head_n;
     let head_end = s.char_indices().nth(head_n).map_or(s.len(), |(i, _)| i);
     let tail_start = s.char_indices().nth(n - tail_n).map_or(s.len(), |(i, _)| i);
-    format!("{}\n…（中略）…\n{}", &s[..head_end], &s[tail_start..])
+    format!(
+        "{}\n{}\n{}",
+        &s[..head_end],
+        tr!("ai_text_middle_omitted", "…（中略）…"),
+        &s[tail_start..]
+    )
 }
 
 /// 複数の材料に文字数を割り振る（使い切らない分は他へ回す）。
@@ -144,17 +154,22 @@ fn luhn_ok(digits: &[u8]) -> bool {
 
 /// メールアドレス・電話番号・カード番号らしいものを伏せる。
 pub fn redact_pii(s: &str) -> String {
-    let s = email_re().replace_all(s, "[メールアドレス]");
+    let email = tr!("ai_redact_email", "[メールアドレス]");
+    let card = tr!("ai_redact_card", "[カード番号]");
+    let phone = tr!("ai_redact_phone", "[電話番号]");
+    let s = email_re().replace_all(s, regex::NoExpand(&email));
     let s = card_re().replace_all(&s, |c: &regex::Captures| {
         let m = &c[0];
         let digits: Vec<u8> = m.bytes().filter(u8::is_ascii_digit).map(|b| b - b'0').collect();
         if (13..=19).contains(&digits.len()) && luhn_ok(&digits) {
-            "[カード番号]".to_owned()
+            card.clone()
         } else {
             m.to_owned()
         }
     });
-    phone_re().replace_all(&s, "[電話番号]").into_owned()
+    phone_re()
+        .replace_all(&s, regex::NoExpand(&phone))
+        .into_owned()
 }
 
 /// 先頭の `max` 文字。切ったときは「…」を付ける（エラーの文などを短く見せる用）。
@@ -186,7 +201,11 @@ pub fn neutralize_md_images(s: &str) -> String {
     });
     let out = img.replace_all(s, |c: &regex::Captures| {
         let alt = c[1].trim();
-        if alt.is_empty() { "［画像］".to_owned() } else { format!("［画像：{alt}］") }
+        if alt.is_empty() {
+            tr!("ai_image_placeholder", "［画像］")
+        } else {
+            tr!("ai_image_placeholder_alt", "［画像：%1$s］", alt)
+        }
     });
     let out = tag.replace_all(&out, |c: &regex::Captures| format!("＜{}", &c[0][1..]));
     let out = refdef.replace_all(&out, "$1［$2］：$3");

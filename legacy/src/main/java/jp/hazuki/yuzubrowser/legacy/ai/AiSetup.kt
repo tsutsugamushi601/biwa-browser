@@ -354,7 +354,7 @@ internal object AiSetup {
             // 調べている間に画面が閉じたら、何も出さない
             if (activity.isFinishing || activity.isDestroyed) return@launch
             val recommended = recommendedModels(provider)
-            fun tagged(name: String, tag: Int) = "★ $name（${activity.getString(tag)}）"
+            fun tagged(name: String, tag: Int) = "★ " + activity.withNote(name, activity.getString(tag))
             val live = result.getOrNull().orEmpty()
             val (names, labels, title) = if (live.isNotEmpty()) {
                 // Ollama は "llama3.2:latest" の形で返すので、":" の前で比べる

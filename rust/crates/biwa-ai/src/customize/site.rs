@@ -4,6 +4,7 @@
 //! サイト別の見た目（CSS）とスクリプトの保存と、ページへ差し込む JS の組み立て。
 //! 保存は `data_dir/ai/site_rules.json`。読み込むたびに検査し直し、通らない物は捨てる。
 
+use biwa_i18n::tr;
 use serde::{Deserialize, Serialize};
 
 use super::check::{self, SitePattern};
@@ -98,9 +99,14 @@ impl SiteRules {
         let mut v = Vec::new();
         let mut risk = check::Assessment::new();
         for s in &self.styles {
-            let what = format!("見た目「{}」", s.label);
+            let what = tr!("cz_what_style_named", "見た目「%1$s」", s.label);
             if !check::valid_rule_id(&s.id) {
-                v.push(format!("{what}の ID「{}」の形が正しくありません", s.id));
+                v.push(tr!(
+                    "cz_rule_id_bad",
+                    "%1$sの ID「%2$s」の形が正しくありません",
+                    what,
+                    s.id
+                ));
             }
             if let Err(e) = check::check_matches(&what, &s.matches, &mut risk, check::RiskLevel::Medium) {
                 v.push(e);
@@ -110,9 +116,14 @@ impl SiteRules {
             }
         }
         for s in &self.scripts {
-            let what = format!("スクリプト「{}」", s.label);
+            let what = tr!("cz_what_script_named", "スクリプト「%1$s」", s.label);
             if !check::valid_rule_id(&s.id) {
-                v.push(format!("{what}の ID「{}」の形が正しくありません", s.id));
+                v.push(tr!(
+                    "cz_rule_id_bad",
+                    "%1$sの ID「%2$s」の形が正しくありません",
+                    what,
+                    s.id
+                ));
             }
             if let Err(e) = check::check_matches(&what, &s.matches, &mut risk, check::RiskLevel::Medium) {
                 v.push(e);
@@ -122,7 +133,11 @@ impl SiteRules {
             }
         }
         if self.len() > MAX_RULES {
-            v.push(format!("サイト別の見た目・スクリプトは合わせて {MAX_RULES} 個までです"));
+            v.push(tr!(
+                "cz_site_rules_max",
+                "サイト別の見た目・スクリプトは合わせて %1$s 個までです",
+                MAX_RULES
+            ));
         }
         v
     }

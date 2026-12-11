@@ -178,7 +178,11 @@ pub async fn call_tool(
     let r = guarded(server, cancel, async {
         let tools = c.list_all_tools().await.map_err(|e| classify(label, &e.to_string()))?;
         let Some(def) = tools.iter().find(|t| t.name == tool) else {
-            return Err(AiError::Tool(format!("「{tool}」が外部ツールの一覧にありません")));
+            return Err(AiError::Tool(biwa_i18n::tr!(
+                "ai_tool_not_listed",
+                "「%1$s」が外部ツールの一覧にありません",
+                tool
+            )));
         };
         let digest = tool_digest(def);
         if let Some(known) = server.tool_digests.get(tool)

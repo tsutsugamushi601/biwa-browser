@@ -59,11 +59,16 @@ impl EmbeddingConfig {
 
     pub fn validate(&self) -> Result<(), RagError> {
         if self.model.trim().is_empty() || self.endpoint.trim().is_empty() {
-            return Err(RagError::EmbeddingConfig("接続先とモデル名を入れてください".into()));
+            return Err(RagError::EmbeddingConfig(biwa_i18n::tr!(
+                "rag_embed_need_endpoint",
+                "接続先とモデル名を入れてください"
+            )));
         }
         if self.dimensions == 0 || self.dimensions > MAX_DIMENSIONS {
-            return Err(RagError::EmbeddingConfig(format!(
-                "次元は 1〜{MAX_DIMENSIONS} にしてください"
+            return Err(RagError::EmbeddingConfig(biwa_i18n::tr!(
+                "rag_embed_dimensions",
+                "次元は 1〜%1$s にしてください",
+                MAX_DIMENSIONS
             )));
         }
         Ok(())

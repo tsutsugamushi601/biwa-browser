@@ -3,6 +3,7 @@
 
 //! アクションを動かす（AI への問い合わせ・外部ツール・パイプライン）。
 
+use biwa_i18n::tr;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -121,7 +122,13 @@ impl AiEngine {
                         // 画面に出さない手順の会話は覚えない（続けて質問できない）
                         sub.output.allow_followup = false;
                     }
-                    events.status(&format!("{}/{}：{}", i + 1, n, sub.label));
+                    events.status(&tr!(
+                        "ai_status_pipeline_step",
+                        "%1$s/%2$s：%3$s",
+                        i + 1,
+                        n,
+                        sub.display_label()
+                    ));
                     let quiet = QuietWith(events);
                     let ev: &dyn RunEvents = if mode == OutputMode::PipeOnly { &quiet } else { events };
                     let (out, followup) = self.run_single(http, &cfg, &sub, &input, &vars, ev, cancel).await?;
@@ -181,22 +188,31 @@ impl AiEngine {
 
                 if action.guardrail.confirm_before_run {
                     let targets = chain_targets(&chain);
-                    let mut details = format!("送る量：約{}文字", text::char_count(&system) + text::char_count(&user));
-                    if ctx.tab_count > 0 {
-                        details.push_str(&format!("（タブ {} 枚分）", ctx.tab_count));
-                    }
+                    let chars = text::char_count(&system) + text::char_count(&user);
+                    let mut details = if ctx.tab_count > 0 {
+                        tr!(
+                            "ai_confirm_send_size_tabs",
+                            "送る量：約%1$s文字（タブ %2$s 枚分）",
+                            chars,
+                            ctx.tab_count
+                        )
+                    } else {
+                        tr!("ai_confirm_send_size", "送る量：約%1$s文字", chars)
+                    };
                     details.push_str("\n\n");
                     details.push_str(&text::head(&user, 400));
                     let req = ApprovalRequest {
                         request_id: String::new(),
                         action_id: action.id.clone(),
-                        title: action.label.clone(),
-                        message: action
-                            .guardrail
-                            .confirm_message
-                            .clone()
-                            .unwrap_or_else(|| format!("「{}」の内容をAIへ送ります。", action.label)),
-                        target: format!("AIの接続先：{targets}"),
+                        title: action.display_label(),
+                        message: action.display_confirm_message().unwrap_or_else(|| {
+                            tr!(
+                                "ai_confirm_send_llm",
+                                "「%1$s」の内容をAIへ送ります。",
+                                action.display_label()
+                            )
+                        }),
+                        target: tr!("ai_confirm_target_llm", "AIの接続先：%1$s", targets),
                         details,
                         risk: action.guardrail.risk,
                     };
@@ -223,7 +239,7 @@ impl AiEngine {
                     .mcp_servers
                     .get(server_id)
                     .ok_or_else(|| AiError::NotConfigured(server_id.clone()))?;
-                let label = server.name.clone().unwrap_or_else(|| server_id.clone());
+                let label = server.display_name(server_id);
                 if !server.configured() {
                     return Err(AiError::NotConfigured(label));
                 }
@@ -240,13 +256,21 @@ impl AiEngine {
                 let req = ApprovalRequest {
                     request_id: String::new(),
                     action_id: action.id.clone(),
-                    title: action.label.clone(),
-                    message: action
-                        .guardrail
-                        .confirm_message
-                        .clone()
-                        .unwrap_or_else(|| format!("外部ツール「{label}」へ次の内容を送ります。")),
-                    target: format!("外部ツール：{label}（{host}）／ツール：{tool_name}"),
+                    title: action.display_label(),
+                    message: action.display_confirm_message().unwrap_or_else(|| {
+                        tr!(
+                            "ai_confirm_send_mcp",
+                            "外部ツール「%1$s」へ次の内容を送ります。",
+                            label
+                        )
+                    }),
+                    target: tr!(
+                        "ai_confirm_target_mcp",
+                        "外部ツール：%1$s（%2$s）／ツール：%3$s",
+                        label,
+                        host,
+                        tool_name
+                    ),
                     details: preview_args(&args),
                     risk: action.guardrail.risk,
                 };
@@ -262,7 +286,11 @@ impl AiEngine {
                 if !server.tool_digests.contains_key(tool_name.as_str()) {
                     self.learn_tool_digest(server_id, &server.endpoint, tool_name, &out.digest);
                 }
-                let text = if out.text.trim().is_empty() { "完了しました".to_owned() } else { text::neutralize_md_images(&out.text) };
+                let text = if out.text.trim().is_empty() {
+                    tr!("ai_done", "完了しました")
+                } else {
+                    text::neutralize_md_images(&out.text)
+                };
                 Ok((text, false))
             }
             ActionSpec::Pipeline { .. } => Err(AiError::UnknownAction(format!("{} (nested pipeline)", action.id))),
@@ -284,8 +312,12 @@ impl AiEngine {
     ) -> Result<(String, String), AiError> {
         let mut first_err: Option<AiError> = None;
         for (i, (id, p)) in chain.iter().enumerate() {
-            let label = p.name.clone().unwrap_or_else(|| id.clone());
-            let key = p.secret_ref.as_ref().and_then(|r| secrets.get(r)).map(String::as_str);
+            let label = p.display_name(id);
+            let key = p
+                .secret_ref
+                .as_ref()
+                .and_then(|r| secrets.get(r))
+                .map(String::as_str);
             let mut emitted = false;
             let mut on_delta = |d: &str| {
                 emitted = true;
@@ -294,9 +326,14 @@ impl AiEngine {
             match llm::stream_chat(http, &label, p, key, system, turns, cancel, &mut on_delta).await {
                 Ok(t) => return Ok((id.clone(), t)),
                 Err(e) if !emitted && e.can_fall_back() && i + 1 < chain.len() => {
-                    let next = chain[i + 1].1.name.clone().unwrap_or_else(|| chain[i + 1].0.clone());
+                    let next = chain[i + 1].1.display_name(&chain[i + 1].0);
                     tracing::info!(from = %id, to = %chain[i + 1].0, "llm fallback: {e}");
-                    events.status(&format!("「{label}」が使えないため「{next}」に切り替えます"));
+                    events.status(&tr!(
+                        "ai_status_fallback",
+                        "「%1$s」が使えないため「%2$s」に切り替えます",
+                        label,
+                        next
+                    ));
                     first_err.get_or_insert(e);
                 }
                 Err(e) => {
@@ -374,9 +411,19 @@ impl AiEngine {
             .get(profile_id)
             .cloned()
             .ok_or_else(|| AiError::NotConfigured(profile_id.to_owned()))?;
-        let label = p.name.clone().unwrap_or_else(|| profile_id.to_owned());
-        let key = p.secret_ref.as_ref().and_then(|r| secrets.get(r)).map(String::as_str);
-        let turns = [Turn { role: Role::User, text: "「接続できました」とだけ日本語で答えてください。".into() }];
+        let label = p.display_name(profile_id);
+        let key = p
+            .secret_ref
+            .as_ref()
+            .and_then(|r| secrets.get(r))
+            .map(String::as_str);
+        let turns = [Turn {
+            role: Role::User,
+            text: format!(
+                "Reply with only the words \"Connected successfully\", written in {}.",
+                biwa_i18n::user_language()
+            ),
+        }];
         let mut p = p;
         p.max_output_tokens = Some(p.max_output_tokens.unwrap_or(64).min(64));
         let mut sink = |_: &str| true;
@@ -388,7 +435,12 @@ fn base_vars(input: &RunInput) -> HashMap<String, String> {
     let mut v = HashMap::new();
     v.insert("page.title".into(), input.page_title.clone());
     v.insert("page.url".into(), input.page_url.clone());
-    v.insert("selection".into(), input.selection.clone().unwrap_or_default());
+    // AI に答えさせる言語（端末の言語。Kotlin が set_ui_locale で渡す）
+    v.insert("user.language".into(), biwa_i18n::user_language());
+    v.insert(
+        "selection".into(),
+        input.selection.clone().unwrap_or_default(),
+    );
     v
 }
 
@@ -495,7 +547,7 @@ async fn build_context(
                     Ok(h) if !h.is_empty() => {
                         let mut out = String::new();
                         for s in h {
-                            out.push_str(&format!("- {}（{}）\n  {}\n", s.title, s.url, s.snippet.replace('\n', " ")));
+                            out.push_str(&format!("- {} ({})\n  {}\n", s.title, s.url, s.snippet.replace('\n', " ")));
                         }
                         parts.push((Slot::Rag, out));
                     }
@@ -580,7 +632,7 @@ fn preview_args(args: &serde_json::Map<String, serde_json::Value>) -> String {
             serde_json::Value::String(s) => s.clone(),
             other => other.to_string(),
         };
-        out.push_str(&format!("{k}：{}\n", text::head(&s, 300)));
+        out.push_str(&format!("{k}: {}\n", text::head(&s, 300)));
     }
     out
 }
@@ -606,18 +658,20 @@ fn fingerprint(action: &ActionDef, endpoints: &[&str]) -> String {
 pub(crate) fn host_of(endpoint: &str) -> String {
     reqwest::Url::parse(endpoint.trim())
         .ok()
-        .and_then(|u| u.host_str().map(|h| match u.port() {
-            Some(p) => format!("{h}:{p}"),
-            None => h.to_owned(),
-        }))
-        .unwrap_or_else(|| "（未設定）".into())
+        .and_then(|u| {
+            u.host_str().map(|h| match u.port() {
+                Some(p) => format!("{h}:{p}"),
+                None => h.to_owned(),
+            })
+        })
+        .unwrap_or_else(|| tr!("ai_host_unset", "（未設定）"))
 }
 
 fn chain_targets(chain: &[(String, LlmProfile)]) -> String {
     let mut names: Vec<String> = Vec::new();
     for (_, p) in chain {
         let n = if p.provider == crate::config::Provider::Sample {
-            "見本（送信なし）".to_owned()
+            tr!("ai_target_sample", "見本（送信なし）")
         } else {
             host_of(&p.endpoint)
         };
@@ -625,7 +679,11 @@ fn chain_targets(chain: &[(String, LlmProfile)]) -> String {
             names.push(n);
         }
     }
-    names.join("、予備：")
+    let mut it = names.into_iter();
+    let first = it.next().unwrap_or_default();
+    it.fold(first, |acc, n| {
+        tr!("ai_target_with_fallback", "%1$s、予備：%2$s", acc, n)
+    })
 }
 
 /// パイプラインの途中（画面に出さない手順）用: 文字は捨て、確認と状態は通す。

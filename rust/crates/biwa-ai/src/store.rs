@@ -3,6 +3,7 @@
 
 //! 設定の保存・読み込み・取り込み・書き出し。
 
+use biwa_i18n::tr;
 use std::collections::HashSet;
 use std::path::Path;
 use std::sync::OnceLock;
@@ -74,7 +75,7 @@ fn secret_like_re() -> &'static Regex {
 pub fn find_secret_like(json: &str) -> Option<String> {
     secret_like_re().find(json).map(|m| {
         let head: String = m.as_str().chars().take(6).collect();
-        format!("APIキーのような文字列（{head}…）が入っています。鍵は設定ファイルに入れられません。消してから取り込んでください")
+        tr!("ai_import_secret_like", "APIキーのような文字列（%1$s…）が入っています。鍵は設定ファイルに入れられません。消してから取り込んでください", head)
     })
 }
 
@@ -131,10 +132,13 @@ fn key_used_elsewhere(current: &BiwaConfig, r: &str, target: &str) -> bool {
 
 pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, ImportReport), ConfigIssues> {
     if json.len() > MAX_IMPORT_BYTES {
-        return Err(ConfigIssues(vec!["ファイルが大きすぎます（1MBまで）".into()]));
+        return Err(ConfigIssues(vec![tr!(
+            "ai_import_too_large",
+            "ファイルが大きすぎます（1MBまで）"
+        )]));
     }
     if json.trim().is_empty() {
-        return Err(ConfigIssues(vec!["中身が空です".into()]));
+        return Err(ConfigIssues(vec![tr!("ai_import_empty", "中身が空です")]));
     }
     if let Some(m) = find_secret_like(json) {
         return Err(ConfigIssues(vec![m]));
@@ -151,12 +155,22 @@ pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, Imp
     if let Some(v) = patch.schema_version
         && v != SCHEMA_VERSION
     {
-        return Err(ConfigIssues(vec![format!("schema_version は {SCHEMA_VERSION} だけ読めます（{v} でした）")]));
+        return Err(ConfigIssues(vec![tr!(
+            "ai_cfg_schema_version",
+            "schema_version は %1$s だけ読めます（%2$s でした）",
+            SCHEMA_VERSION,
+            v
+        )]));
     }
-    if patch.presets.is_empty() && patch.profiles.is_none() && patch.actions.is_empty() && patch.triggers.is_none() {
-        return Err(ConfigIssues(vec![
-            "取り込めるもの（presets・profiles・actions・triggers）が入っていません".into(),
-        ]));
+    if patch.presets.is_empty()
+        && patch.profiles.is_none()
+        && patch.actions.is_empty()
+        && patch.triggers.is_none()
+    {
+        return Err(ConfigIssues(vec![tr!(
+            "ai_import_nothing",
+            "取り込めるもの（presets・profiles・actions・triggers）が入っていません"
+        )]));
     }
 
     let mut cfg = current.clone();
@@ -175,8 +189,11 @@ pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, Imp
             if let Some(r) = p.secret_ref.clone()
                 && key_used_elsewhere(current, &r, &target)
             {
-                rep.warnings.push(format!(
-                    "AI の接続先「{id}」は、今ほかのサービスで使っている鍵「{r}」を別の送り先へ使おうとしていたので、鍵の指定を外しました（設定画面で入れ直してください）"
+                rep.warnings.push(tr!(
+                    "ai_import_llm_key_reuse",
+                    "AI の接続先「%1$s」は、今ほかのサービスで使っている鍵「%2$s」を別の送り先へ使おうとしていたので、鍵の指定を外しました（設定画面で入れ直してください）",
+                    id,
+                    r
                 ));
                 p.secret_ref = None;
             }
@@ -194,8 +211,11 @@ pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, Imp
             if let Some(r) = s.secret_ref.clone()
                 && key_used_elsewhere(current, &r, &target)
             {
-                rep.warnings.push(format!(
-                    "外部ツールの接続先「{id}」は、今ほかのサービスで使っている鍵「{r}」を別の送り先へ使おうとしていたので、鍵の指定を外しました（設定画面で入れ直してください）"
+                rep.warnings.push(tr!(
+                    "ai_import_mcp_key_reuse",
+                    "外部ツールの接続先「%1$s」は、今ほかのサービスで使っている鍵「%2$s」を別の送り先へ使おうとしていたので、鍵の指定を外しました（設定画面で入れ直してください）",
+                    id,
+                    r
                 ));
                 s.secret_ref = None;
             }
@@ -217,22 +237,34 @@ pub fn merge_import(current: &BiwaConfig, json: &str) -> Result<(BiwaConfig, Imp
             && let Some(p) = profile_id.as_deref()
             && !cfg.profiles.llm.contains_key(p)
         {
-            rep.warnings.push(format!("「{}」の AI の接続先「{p}」が無いので、既定の接続先を使います", a.label));
+            rep.warnings.push(tr!(
+                "ai_import_llm_missing",
+                "「%1$s」の AI の接続先「%2$s」が無いので、既定の接続先を使います",
+                a.label,
+                p
+            ));
             *profile_id = None;
         }
         if let ActionSpec::McpTool { server_id, .. } = &a.spec
             && !cfg.profiles.mcp_servers.contains_key(server_id)
         {
-            rep.warnings.push(format!("「{}」は外部ツールの接続先「{server_id}」が無いので取り込みませんでした", a.label));
+            rep.warnings.push(tr!(
+                "ai_import_mcp_missing",
+                "「%1$s」は外部ツールの接続先「%2$s」が無いので取り込みませんでした",
+                a.label,
+                server_id
+            ));
             rep.skipped += 1;
             continue;
         }
         if let ActionSpec::McpTool { server_id, tool_name, .. } = &a.spec
             && cfg.profiles.mcp_servers.get(server_id).is_some_and(|s| !s.tool_allowed(tool_name))
         {
-            rep.warnings.push(format!(
-                "「{}」のツール「{tool_name}」は「使ってよいツール」に入っていないため、設定で許可するまで動きません",
-                a.label
+            rep.warnings.push(tr!(
+                "ai_import_tool_not_allowed",
+                "「%1$s」のツール「%2$s」は「使ってよいツール」に入っていないため、設定で許可するまで動きません",
+                a.label,
+                tool_name
             ));
         }
         match cfg.actions.iter_mut().find(|x| x.id == a.id) {
@@ -280,7 +312,11 @@ fn prune_dangling(cfg: &mut BiwaConfig, warnings: &mut Vec<String>) -> u32 {
             ActionSpec::Pipeline { steps } => {
                 let ok = steps.iter().all(|s| known.contains(&s.action_id));
                 if !ok {
-                    warnings.push(format!("「{}」は手順のアクションが無いので外しました", a.label));
+                    warnings.push(tr!(
+                        "ai_import_pipeline_dropped",
+                        "「%1$s」は手順のアクションが無いので外しました",
+                        a.label
+                    ));
                 }
                 ok
             }
@@ -335,7 +371,11 @@ fn prune_dangling(cfg: &mut BiwaConfig, warnings: &mut Vec<String>) -> u32 {
     dropped.sort();
     dropped.dedup();
     if !dropped.is_empty() {
-        warnings.push(format!("無いアクションをボタン・プリセットから外しました: {}", dropped.join("、")));
+        warnings.push(tr!(
+            "ai_import_dangling_removed",
+            "無いアクションをボタン・プリセットから外しました: %1$s",
+            dropped.join(", ")
+        ));
     }
     removed
 }

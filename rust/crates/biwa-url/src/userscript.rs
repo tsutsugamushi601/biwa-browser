@@ -16,6 +16,7 @@
 //! `.tld` は「どのトップレベルドメインでも」（`example.tld` → `example.com` / `example.co.jp` など）。
 
 use crate::{compile, is_match, maybe_contains_url_scheme};
+use biwa_i18n::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum RunAt {
@@ -49,17 +50,25 @@ impl UserScriptHeader {
         let mut h = Self::default();
         let mut lines = data.lines();
         if !lines.next().is_some_and(|l| is_marker(l, "==UserScript==")) {
-            h.warnings.push("見出し（// ==UserScript==）がありません".to_owned());
+            h.warnings.push(tr!(
+                "us_no_header",
+                "見出し（// ==UserScript==）がありません"
+            ));
             return h;
         }
         for line in lines {
             match header_field(line) {
                 Some((field, value)) => h.read_field(field, value, line),
                 None if is_marker(line, "==/UserScript==") => return h,
-                None => h.warnings.push(format!("読めない行: {line}")),
+                None => h
+                    .warnings
+                    .push(tr!("us_bad_line", "読めない行: %1$s", line)),
             }
         }
-        h.warnings.push("見出しの終わり（// ==/UserScript==）がありません".to_owned());
+        h.warnings.push(tr!(
+            "us_no_header_end",
+            "見出しの終わり（// ==/UserScript==）がありません"
+        ));
         h
     }
 
@@ -94,7 +103,9 @@ impl UserScriptHeader {
                     self.push(match_pattern(v), true);
                 }
             }
-            _ => self.warnings.push(format!("知らない項目: {line}")),
+            _ => self
+                .warnings
+                .push(tr!("us_unknown_key", "知らない項目: %1$s", line)),
         }
     }
 
@@ -109,7 +120,12 @@ impl UserScriptHeader {
                     self.exclude_re.push(compiled);
                 }
             }
-            Err(e) => self.warnings.push(format!("読めないパターン {re}: {}", e.0)),
+            Err(e) => self.warnings.push(tr!(
+                "us_bad_pattern",
+                "読めないパターン %1$s: %2$s",
+                re,
+                e.0
+            )),
         }
     }
 

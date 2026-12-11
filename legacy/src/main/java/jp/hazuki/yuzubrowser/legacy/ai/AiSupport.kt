@@ -17,6 +17,7 @@
 package jp.hazuki.yuzubrowser.legacy.ai
 
 import android.content.Context
+import android.icu.text.ListFormatter
 import android.graphics.Color
 import android.view.Gravity
 import android.view.View
@@ -188,11 +189,24 @@ internal fun CoreException.toProblem(): AiProblem? = when (this) {
     is CoreException.Cancelled -> null
 }
 
+/** 箇条書きの1行（日本語「・文」、英語「• text」など。languages の strings_ai_format.xml）。 */
+internal fun Context.bulletLine(text: String): String = getString(R.string.ai_fmt_bullet, text)
+
+/** 「名前（補足）」の形（英語などは "name (note)"）。 */
+internal fun Context.withNote(main: String, note: String): String = getString(R.string.ai_fmt_with_note, main, note)
+
+/** 並びを画面の言語の書き方でつなぐ（日本語「A、B、C」、英語「A, B, and C」）。 */
+internal fun Context.joinedList(items: List<String>): String =
+    ListFormatter.getInstance(resources.configuration.locales[0]).format(items)
+
 /**
  * AI の返す Markdown を、画面でそのまま読める形にする（見出し・太字・箇条書きだけ）。
  * リンクや画像は開かない・読み込まない（外の画像を勝手に取りに行かないため）。
  */
-internal fun markdownToSpanned(md: String): Spanned {
+internal fun markdownToSpanned(md: String, context: Context? = null): Spanned {
+    // 箇条書きの印・リンクの「文字（URL）」は、画面の言語の書き方で（context が無ければ日本語の書き方）
+    val bullet = context?.bulletLine("") ?: "・"
+    val withNote: (String, String) -> String = { a, b -> context?.withNote(a, b) ?: "$a（$b）" }
     val out = SpannableStringBuilder()
     for ((i, raw) in md.lines().withIndex()) {
         if (i > 0) out.append('\n')
@@ -201,7 +215,7 @@ internal fun markdownToSpanned(md: String): Spanned {
         val start = out.length
         when {
             heading != null -> {
-                appendInline(out, heading.groupValues[2])
+                appendInline(out, heading.groupValues[2], withNote)
                 out.setSpan(StyleSpan(Typeface.BOLD), start, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                 if (heading.groupValues[1].length <= 2) {
                     out.setSpan(RelativeSizeSpan(1.15f), start, out.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -210,10 +224,10 @@ internal fun markdownToSpanned(md: String): Spanned {
             Regex("^\\s*[-*+]\\s+").containsMatchIn(line) -> {
                 val indent = line.takeWhile { it == ' ' }.length / 2
                 line = line.replaceFirst(Regex("^\\s*[-*+]\\s+"), "")
-                out.append("  ".repeat(indent)).append("・")
-                appendInline(out, line)
+                out.append("  ".repeat(indent)).append(bullet)
+                appendInline(out, line, withNote)
             }
-            else -> appendInline(out, line)
+            else -> appendInline(out, line, withNote)
         }
     }
     return out
@@ -226,11 +240,11 @@ internal fun markdownToSpanned(md: String): Spanned {
 private val MD_LINK = Regex("!?\\[([^\\]\\n]*)]\\(((?:[^()\\s]|\\([^()\\s]*\\))+)(?:\\s+\"[^\"\\n]*\")?\\)")
 
 /** `**太字**` だけを太字にし、`[文字](URL)` は「文字（URL）」にする。 */
-private fun appendInline(out: SpannableStringBuilder, text: String) {
+private fun appendInline(out: SpannableStringBuilder, text: String, withNote: (String, String) -> String) {
     val t = text.replace(MD_LINK) { m ->
         val label = m.groupValues[1]
         val url = m.groupValues[2]
-        if (label.isBlank()) url else "$label（$url）"
+        if (label.isBlank()) url else withNote(label, url)
     }
     var rest = t
     while (true) {

@@ -4,6 +4,7 @@
 //! 広告ブロックの窓口（Kotlin へ見せる型と変換）。中身は biwa-adblock。
 
 use biwa_adblock::{AdblockError, BuildReport, CosmeticResult, ListInfo, NetworkVerdict};
+use biwa_i18n::tr;
 
 use crate::error::{CoreError, UserFriendlyErrorCode};
 
@@ -133,12 +134,19 @@ impl From<AdblockError> for CoreError {
             AdblockError::Net(n) => n.into(),
             AdblockError::InvalidKey(k) => CoreError::user(
                 UserFriendlyErrorCode::InvalidConfigJson,
-                format!("フィルタ一覧の名前が正しくありません（{k}）"),
+                tr!(
+                    "ffi_adblock_bad_key",
+                    "フィルタ一覧の名前が正しくありません（%1$s）",
+                    k
+                ),
                 "設定を開く",
             ),
             AdblockError::NotAFilterList => CoreError::user(
                 UserFriendlyErrorCode::InvalidConfigJson,
-                "このアドレスはフィルタの一覧ではありません（Web ページが返ってきました）",
+                tr!(
+                    "ffi_adblock_not_list",
+                    "このアドレスはフィルタの一覧ではありません（Web ページが返ってきました）"
+                ),
                 "アドレスを確かめる",
             ),
             AdblockError::Io(io) => CoreError::internal(format!("adblock io: {io}")),

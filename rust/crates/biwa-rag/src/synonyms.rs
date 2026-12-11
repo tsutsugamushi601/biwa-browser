@@ -63,17 +63,39 @@ pub fn parse_text(text: &str) -> SynonymText {
             }
         }
         if terms.len() < 2 {
-            skipped.push((no, "語が2つ以上ありません".to_owned()));
+            skipped.push((
+                no,
+                biwa_i18n::tr!("rag_syn_too_few", "語が2つ以上ありません"),
+            ));
         } else if terms.len() > MAX_TERMS_PER_GROUP {
-            skipped.push((no, format!("語が多すぎます（{MAX_TERMS_PER_GROUP}個まで）")));
+            skipped.push((
+                no,
+                biwa_i18n::tr!(
+                    "rag_syn_too_many_terms",
+                    "語が多すぎます（%1$s個まで）",
+                    MAX_TERMS_PER_GROUP
+                ),
+            ));
         } else if let Some(t) = terms.iter().find(|t| t.chars().count() > MAX_TERM_CHARS) {
             let head: String = t.chars().take(12).collect();
             skipped.push((
                 no,
-                format!("「{head}…」が長すぎます（{MAX_TERM_CHARS}文字まで）"),
+                biwa_i18n::tr!(
+                    "rag_syn_term_too_long",
+                    "「%1$s…」が長すぎます（%2$s文字まで）",
+                    head,
+                    MAX_TERM_CHARS
+                ),
             ));
         } else if groups.len() >= MAX_GROUPS {
-            skipped.push((no, format!("組が多すぎます（{MAX_GROUPS}組まで）")));
+            skipped.push((
+                no,
+                biwa_i18n::tr!(
+                    "rag_syn_too_many_groups",
+                    "組が多すぎます（%1$s組まで）",
+                    MAX_GROUPS
+                ),
+            ));
         } else {
             groups.push(terms);
         }

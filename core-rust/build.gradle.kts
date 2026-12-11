@@ -125,6 +125,8 @@ val rustlsPlatformVerifierVersion: Provider<String> =
     }
 
 dependencies {
+    // Rust コアが画面に出す文の訳（strings_core.xml）
+    implementation(project(":languages"))
     implementation(Libs.flatbuffers)
     implementation(Libs.kotlin_coroutines)
     implementation(Libs.kotlin_coroutines_android)

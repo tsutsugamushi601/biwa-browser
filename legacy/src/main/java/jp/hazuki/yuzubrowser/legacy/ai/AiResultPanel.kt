@@ -193,7 +193,7 @@ internal class AiResultPanel(
 
     private fun render() {
         if (closed) return
-        textView.text = markdownToSpanned(raw.toString())
+        textView.text = markdownToSpanned(raw.toString(), context)
         textView.post {
             if (closed) return@post
             if (textView.height > maxTextHeight && scroll.layoutParams.height != maxTextHeight) {

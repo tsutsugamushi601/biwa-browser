@@ -19,6 +19,7 @@ pub mod prompt;
 pub mod sample;
 pub mod snapshot;
 
+use biwa_i18n::tr;
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
@@ -101,21 +102,56 @@ impl AgentAction {
                 .unwrap_or_default()
         };
         match self {
-            Self::Click { id } => format!("[{id}]「{}」を押す", label(id)),
-            Self::Type { id, text, enter } => format!(
-                "[{id}]「{}」に「{}」と入れる{}",
-                label(id),
-                text::head(text, 60),
-                if *enter { "（Enter で送る）" } else { "" }
-            ),
-            Self::Select { id, value, .. } => format!("[{id}]「{}」で「{}」を選ぶ", label(id), text::head(value, 60)),
-            Self::Scroll { down } => if *down { "下へスクロール" } else { "上へスクロール" }.into(),
-            Self::Navigate { url } => format!("{} を開く", text::head(url, 120)),
-            Self::Back => "前のページに戻る".into(),
-            Self::CallTool { name, args_json } => {
-                format!("ページの機能「{name}」を使う（{}）", text::head(args_json, 120))
+            Self::Click { id } => tr!("ai_agent_do_click", "[%1$s]「%2$s」を押す", id, label(id)),
+            Self::Type { id, text, enter } => {
+                let t = text::head(text, 60);
+                if *enter {
+                    tr!(
+                        "ai_agent_do_type_send",
+                        "[%1$s]「%2$s」に「%3$s」と入れる（Enter で送る）",
+                        id,
+                        label(id),
+                        t
+                    )
+                } else {
+                    tr!(
+                        "ai_agent_do_type",
+                        "[%1$s]「%2$s」に「%3$s」と入れる",
+                        id,
+                        label(id),
+                        t
+                    )
+                }
             }
-            Self::Done { .. } => "終える".into(),
+            Self::Select { id, value, .. } => {
+                tr!(
+                    "ai_agent_do_select",
+                    "[%1$s]「%2$s」で「%3$s」を選ぶ",
+                    id,
+                    label(id),
+                    text::head(value, 60)
+                )
+            }
+            Self::Scroll { down } => {
+                if *down {
+                    tr!("ai_agent_do_scroll_down", "下へスクロール")
+                } else {
+                    tr!("ai_agent_do_scroll_up", "上へスクロール")
+                }
+            }
+            Self::Navigate { url } => {
+                tr!("ai_agent_do_navigate", "%1$s を開く", text::head(url, 120))
+            }
+            Self::Back => tr!("ai_agent_do_back", "前のページに戻る"),
+            Self::CallTool { name, args_json } => {
+                tr!(
+                    "ai_agent_do_call_tool",
+                    "ページの機能「%1$s」を使う（%2$s）",
+                    name,
+                    text::head(args_json, 120)
+                )
+            }
+            Self::Done { .. } => tr!("ai_agent_do_done", "終える"),
         }
     }
 }
@@ -254,8 +290,12 @@ impl AiEngine {
         if goal.is_empty() {
             return Err(AiError::NothingToSend("goal".into()));
         }
-        let origin = origin_of(start_url)
-            .ok_or_else(|| AiError::Agent("エージェントは http・https のページでだけ使えます".into()))?;
+        let origin = origin_of(start_url).ok_or_else(|| {
+            AiError::Agent(tr!(
+                "ai_agent_http_only",
+                "エージェントは http・https のページでだけ使えます"
+            ))
+        })?;
         let cfg = self.config();
         let first = cfg.resolve_llm_profile_id(None).ok_or_else(|| AiError::NotConfigured("AI".into()))?;
         let chain = cfg.llm_chain(&first);
@@ -327,11 +367,17 @@ impl AiEngine {
             approved: None,
         };
         if s.done {
-            out.message = "このエージェントはもう終わっています".into();
+            out.message = tr!(
+                "ai_agent_already_done",
+                "このエージェントはもう終わっています"
+            );
             return Ok(out);
         }
         if let Some(d) = s.pending.take() {
-            s.history.push(HistoryItem { description: d, result: "結果不明".into() });
+            s.history.push(HistoryItem {
+                description: d,
+                result: "result unknown".into(),
+            });
         }
         let stop = |s: &mut Session, mut out: AgentStep, why: &str| {
             s.done = true;
@@ -343,22 +389,49 @@ impl AiEngine {
 
         // 3. オリジン固定: 許していないサイトへ移っていたら、続けるか人に聞く
         let Some(here) = origin_of(&page.url) else {
-            return stop(&mut s, out, "http・https 以外のページに移ったため止めました");
+            return stop(
+                &mut s,
+                out,
+                &tr!(
+                    "ai_agent_stop_non_http",
+                    "http・https 以外のページに移ったため止めました"
+                ),
+            );
         };
         if !s.allowed.contains(&here) {
-            let desc = format!("ページが {here} へ移りました。このサイトで続ける");
+            let desc = tr!(
+                "ai_agent_moved_continue",
+                "ページが %1$s へ移りました。このサイトで続ける",
+                here
+            );
             let ok = self
                 .agent_confirm(&s, RiskKind::CrossOrigin, &here, &here, &desc, "", events, cancel)
                 .await?;
             if !ok {
-                return stop(&mut s, out, &format!("許可していないサイト（{here}）へ移ったため止めました"));
+                return stop(
+                    &mut s,
+                    out,
+                    &tr!(
+                        "ai_agent_stop_other_site",
+                        "許可していないサイト（%1$s）へ移ったため止めました",
+                        here
+                    ),
+                );
             }
             s.allowed.push(here.clone());
         }
 
         // 4. 回数の上限
         if s.step >= MAX_STEPS {
-            return stop(&mut s, out, &format!("手順の上限（{MAX_STEPS}回）に達したため止めました"));
+            return stop(
+                &mut s,
+                out,
+                &tr!(
+                    "ai_agent_stop_max_steps",
+                    "手順の上限（%1$s回）に達したため止めました",
+                    MAX_STEPS
+                ),
+            );
         }
         s.step += 1;
         out.step_index = s.step;
@@ -368,8 +441,13 @@ impl AiEngine {
         let (thought, action) = if let Some(next) = scripted {
             s.cursor += 1;
             match next {
-                Some(a) => ("見本の手順".to_owned(), a),
-                None => ("見本の手順が終わりました".to_owned(), AgentAction::Done { answer: sample::summary(&page) }),
+                Some(a) => (tr!("ai_agent_sample_step", "見本の手順"), a),
+                None => (
+                    tr!("ai_agent_sample_done", "見本の手順が終わりました"),
+                    AgentAction::Done {
+                        answer: sample::summary(&page),
+                    },
+                ),
             }
         } else {
             let user = prompt::user_prompt(&prompt::PromptInput {
@@ -381,8 +459,15 @@ impl AiEngine {
                 history: &s.history,
                 page: &page,
             });
-            events.status(&format!("{}/{}：次の操作を考えています", s.step, MAX_STEPS));
-            let reply = planner.plan(prompt::SYSTEM_PROMPT, &user, cancel).await?;
+            events.status(&tr!(
+                "ai_agent_thinking",
+                "%1$s/%2$s：次の操作を考えています",
+                s.step,
+                MAX_STEPS
+            ));
+            let reply = planner
+                .plan(&prompt::system_prompt(), &user, cancel)
+                .await?;
             match prompt::parse_reply(&reply) {
                 Ok(r) => {
                     s.unreadable = 0;
@@ -392,14 +477,24 @@ impl AiEngine {
                     tracing::warn!("{e}");
                     s.unreadable += 1;
                     if s.unreadable >= MAX_UNREADABLE {
-                        return stop(&mut s, out, "AIの返事が読めなかったため止めました（モデルを替えると直ることがあります）");
+                        return stop(
+                            &mut s,
+                            out,
+                            &tr!(
+                                "ai_agent_stop_unreadable",
+                                "AIの返事が読めなかったため止めました（モデルを替えると直ることがあります）"
+                            ),
+                        );
                     }
                     s.history.push(HistoryItem {
-                        description: "（返事が JSON 1つになっていなかった）".into(),
-                        result: "決まった形の JSON を1つだけ返してください".into(),
+                        description: "(your reply was not a single JSON object)".into(),
+                        result: "Return exactly one JSON object in the required format".into(),
                     });
                     out.status = StepStatus::Blocked;
-                    out.message = "AIの返事が読めませんでした。もう一度聞きます".into();
+                    out.message = tr!(
+                        "ai_agent_unreadable_retry",
+                        "AIの返事が読めませんでした。もう一度聞きます"
+                    );
                     return Ok(out);
                 }
             }
@@ -411,7 +506,12 @@ impl AiEngine {
             s.done = true;
             out.status = StepStatus::Finished;
             let a = clean_text(answer, 6_000);
-            out.message = text::neutralize_md_images(if a.is_empty() { "終わりました" } else { &a });
+            let a = if a.is_empty() {
+                tr!("ai_agent_finished", "終わりました")
+            } else {
+                a
+            };
+            out.message = text::neutralize_md_images(&a);
             out.action = Some(action);
             return Ok(out);
         }
@@ -420,7 +520,11 @@ impl AiEngine {
         let sig = action.signature(&page);
         let seen = s.signatures.iter().filter(|x| **x == sig).count();
         if s.signatures.last() == Some(&sig) || seen >= 2 {
-            return stop(&mut s, out, "同じ操作を繰り返したため止めました");
+            return stop(
+                &mut s,
+                out,
+                &tr!("ai_agent_stop_repeat", "同じ操作を繰り返したため止めました"),
+            );
         }
         s.signatures.push(sig);
 
@@ -431,8 +535,16 @@ impl AiEngine {
                 events.agent_action(action.kind(), &AgentRisk::Safe);
             }
             Verdict::Block { reason } => {
-                events.agent_action(action.kind(), &AgentRisk::Blocked { reason: reason.clone() });
-                s.history.push(HistoryItem { description: brief, result: format!("安全のため止められました: {reason}") });
+                events.agent_action(
+                    action.kind(),
+                    &AgentRisk::Blocked {
+                        reason: reason.clone(),
+                    },
+                );
+                s.history.push(HistoryItem {
+                    description: brief,
+                    result: format!("Blocked for safety: {reason}"),
+                });
                 out.status = StepStatus::Blocked;
                 out.message = reason;
                 out.action = Some(action);
@@ -447,7 +559,7 @@ impl AiEngine {
                     .agent_confirm(&s, kind, &target_origin, &here, &out.description, &out.thought, events, cancel)
                     .await?;
                 if !ok {
-                    return stop(&mut s, out, "確認で「キャンセル」が選ばれたため止めました");
+                    return stop(&mut s, out, &tr!("ai_agent_stop_user_cancel", "確認で「キャンセル」が選ばれたため止めました"));
                 }
                 if kind == RiskKind::CrossOrigin && !s.allowed.contains(&target_origin) {
                     s.allowed.push(target_origin);
@@ -474,15 +586,30 @@ impl AiEngine {
         events: &dyn RunEvents,
         cancel: &CancellationToken,
     ) -> Result<bool, AiError> {
-        let mut details = format!("操作：{description}\n今のページ：{here}\n開始したサイト：{}", s.start_origin);
+        let mut details = tr!(
+            "ai_agent_confirm_details",
+            "操作：%1$s\n今のページ：%2$s\n開始したサイト：%3$s",
+            description,
+            here,
+            s.start_origin
+        );
         if !thought.is_empty() {
-            details.push_str(&format!("\n\nAIの説明（ページの文に影響されている恐れがあります）：{thought}"));
+            details.push_str("\n\n");
+            details.push_str(&tr!(
+                "ai_agent_confirm_thought",
+                "AIの説明（ページの文に影響されている恐れがあります）：%1$s",
+                thought
+            ));
         }
         let req = ApprovalRequest {
             request_id: String::new(),
             action_id: "agent".into(),
-            title: "エージェント".into(),
-            message: format!("エージェントが「{}」をしようとしています。続けてよいですか。", kind.label()),
+            title: tr!("ai_agent_title", "エージェント"),
+            message: tr!(
+                "ai_agent_confirm_message",
+                "エージェントが「%1$s」をしようとしています。続けてよいですか。",
+                kind.label()
+            ),
             target: target_origin.to_owned(),
             details,
             risk: if kind.destructive() { Risk::Destructive } else { Risk::ExternalWrite },
@@ -496,12 +623,27 @@ impl AiEngine {
 
     /// 実行した結果を返す（次の手を考える材料。ページ由来の文字はデータとして扱われる）。
     pub fn agent_report(&self, session_id: &str, ok: bool, result: &str) -> Result<(), AiError> {
-        let arc = self.agents.get(session_id).ok_or_else(|| AiError::NothingToSend("agent".into()))?;
-        let mut s = arc.try_lock().map_err(|_| AiError::Agent("エージェントが次の手を考えている途中です".into()))?;
-        let description = s.pending.take().unwrap_or_else(|| "（操作）".into());
+        let arc = self
+            .agents
+            .get(session_id)
+            .ok_or_else(|| AiError::NothingToSend("agent".into()))?;
+        let mut s = arc.try_lock().map_err(|_| {
+            AiError::Agent(tr!(
+                "ai_agent_busy",
+                "エージェントが次の手を考えている途中です"
+            ))
+        })?;
+        let description = s.pending.take().unwrap_or_else(|| "(action)".into());
         let r = clean_text(result, 1_500);
-        let result = format!("{}{}{r}", if ok { "成功" } else { "失敗" }, if r.is_empty() { "" } else { ": " });
-        s.history.push(HistoryItem { description, result });
+        let result = format!(
+            "{}{}{r}",
+            if ok { "succeeded" } else { "failed" },
+            if r.is_empty() { "" } else { ": " }
+        );
+        s.history.push(HistoryItem {
+            description,
+            result,
+        });
         Ok(())
     }
 

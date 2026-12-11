@@ -3,6 +3,7 @@
 
 //! Kotlin へ返すエラー。技術的な詳しさではなく「何が起きたか」と「次に押すボタン」を返す。
 
+use biwa_i18n::tr;
 use biwa_net::NetError;
 
 /// 画面での案内の出し分けに使う種類。
@@ -56,7 +57,7 @@ impl CoreError {
         tracing::error!("internal error: {detail}");
         Self::user(
             UserFriendlyErrorCode::InternalError,
-            "内部でエラーが起きました",
+            biwa_i18n::tr!("ffi_internal", "内部でエラーが起きました"),
             "再試行",
         )
     }
@@ -69,32 +70,45 @@ impl From<NetError> for CoreError {
         match e {
             NetError::InvalidUrl(_) => Self::user(
                 C::InvalidUrl,
-                "アドレスの形が正しくありません",
+                tr!("ffi_net_invalid_url", "アドレスの形が正しくありません"),
                 "アドレスを確かめる",
             ),
             NetError::Tls(_) => Self::user(
                 C::InsecureConnection,
-                "安全な接続を確かめられませんでした（証明書に問題があります）",
+                tr!(
+                    "ffi_net_tls",
+                    "安全な接続を確かめられませんでした（証明書に問題があります）"
+                ),
                 "外部ブラウザで開く",
             ),
             NetError::Timeout => Self::user(
                 C::NetworkOffline,
-                "時間内に応答がありませんでした",
+                tr!("ffi_net_timeout", "時間内に応答がありませんでした"),
                 "再試行",
             ),
             NetError::Status(code) => Self::user(
                 C::NetworkOffline,
-                format!("サーバーがエラーを返しました（{code}）。アドレスが変わったかもしれません"),
+                tr!(
+                    "ffi_net_status",
+                    "サーバーがエラーを返しました（%1$s）。アドレスが変わったかもしれません",
+                    code
+                ),
                 "再試行",
             ),
             NetError::TooLarge => Self::user(
                 C::NetworkOffline,
-                "データが大きすぎるため受け取りをやめました",
+                tr!(
+                    "ffi_net_too_large",
+                    "データが大きすぎるため受け取りをやめました"
+                ),
                 "アドレスを確かめる",
             ),
             NetError::Connect(_) | NetError::Other(_) => Self::user(
                 C::NetworkOffline,
-                "つながりませんでした。通信の状態を確かめてください",
+                tr!(
+                    "ffi_net_connect",
+                    "つながりませんでした。通信の状態を確かめてください"
+                ),
                 "再試行",
             ),
             NetError::Build(detail) => Self::internal(detail),

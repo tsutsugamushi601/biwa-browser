@@ -417,7 +417,7 @@ class AiCustomizeActivity : ThemeActivity() {
         }
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         top.addView(TextView(this).apply {
-            text = "${r.label}（$kind）"
+            text = withNote(r.label, kind)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         top.addView(SwitchCompat(this).apply {
@@ -432,7 +432,7 @@ class AiCustomizeActivity : ThemeActivity() {
             }
         })
         box.addView(top, matchWrap())
-        box.addView(note(getString(R.string.customize_rule_sites, r.matches.joinToString("、"))).apply { alpha = 0.7f })
+        box.addView(note(getString(R.string.customize_rule_sites, joinedList(r.matches))).apply { alpha = 0.7f })
         val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         buttons.addView(Button(this).apply {
             setText(R.string.customize_rule_show)
@@ -535,7 +535,7 @@ class AiCustomizeActivity : ThemeActivity() {
         setPadding(0, dp(4), 0, dp(4))
     }
 
-    private fun bullets(lines: List<String>) = lines.joinToString("\n") { "・$it" }
+    private fun bullets(lines: List<String>) = lines.joinToString("\n") { bulletLine(it) }
 
     private fun matchWrap() = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
 

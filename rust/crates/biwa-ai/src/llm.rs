@@ -120,9 +120,15 @@ pub async fn stream_chat(
                 // 返事が長すぎるサーバーで端末のメモリを使い切らないよう、上限で打ち切る
                 if full.len() + c.content.len() > MAX_REPLY_BYTES {
                     tracing::warn!(label, "reply too long; truncated");
-                    let notice = "\n\n（返事が長すぎるため、ここで打ち切りました）";
-                    full.push_str(notice);
-                    on_delta(notice);
+                    let notice = format!(
+                        "\n\n{}",
+                        biwa_i18n::tr!(
+                            "ai_reply_truncated",
+                            "（返事が長すぎるため、ここで打ち切りました）"
+                        )
+                    );
+                    full.push_str(&notice);
+                    on_delta(&notice);
                     break;
                 }
                 full.push_str(&c.content);
@@ -158,20 +164,20 @@ pub async fn list_models(
     endpoint: &str,
     key: Option<&str>,
 ) -> Result<Vec<String>, AiError> {
-    const LABEL: &str = "モデル一覧";
+    let label = biwa_i18n::tr!("ai_label_model_list", "モデル一覧");
     let key = key.map(str::trim).filter(|k| !k.is_empty());
     if provider == Provider::Sample {
         return Ok(Vec::new());
     }
     if provider.requires_key() && key.is_none() {
-        return Err(AiError::MissingKey(LABEL.to_owned()));
+        return Err(AiError::MissingKey(label.clone()));
     }
     let endpoint = match endpoint.trim() {
         "" => match provider {
             Provider::Openai => "https://api.openai.com/v1",
             Provider::Anthropic => "https://api.anthropic.com/v1",
             Provider::Gemini => "https://generativelanguage.googleapis.com/v1beta",
-            _ => return Err(AiError::NotConfigured(LABEL.to_owned())),
+            _ => return Err(AiError::NotConfigured(label.clone())),
         },
         e => e,
     };
@@ -202,20 +208,28 @@ pub async fn list_models(
     let status = res.status().as_u16();
     let body = res.bytes().await.map_err(net_error)?;
     if body.len() > MAX_REPLY_BYTES * 16 {
-        return Err(AiError::Model(format!("{LABEL}: response too large")));
+        return Err(AiError::Model(format!("{label}: response too large")));
     }
     let text = String::from_utf8_lossy(&body);
     if !(200..300).contains(&status) {
         return Err(match status {
-            401 | 403 => AiError::AuthFailed(LABEL.to_owned()),
-            400 if text.contains("API_KEY_INVALID") => AiError::AuthFailed(LABEL.to_owned()),
+            401 | 403 => AiError::AuthFailed(label.clone()),
+            400 if text.contains("API_KEY_INVALID") => AiError::AuthFailed(label.clone()),
             429 => AiError::RateLimited,
             408 | 504 => AiError::Timeout,
-            _ => AiError::Service { label: LABEL.to_owned(), status, reason: service_reason(&text, key) },
+            _ => AiError::Service {
+                label: label.clone(),
+                status,
+                reason: service_reason(&text, key),
+            },
         });
     }
-    let json: serde_json::Value =
-        serde_json::from_str(&text).map_err(|e| AiError::Model(format!("{LABEL}: {}", crate::text::short(&e.to_string(), 200))))?;
+    let json: serde_json::Value = serde_json::from_str(&text).map_err(|e| {
+        AiError::Model(format!(
+            "{label}: {}",
+            crate::text::short(&e.to_string(), 200)
+        ))
+    })?;
     Ok(model_names(provider, &json))
 }
 
@@ -291,7 +305,7 @@ fn service_reason(detail: &str, key: Option<&str>) -> Option<String> {
     let msg = err.as_str().or_else(|| err.get("message").and_then(|m| m.as_str()))?;
     let mut msg = msg.split_whitespace().collect::<Vec<_>>().join(" ");
     if let Some(k) = key.filter(|k| k.len() >= 8) {
-        msg = msg.replace(k, "（APIキー）");
+        msg = msg.replace(k, &biwa_i18n::tr!("ai_redacted_api_key", "（APIキー）"));
     }
     (!msg.is_empty()).then(|| crate::text::short(&msg, 300))
 }
@@ -349,8 +363,16 @@ async fn sample_reply(
     cancel: &CancellationToken,
     on_delta: &mut DeltaFn<'_>,
 ) -> Result<String, AiError> {
-    let last = turns.iter().rev().find(|t| t.role == Role::User).map_or("", |t| t.text.as_str());
-    let mut text = String::from("これは見本の応答です（AI には何も送っていません）。\n\n");
+    let last = turns
+        .iter()
+        .rev()
+        .find(|t| t.role == Role::User)
+        .map_or("", |t| t.text.as_str());
+    let mut text = biwa_i18n::tr!(
+        "ai_sample_reply_head",
+        "これは見本の応答です（AI には何も送っていません）。"
+    );
+    text.push_str("\n\n");
     let mut n = 0;
     for line in last.lines().map(str::trim).filter(|l| l.chars().count() >= 4) {
         let l: String = line.trim_start_matches(['#', '-', '*', '>', ' ']).chars().take(60).collect();
@@ -365,7 +387,11 @@ async fn sample_reply(
             break;
         }
     }
-    text.push_str("\n本物の AI を使うには、設定の「AIの接続先」を開いてください。");
+    text.push('\n');
+    text.push_str(&biwa_i18n::tr!(
+        "ai_sample_reply_tail",
+        "本物の AI を使うには、設定の「AIの接続先」を開いてください。"
+    ));
     let chars: Vec<char> = text.chars().collect();
     for chunk in chars.chunks(6) {
         let delta: String = chunk.iter().collect();

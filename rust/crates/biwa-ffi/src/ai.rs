@@ -3,6 +3,7 @@
 
 //! AI・外部ツール・プリセットの FFI の型と変換。
 
+use biwa_i18n::tr;
 use std::collections::HashMap;
 use std::sync::Arc;
 
@@ -317,8 +318,8 @@ pub fn summary(engine: &AiEngine) -> AiConfigSummary {
         .iter()
         .map(|(id, p)| AiPresetInfo {
             id: id.clone(),
-            name: p.name.clone(),
-            description: p.description.clone(),
+            name: p.display_name(id),
+            description: p.display_description(id),
             ui_mode: match p.ui_mode {
                 UiMode::Simple => "simple",
                 UiMode::FullCustom => "full_custom",
@@ -338,7 +339,7 @@ pub fn summary(engine: &AiEngine) -> AiConfigSummary {
         .iter()
         .map(|(id, p)| AiLlmProfile {
             id: id.clone(),
-            name: p.name.clone(),
+            name: p.name.as_ref().map(|_| p.display_name(id)),
             provider: p.provider.as_str().into(),
             endpoint: p.endpoint.clone(),
             model: p.model.clone(),
@@ -354,7 +355,7 @@ pub fn summary(engine: &AiEngine) -> AiConfigSummary {
         .iter()
         .map(|(id, s)| AiMcpServer {
             id: id.clone(),
-            name: s.name.clone(),
+            name: s.name.as_ref().map(|_| s.display_name(id)),
             endpoint: s.endpoint.clone(),
             secret_ref: s.secret_ref.clone(),
             allowed_tools: s.allowed_tools.clone(),
@@ -389,7 +390,15 @@ pub fn summary(engine: &AiEngine) -> AiConfigSummary {
 
 pub fn to_llm_profile(p: &AiLlmProfile) -> Result<LlmProfile, CoreError> {
     let provider = Provider::parse(&p.provider).ok_or_else(|| {
-        CoreError::user(C::InvalidConfigJson, format!("「{}」という種類の接続先は使えません", p.provider), "設定を開く")
+        CoreError::user(
+            C::InvalidConfigJson,
+            tr!(
+                "ffi_bad_provider",
+                "「%1$s」という種類の接続先は使えません",
+                p.provider
+            ),
+            "設定を開く",
+        )
     })?;
     Ok(LlmProfile {
         name: p.name.clone().filter(|n| !n.trim().is_empty()),
@@ -495,85 +504,149 @@ impl From<AiError> for CoreError {
     fn from(e: AiError) -> Self {
         tracing::info!("ai error: {e}");
         match e {
-            AiError::NotConfigured(l) => Self::user(C::MissingApiKey, format!("「{l}」がまだ設定されていません"), "設定を開く"),
-            AiError::MissingKey(l) => Self::user(C::MissingApiKey, format!("「{l}」の APIキーが入っていません"), "設定を開く"),
+            AiError::NotConfigured(l) => Self::user(
+                C::MissingApiKey,
+                tr!("ffi_not_configured", "「%1$s」がまだ設定されていません", l),
+                "設定を開く",
+            ),
+            AiError::MissingKey(l) => Self::user(
+                C::MissingApiKey,
+                tr!("ffi_missing_key", "「%1$s」の APIキーが入っていません", l),
+                "設定を開く",
+            ),
             AiError::AuthFailed(l) => Self::user(
                 C::MissingApiKey,
-                format!("「{l}」の APIキーが正しくないか、期限が切れています"),
+                tr!(
+                    "ffi_auth_failed",
+                    "「%1$s」の APIキーが正しくないか、期限が切れています",
+                    l
+                ),
                 "設定を開く",
             ),
             AiError::RateLimited => Self::user(
                 C::RateLimitedOrQuota,
-                "使える回数・量の上限に達しました。少し待つか、予備の接続先を設定してください",
+                tr!(
+                    "ffi_rate_limited",
+                    "使える回数・量の上限に達しました。少し待つか、予備の接続先を設定してください"
+                ),
                 "再試行",
             ),
-            AiError::Timeout => Self::user(C::ModelTimeoutOrError, "AIの応答が時間内にありませんでした", "再試行"),
+            AiError::Timeout => Self::user(
+                C::ModelTimeoutOrError,
+                tr!("ffi_ai_timeout", "AIの応答が時間内にありませんでした"),
+                "再試行",
+            ),
             AiError::Network(_) => Self::user(
                 C::NetworkOffline,
-                "接続先につながりませんでした。通信の状態とアドレスを確かめてください",
+                tr!(
+                    "ffi_ai_network",
+                    "接続先につながりませんでした。通信の状態とアドレスを確かめてください"
+                ),
                 "再試行",
             ),
             AiError::Model(_) => Self::user(
                 C::ModelTimeoutOrError,
-                "AIがエラーを返しました。モデル名が正しいか確かめてください",
+                tr!(
+                    "ffi_ai_model_error",
+                    "AIがエラーを返しました。モデル名が正しいか確かめてください"
+                ),
                 "設定を開く",
             ),
             AiError::Service { status, reason, .. } => {
                 let head = match status {
-                    404 => "AIの窓口でモデルが見つかりませんでした。モデル名とアドレスを確かめてください",
+                    404 => tr!(
+                        "ffi_ai_404",
+                        "AIの窓口でモデルが見つかりませんでした。モデル名とアドレスを確かめてください"
+                    ),
                     // Gemini の前払い残高切れ（"prepayment credits are depleted"）など。名前の誤りではない
                     // 前払いにつないだプロジェクトは、残高が 0 でも無料枠には戻らない（Google の決まり）
-                    402 => "AIの窓口の支払い残高（クレジット）が足りません。窓口のサイト（Gemini なら Google AI Studio）で残高と支払いの設定を確かめてください。無料枠で使うなら、支払い設定をつないでいないプロジェクトで作ったキーにしてください",
-                    _ => "AIがエラーを返しました。モデル名が正しいか確かめてください",
+                    402 => tr!(
+                        "ffi_ai_402",
+                        "AIの窓口の支払い残高（クレジット）が足りません。窓口のサイト（Gemini なら Google AI Studio）で残高と支払いの設定を確かめてください。無料枠で使うなら、支払い設定をつないでいないプロジェクトで作ったキーにしてください"
+                    ),
+                    _ => tr!(
+                        "ffi_ai_model_error",
+                        "AIがエラーを返しました。モデル名が正しいか確かめてください"
+                    ),
                 };
                 // 窓口の説明（「代わりに○○を使って」など）があれば、そのまま添える
                 let msg = match reason {
-                    Some(r) => format!("{head}\nAIからの説明: {r}"),
-                    None => format!("{head}（{status}）"),
+                    Some(r) => format!("{head}\n{}", tr!("ffi_ai_reason", "AIからの説明: %1$s", r)),
+                    None => tr!("ffi_ai_head_status", "%1$s（%2$s）", head, status),
                 };
                 Self::user(C::ModelTimeoutOrError, msg, "設定を開く")
             }
             AiError::Tool(d) => Self::user(
                 C::ModelTimeoutOrError,
-                if d.trim().is_empty() { "外部ツールが失敗を返しました".to_owned() } else { format!("外部ツールが失敗を返しました：{d}") },
+                if d.trim().is_empty() {
+                    tr!("ffi_tool_failed", "外部ツールが失敗を返しました")
+                } else {
+                    tr!(
+                        "ffi_tool_failed_detail",
+                        "外部ツールが失敗を返しました：%1$s",
+                        d
+                    )
+                },
                 "再試行",
             ),
             AiError::Blocked(_) => Self::user(
                 C::UnsafeAgentActionBlocked,
-                "このツールは「使ってよいツール」に入っていないため止めました",
+                tr!(
+                    "ffi_tool_blocked",
+                    "このツールは「使ってよいツール」に入っていないため止めました"
+                ),
                 "設定を開く",
             ),
             AiError::ToolChanged(tool) => Self::user(
                 C::UnsafeAgentActionBlocked,
-                format!(
-                    "外部ツール「{tool}」の中身（説明や入力の形）が、使ってよいと決めたときから変わっていたので止めました。
-                     設定の「外部ツール連携」でツールの一覧を開き直し、中身を確かめてから選び直してください"
+                tr!(
+                    "ffi_tool_changed",
+                    "外部ツール「%1$s」の中身（説明や入力の形）が、使ってよいと決めたときから変わっていたので止めました。設定の「外部ツール連携」でツールの一覧を開き直し、中身を確かめてから選び直してください",
+                    tool
                 ),
                 "設定を開く",
             ),
             AiError::InvalidConfig(issues) => {
                 let mut msg: Vec<String> = issues.0.iter().take(5).cloned().collect();
                 if issues.0.len() > 5 {
-                    msg.push(format!("ほか {} 件", issues.0.len() - 5));
+                    msg.push(tr!("ai_and_n_more", "ほか %1$s 件", issues.0.len() - 5));
                 }
                 Self::user(C::InvalidConfigJson, msg.join("\n"), "閉じる")
             }
             AiError::UnknownAction(_) => Self::user(
                 C::InvalidConfigJson,
-                "このボタンの AI アクションが見つかりません（設定を読み込み直したかもしれません）",
+                tr!(
+                    "ffi_unknown_action",
+                    "このボタンの AI アクションが見つかりません（設定を読み込み直したかもしれません）"
+                ),
                 "設定を開く",
             ),
             AiError::NothingToSend(what) => Self::user(
                 C::ContentNotReadable,
                 match what.as_str() {
-                    "selection" => "文字を選んでから使ってください",
-                    "local_rag" => "保存したページに関係しそうなものが見つかりませんでした",
-                    "question" => "質問を入れてください",
-                    "conversation" => "前のやりとりが見つかりません。もう一度ボタンから始めてください",
-                    "goal" => "エージェントにしてほしいことを入れてください",
-                    "instruction" => "どう変えたいかを入れてください",
-                    "agent" => "エージェントが見つかりません。もう一度始めてください",
-                    _ => "このページから本文を取り出せませんでした",
+                    "selection" => tr!("ffi_need_selection", "文字を選んでから使ってください"),
+                    "local_rag" => tr!(
+                        "ffi_no_rag_hits",
+                        "保存したページに関係しそうなものが見つかりませんでした"
+                    ),
+                    "question" => tr!("ffi_need_question", "質問を入れてください"),
+                    "conversation" => tr!(
+                        "ffi_no_conversation",
+                        "前のやりとりが見つかりません。もう一度ボタンから始めてください"
+                    ),
+                    "goal" => tr!(
+                        "ffi_need_goal",
+                        "エージェントにしてほしいことを入れてください"
+                    ),
+                    "instruction" => tr!("ffi_need_instruction", "どう変えたいかを入れてください"),
+                    "agent" => tr!(
+                        "ffi_no_agent",
+                        "エージェントが見つかりません。もう一度始めてください"
+                    ),
+                    _ => tr!(
+                        "ffi_page_unreadable",
+                        "このページから本文を取り出せませんでした"
+                    ),
                 },
                 "閉じる",
             ),
@@ -581,7 +654,11 @@ impl From<AiError> for CoreError {
             AiError::Customize(msg) => Self::user(C::InvalidConfigJson, msg, "閉じる"),
             AiError::Refused(l) => Self::user(
                 C::ModelTimeoutOrError,
-                format!("「{l}」がこの頼みごとを断りました。安全のためと思われます。頼み方を変えてください"),
+                tr!(
+                    "ffi_refused",
+                    "「%1$s」がこの頼みごとを断りました。安全のためと思われます。頼み方を変えてください",
+                    l
+                ),
                 "閉じる",
             ),
             AiError::Cancelled => Self::Cancelled,
