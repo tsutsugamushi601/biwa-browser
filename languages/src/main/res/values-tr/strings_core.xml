@@ -370,4 +370,6 @@
     <string name="core_us_no_header">Üstbilgi yok (// ==UserScript==)</string>
     <string name="core_us_no_header_end">Üstbilginin sonu yok (// ==/UserScript==)</string>
     <string name="core_us_unknown_key">Bilinmeyen öğe: %1$s</string>
+    <string name="core_ai_agent_stop_user_cancel">Onayda “İptal” seçildiği için durduruldu</string>
+    <string name="core_ffi_ai_head_status">%1$s (%2$s)</string>
 </resources>

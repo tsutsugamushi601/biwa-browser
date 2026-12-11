@@ -559,7 +559,7 @@ impl AiEngine {
                     .agent_confirm(&s, kind, &target_origin, &here, &out.description, &out.thought, events, cancel)
                     .await?;
                 if !ok {
-                    return stop(&mut s, out, "確認で「キャンセル」が選ばれたため止めました");
+                    return stop(&mut s, out, &tr!("ai_agent_stop_user_cancel", "確認で「キャンセル」が選ばれたため止めました"));
                 }
                 if kind == RiskKind::CrossOrigin && !s.allowed.contains(&target_origin) {
                     s.allowed.push(target_origin);

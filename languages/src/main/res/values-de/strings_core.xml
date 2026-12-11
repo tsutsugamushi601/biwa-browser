@@ -370,4 +370,6 @@
     <string name="core_us_no_header">Keine Kopfzeile vorhanden (// ==UserScript==)</string>
     <string name="core_us_no_header_end">Die Kopfzeile hat kein Ende (// ==/UserScript==)</string>
     <string name="core_us_unknown_key">Unbekanntes Feld: %1$s</string>
+    <string name="core_ai_agent_stop_user_cancel">Angehalten, weil bei der Bestätigung „Abbrechen“ gewählt wurde</string>
+    <string name="core_ffi_ai_head_status">%1$s (%2$s)</string>
 </resources>

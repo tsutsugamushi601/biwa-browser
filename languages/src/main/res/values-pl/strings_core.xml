@@ -370,4 +370,6 @@
     <string name="core_us_no_header">Brak nagłówka (// ==UserScript==)</string>
     <string name="core_us_no_header_end">Nagłówek nie ma końca (// ==/UserScript==)</string>
     <string name="core_us_unknown_key">Nieznany element: %1$s</string>
+    <string name="core_ai_agent_stop_user_cancel">Zatrzymano, bo w potwierdzeniu wybrano „Anuluj”</string>
+    <string name="core_ffi_ai_head_status">%1$s (%2$s)</string>
 </resources>

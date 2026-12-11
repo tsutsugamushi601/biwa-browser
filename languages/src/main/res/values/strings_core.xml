@@ -44,6 +44,7 @@
     <string name="core_ai_agent_stop_other_site">Stopped because the page moved to a site you have not allowed (%1$s)</string>
     <string name="core_ai_agent_stop_repeat">Stopped because the same action was repeated</string>
     <string name="core_ai_agent_stop_unreadable">Stopped because the AI\'s replies could not be read (switching models may help)</string>
+    <string name="core_ai_agent_stop_user_cancel">Stopped because Cancel was chosen in the confirmation</string>
     <string name="core_ai_agent_thinking">%1$s/%2$s: Deciding the next action</string>
     <string name="core_ai_agent_title">Agent</string>
     <string name="core_ai_agent_unreadable_retry">Couldn\'t read the AI\'s reply. Asking again</string>
@@ -335,6 +336,7 @@
     <string name="core_ffi_adblock_not_list">This address is not a filter list (a web page was returned)</string>
     <string name="core_ffi_ai_402">The AI service\'s prepaid balance (credits) has run out. Check your balance and billing on the service\'s site (Google AI Studio for Gemini). To use the free tier, use a key created in a project that has no billing linked</string>
     <string name="core_ffi_ai_404">The AI service couldn\'t find the model. Check the model name and the address</string>
+    <string name="core_ffi_ai_head_status">%1$s (%2$s)</string>
     <string name="core_ffi_ai_model_error">The AI returned an error. Check that the model name is correct</string>
     <string name="core_ffi_ai_network">Couldn\'t reach the connection. Check your network and the address</string>
     <string name="core_ffi_ai_reason">Explanation from the AI: %1$s</string>

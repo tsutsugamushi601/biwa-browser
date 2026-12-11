@@ -370,4 +370,6 @@
     <string name="core_us_no_header">Não há cabeçalho (// ==UserScript==)</string>
     <string name="core_us_no_header_end">O cabeçalho não tem fim (// ==/UserScript==)</string>
     <string name="core_us_unknown_key">Item desconhecido: %1$s</string>
+    <string name="core_ai_agent_stop_user_cancel">Interrompido porque “Cancelar” foi escolhido na confirmação</string>
+    <string name="core_ffi_ai_head_status">%1$s (%2$s)</string>
 </resources>

@@ -370,4 +370,6 @@
     <string name="core_us_no_header">缺少標頭（// ==UserScript==）</string>
     <string name="core_us_no_header_end">標頭缺少結尾（// ==/UserScript==）</string>
     <string name="core_us_unknown_key">未知項目：%1$s</string>
+    <string name="core_ai_agent_stop_user_cancel">已停止，因為確認時選擇了「取消」</string>
+    <string name="core_ffi_ai_head_status">%1$s（%2$s）</string>
 </resources>

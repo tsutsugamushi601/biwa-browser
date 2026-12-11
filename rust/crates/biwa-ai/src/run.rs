@@ -547,7 +547,7 @@ async fn build_context(
                     Ok(h) if !h.is_empty() => {
                         let mut out = String::new();
                         for s in h {
-                            out.push_str(&format!("- {}（{}）\n  {}\n", s.title, s.url, s.snippet.replace('\n', " ")));
+                            out.push_str(&format!("- {} ({})\n  {}\n", s.title, s.url, s.snippet.replace('\n', " ")));
                         }
                         parts.push((Slot::Rag, out));
                     }
@@ -632,7 +632,7 @@ fn preview_args(args: &serde_json::Map<String, serde_json::Value>) -> String {
             serde_json::Value::String(s) => s.clone(),
             other => other.to_string(),
         };
-        out.push_str(&format!("{k}：{}\n", text::head(&s, 300)));
+        out.push_str(&format!("{k}: {}\n", text::head(&s, 300)));
     }
     out
 }

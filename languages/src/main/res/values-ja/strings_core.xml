@@ -44,6 +44,7 @@
     <string name="core_ai_agent_stop_other_site">許可していないサイト（%1$s）へ移ったため止めました</string>
     <string name="core_ai_agent_stop_repeat">同じ操作を繰り返したため止めました</string>
     <string name="core_ai_agent_stop_unreadable">AIの返事が読めなかったため止めました（モデルを替えると直ることがあります）</string>
+    <string name="core_ai_agent_stop_user_cancel">確認で「キャンセル」が選ばれたため止めました</string>
     <string name="core_ai_agent_thinking">%1$s/%2$s：次の操作を考えています</string>
     <string name="core_ai_agent_title">エージェント</string>
     <string name="core_ai_agent_unreadable_retry">AIの返事が読めませんでした。もう一度聞きます</string>
@@ -335,6 +336,7 @@
     <string name="core_ffi_adblock_not_list">このアドレスはフィルタの一覧ではありません（Web ページが返ってきました）</string>
     <string name="core_ffi_ai_402">AIの窓口の支払い残高（クレジット）が足りません。窓口のサイト（Gemini なら Google AI Studio）で残高と支払いの設定を確かめてください。無料枠で使うなら、支払い設定をつないでいないプロジェクトで作ったキーにしてください</string>
     <string name="core_ffi_ai_404">AIの窓口でモデルが見つかりませんでした。モデル名とアドレスを確かめてください</string>
+    <string name="core_ffi_ai_head_status">%1$s（%2$s）</string>
     <string name="core_ffi_ai_model_error">AIがエラーを返しました。モデル名が正しいか確かめてください</string>
     <string name="core_ffi_ai_network">接続先につながりませんでした。通信の状態とアドレスを確かめてください</string>
     <string name="core_ffi_ai_reason">AIからの説明: %1$s</string>

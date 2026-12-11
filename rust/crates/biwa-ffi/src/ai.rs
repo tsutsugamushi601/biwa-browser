@@ -572,7 +572,7 @@ impl From<AiError> for CoreError {
                 // 窓口の説明（「代わりに○○を使って」など）があれば、そのまま添える
                 let msg = match reason {
                     Some(r) => format!("{head}\n{}", tr!("ffi_ai_reason", "AIからの説明: %1$s", r)),
-                    None => format!("{head}（{status}）"),
+                    None => tr!("ffi_ai_head_status", "%1$s（%2$s）", head, status),
                 };
                 Self::user(C::ModelTimeoutOrError, msg, "設定を開く")
             }

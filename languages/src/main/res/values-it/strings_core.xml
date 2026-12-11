@@ -370,4 +370,6 @@
     <string name="core_us_no_header">Manca l\'intestazione (// ==UserScript==)</string>
     <string name="core_us_no_header_end">L\'intestazione non ha una fine (// ==/UserScript==)</string>
     <string name="core_us_unknown_key">Elemento sconosciuto: %1$s</string>
+    <string name="core_ai_agent_stop_user_cancel">Interrotto perché nella conferma è stato scelto «Annulla»</string>
+    <string name="core_ffi_ai_head_status">%1$s (%2$s)</string>
 </resources>
