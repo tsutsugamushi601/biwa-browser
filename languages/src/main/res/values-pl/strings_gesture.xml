@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Przewracanie stron</string>
+    <string name="pref_page_turn_enable_summary">Przesuwaj dalej przy bocznej krawędzi strony, aby ją przewrócić: w prawo, aby wrócić (na pierwszej stronie zamyka kartę, a przy ostatniej karcie przechodzi do strony głównej), w lewo, aby przejść dalej. Szybkie przesunięcie jest wstrzymane, gdy ta opcja jest włączona.</string>
+    <string name="pref_gesture_debug_overlay">Pokaż obszary dotyku (debug)</string>
+    <string name="pref_gesture_debug_overlay_summary">Pokazuje, gdzie każdy gest jest obsługiwany oraz dlaczego ostatni zadziałał lub nie</string>
+    <string name="gesture_debug_qc">Szybkie sterowanie</string>
+    <string name="gesture_debug_flick_edge">Obszar początku szybkiego przesunięcia</string>
+    <string name="gesture_debug_flick_anywhere">Szybkie przesunięcie: dowolne miejsce</string>
+    <string name="gesture_debug_flick_off">Szybkie przesunięcie: wył.</string>
+    <string name="gesture_debug_flick_paused">Szybkie przesunięcie: wstrzymane (przewracanie stron włączone)</string>
+    <string name="gesture_debug_page_turn_on">Przewracanie stron: przesuń poza krawędź strony (w prawo = wstecz, w lewo = dalej)</string>
+    <string name="gesture_debug_flick_left">Szybkie przesunięcie w lewo: wykonano</string>
+    <string name="gesture_debug_flick_right">Szybkie przesunięcie w prawo: wykonano</string>
+    <string name="gesture_debug_scrolled">Nie wykonano: strona przewinęła się w bok</string>
+    <string name="gesture_debug_inner_scroll">Nie wykonano: element na stronie przesunął się w bok</string>
+    <string name="gesture_debug_vertical">Nie wykonano: ruch w pionie był większy niż w poziomie</string>
+    <string name="gesture_debug_too_slow">Nie wykonano: za wolno (%1$d z %2$d px/s)</string>
+    <string name="gesture_debug_too_short">Nie wykonano: za krótko (%1$d z %2$d px)</string>
+    <string name="gesture_debug_too_long">Nie wykonano: trwało za długo (%1$d ms, limit %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Nie wykonano: nie rozpoczęto w zielonym obszarze</string>
+    <string name="gesture_debug_qc_edge">Nie wykonano: rozpoczęto przy krawędzi ekranu, co otwiera szybkie sterowanie</string>
+    <string name="gesture_debug_turn_back">Przewracanie stron: wstecz</string>
+    <string name="gesture_debug_turn_close_tab">Przewracanie stron: zamknij kartę</string>
+    <string name="gesture_debug_turn_no_back">Przewracanie stron: brak strony, do której można wrócić</string>
+    <string name="gesture_debug_turn_forward">Przewracanie stron: dalej</string>
+    <string name="gesture_debug_turn_no_forward">Przewracanie stron: brak strony, do której można przejść dalej</string>
+    <string name="gesture_debug_turn_short">Przewracanie stron: anulowano (%1$d%% drogi do linii)</string>
+    <string name="gesture_debug_turn_not_started">Przewracanie stron: nie rozpoczęto (strona nadal mogła się przewijać lub sama użyła przesunięcia)</string>
+</resources>

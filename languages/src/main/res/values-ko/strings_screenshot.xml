@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">이미지 형식</string>
+    <string name="action_screenshot_format_png">PNG(선명함, 큰 파일)</string>
+    <string name="action_screenshot_format_jpeg">JPEG(작은 파일)</string>
+    <string name="action_screenshot_preview">자르기, 저장 또는 공유할 수 있도록 미리보기 표시</string>
+    <string name="screenshot_capturing">스크린샷을 찍는 중…</string>
+    <string name="screenshot_saved">Pictures/BiwaBrowser에 저장했습니다</string>
+    <string name="screenshot_saved_parts">Pictures/BiwaBrowser에 %d개의 이미지로 저장했습니다</string>
+    <string name="screenshot_open">열기</string>
+    <string name="screenshot_failed">스크린샷을 찍지 못했습니다</string>
+    <string name="screenshot_save_failed">스크린샷을 저장하지 못했습니다</string>
+    <string name="screenshot_truncated">페이지가 매우 길어서 윗부분만 찍었습니다</string>
+    <string name="screenshot_inner_scroll">이 페이지는 상자 안에서 스크롤되므로 보이는 부분만 찍었습니다</string>
+    <string name="screenshot_part">%2$d장 중 %1$d번째 이미지</string>
+    <string name="screenshot_title">스크린샷</string>
+    <string name="screenshot_save">저장</string>
+    <string name="screenshot_share">공유</string>
+    <string name="screenshot_edit">편집</string>
+    <string name="screenshot_discard">버리기</string>
+    <string name="screenshot_reset_crop">초기화</string>
+    <string name="screenshot_crop_hint">위아래 선을 드래그해 남길 범위를 선택하세요</string>
+    <string name="screenshot_no_editor">이미지를 편집할 수 있는 앱이 없습니다</string>
+    <string name="screenshot_working">준비 중…</string>
+</resources>

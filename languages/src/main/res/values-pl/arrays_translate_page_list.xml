@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="translate_language_list">
+        <item>Afrikaans</item>
+        <item>Albański</item>
+        <item>Arabski</item>
+        <item>Azerski</item>
+        <item>Baskijski</item>
+        <item>Bengalski</item>
+        <item>Białoruski</item>
+        <item>Bułgarski</item>
+        <item>Kataloński</item>
+        <item>Chiński uproszczony</item>
+        <item>Chiński tradycyjny</item>
+        <item>Chorwacki</item>
+        <item>Czeski</item>
+        <item>Duński</item>
+        <item>Niderlandzki</item>
+        <item>Angielski</item>
+        <item>Esperanto</item>
+        <item>Estoński</item>
+        <item>Filipiński</item>
+        <item>Fiński</item>
+        <item>Francuski</item>
+        <item>Galicyjski</item>
+        <item>Gruziński</item>
+        <item>Niemiecki</item>
+        <item>Grecki</item>
+        <item>Gudżarati</item>
+        <item>Kreolski haitański</item>
+        <item>Hebrajski</item>
+        <item>Hindi</item>
+        <item>Węgierski</item>
+        <item>Islandzki</item>
+        <item>Indonezyjski</item>
+        <item>Irlandzki</item>
+        <item>Włoski</item>
+        <item>Japoński</item>
+        <item>Kannada</item>
+        <item>Koreański</item>
+        <item>Łaciński</item>
+        <item>Łotewski</item>
+        <item>Litewski</item>
+        <item>Macedoński</item>
+        <item>Malajski</item>
+        <item>Maltański</item>
+        <item>Norweski</item>
+        <item>Perski</item>
+        <item>Polski</item>
+        <item>Portugalski</item>
+        <item>Rumuński</item>
+        <item>Rosyjski</item>
+        <item>Serbski</item>
+        <item>Słowacki</item>
+        <item>Słoweński</item>
+        <item>Hiszpański</item>
+        <item>Suahili</item>
+        <item>Szwedzki</item>
+        <item>Tamilski</item>
+        <item>Telugu</item>
+        <item>Tajski</item>
+        <item>Turecki</item>
+        <item>Ukraiński</item>
+        <item>Urdu</item>
+        <item>Wietnamski</item>
+        <item>Walijski</item>
+        <item>Jidysz</item>
+    </string-array>
+</resources>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">Format d\'image</string>
+    <string name="action_screenshot_format_png">PNG (net, fichier plus lourd)</string>
+    <string name="action_screenshot_format_jpeg">JPEG (fichier plus léger)</string>
+    <string name="action_screenshot_preview">Afficher un aperçu pour recadrer, enregistrer ou partager</string>
+    <string name="screenshot_capturing">Capture d\'écran en cours…</string>
+    <string name="screenshot_saved">Enregistré dans Pictures/BiwaBrowser</string>
+    <string name="screenshot_saved_parts">Enregistré en %d images dans Pictures/BiwaBrowser</string>
+    <string name="screenshot_open">Ouvrir</string>
+    <string name="screenshot_failed">Impossible de prendre la capture d\'écran</string>
+    <string name="screenshot_save_failed">Impossible d\'enregistrer la capture d\'écran</string>
+    <string name="screenshot_truncated">La page est très longue ; seul le haut a été capturé</string>
+    <string name="screenshot_inner_scroll">Cette page défile dans un cadre interne ; seule la partie visible a été capturée</string>
+    <string name="screenshot_part">Image %1$d sur %2$d</string>
+    <string name="screenshot_title">Capture d\'écran</string>
+    <string name="screenshot_save">Enregistrer</string>
+    <string name="screenshot_share">Partager</string>
+    <string name="screenshot_edit">Modifier</string>
+    <string name="screenshot_discard">Abandonner</string>
+    <string name="screenshot_reset_crop">Réinitialiser</string>
+    <string name="screenshot_crop_hint">Faites glisser les lignes du haut et du bas pour choisir la zone à garder</string>
+    <string name="screenshot_no_editor">Aucune application ne peut modifier d\'images</string>
+    <string name="screenshot_working">Préparation…</string>
+</resources>

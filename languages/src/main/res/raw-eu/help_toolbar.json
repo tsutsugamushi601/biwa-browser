@@ -1,0 +1,18 @@
+{
+  "title": "Tresna-barraren ezarpenak",
+  "snap": "Egokitu tresna-barra",
+  "snap_info": "Korritzea amaitzean, tresna-barra zati batean bakarrik ikusten bada, gertuen duen ertzera egokitu eta korrituko da.<br>Adibidez, tresna-barraren beheko % 25 bakarrik ikusten bada, pantailatik guztiz desagertuko da. Aldiz, beheko % 75 ikusten bada, tresna-barra osorik bistaratuko da.",
+  "alpha_bottom": "Beheko tresna-barraren alfa kanala",
+  "alpha_bottom_info": "Gardentasun-tartea 0tik 255era ezar dezakezu",
+  "common": "Barra arrunten ezarpenak",
+  "common_info_positioning": "Kokapen-lehentasuna",
+  "common_info_positioning_info": "Zenbaki txikiagoak lehentasun handiagoa du",
+  "common_info_size": "Tamaina",
+  "common_info_size_info": "Tamaina bertikala",
+  "specific": "Fitxa-barraren berariazko ezarpenak",
+  "specific_info_type": "Fitxa mota",
+  "specific_info_scrollable": "Korritzeko modukoa",
+  "specific_info_full": "Osoa",
+  "specific_info_tab_size": "Fitxaren tamaina",
+  "specific_info_tab_width": "Fitxaren zabalera"
+}

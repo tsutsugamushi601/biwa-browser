@@ -1,0 +1,23 @@
+{
+  "title": "Ajustes de seguridad",
+  "content_access": "Permitir acceso al contenido",
+  "content_access_info": "Permite el acceso a URLs que empiezan por content://",
+  "local_file": "Ajustes de acceso a archivos locales",
+  "local_file_info_info": "Permite el acceso a URLs que empiezan por file://",
+  "local_file_info_disable": "Desactivado",
+  "local_file_info_disable_info": "El acceso está completamente prohibido.",
+  "local_file_info_sandbox": "Activar en entorno aislado",
+  "local_file_info_sandbox_info": "Permite el acceso solo dentro del almacenamiento externo y /data/data/org.biwa.browser/app_public_html.",
+  "local_file_info_enable": "Activado",
+  "local_file_info_enable_info": "Permite el acceso a todas las rutas accesibles.",
+  "insecure": "Ajustes de contenido no seguro en https",
+  "insecure_info_info": "Permite cargar scripts, imágenes, etc. por http dentro de una página https",
+  "insecure_info_never": "No permitir nunca",
+  "insecure_info_never_info": "No se carga",
+  "insecure_info_compatibility": "Compatibilidad",
+  "insecure_info_compatibility_info": "Decide automáticamente si cargar o no<br>La decisión puede cambiar según las actualizaciones de WebView/Chrome",
+  "insecure_info_allow": "Permitir siempre",
+  "insecure_info_allow_info": "Carga todo el contenido",
+  "security_warn": "Mostrar advertencias de seguridad",
+  "security_warn_info": "Muestra una advertencia si hay un problema con el certificado SSL y pregunta si deseas continuar la carga.<br>Si está desactivado, la carga se cancela automáticamente."
+}

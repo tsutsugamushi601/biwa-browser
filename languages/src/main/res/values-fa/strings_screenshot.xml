@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">قالب تصویر</string>
+    <string name="action_screenshot_format_png">PNG (شفاف، حجم بیشتر)</string>
+    <string name="action_screenshot_format_jpeg">JPEG (حجم کمتر)</string>
+    <string name="action_screenshot_preview">نمایش پیش‌نمایش برای برش، ذخیره یا اشتراک‌گذاری</string>
+    <string name="screenshot_capturing">در حال گرفتن تصویر صفحه…</string>
+    <string name="screenshot_saved">در Pictures/BiwaBrowser ذخیره شد</string>
+    <string name="screenshot_saved_parts">به صورت %d تصویر در Pictures/BiwaBrowser ذخیره شد</string>
+    <string name="screenshot_open">باز کردن</string>
+    <string name="screenshot_failed">گرفتن تصویر صفحه ممکن نشد</string>
+    <string name="screenshot_save_failed">ذخیره تصویر صفحه ممکن نشد</string>
+    <string name="screenshot_truncated">صفحه بسیار طولانی است، بنابراین فقط بخش بالایی گرفته شد</string>
+    <string name="screenshot_inner_scroll">این صفحه درون یک کادر پیمایش می‌شود، بنابراین فقط بخش قابل مشاهده گرفته شد</string>
+    <string name="screenshot_part">تصویر %1$d از %2$d</string>
+    <string name="screenshot_title">تصویر صفحه</string>
+    <string name="screenshot_save">ذخیره</string>
+    <string name="screenshot_share">اشتراک‌گذاری</string>
+    <string name="screenshot_edit">ویرایش</string>
+    <string name="screenshot_discard">دور انداختن</string>
+    <string name="screenshot_reset_crop">بازنشانی</string>
+    <string name="screenshot_crop_hint">خطوط بالا و پایین را بکشید تا بخش مورد نظر را انتخاب کنید</string>
+    <string name="screenshot_no_editor">هیچ برنامه‌ای برای ویرایش تصویر وجود ندارد</string>
+    <string name="screenshot_working">در حال آماده‌سازی…</string>
+</resources>

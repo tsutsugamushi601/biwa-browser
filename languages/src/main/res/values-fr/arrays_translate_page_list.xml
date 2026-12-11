@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="translate_language_list">
+        <item>Afrikaans</item>
+        <item>Albanais</item>
+        <item>Arabe</item>
+        <item>Azéri</item>
+        <item>Basque</item>
+        <item>Bengali</item>
+        <item>Biélorusse</item>
+        <item>Bulgare</item>
+        <item>Catalan</item>
+        <item>Chinois simplifié</item>
+        <item>Chinois traditionnel</item>
+        <item>Croate</item>
+        <item>Tchèque</item>
+        <item>Danois</item>
+        <item>Néerlandais</item>
+        <item>Anglais</item>
+        <item>Espéranto</item>
+        <item>Estonien</item>
+        <item>Philippin</item>
+        <item>Finnois</item>
+        <item>Français</item>
+        <item>Galicien</item>
+        <item>Géorgien</item>
+        <item>Allemand</item>
+        <item>Grec</item>
+        <item>Gujarati</item>
+        <item>Créole haïtien</item>
+        <item>Hébreu</item>
+        <item>Hindi</item>
+        <item>Hongrois</item>
+        <item>Islandais</item>
+        <item>Indonésien</item>
+        <item>Irlandais</item>
+        <item>Italien</item>
+        <item>Japonais</item>
+        <item>Kannada</item>
+        <item>Coréen</item>
+        <item>Latin</item>
+        <item>Letton</item>
+        <item>Lituanien</item>
+        <item>Macédonien</item>
+        <item>Malais</item>
+        <item>Maltais</item>
+        <item>Norvégien</item>
+        <item>Persan</item>
+        <item>Polonais</item>
+        <item>Portugais</item>
+        <item>Roumain</item>
+        <item>Russe</item>
+        <item>Serbe</item>
+        <item>Slovaque</item>
+        <item>Slovène</item>
+        <item>Espagnol</item>
+        <item>Swahili</item>
+        <item>Suédois</item>
+        <item>Tamoul</item>
+        <item>Télougou</item>
+        <item>Thaï</item>
+        <item>Turc</item>
+        <item>Ukrainien</item>
+        <item>Ourdou</item>
+        <item>Vietnamien</item>
+        <item>Gallois</item>
+        <item>Yiddish</item>
+    </string-array>
+</resources>

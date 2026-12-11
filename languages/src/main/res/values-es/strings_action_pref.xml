@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Configuración</string>
+    <string name="action_tab_loop">Bucle de pestañas</string>
+    <string name="action_action_cant_back">Acción sin historial</string>
+    <string name="action_finish_alert">Mostrar alerta</string>
+    <string name="action_finish_close_tab">Cerrar pestaña al salir</string>
+    <string name="action_action_cant_close_tab">Acción en la última pestaña</string>
+    <string name="action_select_menu">Seleccionar menú</string>
+    <string name="action_target_tab">Pestaña de destino</string>
+    <string-array name="action_start_activity_template">
+        <item>Aplicación</item>
+        <item>Acceso directo</item>
+        <item>Compartir página</item>
+        <item>Abrir en otra aplicación</item>
+    </string-array>
+    <string name="action_start_activity_edit_intent">Editar intent</string>
+    <string name="action_start_activity_edit_url">Editar URL de consulta</string>
+    <string name="action_screenshot_all">Capturar toda la página</string>
+    <string name="action_mousepointer_backfinish">Salir al presionar Atrás</string>
+    <string name="action_translate_from">De</string>
+    <string name="action_translate_to">A</string>
+    <string name="action_translate_auto_select">Selección automática</string>
+    <string name="action_translate_select_each">Seleccionar cada vez</string>
+    <string name="action_web_scroll_x_coordinate">Coordenada X</string>
+    <string name="action_web_scroll_y_coordinate">Coordenada Y</string>
+    <string name="action_web_scroll_x_y_zero">Error: X o Y no debe ser 0</string>
+    <string-array name="action_web_scroll_type_list">
+        <item>Desplazamiento rápido</item>
+        <item>Desplazamiento por inercia</item>
+    </string-array>
+    <string name="action_useragent_setting">Ajuste de UserAgent</string>
+    <string name="action_custom_setting">Ajuste de acción personalizada</string>
+    <string name="action_start_activity_setting">Ajuste de actividad</string>
+    <string name="action_web_encode_setting">Ajuste de codificación de texto</string>
+    <string name="action_vibration_setting">Duración (ms)</string>
+    <string name="action_auto_scroll_speed">Velocidad de desplazamiento automático</string>
+    <string name="action_auto_scroll_speed_zero">Error: La velocidad no debe ser 0</string>
+    <string-array name="action_tab_list_pref">
+        <item>Lista vertical</item>
+        <item>Lista vertical invertida</item>
+        <item>Lista horizontal</item>
+    </string-array>
+    <string-array name="action_tab_list_button">
+        <item>Derecha</item>
+        <item>Izquierda</item>
+    </string-array>
+    <string-array name="action_tab_list_last_tab">
+        <item>Ninguna</item>
+        <item>Nueva pestaña</item>
+        <item>Salir</item>
+        <item>Salir con alerta</item>
+    </string-array>
+    <string name="action_open_menu">Posición del menú</string>
+    <string-array name="action_open_menu_list">
+        <item>Izquierda</item>
+        <item>Centro</item>
+        <item>Derecha</item>
+    </string-array>
+    <string name="action_bottom_search_bar">Mostrar barra de búsqueda abajo</string>
+    <string name="show_toast">Mostrar aviso</string>
+    <string name="auto_close">Cerrar automáticamente</string>
+    <string name="action_tab_list_pref">Modo de lista de pestañas</string>
+    <string name="action_tab_list_button">Posición del botón de nueva pestaña</string>
+    <string name="action_tab_list_last_tab">Qué hacer al cerrar la última pestaña</string>
+</resources>

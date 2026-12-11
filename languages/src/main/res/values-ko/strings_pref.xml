@@ -18,4 +18,412 @@
 <resources>
 
     <string name="pref_translators">kor_frog, semong</string>
+    <string name="pref_settings">설정</string>
+    <string name="pref_about">앱 정보</string>
+    <string name="pref_ui_settings">화면 설정</string>
+    <string name="pref_toolbar_settings">툴바 설정</string>
+    <string name="pref_tab_bar">탭 바</string>
+    <string name="pref_url_bar">URL 바</string>
+    <string name="pref_progress_bar">진행률 표시줄</string>
+    <string name="pref_tab_type">탭 유형</string>
+    <string-array name="pref_tab_type_list">
+        <item>스크롤형</item>
+        <item>전체형</item>
+    </string-array>
+    <string name="pref_page_settings">페이지 설정</string>
+    <string name="pref_toolbar_location">위치 (세로 화면)</string>
+    <string name="pref_toolbar_location_landscape">위치 (가로 화면)</string>
+    <string name="pref_toolbar_location_priority">위치 지정 우선순위 (세로 화면)</string>
+    <string name="pref_toolbar_location_priority_landscape">위치 지정 우선순위 (가로 화면)</string>
+    <string name="pref_toolbar_location_undefine">미설정</string>
+    <string name="pref_toolbar_location_top">상단 바</string>
+    <string name="pref_toolbar_location_top_always">상단 바 (항상 표시)</string>
+    <string name="pref_toolbar_location_bottom">하단 바</string>
+    <string name="pref_toolbar_location_bottom_overlay_always">하단 반투명 바 (항상 표시)</string>
+    <string name="pref_toolbar_location_bottom_always">하단 바 (항상 표시)</string>
+    <string name="pref_toolbar_location_web">웹 바</string>
+    <string name="pref_toolbar_location_web_fix">웹 바 (고정)</string>
+    <string name="pref_toolbar_location_left">왼쪽 바</string>
+    <string name="pref_toolbar_location_right">오른쪽 바</string>
+    <string name="pref_allow_content_access">content 접근 허용</string>
+    <string name="pref_default_encoding">기본 텍스트 인코딩</string>
+    <string name="pref_text_encoding">텍스트 인코딩</string>
+    <string name="pref_softbtn_settings">툴바 버튼 설정</string>
+    <string name="pref_btn_tab_left">탭 바 왼쪽 버튼</string>
+    <string name="pref_btn_tab_right">탭 바 오른쪽 버튼</string>
+    <string name="pref_btn_url_left">URL 바 왼쪽 버튼</string>
+    <string name="pref_btn_url_right">URL 바 오른쪽 버튼</string>
+    <string name="pref_btn_url_center">URL 바 중앙 버튼 (URL 입력창)</string>
+    <string name="pref_btn_action_press">누르기</string>
+    <string name="pref_btn_action_lpress">길게 누르기</string>
+    <string name="pref_btn_action_up">위로 스와이프</string>
+    <string name="pref_btn_action_down">아래로 스와이프</string>
+    <string name="pref_btn_action_left">왼쪽으로 스와이프</string>
+    <string name="pref_btn_action_right">오른쪽으로 스와이프</string>
+    <string name="pref_toolbar_size">바 크기</string>
+    <string name="pref_toolbar_text_size">텍스트 크기</string>
+    <string name="pref_text_size">텍스트 크기</string>
+    <string name="pref_private_mode">시크릿 모드</string>
+    <string name="pref_javascript">JavaScript 사용</string>
+    <string name="pref_web_db">데이터베이스 사용</string>
+    <string name="pref_web_dom_db">DOM 저장소 사용</string>
+    <string name="pref_menu_settings">옵션 메뉴 설정</string>
+    <string name="pref_user_agent">UserAgent</string>
+    <string name="pref_sensitivity_distance">감도 (거리)</string>
+    <string name="pref_browser_settings">브라우저 설정</string>
+    <string name="pref_pattern_match">패턴 매치</string>
+    <string name="pref_home_page">홈페이지</string>
+    <string name="pref_hardbtn_settings">하드웨어 버튼 설정</string>
+    <string name="pref_btn_back_press">뒤로 버튼</string>
+    <string name="pref_btn_back_lpress">뒤로 버튼 길게 누르기</string>
+    <string name="pref_btn_serach_press">검색 버튼</string>
+    <string name="pref_btn_volume_up">볼륨 높이기 버튼</string>
+    <string name="pref_btn_volume_down">볼륨 낮추기 버튼</string>
+    <string name="pref_btn_volume_default_play">동영상 재생 중 볼륨 조절</string>
+    <string name="pref_btn_camera_press">카메라 버튼</string>
+    <string name="pref_btn_menu_press">메뉴 버튼</string>
+    <string name="pref_load_overview">전체 보기 모드로 페이지 열기</string>
+    <string name="pref_web_wideview">넓은 뷰포트 사용</string>
+    <string name="pref_oritentation">화면 방향</string>
+    <string name="pref_web_customview_oritentation">전체 화면 동영상 방향</string>
+    <string name="pref_oritentation_unspecified">자동</string>
+    <string name="pref_oritentation_landscape">가로</string>
+    <string name="pref_oritentation_portrait">세로</string>
+    <string name="pref_oritentation_sensor">센서</string>
+    <string name="pref_oritentation_no_sensor">센서 사용 안 함</string>
+    <string name="pref_oritentation_match_video">동영상에 맞춤</string>
+    <string name="pref_web_video_pip">전체 화면 동영상 PIP(작은 창) 재생</string>
+    <string name="pref_web_video_pip_summary">전체 화면으로 동영상을 보는 중에 홈 화면으로 이동하면 작은 창으로 계속 재생합니다</string>
+    <string name="pref_web_video_gesture">전체 화면 동영상 터치 조작</string>
+    <string name="pref_web_video_gesture_summary">왼쪽이나 오른쪽을 두 번 탭하면 10초 뒤로/앞으로 이동합니다. 왼쪽을 위아래로 쓸어 밝기를, 오른쪽을 쓸어 볼륨을 조절합니다</string>
+    <string name="pref_web_media_background">앱을 닫아도 소리 계속 재생</string>
+    <string name="pref_web_media_background_summary">현재 탭에서 동영상이나 오디오가 재생 중이면 앱을 나가도 계속 재생합니다. 알림에서 일시 중지하거나 종료할 수 있습니다</string>
+    <string name="pref_search_url">검색 엔진 URL 설정</string>
+    <string name="pref_search_url_error">%s을(를) 찾을 수 없습니다</string>
+    <string name="pref_lpress_settings">길게 누르기 설정</string>
+    <string name="pref_lpress_link">링크</string>
+    <string name="pref_lpress_image">이미지</string>
+    <string name="pref_lpress_linkimage">이미지 링크</string>
+    <string name="pref_tab_size_x">탭 표시 너비</string>
+    <string name="pref_tab_font_size">탭 글꼴 크기</string>
+    <string name="pref_action_settings">동작 설정</string>
+    <string name="pref_tab_action">탭 동작</string>
+    <string name="pref_show_zoom_button">확대/축소 버튼 표시</string>
+    <string name="pref_fullscreen">전체 화면</string>
+    <string name="pref_keep_screen_on">화면 켜짐 유지</string>
+    <string name="pref_accept_cookie">쿠키 허용</string>
+    <string name="pref_accept_third_cookie">타사 쿠키 허용</string>
+    <string name="pref_accept_cookie_private">시크릿 모드에서 쿠키 허용</string>
+    <string name="pref_web_cache">캐시 모드</string>
+    <string-array name="pref_web_cache_list">
+        <item>기본값</item>
+        <item>캐시 사용 안 함</item>
+        <item>캐시 우선 사용</item>
+        <item>캐시만 사용</item>
+    </string-array>
+    <string name="pref_web_popup">팝업 창 허용</string>
+    <string name="pref_download_action">다운로드 동작</string>
+    <string name="pref_pdf_viewer">Biwa에서 PDF 열기</string>
+    <string name="pref_pdf_viewer_summary">PDF 링크와 다운로드한 PDF를 내장 뷰어로 표시합니다</string>
+    <string name="pref_video_player">내장 동영상 플레이어</string>
+    <string name="pref_video_player_summary">다운로드한 동영상을 앱 안에서 재생합니다</string>
+    <string-array name="pref_download_action_list">
+        <item>동작 없음</item>
+        <item>자동</item>
+        <item>항상 다운로드</item>
+        <item>항상 열기</item>
+        <item>공유</item>
+        <item>매번 선택</item>
+    </string-array>
+    <string name="pref_download_folder">다운로드 폴더</string>
+    <string name="pref_pause_web_background">백그라운드에서 웹 일시 중지</string>
+    <string name="pref_pause_web_tab_change">다른 탭으로 전환 시 웹 일시 중지</string>
+    <string name="pref_btn_custom">커스텀 바 버튼</string>
+    <string name="pref_custom_bar">커스텀 바</string>
+    <string name="pref_web_geolocation">위치 정보 사용</string>
+    <string name="pref_privacy_settings">개인정보 보호 설정</string>
+    <string name="pref_clear_browser_data">데이터 삭제</string>
+    <string name="pref_layout_algorithm">레이아웃 알고리즘</string>
+    <string-array name="pref_layout_algorithm_list">
+        <item>일반</item>
+        <item>텍스트 자동 크기 조절</item>
+    </string-array>
+    <string name="pref_save_history">히스토리 저장</string>
+    <string name="pref_newtab_settings">새 탭 설정</string>
+    <string-array name="pref_newtab_list">
+        <item>현재 탭에서 열기</item>
+        <item>새 탭에서 열기</item>
+        <item>백그라운드 탭에서 열기</item>
+        <item>오른쪽 새 탭에서 열기</item>
+        <item>오른쪽 백그라운드 탭에서 열기</item>
+    </string-array>
+    <string name="pref_newtab_link">링크</string>
+    <string name="pref_newtab_bookmark">북마크</string>
+    <string name="pref_newtab_history">히스토리</string>
+    <string name="pref_newtab_blank">target=\"_blank\"</string>
+    <string name="pref_proxy_settings">프록시 설정</string>
+    <string name="pref_ssl_error_alert">보안 경고 표시</string>
+    <string name="pref_gesture_settings">제스처 설정</string>
+    <string name="pref_web_gesture_settings">웹 제스처 설정</string>
+    <string name="pref_sub_gesture_settings">서브 제스처 설정</string>
+    <string name="pref_gesture_enable">제스처 사용</string>
+    <string name="pref_gesture_line">제스처 선 표시</string>
+    <string name="pref_gesture_score">제스처 감도</string>
+    <string name="pref_lpress_others">기타</string>
+    <string name="pref_clear_data_at_finish">종료 시 데이터 삭제</string>
+    <string name="pref_security_settings">보안 설정</string>
+    <string name="pref_mixed_content">https의 안전하지 않은 콘텐츠 설정</string>
+    <string-array name="pref_mixed_content_list">
+        <item>허용 안 함 (가장 안전)</item>
+        <item>호환 모드 (기본값)</item>
+        <item>항상 허용 (안전하지 않음)</item>
+    </string-array>
+    <string name="pref_toolbar_visibility">표시 설정</string>
+    <string-array name="pref_toolbar_visibility_list">
+        <item>표시</item>
+        <item>전체 화면 시 숨기기</item>
+        <item>로딩 완료 후 숨기기</item>
+        <item>세로 화면에서 숨기기</item>
+        <item>가로 화면에서 숨기기</item>
+        <item>레이아웃 축소 시 숨기기</item>
+    </string-array>
+    <string name="pref_web_swipe_settings">두 손가락 스와이프 설정</string>
+    <string name="pref_web_swipe_enable">두 손가락 스와이프 동작 사용</string>
+    <string name="pref_flick_settings">플릭 설정</string>
+    <string name="pref_flick_left">왼쪽 플릭</string>
+    <string name="pref_flick_right">오른쪽 플릭</string>
+    <string name="pref_flick_up">위쪽 플릭</string>
+    <string name="pref_flick_down">아래쪽 플릭</string>
+    <string name="pref_sensitivity_speed">감도 (속도)</string>
+    <string name="pref_flick_enable">플릭 동작 사용</string>
+    <string name="pref_flick_disable_scrolling">가로 스크롤 중 플릭 사용 안 함</string>
+    <string name="pref_qc_settings">퀵 컨트롤 설정</string>
+    <string name="pref_qc_enable">퀵 컨트롤 사용</string>
+    <string name="pref_qc_rad_start">반지름</string>
+    <string name="pref_qc_rad_inc">반지름 증가량</string>
+    <string name="pref_qc_slop">감도</string>
+    <string name="pref_qc_r_pos">반응 위치</string>
+    <string-array name="pref_qc_r_pos_list">
+        <item>양쪽</item>
+        <item>왼쪽</item>
+        <item>오른쪽</item>
+    </string-array>
+    <string name="pref_qc_level1">레벨 1</string>
+    <string name="pref_qc_level2">레벨 2</string>
+    <string name="pref_qc_level3">레벨 3</string>
+    <string name="pref_overlay_bottom_alpha">하단 바 투명도</string>
+    <string name="pref_save_last_tabs">종료 시 탭 저장</string>
+    <string name="pref_save_pinned_tabs">종료 시 고정된 탭 저장</string>
+    <string name="pref_save_closed_tab">닫은 탭 저장</string>
+    <string name="pref_flick_edge">화면 가장자리 판정</string>
+    <string name="pref_import_export">가져오기/내보내기</string>
+    <string name="pref_import_bookmark">북마크 복원</string>
+    <string name="pref_export_bookmark">북마크 백업</string>
+    <string name="pref_import_html_bookmark">HTML 북마크 가져오기</string>
+    <string name="pref_export_html_bookmark">HTML 북마크 내보내기</string>
+    <string name="pref_export_html_bookmark_confirm">HTML 북마크를 내보내시겠어요?</string>
+    <string name="pref_fast_back">패스트백</string>
+    <string name="pref_fast_back_cache_size">패스트백 캐시 크기</string>
+    <string name="pref_fast_back_cache_size_comment">0 = 무제한</string>
+    <string name="pref_userjs_settings">UserScript 설정</string>
+    <string name="pref_userjs_enable">UserScript 사용</string>
+    <string name="pref_userjs_manage">UserScript 관리</string>
+    <string name="pref_rendering">렌더링 모드</string>
+    <string name="pref_auto_tab_save_delay">자동 저장 간격 (초)</string>
+    <string name="pref_resblock_settings">리소스 차단 설정</string>
+    <string name="pref_resblock_enable">리소스 차단 사용</string>
+    <string name="pref_resblock_manage">리소스 차단 관리</string>
+    <string name="pref_minimum_font">최소 글꼴 크기</string>
+    <string name="pref_app_settings">애플리케이션 설정</string>
+    <string name="pref_search_suggest">검색어 추천 유형</string>
+    <string-array name="pref_search_suggest_list">
+        <item>네트워크</item>
+        <item>최근 검색어</item>
+        <item>모두</item>
+        <item>사용 안 함</item>
+    </string-array>
+    <string name="pref_history_settings">히스토리 설정</string>
+    <string name="pref_history_max_day">히스토리 보관 기간 (일)</string>
+    <string name="pref_history_max_count">최대 히스토리 개수</string>
+    <string name="open_source_license">오픈 소스 라이선스</string>
+    <string name="pref_log">로그</string>
+    <string name="pref_detailed_log">상세 로그 출력</string>
+    <string name="pref_delete_all_logs">모든 로그 삭제</string>
+    <string name="pref_delete_log_mes">모든 로그를 삭제하시겠어요?</string>
+    <string name="backup_settings">설정 백업</string>
+    <string name="restore_settings">설정 복원</string>
+    <string name="pref_backup_settings_confirm">설정을 백업하시겠어요?</string>
+    <string name="version">버전</string>
+    <string name="build">빌드</string>
+    <string name="build_time">빌드 일시</string>
+    <string name="theme_setting">테마 설정</string>
+    <string name="reflect_setting">설정 즉시 반영</string>
+    <string name="reflect_setting_mes">일부 변경 사항은 앱을 다시 시작해야 적용됩니다.</string>
+    <string name="pref_close_auto_select">구분 탭 종료 설정</string>
+    <string name="pref_close_default">기본값</string>
+    <string name="pref_close_intent">Intent에서</string>
+    <string name="pref_close_window">새 창 (target=_blank)</string>
+    <string name="pref_pull_to_refresh">당겨서 새로고침</string>
+    <string name="pref_share_unkown_scheme">알 수 없는 스킴 공유</string>
+    <string name="pref_share_unkown_scheme_summary">알 수 없는 URL 스킴을 다른 앱으로 엽니다</string>
+    <string name="pref_speed_dial_setting">스피드 다이얼 설정</string>
+    <string name="pref_edit_speeddial">스피드 다이얼 편집</string>
+    <string name="pref_speeddial_ui_settings">스피드 다이얼 화면 설정</string>
+    <string name="pref_speeddial_show_header">헤더 표시</string>
+    <string name="pref_speeddial_show_search_bar">검색 바 표시</string>
+    <string name="pref_speeddial_show_icon">아이콘 표시</string>
+    <string name="pref_speeddial_column">세로 화면 열 수</string>
+    <string name="pref_speeddial_column_landscape">가로 화면 열 수</string>
+    <string name="pref_speeddial_column_max_width">항목 최대 너비</string>
+    <string name="pref_speeddial_dark_theme">다크 테마 사용</string>
+    <string name="pref_double_tap_flick_settings">더블 탭 플릭 설정</string>
+    <string name="pref_double_tap_flick_enable">더블 탭 플릭 사용</string>
+    <string name="pref_operation_settings">조작 설정</string>
+    <string name="open_bookmark_new_tab">북마크 아이콘 동작</string>
+    <string name="open_bookmark_new_tab_info">사이트 아이콘을 탭하면 다른 탭에서 엽니다</string>
+    <string name="open_bookmark_new_tab_action">아이콘 동작</string>
+    <string name="save_bookmark_folder">북마크 폴더 위치 기억</string>
+    <string name="pref_search_suggest_engine">검색어 추천 엔진</string>
+    <string name="pref_number_of_tab_to_cache">메모리에 유지할 탭 수</string>
+    <string name="pref_system_theme">기기 설정에 맞춤</string>
+    <string name="pref_dark_theme">다크 테마</string>
+    <string name="pref_light_theme">라이트 테마</string>
+    <string name="pref_web_theme_mode">웹 테마</string>
+    <string name="pref_navigation_bar_color">내비게이션 바 색상</string>
+    <string name="pref_same_as_toolbar">툴바와 같은 색상</string>
+    <string name="pref_same_as_status_bar">상태 표시줄과 같은 색상</string>
+    <string name="black">검정</string>
+    <string name="pref_force_dark_mode">강제 다크 모드</string>
+    <string name="pref_force_web_dark_mode">강제 다크 모드보다 웹 테마 우선</string>
+    <string-array name="pref_rendering_list">
+        <item>기본</item>
+        <item>반전</item>
+        <item>흑백</item>
+        <item>반전 흑백</item>
+        <item>야간 모드</item>
+    </string-array>
+    <string name="pref_night_mode_settings">야간 모드 설정</string>
+    <string name="pref_color_temperature">색온도</string>
+    <string name="pref_warm_color">따뜻한 색</string>
+    <string name="pref_cool_color">차가운 색</string>
+    <string name="pref_brightness">밝기</string>
+    <string name="pref_dark">어둡게</string>
+    <string name="pref_bright">밝게</string>
+    <string name="pref_move_to_parent">탭을 닫을 때 상위 탭으로 이동</string>
+    <string name="pref_move_to_left_tab">탭을 닫을 때 왼쪽 탭으로 이동</string>
+    <string name="pref_multi_finger_gesture_settings">멀티 터치 제스처 설정</string>
+    <string name="pref_multi_finger_gesture_enable">멀티 터치 제스처 사용</string>
+    <string name="pref_multi_finger_gesture_name_enable">동작 이름 표시</string>
+    <string name="pref_number_of_fingers">손가락 수</string>
+    <string name="pref_sensitivity">감도</string>
+    <string name="pref_help">도움말</string>
+    <string name="pref_block_images">이미지 차단</string>
+    <string name="pref_ad_block">광고 차단 설정</string>
+    <string name="pref_ad_block_enable">광고 차단 사용</string>
+    <string name="pref_ad_block_black">차단 목록</string>
+    <string name="pref_ad_block_white">허용 목록</string>
+    <string name="pref_ad_block_white_page">신뢰하는 페이지</string>
+    <string name="exclude_comment">주석 줄 제외</string>
+    <string name="pref_edit">편집</string>
+    <string name="pref_delete">삭제</string>
+    <string name="pref_select_all">모두 선택</string>
+    <string name="pref_ad_block_delete_confirm">\"%1$s\"을(를) 삭제하시겠어요?</string>
+    <string name="pref_ad_block_delete_selected_confirm">선택한 항목을 삭제하시겠어요?</string>
+    <string name="pref_export">내보내기</string>
+    <string name="pref_exported">내보내기가 완료되었습니다</string>
+    <string name="pref_delete_all">모두 삭제</string>
+    <string name="pref_delete_all_confirm">모든 항목을 삭제하시겠어요?</string>
+    <string name="pref_sort">정렬</string>
+    <string name="pref_sort_name">이름순</string>
+    <string name="pref_sort_registration">등록순</string>
+    <string name="pref_sort_name_reverse">이름순(역순)</string>
+    <string name="pref_sort_registration_reverse">등록순(역순)</string>
+    <string name="pref_show_divider">구분선 표시</string>
+    <string-array name="pref_show_divider_list">
+        <item>자동</item>
+        <item>표시</item>
+        <item>숨기기</item>
+    </string-array>
+    <string name="pref_speed_dial">스피드 다이얼</string>
+    <string name="pref_restore_speed_dial">스피드 다이얼 복원</string>
+    <string name="pref_backup_speed_dial">스피드 다이얼 백업</string>
+    <string name="pref_backup_speed_dial_confirm">스피드 다이얼을 백업하시겠습니까?</string>
+    <string name="pref_snap_toolbar">툴바 스냅</string>
+    <string name="pref_toolbar_show_loading">로딩 중 툴바 표시</string>
+    <string name="pref_enable_safe_browsing">세이프 브라우징 사용</string>
+    <string name="pref_always_show_url">항상 URL 표시</string>
+    <string name="pref_show_favicon">파비콘 표시</string>
+    <string name="pref_save_tab_for_crash">탭 저장 빈도</string>
+    <string name="pref_touch_scrollbar">터치 스크롤바 설정</string>
+    <string name="pref_display_position">표시 위치</string>
+    <string name="pref_touch_scrollbar_do_not_move_toolbar">툴바를 움직이지 않음</string>
+    <string-array name="pref_touch_scrollbar_list">
+        <item>숨기기</item>
+        <item>오른쪽</item>
+        <item>왼쪽</item>
+    </string-array>
+    <string name="pref_reader_settings">리더 설정</string>
+    <string name="pref_reader_text_size">글자 크기</string>
+    <string name="pref_reader_text_font">본문 글꼴</string>
+    <string name="pref_reader_theme">리더 테마</string>
+    <string name="pref_reader_theme_same_as">앱 설정과 동일</string>
+    <string name="pref_font_size">글꼴 크기 설정</string>
+    <string name="pref_font_menu">옵션 메뉴</string>
+    <string name="pref_font_history">방문 기록</string>
+    <string name="pref_font_bookmark">북마크</string>
+    <string name="pref_speeddial_item_text_size">항목 글자 크기</string>
+    <string-array name="pref_text_size_list">
+        <item>기본값</item>
+        <item>매우 작게</item>
+        <item>작게</item>
+        <item>중간</item>
+        <item>크게</item>
+        <item>매우 크게</item>
+    </string-array>
+    <string name="pref_search_settings">검색 설정</string>
+    <string name="pref_search_url_settings">검색 엔진 설정</string>
+    <string name="pref_search_url_show_icon">검색바에 전환 아이콘 표시</string>
+    <string name="pref_search_url_save_switching">검색 엔진 전환 저장</string>
+    <string name="pref_search_cat_search">검색 엔진</string>
+    <string name="pref_search_cat_suggest">검색어 추천</string>
+    <string name="pref_fullscreen_mode">전체 화면 모드</string>
+    <string-array name="pref_fullscreen_mode_list">
+        <item>상태 표시줄 숨기기</item>
+        <item>탐색 모음 숨기기</item>
+        <item>모두 숨기기</item>
+    </string-array>
+    <string name="browser_settings">브라우저 설정</string>
+    <string name="pref_basic_settings">기본 설정</string>
+    <string name="pref_white_url_box">URL 상자 표시</string>
+    <string name="pref_enable_web_rtc">WebRTC 사용</string>
+    <string name="pref_content_settings">사이트 설정</string>
+    <string name="pref_speeddial_layout">레이아웃</string>
+    <string-array name="pref_speeddial_layout_list">
+        <item>큰 아이콘</item>
+        <item>작은 아이콘</item>
+    </string-array>
+    <string name="pref_privacy_policy">개인정보처리방침</string>
+    <string name="privacy_policy_text">Biwa Browser는 사용 통계, 비정상 종료 보고서, 광고 ID 및 기타 개인 데이터를 수집하거나 전송하지 않습니다. 방문 기록, 북마크, 비밀번호 및 설정은 이 기기에만 저장되며, 사용자가 직접 내보내거나 공유할 때만 외부로 나갑니다. 물론, 여는 페이지는 해당 사이트의 자체 개인정보처리방침에 따라 각 서버에서 가져옵니다.</string>
+    <string name="pref_google_signin_handoff">Google 로그인을 다른 브라우저에서 열기</string>
+    <string name="pref_google_signin_handoff_summary">Google은 이와 같은 앱 내 브라우저에서의 로그인을 차단하므로, Google 로그인 페이지는 다른 브라우저(예: Chrome)로 넘깁니다.</string>
+    <string name="google_signin_handoff_toast">Google 로그인을 다른 브라우저에서 열었습니다. Google은 여기에서 로그인을 허용하지 않습니다.</string>
+    <string name="mining_protect">No Coin</string>
+    <string name="mining_protect_summary">암호화폐 채굴 보호</string>
+    <string name="pref_fake_chrome">Chrome으로 위장</string>
+    <string name="pref_fake_chrome_summary">기본 UserAgent를 Chrome으로 위장합니다</string>
+    <string name="pref_toolbar_small_icon">길게 누르기 아이콘 표시</string>
+    <string name="pref_show_icon">아이콘 표시</string>
+    <string name="pref_translation">번역</string>
+    <string name="adblock_file_large_mes">파일 크기가 1MB보다 커서 미리 보거나 편집할 수 없습니다.\n가져오시겠습니까?</string>
+    <string name="pref_abp_filter">광고 차단 필터</string>
+    <string name="pref_bookmark">북마크 설정</string>
+    <string name="pref_bookmark_overflow">항목 옵션 메뉴 설정</string>
+    <string name="pref_page_background_white">브라우저 배경을 흰색으로 설정</string>
+    <string name="pref_page_background_white_info">새 탭을 열거나 탭을 전환할 때 화면이 깜빡이면 이 설정을 끄세요.</string>
+    <string name="pref_abp_update_wifi_only">Wi-Fi 연결 시에만 필터 자동 업데이트</string>
+    <string name="pref_ad_block_use_cosmetic_filtering">광고 영역 숨기기</string>
+    <string name="pref_ad_block_use_cosmetic_filtering_summary">차단된 광고 자리에 남는 빈 공간도 함께 숨깁니다(요소 숨김 필터)</string>
+    <string name="pref_app_language">언어</string>
+    <string name="pref_strip_tracking_params">추적 매개변수 제거</string>
+    <string name="pref_strip_tracking_params_summary">링크를 열 때 사이트에 유입 경로를 알리는 utm_source, fbclid 같은 부분을 제거합니다</string>
 </resources>

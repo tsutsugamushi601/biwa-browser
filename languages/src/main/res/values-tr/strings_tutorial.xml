@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Nasıl kullanılır</string>
+    <string name="guide_title">Nasıl kullanılır ve ekran düzeni</string>
+    <string name="guide_summary">Kısa veya ayrıntılı kılavuzu görün ya da ekran düzenini yeniden seçin</string>
+    <string name="welcome_title">Biwa\'ya hoş geldiniz</string>
+    <string name="welcome_message">Önce hızlı bir kılavuz görmek ister misiniz?\n\nKısa kılavuz yaklaşık bir dakika, ayrıntılı kılavuz ise yaklaşık üç dakika sürer. Ardından bir ekran düzeni seçersiniz.\n\nBunu daha sonra menüden (Nasıl kullanılır) veya Ayarlar → Nasıl kullanılır ve ekran düzeni yolundan açabilirsiniz.</string>
+    <string name="welcome_skip_tutorial">Kılavuzu atla</string>
+    <string name="tutorial_simple">Kısa kılavuz</string>
+    <string name="tutorial_detailed">Ayrıntılı kılavuz</string>
+    <string name="tutorial_next">Sonraki</string>
+    <string name="tutorial_finish">Bitti</string>
+    <string name="tutorial_close">Kapat</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Ekran düzenini seçin</string>
+    <string name="layout_current_mark"> (geçerli)</string>
+    <string name="layout_applied">\"%s\" düzenine geçildi</string>
+    <string name="layout_qc_name">Hızlı kontrol (önerilen)</string>
+    <string name="layout_qc_desc">Sık kullanılan eylemlerden oluşan iki halkayı açmak için parmağınızı sol veya sağ kenardan içeri doğru kaydırın. Geri ve ileri gitmek için sayfaları çevirin. Alt çubuk da çalışmaya devam eder.</string>
+    <string name="layout_simple_name">Çok basit</string>
+    <string name="layout_simple_desc">Yalnızca düğmelere dokunun. Sayfa çevirme veya hareketler olmadığı için yanlışlıkla basma olasılığı en azdır.</string>
+    <string name="layout_gesture_name">Hareket odaklı</string>
+    <string name="layout_gesture_desc">Geri ve ileri gitmek için sayfaları çevirin, sayfa başı/sonuna veya sonraki sekmeye geçmek için çift dokunup hızlı kaydırın, alt çubuktaki sekme düğmesini dört yöne hızlı kaydırın.</string>
+    <string name="layout_one_hand_name">Tek el</string>
+    <string name="layout_one_hand_desc">Yalnızca tek elin ulaşabileceği kontroller: alt çubuk ve ekran kenarındaki hızlı kontrol.</string>
+    <string name="layout_ai_name">AI gücü (deneysel)</string>
+    <string name="layout_ai_desc">Düğmelerden ve kenar halkalarından sayfaları özetlemek, çevirmek, açıklamak veya harici araçlara kaydetmek için AI kullanın. AI özellikleri henüz deneyseldir. Bunu seçtiğinizde AI kullanım kılavuzu gösterilir.</string>
+    <string name="ai_guide_item">AI nasıl kullanılır</string>
+    <string name="ai_guide_item_summary">Deneysel. AI neler yapabilir, nasıl bağlanır ve güvenliğinizi nasıl korur</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Biwa\'ya hoş geldiniz</item>
+        <item>Düğme çubuğu ve menü</item>
+        <item>Geri ve ileri gitmek için sayfaları çevirin</item>
+        <item>Sekmeler</item>
+        <item>Bunu istediğiniz zaman tekrar görün</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa, sayfaların hafif ve hızlı yüklenmesi için reklamları ve izleyicileri engeller.\n\nBu kılavuzda yalnızca her gün kullandığınız özellikler gösterilir.</item>
+        <item>Ekranın altında (bazı düzenlerde üstünde) düğmelerden oluşan bir çubuk bulunur.\n\n• Arama yapmak veya bir web adresi yazmak için adres kutusuna dokunun\n• ⋮ menüsü yer imlerini, geçmişi, sonra okuma listesini, ayarları ve daha fazlasını açar</item>
+        <item>Sayfaları bir kitap gibi çevirebilirsiniz.\n\n• Geri gitmek için soldan sağa kaydırın\n• İleri gitmek için sağdan sola kaydırın\n\nİlk sayfadan geri gitmek sekmeyi kapatır.</item>
+        <item>Birden fazla sayfayı sekme olarak açık tutun.\n\n• Sekme listesini açmak için sekme sayısını gösteren düğmeye dokunun\n• Geçiş yapmak için bir sekmeye dokunun, kapatmak için yana kaydırın\n• Yanlışlıkla kapattığınız bir sekmeyi menüdeki Son kapatılan sekmeler bölümünden geri getirin</item>
+        <item>Bu kılavuzu istediğiniz zaman menüden (Nasıl kullanılır) veya Ayarlar → Nasıl kullanılır ve ekran düzeni yolundan açabilirsiniz.\n\nEkran düzenini (hızlı kontrol, çok basit, hareket odaklı ve diğerleri) oradan istediğiniz sıklıkta yeniden seçebilirsiniz.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Biwa\'ya hoş geldiniz</item>
+        <item>Düğme çubuğu ve menü</item>
+        <item>Geri ve ileri gitmek için sayfaları çevirin</item>
+        <item>Hızlı kontrol</item>
+        <item>Hareketler</item>
+        <item>Sekmeler</item>
+        <item>Okuma modu ve sonra oku</item>
+        <item>Reklam engelleme</item>
+        <item>Bir sorun çıkarsa</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa, sayfaların hafif ve hızlı yüklenmesi için reklamları ve izleyicileri engeller; ayrıca kontrolleri kendinize göre şekillendirebilirsiniz.\n\nBu kılavuz tüm özellikleri adım adım anlatır. İstediğiniz noktada kapatabilirsiniz.</item>
+        <item>Ekranın altında (bazı düzenlerde üstünde) düğmelerden oluşan bir çubuk bulunur.\n\n• Arama yapmak veya bir web adresi yazmak için adres kutusuna dokunun\n• ⋮ menüsü yer imlerini, geçmişi, sonra okuma listesini, ayarları ve daha fazlasını açar\n• Menüde nelerin gösterileceğini Ayarlar → İşlem Ayarları bölümünden değiştirin</item>
+        <item>Sayfaları bir kitap gibi çevirebilirsiniz.\n\n• Geri gitmek için soldan sağa kaydırın\n• İleri gitmek için sağdan sola kaydırın\n\nİlk sayfadan geri gitmek sekmeyi kapatır.</item>
+        <item>Hızlı kontrol düzeninde, bir eylem halkası açmak için parmağınızı sol veya sağ kenardan içeri doğru kaydırın. Parmağınızı kaldırmadan bir eylemin üzerine getirin ve çalıştırmak için kaldırın.\n\nÖnerilen sıralama:\n• İç halka: sayfa başı, sayfada bul, yenile, sekmeyi kapat, sayfa sonu\n• Dış halka: sekme listesi, okuma modu, paylaş, kapatılan sekmeyi yeniden aç, yeni sekme\n\nGeri ve ileri halkalarda yer almaz. Bunun yerine sayfayı çevirin.\n\nHiçbir şey seçmeden parmağınızı kaldırırsanız hiçbir işlem yapılmaz.</item>
+        <item>Hareket odaklı düzende her şeyi parmak hareketleriyle kontrol edersiniz.\n\n• Sayfaya hızla iki kez dokunun ve ikinci dokunuşta hızlı kaydırın: sayfa başı için yukarı, sayfa sonu için aşağı, sonraki sekme için sola veya sağa\n• Alt çubuktaki sekme düğmesini hızlı kaydırın: yeni sekme için yukarı, sekmeyi kapatmak için aşağı, sonraki sekme için sola veya sağa (son kapatılan sekmeler için uzun basın)\n\nBunları Ayarlar → İşlem Ayarları bölümünden değiştirebilirsiniz.</item>
+        <item>Birden fazla sayfayı sekme olarak açık tutun.\n\n• Sekme listesini açmak için sekme sayısını gösteren düğmeye dokunun\n• Geçiş yapmak için bir sekmeye dokunun, kapatmak için yana kaydırın\n• Yanlışlıkla kapattığınız bir sekmeyi menüdeki Son kapatılan sekmeler bölümünden geri getirin</item>
+        <item>• Okuma modu yalnızca makale metnini büyük ve okunması kolay bir yazı tipiyle gösterir\n• Sonra oku, sayfayı telefona kaydeder; böylece çevrimdışı okuyabilirsiniz\n\nHer ikisi de menüde yer alır.</item>
+        <item>Reklamlar ve izleyiciler en baştan engellenir; böylece sayfalar daha hafif olur ve daha az veri kullanır.\n\nBir site bozuk görünüyorsa Ayarlar → Tarayıcı ayarları → Reklam engelleme ayarları bölümünden yalnızca o sitede engellemeyi durdurabilirsiniz.</item>
+        <item>Kontrolleri mi karıştırdınız? Özgün düzenine geri dönmek için Nasıl kullanılır ve ekran düzeni bölümünden düzeni yeniden seçin.\n\nBu kılavuzu istediğiniz zaman menüdeki Nasıl kullanılır bölümünden açabilirsiniz.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>AI neler yapabilir (deneysel)</item>
+        <item>AI menüsü</item>
+        <item>AI nereye bağlanır</item>
+        <item>Göndermeden önceki kontroller</item>
+        <item>AI ile özelleştir</item>
+        <item>Harici araçlar</item>
+        <item>Kaydedilen sayfalarda ara</item>
+        <item>Bir sorun çıkarsa</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>AI okuduğunuz sayfayı özetleyebilir, yabancı metinleri çevirebilir veya zor cümleleri açıklayabilir.\n\nAlt çubuktaki yıldızlı düğme AI düğmesidir. Kenar halkaları da AI eylemleri içerir.\n\nNot: AI özellikleri henüz deneyseldir. AI yanıtları hatalı olabilir; bu yüzden önemli bilgileri özgün sayfadan doğrulayın. İşleyiş ve görünüm değişebilir.</item>
+        <item>AI menüsünü açmak için AI düğmesine dokunun.\n\n• Özet: sayfanın veya seçili metnin üç ila beş temel noktası\n• Seçimi açıkla: zor bir cümlenin ne anlama geldiği\n• Çevir: yabancı bir sayfayı veya metni çevir\n• Açık sekmeleri karşılaştır: sayfaların nasıl farklılık gösterdiğini gösteren bir tablo\n\nHer eylemin simgesi biraz farklıdır; köşedeki yıldız AI simgesini belirtir.</item>
+        <item>AI kullanmak için nereye bağlanacağını seçin.\n\n• Bulut AI: kendi API anahtarınızı kullanın\n• Ev ağınızdaki sunucu: örneğin bilgisayarınızda çalışan AI\n• Örnekle dene: hiçbir yere hiçbir şey göndermez\n\nBunu daha sonra Ayarlar → AI ve araçlar bölümünden değiştirebilirsiniz.</item>
+        <item>AI\'ya yalnızca bir eylem için gereken sayfa metni gönderilir. Anahtarlar telefonda şifreli olarak saklanır.\n\nBirden fazla sekme göndermek veya harici bir araca kaydetmek gibi önemli işlemler, nelerin gönderileceğini gösterir ve önce onayınızı ister.</item>
+        <item>AI menüsündeki AI ile özelleştir seçeneğinde \"AI düğmesine uzun bastığımda çevir\" gibi sözlerle istekte bulunabilirsiniz; AI düğmeler ve hareketler için değişiklik taslakları hazırlar.\n\nÖnce değişiklikleri görür ve onaylarsınız; istediğiniz zaman geri alabilirsiniz.</item>
+        <item>Örneğin okuduğunuz sayfayı bilgisayarınızdaki notlara kaydetmek için harici araçları (MCP) bağlayın.\n\nDışarıya gönderilen her şey için her seferinde onay istenir. Bunu Ayarlar → AI ve araçlar bölümünden ayarlayabilirsiniz.</item>
+        <item>Sonra oku ile kaydettiğiniz sayfaları yalnızca telefonda arayın. İnternete hiçbir şey gönderilmez.\n\nAI menüsündeki Kaydedilen sayfalarda ara seçeneğinden açabilirsiniz.</item>
+        <item>AI ayarları karıştı mı? Ayarlar → AI ve araçlar → AI ayarlarını sıfırla seçeneği ayarları eski haline getirir.\n\nBu kılavuzu istediğiniz zaman Ayarlar → AI ve araçlar → AI nasıl kullanılır yolundan açabilirsiniz.</item>
+    </string-array>
+</resources>

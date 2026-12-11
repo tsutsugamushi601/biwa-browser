@@ -86,4 +86,5 @@
 
     <string name="action_bottom_search_bar">在底部显示搜索栏</string>
     <string name="show_toast">显示提示框</string>
+    <string name="auto_close">自动关闭</string>
 </resources>

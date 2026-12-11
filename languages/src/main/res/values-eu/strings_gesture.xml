@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Orri-pasatzea</string>
+    <string name="pref_page_turn_enable_summary">Orri baten alboko ertzean, jarraitu alboetara irristatzen orria pasatzeko: irristatu eskuinera atzera egiteko (lehen orrian fitxa ixten du; azken fitxa hasiera orrira doa), ezkerrera aurrera egiteko. Irristatze azkarra pausatuta dago hau aktibatuta dagoenean.</string>
+    <string name="pref_gesture_debug_overlay">Erakutsi ukipen-eremuak (arazketa)</string>
+    <string name="pref_gesture_debug_overlay_summary">Keinu bakoitza non onartzen den erakusten du, baita azkena zergatik exekutatu den edo ez den exekutatu ere</string>
+    <string name="gesture_debug_qc">Kontrol azkarra</string>
+    <string name="gesture_debug_flick_edge">Irristatze azkarraren hasiera-eremua</string>
+    <string name="gesture_debug_flick_anywhere">Irristatze azkarra: edonon</string>
+    <string name="gesture_debug_flick_off">Irristatze azkarra: desaktibatuta</string>
+    <string name="gesture_debug_flick_paused">Irristatze azkarra: pausatuta (orri-pasatzea aktibatuta)</string>
+    <string name="gesture_debug_page_turn_on">Orri-pasatzea: irristatu orriaren ertzetik harago (eskuinera = atzera, ezkerrera = aurrera)</string>
+    <string name="gesture_debug_flick_left">Irristatze azkarra ezkerrera: exekutatu</string>
+    <string name="gesture_debug_flick_right">Irristatze azkarra eskuinera: exekutatu</string>
+    <string name="gesture_debug_scrolled">Ez da exekutatu: orria alboetara korritu da</string>
+    <string name="gesture_debug_inner_scroll">Ez da exekutatu: orri barruko zerbait alboetara mugitu da</string>
+    <string name="gesture_debug_vertical">Ez da exekutatu: gora/behera alboetara baino gehiago mugitu da</string>
+    <string name="gesture_debug_too_slow">Ez da exekutatu: motelegia (%1$d / %2$d px/s)</string>
+    <string name="gesture_debug_too_short">Ez da exekutatu: laburregia (%1$d / %2$d px)</string>
+    <string name="gesture_debug_too_long">Ez da exekutatu: denbora gehiegi (%1$d ms, muga %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Ez da exekutatu: ez da eremu berdean hasi</string>
+    <string name="gesture_debug_qc_edge">Ez da exekutatu: pantailaren ertzean hasi da, kontrol azkarra irekitzen duena</string>
+    <string name="gesture_debug_turn_back">Orri-pasatzea: atzera</string>
+    <string name="gesture_debug_turn_close_tab">Orri-pasatzea: itxi fitxa</string>
+    <string name="gesture_debug_turn_no_back">Orri-pasatzea: ez dago atzera egiteko orririk</string>
+    <string name="gesture_debug_turn_forward">Orri-pasatzea: aurrera</string>
+    <string name="gesture_debug_turn_no_forward">Orri-pasatzea: ez dago aurrera egiteko orririk</string>
+    <string name="gesture_debug_turn_short">Orri-pasatzea: bertan behera utzita (marrarainoko bidearen %% %1$d)</string>
+    <string name="gesture_debug_turn_not_started">Orri-pasatzea: ez da hasi (orriak oraindik korritu zezakeen, edo irristatzea bera erabili du)</string>
+</resources>

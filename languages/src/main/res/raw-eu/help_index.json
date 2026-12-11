@@ -1,0 +1,12 @@
+{
+  "help": "Biwa Browser ezarpenen laguntza",
+  "comment": "Eskerrik asko Biwa Browser erabiltzeagatik!<br>Laguntza hau baliagarria izatea espero dugu.<br><br>",
+  "browser": "Nabigatzailearen ezarpenak",
+  "page": "Orriaren ezarpenak",
+  "privacy": "Pribatutasun-ezarpenak",
+  "ui": "Interfazearen ezarpenak",
+  "action": "Funtzionamendu-ezarpenak",
+  "action_list": "Ekintzen zerrenda",
+  "regex": "Ereduen (komodinen) zehaztapena",
+  "faq": "Maiz egindako galderak"
+}

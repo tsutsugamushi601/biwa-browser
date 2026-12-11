@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Cara menggunakan</string>
+    <string name="guide_title">Cara menggunakan dan tata letak layar</string>
+    <string name="guide_summary">Lihat panduan singkat atau lengkap, atau pilih ulang tata letak layar</string>
+    <string name="welcome_title">Selamat datang di Biwa</string>
+    <string name="welcome_message">Ingin melihat panduan singkat terlebih dahulu?\n\nPanduan singkat sekitar satu menit, panduan lengkap sekitar tiga menit. Setelah itu Anda memilih tata letak layar.\n\nAnda dapat membukanya nanti dari menu (Cara menggunakan) atau Setelan → Cara menggunakan dan tata letak layar.</string>
+    <string name="welcome_skip_tutorial">Lewati panduan</string>
+    <string name="tutorial_simple">Panduan singkat</string>
+    <string name="tutorial_detailed">Panduan lengkap</string>
+    <string name="tutorial_next">Berikutnya</string>
+    <string name="tutorial_finish">Selesai</string>
+    <string name="tutorial_close">Tutup</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Pilih tata letak layar</string>
+    <string name="layout_current_mark"> (saat ini)</string>
+    <string name="layout_applied">Dialihkan ke \"%s\"</string>
+    <string name="layout_qc_name">Kontrol cepat (disarankan)</string>
+    <string name="layout_qc_desc">Geser jari dari tepi kiri atau kanan untuk memunculkan dua cincin tindakan umum. Balik halaman untuk kembali dan maju. Bilah bawah tetap berfungsi.</string>
+    <string name="layout_simple_name">Super sederhana</string>
+    <string name="layout_simple_desc">Cukup ketuk tombol. Tanpa membalik halaman atau gestur, sehingga kesalahan paling jarang terjadi.</string>
+    <string name="layout_gesture_name">Utamakan gestur</string>
+    <string name="layout_gesture_desc">Balik halaman untuk kembali dan maju, ketuk ganda dan jentik untuk melompat ke ujung halaman atau tab berikutnya, jentik tombol tab di bilah bawah ke empat arah.</string>
+    <string name="layout_one_hand_name">Satu tangan</string>
+    <string name="layout_one_hand_desc">Hanya yang dapat dijangkau satu tangan: bilah bawah dan kontrol cepat di tepi layar.</string>
+    <string name="layout_ai_name">Daya AI (eksperimental)</string>
+    <string name="layout_ai_desc">Gunakan AI untuk meringkas, menerjemahkan, dan menjelaskan halaman, atau menyimpan ke alat eksternal, dari tombol dan cincin tepi. Fitur AI masih eksperimental. Memilihnya akan menampilkan cara menggunakan AI.</string>
+    <string name="ai_guide_item">Cara menggunakan AI</string>
+    <string name="ai_guide_item_summary">Eksperimental. Apa yang dapat dilakukan AI, cara menghubungkannya, dan cara menjaga keamanan Anda</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Selamat datang di Biwa</item>
+        <item>Bilah tombol dan menu</item>
+        <item>Balik halaman untuk kembali dan maju</item>
+        <item>Tab</item>
+        <item>Lihat lagi kapan saja</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa memblokir iklan dan pelacak agar halaman dimuat ringan dan cepat.\n\nPanduan ini hanya menampilkan hal yang Anda gunakan setiap hari.</item>
+        <item>Ada bilah tombol di bagian bawah layar (di atas pada beberapa tata letak).\n\n• Ketuk kotak alamat untuk menelusuri atau mengetik alamat web\n• Menu ⋮ membuka bookmark, riwayat, baca nanti, setelan, dan lainnya</item>
+        <item>Anda dapat membalik halaman seperti buku.\n\n• Usap dari kiri ke kanan untuk kembali\n• Usap dari kanan ke kiri untuk maju\n\nKembali dari halaman pertama akan menutup tab.</item>
+        <item>Biarkan beberapa halaman tetap terbuka sebagai tab.\n\n• Ketuk tombol yang menampilkan jumlah tab untuk membuka daftar tab\n• Ketuk tab untuk beralih, usap untuk menutupnya\n• Kembalikan tab yang tidak sengaja ditutup dari Tab yang baru saja ditutup di menu</item>
+        <item>Buka panduan ini kapan saja dari menu (Cara menggunakan) atau Setelan → Cara menggunakan dan tata letak layar.\n\nAnda juga dapat memilih tata letak layar (kontrol cepat, super sederhana, utamakan gestur, dan lainnya) di sana sesering yang Anda mau.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Selamat datang di Biwa</item>
+        <item>Bilah tombol dan menu</item>
+        <item>Balik halaman untuk kembali dan maju</item>
+        <item>Kontrol cepat</item>
+        <item>Gestur</item>
+        <item>Tab</item>
+        <item>Mode Baca dan baca nanti</item>
+        <item>Pemblokiran iklan</item>
+        <item>Jika terjadi masalah</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa memblokir iklan dan pelacak agar halaman dimuat ringan dan cepat, dan Anda dapat mengubah kontrol sesuai keinginan.\n\nPanduan ini membahas setiap fitur. Anda dapat menutupnya kapan saja.</item>
+        <item>Ada bilah tombol di bagian bawah layar (di atas pada beberapa tata letak).\n\n• Ketuk kotak alamat untuk menelusuri atau mengetik alamat web\n• Menu ⋮ membuka bookmark, riwayat, baca nanti, setelan, dan lainnya\n• Ubah isi menu di Setelan → Setelan operasi</item>
+        <item>Anda dapat membalik halaman seperti buku.\n\n• Usap dari kiri ke kanan untuk kembali\n• Usap dari kanan ke kiri untuk maju\n\nKembali dari halaman pertama akan menutup tab.</item>
+        <item>Pada tata letak kontrol cepat, geser jari dari tepi kiri atau kanan untuk membuka cincin tindakan. Tahan jari Anda, geser ke tindakan, lalu angkat untuk menjalankannya.\n\nUrutan yang disarankan:\n• Cincin dalam: atas halaman, cari di halaman, muat ulang, tutup tab, bawah halaman\n• Cincin luar: daftar tab, Mode Baca, bagikan, buka kembali tab tertutup, tab baru\n\nKembali dan maju tidak ada di cincin. Balik halaman sebagai gantinya.\n\nAngkat jari tanpa memilih apa pun dan tidak ada yang terjadi.</item>
+        <item>Pada tata letak utamakan gestur, Anda mengontrol dengan gerakan jari.\n\n• Ketuk halaman dua kali dengan cepat lalu jentik pada ketukan kedua: atas untuk atas halaman, bawah untuk bawah halaman, kiri atau kanan untuk tab berikutnya\n• Jentik tombol tab di bilah bawah: atas untuk tab baru, bawah untuk menutup tab, kiri atau kanan untuk tab berikutnya (tekan lama untuk tab yang baru saja ditutup)\n\nUbah ini di Setelan → Setelan operasi.</item>
+        <item>Biarkan beberapa halaman tetap terbuka sebagai tab.\n\n• Ketuk tombol yang menampilkan jumlah tab untuk membuka daftar tab\n• Ketuk tab untuk beralih, usap untuk menutupnya\n• Kembalikan tab yang tidak sengaja ditutup dari Tab yang baru saja ditutup di menu</item>
+        <item>• Mode Baca hanya menampilkan teks artikel dalam huruf besar yang mudah dibaca\n• Baca nanti menyimpan halaman di ponsel agar Anda dapat membacanya secara offline\n\nKeduanya ada di menu.</item>
+        <item>Iklan dan pelacak diblokir sejak awal, sehingga halaman lebih ringan dan hemat kuota.\n\nJika situs tampak rusak, Anda dapat menghentikan pemblokiran hanya pada situs tersebut di Setelan → Setelan browser → Setelan pemblokir iklan.</item>
+        <item>Bingung dengan kontrolnya? Pilih ulang tata letak di Cara menggunakan dan tata letak layar untuk mengembalikannya ke bentuk semula.\n\nBuka panduan ini kapan saja dari Cara menggunakan di menu.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>Apa yang dapat dilakukan AI (eksperimental)</item>
+        <item>Menu AI</item>
+        <item>Tempat AI terhubung</item>
+        <item>Pemeriksaan sebelum mengirim</item>
+        <item>Sesuaikan dengan AI</item>
+        <item>Alat eksternal</item>
+        <item>Cari halaman tersimpan</item>
+        <item>Jika terjadi masalah</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>AI dapat meringkas halaman yang sedang Anda baca, menerjemahkan teks asing, atau menjelaskan kalimat sulit.\n\nTombol dengan ikon bintang di bilah bawah adalah tombol AI. Cincin tepi juga berisi tindakan AI.\n\nCatatan: Fitur AI masih eksperimental. Jawaban AI bisa saja salah, jadi periksa hal penting di halaman asli. Cara kerja dan tampilannya dapat berubah.</item>
+        <item>Ketuk tombol AI untuk membuka menu AI.\n\n• Ringkasan: tiga hingga lima poin penting dari halaman atau teks yang dipilih\n• Jelaskan pilihan: arti dari kalimat yang sulit\n• Terjemahkan: terjemahkan halaman atau teks asing\n• Bandingkan tab terbuka: tabel perbedaan antarhalaman\n\nSetiap tindakan memiliki ikon yang sedikit berbeda; bintang di sudut menandakan AI.</item>
+        <item>Untuk menggunakan AI, pilih tempat terhubung.\n\n• AI Cloud: gunakan kunci API Anda sendiri\n• Server di jaringan rumah Anda: misalnya AI yang berjalan di PC Anda\n• Coba dengan contoh: tidak mengirim apa pun ke mana pun\n\nUbah nanti di Setelan → AI dan alat.</item>
+        <item>Hanya teks halaman yang diperlukan tindakan yang dikirim ke AI. Kunci disimpan terenkripsi di ponsel.\n\nTindakan penting, seperti mengirim beberapa tab atau menyimpan ke alat eksternal, akan menampilkan apa yang akan dikirim dan meminta konfirmasi terlebih dahulu.</item>
+        <item>Di menu AI, Sesuaikan dengan AI memungkinkan Anda meminta dengan kata-kata, seperti \"terjemahkan saat saya menekan lama tombol AI\", dan AI akan menyusun perubahan tombol dan gestur.\n\nAnda melihat dan mengonfirmasi perubahannya terlebih dahulu, dan Anda dapat mengurungkannya kapan saja.</item>
+        <item>Hubungkan alat eksternal (MCP) untuk, misalnya, menyimpan halaman yang sedang Anda baca ke catatan di PC Anda.\n\nApa pun yang dikirim ke luar akan meminta konfirmasi setiap kali. Atur ini di Setelan → AI dan alat.</item>
+        <item>Cari halaman yang Anda simpan dengan Baca nanti, hanya di ponsel. Tidak ada yang dikirim ke internet.\n\nBuka dari Cari halaman tersimpan di menu AI.</item>
+        <item>Setelan AI berantakan? Setelan → AI dan alat → Reset setelan AI akan mengembalikannya.\n\nBuka panduan ini kapan saja dari Setelan → AI dan alat → Cara menggunakan AI.</item>
+    </string-array>
+</resources>

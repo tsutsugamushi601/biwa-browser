@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_settings">Paramètres</string>
+    <string name="action_tab_loop">Boucle d\'onglets</string>
+    <string name="action_action_cant_back">Action si aucun historique</string>
+    <string name="action_finish_alert">Afficher une confirmation</string>
+    <string name="action_finish_close_tab">Fermer l\'onglet en quittant</string>
+    <string name="action_action_cant_close_tab">Action sur le dernier onglet</string>
+    <string name="action_select_menu">Sélectionner un menu</string>
+    <string name="action_target_tab">Onglet cible</string>
+    <string-array name="action_start_activity_template">
+        <item>Application</item>
+        <item>Raccourci</item>
+        <item>Partager la page</item>
+        <item>Ouvrir dans une autre application</item>
+    </string-array>
+    <string name="action_start_activity_edit_intent">Modifier l\'intent</string>
+    <string name="action_start_activity_edit_url">Modifier l\'URL de requête</string>
+    <string name="action_screenshot_all">Capturer toute la page</string>
+    <string name="action_mousepointer_backfinish">Quitter avec le bouton Retour</string>
+    <string name="action_translate_from">De</string>
+    <string name="action_translate_to">Vers</string>
+    <string name="action_translate_auto_select">Sélection automatique</string>
+    <string name="action_translate_select_each">Sélectionner à chaque fois</string>
+    <string name="action_web_scroll_x_coordinate">Coordonnée X</string>
+    <string name="action_web_scroll_y_coordinate">Coordonnée Y</string>
+    <string name="action_web_scroll_x_y_zero">Erreur : X ou Y ne doit pas être égal à 0</string>
+    <string-array name="action_web_scroll_type_list">
+        <item>Défilement rapide</item>
+        <item>Défilement par inertie</item>
+    </string-array>
+    <string name="action_useragent_setting">Paramètre UserAgent</string>
+    <string name="action_custom_setting">Paramètre d\'action personnalisée</string>
+    <string name="action_start_activity_setting">Paramètre d\'activité</string>
+    <string name="action_web_encode_setting">Paramètre d\'encodage du texte</string>
+    <string name="action_vibration_setting">Durée (ms)</string>
+    <string name="action_auto_scroll_speed">Vitesse de défilement automatique</string>
+    <string name="action_auto_scroll_speed_zero">Erreur : la vitesse ne doit pas être égale à 0</string>
+    <string-array name="action_tab_list_pref">
+        <item>Liste verticale</item>
+        <item>Liste verticale inversée</item>
+        <item>Liste horizontale</item>
+    </string-array>
+    <string-array name="action_tab_list_button">
+        <item>Droite</item>
+        <item>Gauche</item>
+    </string-array>
+    <string-array name="action_tab_list_last_tab">
+        <item>Aucune</item>
+        <item>Nouvel onglet</item>
+        <item>Quitter</item>
+        <item>Quitter avec confirmation</item>
+    </string-array>
+    <string name="action_open_menu">Position d\'affichage du menu</string>
+    <string-array name="action_open_menu_list">
+        <item>À gauche</item>
+        <item>Au centre</item>
+        <item>À droite</item>
+    </string-array>
+    <string name="action_bottom_search_bar">Afficher la barre de recherche en bas</string>
+    <string name="show_toast">Afficher une notification toast</string>
+    <string name="auto_close">Fermer automatiquement</string>
+    <string name="action_tab_list_pref">Mode de la liste des onglets</string>
+    <string name="action_tab_list_button">Position du bouton Nouvel onglet</string>
+    <string name="action_tab_list_last_tab">Comportement à la fermeture du dernier onglet</string>
+</resources>

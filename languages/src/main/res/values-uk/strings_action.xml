@@ -122,4 +122,7 @@
     <string name="action_reader_mode">Режим читання</string>
     <string name="action_read_it_later">Прочитати пізніше</string>
     <string name="action_read_it_later_list">Список \"Прочитати пізніше\"</string>
+    <string name="action_closed_tab_list">Нещодавно закриті вкладки</string>
+    <string name="action_all_rendering">Режим відображення (усі вкладки)</string>
+    <string name="action_unknown">Невідома дія: %1$s</string>
 </resources>

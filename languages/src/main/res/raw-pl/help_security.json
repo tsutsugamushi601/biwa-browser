@@ -1,0 +1,23 @@
+{
+  "title": "Ustawienia zabezpieczeń",
+  "content_access": "Zezwalaj na dostęp do treści (content)",
+  "content_access_info": "Zezwalaj na dostęp do adresów URL zaczynających się od content://",
+  "local_file": "Ustawienia dostępu do plików lokalnych",
+  "local_file_info_info": "Zezwalaj na dostęp do adresów URL zaczynających się od file://",
+  "local_file_info_disable": "Wyłączone",
+  "local_file_info_disable_info": "Dostęp jest całkowicie zabroniony.",
+  "local_file_info_sandbox": "Włączone w piaskownicy",
+  "local_file_info_sandbox_info": "Zezwalaj na dostęp tylko w pamięci zewnętrznej oraz w /data/data/org.biwa.browser/app_public_html.",
+  "local_file_info_enable": "Włączone",
+  "local_file_info_enable_info": "Zezwalaj na dostęp do wszystkich dostępnych ścieżek.",
+  "insecure": "Ustawienia niezabezpieczonej zawartości na https",
+  "insecure_info_info": "Zezwala na wczytywanie skryptów, obrazów itp. przez http na stronie https",
+  "insecure_info_never": "Nigdy nie zezwalaj",
+  "insecure_info_never_info": "Nie wczytuje zawartości",
+  "insecure_info_compatibility": "Tryb zgodności",
+  "insecure_info_compatibility_info": "Automatycznie decyduje, czy wczytać zawartość<br>Decyzja może się zmieniać po aktualizacjach WebView/Chrome",
+  "insecure_info_allow": "Zawsze zezwalaj",
+  "insecure_info_allow_info": "Wczytuje całą zawartość",
+  "security_warn": "Pokazuj ostrzeżenia zabezpieczeń",
+  "security_warn_info": "Wyświetla ostrzeżenie w przypadku problemu z certyfikatem SSL i pyta, czy kontynuować wczytywanie.<br>Jeśli opcja jest wyłączona, wczytywanie jest automatycznie anulowane."
+}

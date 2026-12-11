@@ -113,7 +113,7 @@ class ThemeManagementFragment : YuzuPreferenceFragment(), ConfirmDialog.OnConfir
         if (themes.isEmpty()) return
 
         val title = getString(R.string.delete_theme)
-        val message = resources.getQuantityString(R.plurals.confirm_delete_multiple, themes.size)
+        val message = resources.getQuantityString(R.plurals.confirm_delete_multiple, themes.size, themes.size)
         val data = Bundle().apply {
             putStringArray(CONFIRM_DATA, themes.toTypedArray())
         }

@@ -1,0 +1,23 @@
+{
+  "title": "تنظیمات امنیت",
+  "content_access": "اجازه دسترسی به محتوا",
+  "content_access_info": "اجازه دسترسی به URLهایی که با content:// شروع می‌شوند",
+  "local_file": "تنظیمات دسترسی به فایل محلی",
+  "local_file_info_info": "اجازه دسترسی به URLهایی که با file:// شروع می‌شوند",
+  "local_file_info_disable": "غیرفعال",
+  "local_file_info_disable_info": "دسترسی به طور کامل ممنوع است.",
+  "local_file_info_sandbox": "فعال در محیط ایزوله",
+  "local_file_info_sandbox_info": "اجازه دسترسی فقط در حافظه خارجی و /data/data/org.biwa.browser/app_public_html.",
+  "local_file_info_enable": "فعال",
+  "local_file_info_enable_info": "اجازه دسترسی به همه مسیرهای قابل دسترس.",
+  "insecure": "تنظیمات محتوای ناامن در https",
+  "insecure_info_info": "اجازه بارگذاری اسکریپت‌ها، تصاویر و غیره روی http در صفحه https",
+  "insecure_info_never": "هرگز اجازه نده",
+  "insecure_info_never_info": "بارگذاری نمی‌شود",
+  "insecure_info_compatibility": "حالت سازگاری",
+  "insecure_info_compatibility_info": "تصمیم‌گیری خودکار درباره بارگذاری<br>ممکن است با به‌روزرسانی WebView/Chrome تغییر کند",
+  "insecure_info_allow": "همیشه اجازه بده",
+  "insecure_info_allow_info": "بارگذاری همه محتواها",
+  "security_warn": "نمایش هشدارهای امنیتی",
+  "security_warn_info": "در صورت وجود مشکل در گواهی SSL، هشدار نمایش داده و ادامه بارگذاری را تأیید می‌کند.<br>اگر نامعتبر باشد، بارگذاری به صورت خودکار لغو می‌شود."
+}

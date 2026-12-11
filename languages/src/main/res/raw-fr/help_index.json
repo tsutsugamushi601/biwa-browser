@@ -1,0 +1,12 @@
+{
+  "help": "Aide des paramètres de Biwa Browser",
+  "comment": "Merci d'utiliser Biwa Browser !<br>Nous espérons que cette aide vous sera utile.<br><br>",
+  "browser": "Paramètres du navigateur",
+  "page": "Paramètres de la page",
+  "privacy": "Paramètres de confidentialité",
+  "ui": "Paramètres d'interface",
+  "action": "Paramètres des commandes",
+  "action_list": "Liste des actions",
+  "regex": "Spécifications des motifs (caractères génériques)",
+  "faq": "FAQ"
+}

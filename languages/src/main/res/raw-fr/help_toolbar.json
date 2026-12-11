@@ -1,0 +1,18 @@
+{
+  "title": "Paramètres de la barre d'outils",
+  "snap": "Aimantation de la barre d'outils",
+  "snap_info": "À la fin d'un défilement, si la barre d'outils n'est que partiellement visible, elle est aimantée et défile jusqu'au bord le plus proche.<br>Par exemple, si seulement 25 % du bas de la barre d'outils est visible, elle disparaît complètement de l'écran. Inversement, si 75 % est visible, elle s'affiche entièrement.",
+  "alpha_bottom": "Canal alpha de la barre inférieure",
+  "alpha_bottom_info": "Vous pouvez régler la transparence entre 0 et 255.",
+  "common": "Paramètres communs des barres",
+  "common_info_positioning": "Priorité de positionnement",
+  "common_info_positioning_info": "Plus le chiffre est petit, plus la priorité est élevée.",
+  "common_info_size": "Taille",
+  "common_info_size_info": "Taille verticale",
+  "specific": "Paramètres spécifiques à la barre d'onglets",
+  "specific_info_type": "Type d'onglet",
+  "specific_info_scrollable": "Défilant",
+  "specific_info_full": "Complet",
+  "specific_info_tab_size": "Taille de l'onglet",
+  "specific_info_tab_width": "Largeur d'affichage de l'onglet"
+}

@@ -1,0 +1,12 @@
+{
+  "help": "Biwa Browser ayar yardımı",
+  "comment": "Biwa browser kullandığınız için teşekkür ederiz!<br>Umarız bu yardım sayfası işinize yarar.<br><br>",
+  "browser": "Tarayıcı ayarları",
+  "page": "Sayfa ayarları",
+  "privacy": "Gizlilik ayarları",
+  "ui": "Arayüz ayarları",
+  "action": "İşlem Ayarları",
+  "action_list": "Eylem listesi",
+  "regex": "Desen (Joker karakter) belirtimi",
+  "faq": "SSS"
+}

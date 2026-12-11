@@ -1,0 +1,18 @@
+{
+  "title": "개인정보 보호 설정",
+  "private": "시크릿 모드",
+  "private_info": "모든 개인정보 관련 저장 기능을 끌 수 있습니다",
+  "cookie": "쿠키 허용",
+  "cookie_info": "쿠키 사용을 허용합니다<br>켜지 않으면 일부 페이지가 정상적으로 표시되지 않을 수 있습니다",
+  "third_cookie": "타사 쿠키 허용",
+  "third_cookie_info": "타사 쿠키 사용을 허용합니다<br>켜지 않으면 일부 페이지가 정상적으로 표시되지 않을 수 있습니다",
+  "database": "데이터베이스 사용",
+  "database_info": "HTML5 데이터베이스 API를 사용합니다<br>켜지 않으면 일부 페이지가 정상적으로 표시되지 않을 수 있습니다",
+  "dom": "DOM 저장소 사용",
+  "dom_info": "HTML5 DOM 저장소 API를 사용합니다<br>켜지 않으면 일부 페이지가 정상적으로 표시되지 않을 수 있습니다",
+  "geolocation": "위치 정보 사용",
+  "geolocation_info": "HTML5 위치 정보 API를 사용합니다",
+  "app_cache": "애플리케이션 캐시 사용",
+  "app_cache_info": "HTML5 애플리케이션 캐시 API를 사용합니다",
+  "security_settings": "보안 설정"
+}

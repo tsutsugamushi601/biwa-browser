@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_settings">設定</string>
+    <string name="pref_about">關於</string>
+    <string name="pref_ui_settings">介面設定</string>
+    <string name="pref_toolbar_settings">工具列設定</string>
+    <string name="pref_tab_bar">分頁列</string>
+    <string name="pref_url_bar">網址列</string>
+    <string name="pref_progress_bar">進度列</string>
+    <string name="pref_tab_type">分頁類型</string>
+    <string-array name="pref_tab_type_list">
+        <item>可捲動</item>
+        <item>完整</item>
+    </string-array>
+    <string name="pref_page_settings">頁面設定</string>
+    <string name="pref_toolbar_location">位置（直向）</string>
+    <string name="pref_toolbar_location_landscape">位置（橫向）</string>
+    <string name="pref_toolbar_location_priority">位置優先順序（直向）</string>
+    <string name="pref_toolbar_location_priority_landscape">位置優先順序（橫向）</string>
+    <string name="pref_toolbar_location_undefine">未設定</string>
+    <string name="pref_toolbar_location_top">頂部列</string>
+    <string name="pref_toolbar_location_top_always">頂部列（永遠顯示）</string>
+    <string name="pref_toolbar_location_bottom">底部列</string>
+    <string name="pref_toolbar_location_bottom_overlay_always">底部透明列（永遠顯示）</string>
+    <string name="pref_toolbar_location_bottom_always">底部列（永遠顯示）</string>
+    <string name="pref_toolbar_location_web">網頁列</string>
+    <string name="pref_toolbar_location_web_fix">網頁列（固定）</string>
+    <string name="pref_toolbar_location_left">左側列</string>
+    <string name="pref_toolbar_location_right">右側列</string>
+    <string name="pref_allow_content_access">允許存取 content</string>
+    <string name="pref_default_encoding">預設文字編碼</string>
+    <string name="pref_text_encoding">文字編碼</string>
+    <string name="pref_softbtn_settings">工具列按鈕設定</string>
+    <string name="pref_btn_tab_left">分頁列左側按鈕</string>
+    <string name="pref_btn_tab_right">分頁列右側按鈕</string>
+    <string name="pref_btn_url_left">網址列左側按鈕</string>
+    <string name="pref_btn_url_right">網址列右側按鈕</string>
+    <string name="pref_btn_url_center">網址列中央按鈕（網址框）</string>
+    <string name="pref_btn_action_press">輕觸</string>
+    <string name="pref_btn_action_lpress">長按</string>
+    <string name="pref_btn_action_up">向上滑動</string>
+    <string name="pref_btn_action_down">向下滑動</string>
+    <string name="pref_btn_action_left">向左滑動</string>
+    <string name="pref_btn_action_right">向右滑動</string>
+    <string name="pref_toolbar_size">工具列大小</string>
+    <string name="pref_toolbar_text_size">文字大小</string>
+    <string name="pref_text_size">文字大小</string>
+    <string name="pref_private_mode">隱私模式</string>
+    <string name="pref_javascript">啟用 JavaScript</string>
+    <string name="pref_web_db">啟用資料庫</string>
+    <string name="pref_web_dom_db">啟用 DOM 儲存空間</string>
+    <string name="pref_menu_settings">主選單設定</string>
+    <string name="pref_user_agent">UserAgent</string>
+    <string name="pref_sensitivity_distance">靈敏度（距離）</string>
+    <string name="pref_browser_settings">瀏覽器設定</string>
+    <string name="pref_pattern_match">模式比對</string>
+    <string name="pref_home_page">首頁</string>
+    <string name="pref_hardbtn_settings">實體按鈕設定</string>
+    <string name="pref_btn_back_press">返回鍵</string>
+    <string name="pref_btn_back_lpress">長按返回鍵</string>
+    <string name="pref_btn_serach_press">搜尋鍵</string>
+    <string name="pref_btn_volume_up">調高音量鍵</string>
+    <string name="pref_btn_volume_down">調低音量鍵</string>
+    <string name="pref_btn_volume_default_play">播放影片時調整音量</string>
+    <string name="pref_btn_camera_press">相機鍵</string>
+    <string name="pref_btn_menu_press">選單鍵</string>
+    <string name="pref_load_overview">以概覽模式載入頁面</string>
+    <string name="pref_web_wideview">使用寬檢視區</string>
+    <string name="pref_oritentation">螢幕方向</string>
+    <string name="pref_web_customview_oritentation">全螢幕影片方向</string>
+    <string name="pref_oritentation_unspecified">自動</string>
+    <string name="pref_oritentation_landscape">橫向</string>
+    <string name="pref_oritentation_portrait">直向</string>
+    <string name="pref_oritentation_sensor">感應器</string>
+    <string name="pref_oritentation_no_sensor">不依感應器</string>
+    <string name="pref_oritentation_match_video">配合影片方向</string>
+    <string name="pref_web_video_pip">全螢幕影片畫中畫</string>
+    <string name="pref_web_video_pip_summary">觀看全螢幕影片時返回主畫面，將繼續以小視窗播放</string>
+    <string name="pref_web_video_gesture">全螢幕影片觸控操作</string>
+    <string name="pref_web_video_gesture_summary">連按兩下左側或右側可快轉或倒轉 10 秒；在左半邊上下滑動可調整亮度，右半邊可調整音量</string>
+    <string name="pref_web_media_background">關閉應用程式後繼續播放音訊</string>
+    <string name="pref_web_media_background_summary">目前分頁正在播放影片或音訊時，離開應用程式後仍會繼續播放，並可透過通知暫停或結束</string>
+    <string name="pref_search_url">搜尋引擎網址設定</string>
+    <string name="pref_search_url_error">找不到 %s</string>
+    <string name="pref_lpress_settings">長按設定</string>
+    <string name="pref_lpress_link">連結</string>
+    <string name="pref_lpress_image">圖片</string>
+    <string name="pref_lpress_linkimage">圖片連結</string>
+    <string name="pref_tab_size_x">分頁顯示寬度</string>
+    <string name="pref_tab_font_size">分頁字體大小</string>
+    <string name="pref_action_settings">動作設定</string>
+    <string name="pref_tab_action">分頁動作</string>
+    <string name="pref_show_zoom_button">顯示縮放按鈕</string>
+    <string name="pref_fullscreen">全螢幕</string>
+    <string name="pref_keep_screen_on">保持螢幕開啟</string>
+    <string name="pref_accept_cookie">允許 Cookie</string>
+    <string name="pref_accept_third_cookie">允許第三方 Cookie</string>
+    <string name="pref_accept_cookie_private">在隱私模式下允許 Cookie</string>
+    <string name="pref_web_cache">快取模式</string>
+    <string-array name="pref_web_cache_list">
+        <item>預設</item>
+        <item>停用快取</item>
+        <item>優先載入快取</item>
+        <item>僅使用快取</item>
+    </string-array>
+    <string name="pref_web_popup">允許彈出式視窗</string>
+    <string name="pref_download_action">下載動作</string>
+    <string name="pref_pdf_viewer">在 Biwa 內開啟 PDF</string>
+    <string name="pref_pdf_viewer_summary">使用內建檢視器開啟 PDF 連結與已下載的 PDF</string>
+    <string name="pref_video_player">內建影片播放器</string>
+    <string name="pref_video_player_summary">在應用程式內播放已下載的影片</string>
+    <string-array name="pref_download_action_list">
+        <item>不進行任何動作</item>
+        <item>自動</item>
+        <item>一律下載</item>
+        <item>一律開啟</item>
+        <item>分享</item>
+        <item>每次詢問</item>
+    </string-array>
+    <string name="pref_download_folder">下載目錄</string>
+    <string name="pref_pause_web_background">背景時暫停網頁</string>
+    <string name="pref_pause_web_tab_change">切換分頁時暫停網頁</string>
+    <string name="pref_btn_custom">自訂列按鈕</string>
+    <string name="pref_custom_bar">自訂列</string>
+    <string name="pref_web_geolocation">啟用地理位置</string>
+    <string name="pref_privacy_settings">隱私權設定</string>
+    <string name="pref_clear_browser_data">清除資料</string>
+    <string name="pref_layout_algorithm">版面配置演算法</string>
+    <string-array name="pref_layout_algorithm_list">
+        <item>Normal</item>
+        <item>Text autosizing</item>
+    </string-array>
+    <string name="pref_save_history">儲存歷史紀錄</string>
+    <string name="pref_newtab_settings">新分頁設定</string>
+    <string-array name="pref_newtab_list">
+        <item>目前分頁</item>
+        <item>新分頁</item>
+        <item>背景分頁</item>
+        <item>右側新分頁</item>
+        <item>右側背景分頁</item>
+    </string-array>
+    <string name="pref_newtab_link">連結</string>
+    <string name="pref_newtab_bookmark">書籤</string>
+    <string name="pref_newtab_history">歷史紀錄</string>
+    <string name="pref_newtab_blank">target=\"_blank\"</string>
+    <string name="pref_proxy_settings">Proxy 設定</string>
+    <string name="pref_ssl_error_alert">顯示安全性警告</string>
+    <string name="pref_gesture_settings">手勢設定</string>
+    <string name="pref_web_gesture_settings">網頁手勢設定</string>
+    <string name="pref_sub_gesture_settings">子手勢設定</string>
+    <string name="pref_gesture_enable">啟用手勢</string>
+    <string name="pref_gesture_line">顯示手勢軌跡線</string>
+    <string name="pref_gesture_score">手勢靈敏度</string>
+    <string name="pref_lpress_others">其他</string>
+    <string name="pref_clear_data_at_finish">結束時清除資料</string>
+    <string name="pref_security_settings">安全性設定</string>
+    <string name="pref_mixed_content">https 頁面的不安全內容設定</string>
+    <string-array name="pref_mixed_content_list">
+        <item>永不允許（最安全）</item>
+        <item>相容模式（預設）</item>
+        <item>一律允許（不安全）</item>
+    </string-array>
+    <string name="pref_toolbar_visibility">顯示方式</string>
+    <string-array name="pref_toolbar_visibility_list">
+        <item>顯示</item>
+        <item>全螢幕時隱藏</item>
+        <item>載入完成後隱藏</item>
+        <item>直向螢幕時隱藏</item>
+        <item>橫向螢幕時隱藏</item>
+        <item>版面縮小時隱藏</item>
+    </string-array>
+    <string name="pref_web_swipe_settings">雙指滑動設定</string>
+    <string name="pref_web_swipe_enable">啟用雙指滑動動作</string>
+    <string name="pref_flick_settings">輕滑設定</string>
+    <string name="pref_flick_left">向左輕滑動作</string>
+    <string name="pref_flick_right">向右輕滑動作</string>
+    <string name="pref_flick_up">向上輕滑動作</string>
+    <string name="pref_flick_down">向下輕滑動作</string>
+    <string name="pref_sensitivity_speed">靈敏度（速度）</string>
+    <string name="pref_flick_enable">啟用輕滑動作</string>
+    <string name="pref_flick_disable_scrolling">橫向捲動時停用輕滑</string>
+    <string name="pref_qc_settings">快速控制設定</string>
+    <string name="pref_qc_enable">啟用快速控制</string>
+    <string name="pref_qc_rad_start">半徑</string>
+    <string name="pref_qc_rad_inc">半徑增量</string>
+    <string name="pref_qc_slop">靈敏度</string>
+    <string name="pref_qc_r_pos">感應位置</string>
+    <string-array name="pref_qc_r_pos_list">
+        <item>左右兩側</item>
+        <item>左側</item>
+        <item>右側</item>
+    </string-array>
+    <string name="pref_qc_level1">層級 1</string>
+    <string name="pref_qc_level2">層級 2</string>
+    <string name="pref_qc_level3">層級 3</string>
+    <string name="pref_overlay_bottom_alpha">底部列透明度</string>
+    <string name="pref_save_last_tabs">結束時儲存分頁</string>
+    <string name="pref_save_pinned_tabs">結束時儲存已釘選的分頁</string>
+    <string name="pref_save_closed_tab">保留已關閉的分頁</string>
+    <string name="pref_flick_edge">螢幕邊緣判定</string>
+    <string name="pref_import_export">匯入／匯出</string>
+    <string name="pref_import_bookmark">還原書籤</string>
+    <string name="pref_export_bookmark">備份書籤</string>
+    <string name="pref_import_html_bookmark">匯入 HTML 書籤</string>
+    <string name="pref_export_html_bookmark">匯出 HTML 書籤</string>
+    <string name="pref_export_html_bookmark_confirm">確定要匯出書籤嗎？</string>
+    <string name="pref_fast_back">快速返回</string>
+    <string name="pref_fast_back_cache_size">快速返回快取大小</string>
+    <string name="pref_fast_back_cache_size_comment">0 表示無限制</string>
+    <string name="pref_userjs_settings">UserScript 設定</string>
+    <string name="pref_userjs_enable">啟用 UserScript</string>
+    <string name="pref_userjs_manage">管理 UserScript</string>
+    <string name="pref_rendering">算繪模式</string>
+    <string name="pref_auto_tab_save_delay">自動儲存間隔（秒）</string>
+    <string name="pref_resblock_settings">資源攔截設定</string>
+    <string name="pref_resblock_enable">啟用資源攔截</string>
+    <string name="pref_resblock_manage">管理資源攔截</string>
+    <string name="pref_minimum_font">最小字體大小</string>
+    <string name="pref_app_settings">應用程式設定</string>
+    <string name="pref_search_suggest">搜尋建議類型</string>
+    <string-array name="pref_search_suggest_list">
+        <item>網路</item>
+        <item>搜尋紀錄</item>
+        <item>兩者皆顯示</item>
+        <item>無</item>
+    </string-array>
+    <string name="pref_history_settings">歷史紀錄設定</string>
+    <string name="pref_history_max_day">歷史紀錄保留天數</string>
+    <string name="pref_history_max_count">歷史紀錄上限筆數</string>
+    <string name="open_source_license">開放原始碼授權</string>
+    <string name="pref_log">記錄檔</string>
+    <string name="pref_detailed_log">輸出詳細記錄</string>
+    <string name="pref_delete_all_logs">刪除所有記錄檔</string>
+    <string name="pref_delete_log_mes">確定要刪除所有記錄檔嗎？</string>
+    <string name="backup_settings">備份設定</string>
+    <string name="restore_settings">還原設定</string>
+    <string name="pref_backup_settings_confirm">確定要備份設定嗎？</string>
+    <string name="version">版本</string>
+    <string name="build">組建</string>
+    <string name="build_time">組建時間</string>
+    <string name="theme_setting">主題設定</string>
+    <string name="reflect_setting">立即套用設定</string>
+    <string name="reflect_setting_mes">部分變更需重新啟動應用程式後才會生效。</string>
+    <string name="pref_close_auto_select">分頁關閉方式設定</string>
+    <string name="pref_close_default">預設</string>
+    <string name="pref_close_intent">來自外部應用程式 (Intent)</string>
+    <string name="pref_close_window">新視窗 (target=_blank)</string>
+    <string name="pref_pull_to_refresh">下拉重新整理</string>
+    <string name="pref_share_unkown_scheme">分享未知的通訊協定</string>
+    <string name="pref_share_unkown_scheme_summary">使用其他應用程式開啟未知的 URL 通訊協定</string>
+    <string name="pref_speed_dial_setting">快速撥號設定</string>
+    <string name="pref_edit_speeddial">編輯快速撥號</string>
+    <string name="pref_speeddial_ui_settings">快速撥號介面設定</string>
+    <string name="pref_speeddial_show_header">顯示頁首</string>
+    <string name="pref_speeddial_show_search_bar">顯示搜尋列</string>
+    <string name="pref_speeddial_show_icon">顯示圖示</string>
+    <string name="pref_speeddial_column">直向顯示欄數</string>
+    <string name="pref_speeddial_column_landscape">橫向顯示欄數</string>
+    <string name="pref_speeddial_column_max_width">項目最大寬度</string>
+    <string name="pref_speeddial_dark_theme">使用深色主題</string>
+    <string name="pref_double_tap_flick_settings">點兩下並滑動設定</string>
+    <string name="pref_double_tap_flick_enable">啟用點兩下並滑動</string>
+    <string name="pref_operation_settings">操作設定</string>
+    <string name="open_bookmark_new_tab">書籤圖示操作</string>
+    <string name="open_bookmark_new_tab_info">輕觸網站圖示時，在新分頁中開啟</string>
+    <string name="open_bookmark_new_tab_action">圖示操作</string>
+    <string name="save_bookmark_folder">記住書籤資料夾位置</string>
+    <string name="pref_search_suggest_engine">搜尋建議引擎</string>
+    <string name="pref_number_of_tab_to_cache">快取分頁數量</string>
+    <string name="pref_system_theme">跟隨裝置設定</string>
+    <string name="pref_dark_theme">深色主題</string>
+    <string name="pref_light_theme">淺色主題</string>
+    <string name="pref_web_theme_mode">網頁主題</string>
+    <string name="pref_navigation_bar_color">導覽列色彩</string>
+    <string name="pref_same_as_toolbar">與工具列相同</string>
+    <string name="pref_same_as_status_bar">與狀態列相同</string>
+    <string name="black">黑色</string>
+    <string name="pref_force_dark_mode">強制深色模式</string>
+    <string name="pref_force_web_dark_mode">優先套用網頁主題而非強制深色模式</string>
+    <string-array name="pref_rendering_list">
+        <item>標準</item>
+        <item>反轉色彩</item>
+        <item>灰階</item>
+        <item>反轉灰階</item>
+        <item>夜間模式</item>
+    </string-array>
+    <string name="pref_night_mode_settings">夜間模式設定</string>
+    <string name="pref_color_temperature">色溫</string>
+    <string name="pref_warm_color">暖色調</string>
+    <string name="pref_cool_color">冷色調</string>
+    <string name="pref_brightness">亮度</string>
+    <string name="pref_dark">暗</string>
+    <string name="pref_bright">亮</string>
+    <string name="pref_move_to_parent">關閉分頁時切換至上層分頁</string>
+    <string name="pref_move_to_left_tab">關閉分頁時切換至左側分頁</string>
+    <string name="pref_multi_finger_gesture_settings">多指手勢設定</string>
+    <string name="pref_multi_finger_gesture_enable">啟用多指手勢</string>
+    <string name="pref_multi_finger_gesture_name_enable">顯示動作名稱</string>
+    <string name="pref_number_of_fingers">手指數量</string>
+    <string name="pref_sensitivity">靈敏度</string>
+    <string name="pref_help">說明</string>
+    <string name="pref_block_images">封鎖圖片</string>
+    <string name="pref_ad_block">廣告封鎖設定</string>
+    <string name="pref_ad_block_enable">啟用廣告封鎖</string>
+    <string name="pref_ad_block_black">封鎖清單</string>
+    <string name="pref_ad_block_white">允許清單</string>
+    <string name="pref_ad_block_white_page">允許的頁面清單</string>
+    <string name="exclude_comment">排除註解行</string>
+    <string name="pref_edit">編輯</string>
+    <string name="pref_delete">刪除</string>
+    <string name="pref_select_all">全選</string>
+    <string name="pref_ad_block_delete_confirm">確定要刪除「%1$s」嗎？</string>
+    <string name="pref_ad_block_delete_selected_confirm">確定要刪除已選取的項目嗎？</string>
+    <string name="pref_export">匯出</string>
+    <string name="pref_exported">匯出完成</string>
+    <string name="pref_delete_all">全部刪除</string>
+    <string name="pref_delete_all_confirm">確定要刪除所有項目嗎？</string>
+    <string name="pref_sort">排序</string>
+    <string name="pref_sort_name">依名稱</string>
+    <string name="pref_sort_registration">依新增順序</string>
+    <string name="pref_sort_name_reverse">依名稱（反向）</string>
+    <string name="pref_sort_registration_reverse">依新增順序（反向）</string>
+    <string name="pref_show_divider">分隔線顯示</string>
+    <string-array name="pref_show_divider_list">
+        <item>自動</item>
+        <item>顯示</item>
+        <item>隱藏</item>
+    </string-array>
+    <string name="pref_speed_dial">快速撥號</string>
+    <string name="pref_restore_speed_dial">還原快速撥號</string>
+    <string name="pref_backup_speed_dial">備份快速撥號</string>
+    <string name="pref_backup_speed_dial_confirm">確定要備份快速撥號嗎？</string>
+    <string name="pref_snap_toolbar">自動貼齊工具列</string>
+    <string name="pref_toolbar_show_loading">載入頁面時顯示工具列</string>
+    <string name="pref_enable_safe_browsing">啟用安全瀏覽</string>
+    <string name="pref_always_show_url">永遠顯示 URL</string>
+    <string name="pref_show_favicon">顯示網站圖示</string>
+    <string name="pref_save_tab_for_crash">頻繁儲存分頁狀態</string>
+    <string name="pref_touch_scrollbar">觸控捲軸設定</string>
+    <string name="pref_display_position">顯示位置</string>
+    <string name="pref_touch_scrollbar_do_not_move_toolbar">不移動工具列</string>
+    <string-array name="pref_touch_scrollbar_list">
+        <item>隱藏</item>
+        <item>右側</item>
+        <item>左側</item>
+    </string-array>
+    <string name="pref_reader_settings">閱讀模式設定</string>
+    <string name="pref_reader_text_size">文字大小</string>
+    <string name="pref_reader_text_font">內文字型</string>
+    <string name="pref_reader_theme">閱讀模式主題</string>
+    <string name="pref_reader_theme_same_as">與應用程式設定相同</string>
+    <string name="pref_font_size">字體大小設定</string>
+    <string name="pref_font_menu">選項選單</string>
+    <string name="pref_font_history">歷史紀錄</string>
+    <string name="pref_font_bookmark">書籤</string>
+    <string name="pref_speeddial_item_text_size">項目文字大小</string>
+    <string-array name="pref_text_size_list">
+        <item>預設</item>
+        <item>極小</item>
+        <item>小</item>
+        <item>中</item>
+        <item>大</item>
+        <item>極大</item>
+    </string-array>
+    <string name="pref_search_settings">搜尋設定</string>
+    <string name="pref_search_url_settings">搜尋引擎設定</string>
+    <string name="pref_search_url_show_icon">在搜尋列顯示切換圖示</string>
+    <string name="pref_search_url_save_switching">記住切換後的搜尋引擎</string>
+    <string name="pref_search_cat_search">搜尋引擎</string>
+    <string name="pref_search_cat_suggest">搜尋建議</string>
+    <string name="pref_fullscreen_mode">全螢幕模式</string>
+    <string-array name="pref_fullscreen_mode_list">
+        <item>隱藏狀態列</item>
+        <item>隱藏導覽列</item>
+        <item>兩者皆隱藏</item>
+    </string-array>
+    <string name="browser_settings">瀏覽器設定</string>
+    <string name="pref_basic_settings">基本設定</string>
+    <string name="pref_white_url_box">顯示網址方塊</string>
+    <string name="pref_enable_web_rtc">啟用 WebRTC</string>
+    <string name="pref_content_settings">網站內容設定</string>
+    <string name="pref_speeddial_layout">版面配置</string>
+    <string-array name="pref_speeddial_layout_list">
+        <item>大圖示</item>
+        <item>小圖示</item>
+    </string-array>
+    <string name="pref_privacy_policy">隱私權政策</string>
+    <string name="privacy_policy_text">Biwa Browser 不會收集或傳送使用統計資料、當機報告、廣告 ID 或任何其他個人資料。歷史紀錄、書籤、密碼與設定僅儲存在本裝置中，只有在您自行匯出或分享時才會離開本裝置。您開啟的網頁則會從各網站的伺服器載入，並適用該網站的隱私權政策。</string>
+    <string name="pref_google_signin_handoff">使用其他瀏覽器開啟 Google 登入</string>
+    <string name="pref_google_signin_handoff_summary">Google 禁止在這類應用程式內建瀏覽器（WebView）中登入，因此會將 Google 登入頁面交由其他瀏覽器（例如 Chrome）開啟。</string>
+    <string name="google_signin_handoff_toast">已改用其他瀏覽器開啟 Google 登入。Google 不允許在此瀏覽器中登入。</string>
+    <string name="mining_protect">No Coin</string>
+    <string name="mining_protect_summary">加密貨幣挖礦防護</string>
+    <string name="pref_fake_chrome">偽裝成 Chrome</string>
+    <string name="pref_fake_chrome_summary">將預設 UserAgent 偽裝成 Chrome</string>
+    <string name="pref_toolbar_small_icon">顯示長按圖示</string>
+    <string name="pref_show_icon">顯示圖示</string>
+    <string name="pref_translation">翻譯</string>
+    <string name="pref_translators">Hazuki</string>
+    <string name="adblock_file_large_mes">檔案大小超過 1MB，無法預覽或編輯。\n確定要匯入嗎？</string>
+    <string name="pref_abp_filter">廣告封鎖過濾條件</string>
+    <string name="pref_bookmark">書籤設定</string>
+    <string name="pref_bookmark_overflow">項目選項選單設定</string>
+    <string name="pref_page_background_white">將瀏覽器背景設為白色</string>
+    <string name="pref_page_background_white_info">若在開啟新分頁或切換分頁時畫面出現閃爍，請關閉此選項。</string>
+    <string name="pref_abp_update_wifi_only">僅在連線 Wi-Fi 時自動更新過濾條件</string>
+    <string name="pref_ad_block_use_cosmetic_filtering">隱藏廣告空白版位</string>
+    <string name="pref_ad_block_use_cosmetic_filtering_summary">同時隱藏封鎖廣告後留下的空白方框（元素隱藏過濾條件）</string>
+    <string name="pref_app_language">語言</string>
+    <string name="pref_strip_tracking_params">移除追蹤參數</string>
+    <string name="pref_strip_tracking_params_summary">開啟連結時，移除網址中的 utm_source、fbclid 等用來向網站回報來源的追蹤部分</string>
+</resources>

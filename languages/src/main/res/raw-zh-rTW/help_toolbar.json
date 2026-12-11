@@ -1,0 +1,18 @@
+{
+  "title": "工具列設定",
+  "snap": "自動貼齊工具列",
+  "snap_info": "捲動結束時，若工具列僅顯示一部分，將會自動貼齊並捲動至最近的邊緣。<br>例如，若工具列僅顯示底部 25%，則會完全捲動隱藏；反之，若顯示底部 75%，則會完全展開工具列。",
+  "alpha_bottom": "底部列透明度",
+  "alpha_bottom_info": "可設定透明度範圍為 0 到 255",
+  "common": "工具列通用設定",
+  "common_info_positioning": "位置優先順序",
+  "common_info_positioning_info": "數字越小，優先順序越高",
+  "common_info_size": "大小",
+  "common_info_size_info": "垂直高度大小",
+  "specific": "分頁列專屬設定",
+  "specific_info_type": "分頁類型",
+  "specific_info_scrollable": "可捲動",
+  "specific_info_full": "完整",
+  "specific_info_tab_size": "分頁大小",
+  "specific_info_tab_width": "分頁顯示寬度"
+}

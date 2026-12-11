@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Lapozás</string>
+    <string name="pref_page_turn_enable_summary">Az oldal oldalsó szélén tovább csúsztatva lapozhatsz: jobbra csúsztatva vissza (az első oldalon bezárja a lapot; az utolsó lap a kezdőlapra visz), balra csúsztatva előre. Bekapcsolt állapotban a pöccintés szünetel.</string>
+    <string name="pref_gesture_debug_overlay">Érintési területek megjelenítése (hibakeresés)</string>
+    <string name="pref_gesture_debug_overlay_summary">Megjeleníti, hol fogad el gesztusokat a képernyő, és miért futott le vagy maradt el az utolsó művelet</string>
+    <string name="gesture_debug_qc">Gyorsvezérlő</string>
+    <string name="gesture_debug_flick_edge">Pöccintés kezdőterülete</string>
+    <string name="gesture_debug_flick_anywhere">Pöccintés: bárhonnan</string>
+    <string name="gesture_debug_flick_off">Pöccintés: ki</string>
+    <string name="gesture_debug_flick_paused">Pöccintés: szünetel (a lapozás be van kapcsolva)</string>
+    <string name="gesture_debug_page_turn_on">Lapozás: csúsztass túl az oldal szélén (jobbra = vissza, balra = előre)</string>
+    <string name="gesture_debug_flick_left">Pöccintés balra: végrehajtva</string>
+    <string name="gesture_debug_flick_right">Pöccintés jobbra: végrehajtva</string>
+    <string name="gesture_debug_scrolled">Nem futott le: az oldal vízszintesen gördült</string>
+    <string name="gesture_debug_inner_scroll">Nem futott le: az oldal egyik eleme vízszintesen elmozdult</string>
+    <string name="gesture_debug_vertical">Nem futott le: függőlegesen többet mozdult, mint vízszintesen</string>
+    <string name="gesture_debug_too_slow">Nem futott le: túl lassú (%1$d / %2$d px/mp)</string>
+    <string name="gesture_debug_too_short">Nem futott le: túl rövid (%1$d / %2$d px)</string>
+    <string name="gesture_debug_too_long">Nem futott le: túl sokáig tartott (%1$d ms, limit: %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Nem futott le: nem a zöld területről indult</string>
+    <string name="gesture_debug_qc_edge">Nem futott le: a képernyő széléről indult, ami a gyorsvezérlőt nyitja meg</string>
+    <string name="gesture_debug_turn_back">Lapozás: vissza</string>
+    <string name="gesture_debug_turn_close_tab">Lapozás: lap bezárása</string>
+    <string name="gesture_debug_turn_no_back">Lapozás: nincs előző oldal</string>
+    <string name="gesture_debug_turn_forward">Lapozás: előre</string>
+    <string name="gesture_debug_turn_no_forward">Lapozás: nincs következő oldal</string>
+    <string name="gesture_debug_turn_short">Lapozás: megszakítva (a határvonal %1$d%%-áig)</string>
+    <string name="gesture_debug_turn_not_started">Lapozás: nem indult el (az oldal még görgethető volt, vagy maga használta a csúsztatást)</string>
+</resources>

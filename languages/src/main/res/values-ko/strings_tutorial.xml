@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">사용 방법</string>
+    <string name="guide_title">사용 방법 및 화면 구성</string>
+    <string name="guide_summary">간단한 안내나 자세한 안내를 보거나 화면 구성을 다시 선택합니다</string>
+    <string name="welcome_title">Biwa에 오신 것을 환영합니다</string>
+    <string name="welcome_message">먼저 간단한 안내를 보시겠습니까?\n\n간단한 안내는 약 1분, 자세한 안내는 약 3분 정도 걸립니다. 그다음에 화면 구성을 선택합니다.\n\n나중에도 메뉴(사용 방법) 또는 설정 → 사용 방법 및 화면 구성에서 열 수 있습니다.</string>
+    <string name="welcome_skip_tutorial">안내 건너뛰기</string>
+    <string name="tutorial_simple">간단한 안내</string>
+    <string name="tutorial_detailed">자세한 안내</string>
+    <string name="tutorial_next">다음</string>
+    <string name="tutorial_finish">완료</string>
+    <string name="tutorial_close">닫기</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">화면 구성 선택</string>
+    <string name="layout_current_mark"> (현재)</string>
+    <string name="layout_applied">\"%s\"(으)로 전환했습니다</string>
+    <string name="layout_qc_name">퀵 컨트롤(권장)</string>
+    <string name="layout_qc_desc">화면 왼쪽이나 오른쪽 가장자리에서 손가락을 안쪽으로 밀면 자주 쓰는 동작이 두 겹의 원으로 나타납니다. 페이지를 넘겨 뒤로·앞으로 이동합니다. 하단 바도 계속 사용할 수 있습니다.</string>
+    <string name="layout_simple_name">초간단</string>
+    <string name="layout_simple_desc">버튼을 누르기만 하면 됩니다. 페이지 넘기기나 제스처가 없어 실수할 일이 가장 적습니다.</string>
+    <string name="layout_gesture_name">제스처 우선</string>
+    <string name="layout_gesture_desc">페이지를 넘겨 뒤로·앞으로 이동하고, 두 번 탭한 뒤 쓸어 넘겨 페이지 끝이나 다음 탭으로 이동하며, 하단 바의 탭 버튼을 네 방향으로 쓸어 넘겨 조작합니다.</string>
+    <string name="layout_one_hand_name">한 손 사용</string>
+    <string name="layout_one_hand_desc">한 손으로 닿는 조작만 남깁니다. 하단 바와 화면 가장자리의 퀵 컨트롤만 사용합니다.</string>
+    <string name="layout_ai_name">AI 활용(실험적)</string>
+    <string name="layout_ai_desc">버튼과 가장자리 원에서 AI로 페이지를 요약·번역·설명하거나 외부 도구에 저장할 수 있습니다. AI 기능은 아직 실험적입니다. 선택하면 AI 사용 방법을 안내합니다.</string>
+    <string name="ai_guide_item">AI 사용 방법</string>
+    <string name="ai_guide_item_summary">실험적 기능입니다. AI가 할 수 있는 일, 연결 방법, 안전하게 지키는 방식을 확인합니다</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Biwa에 오신 것을 환영합니다</item>
+        <item>버튼 바와 메뉴</item>
+        <item>페이지를 넘겨 뒤로·앞으로</item>
+        <item>탭</item>
+        <item>언제든 다시 볼 수 있습니다</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa는 광고와 추적을 차단해 페이지를 가볍고 빠르게 불러옵니다.\n\n이 안내에서는 매일 쓰는 기능만 소개합니다.</item>
+        <item>화면 아래쪽(일부 구성에서는 위쪽)에 버튼이 모인 바가 있습니다.\n\n• 주소 상자를 탭해 검색하거나 웹 주소를 입력하세요\n• ⋮ 메뉴에서 북마크, 방문 기록, 나중에 읽기, 설정 등을 열 수 있습니다</item>
+        <item>책처럼 페이지를 넘길 수 있습니다.\n\n• 왼쪽에서 오른쪽으로 쓸어 넘기면 뒤로 가기\n• 오른쪽에서 왼쪽으로 쓸어 넘기면 앞으로 가기\n\n첫 페이지에서 뒤로 가면 탭이 닫힙니다.</item>
+        <item>여러 페이지를 탭으로 열어 둘 수 있습니다.\n\n• 탭 수가 표시된 버튼을 탭해 탭 목록을 엽니다\n• 탭을 탭해 전환하고, 쓸어 넘겨 닫습니다\n• 실수로 닫은 탭은 메뉴의 최근에 닫은 탭에서 다시 열 수 있습니다</item>
+        <item>이 안내는 메뉴(사용 방법) 또는 설정 → 사용 방법 및 화면 구성에서 언제든 다시 열 수 있습니다.\n\n그곳에서 화면 구성(퀵 컨트롤, 초간단, 제스처 우선 등)도 원하는 만큼 다시 고를 수 있습니다.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Biwa에 오신 것을 환영합니다</item>
+        <item>버튼 바와 메뉴</item>
+        <item>페이지를 넘겨 뒤로·앞으로</item>
+        <item>퀵 컨트롤</item>
+        <item>제스처</item>
+        <item>탭</item>
+        <item>읽기 모드와 나중에 읽기</item>
+        <item>광고 차단</item>
+        <item>문제가 생겼을 때</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa는 광고와 추적을 차단해 페이지를 가볍고 빠르게 불러오며, 나에게 맞게 조작 방식을 바꿀 수 있습니다.\n\n이 안내에서는 모든 기능을 차례로 소개합니다. 언제든 닫을 수 있습니다.</item>
+        <item>화면 아래쪽(일부 구성에서는 위쪽)에 버튼이 모인 바가 있습니다.\n\n• 주소 상자를 탭해 검색하거나 웹 주소를 입력하세요\n• ⋮ 메뉴에서 북마크, 방문 기록, 나중에 읽기, 설정 등을 열 수 있습니다\n• 메뉴에 표시할 항목은 설정 → 조작 설정에서 바꿀 수 있습니다</item>
+        <item>책처럼 페이지를 넘길 수 있습니다.\n\n• 왼쪽에서 오른쪽으로 쓸어 넘기면 뒤로 가기\n• 오른쪽에서 왼쪽으로 쓸어 넘기면 앞으로 가기\n\n첫 페이지에서 뒤로 가면 탭이 닫힙니다.</item>
+        <item>퀵 컨트롤 구성에서는 화면 왼쪽이나 오른쪽 가장자리에서 손가락을 안쪽으로 밀어 동작 원판을 엽니다. 손가락을 떼지 않고 원하는 동작으로 움직인 뒤 떼면 실행됩니다.\n\n권장 순서:\n• 안쪽 원: 페이지 맨 위, 페이지에서 찾기, 새로고침, 탭 닫기, 페이지 맨 아래\n• 바깥쪽 원: 탭 목록, 읽기 모드, 공유, 닫은 탭 다시 열기, 새 탭\n\n뒤로·앞으로 가기는 원에 없습니다. 대신 페이지를 넘겨 이동하세요.\n\n아무것도 선택하지 않고 손가락을 떼면 아무 일도 일어나지 않습니다.</item>
+        <item>제스처 우선 구성에서는 손가락 움직임으로 조작합니다.\n\n• 페이지를 빠르게 두 번 탭한 뒤 두 번째 탭에서 쓸어 넘기기: 위는 페이지 맨 위, 아래는 페이지 맨 아래, 왼쪽·오른쪽은 다음 탭\n• 하단 바의 탭 버튼 쓸어 넘기기: 위는 새 탭, 아래는 탭 닫기, 왼쪽·오른쪽은 다음 탭(길게 누르면 최근에 닫은 탭)\n\n이 설정은 설정 → 조작 설정에서 바꿀 수 있습니다.</item>
+        <item>여러 페이지를 탭으로 열어 둘 수 있습니다.\n\n• 탭 수가 표시된 버튼을 탭해 탭 목록을 엽니다\n• 탭을 탭해 전환하고, 쓸어 넘겨 닫습니다\n• 실수로 닫은 탭은 메뉴의 최근에 닫은 탭에서 다시 열 수 있습니다</item>
+        <item>• 읽기 모드는 기사 본문만 크고 읽기 쉬운 글꼴로 보여 줍니다\n• 나중에 읽기는 오프라인에서도 볼 수 있도록 페이지를 휴대전화에 저장합니다\n\n둘 다 메뉴에 있습니다.</item>
+        <item>광고와 추적이 처음부터 차단되므로 페이지가 가볍고 데이터 사용량도 줄어듭니다.\n\n사이트가 깨져 보이면 설정 → 브라우저 설정 → 광고 차단 설정에서 해당 사이트만 차단을 끌 수 있습니다.</item>
+        <item>조작이 헷갈리면 사용 방법 및 화면 구성에서 구성을 다시 선택해 원래 모습으로 되돌릴 수 있습니다.\n\n이 안내는 메뉴의 사용 방법에서 언제든 다시 열 수 있습니다.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>AI가 할 수 있는 일(실험적)</item>
+        <item>AI 메뉴</item>
+        <item>AI 연결 대상</item>
+        <item>전송 전 확인</item>
+        <item>AI로 맞춤 설정</item>
+        <item>외부 도구</item>
+        <item>저장된 페이지 검색</item>
+        <item>문제가 생겼을 때</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>AI로 읽고 있는 페이지를 요약하거나, 외국어 텍스트를 번역하거나, 어려운 문장을 설명할 수 있습니다.\n\n하단 바의 별 모양 버튼이 AI 버튼입니다. 가장자리 원에도 AI 동작이 들어 있습니다.\n\n참고: AI 기능은 아직 실험적입니다. AI 답변이 틀릴 수 있으니 중요한 내용은 원래 페이지에서 확인하세요. 작동 방식과 화면은 바뀔 수 있습니다.</item>
+        <item>AI 버튼을 탭해 AI 메뉴를 엽니다.\n\n• 요약: 페이지나 선택한 텍스트의 핵심 요점 3~5가지\n• 선택 영역 설명: 어려운 문장의 뜻 풀이\n• 번역: 외국어 페이지나 텍스트 번역\n• 열린 탭 비교: 여러 페이지의 차이를 표로 정리\n\n각 동작마다 아이콘이 조금씩 다르며, 모서리의 별이 AI 표시입니다.</item>
+        <item>AI를 사용하려면 연결 대상을 선택하세요.\n\n• 클라우드 AI: 본인의 API 키 사용\n• 집 네트워크의 서버: 예) PC에서 실행 중인 AI\n• 샘플로 체험: 어디에도 데이터를 보내지 않음\n\n나중에 설정 → AI 및 도구에서 바꿀 수 있습니다.</item>
+        <item>해당 동작에 필요한 페이지 텍스트만 AI에 전송됩니다. 키는 휴대전화에 암호화되어 저장됩니다.\n\n여러 탭을 보내거나 외부 도구에 저장하는 등 중요한 동작을 하기 전에는 보낼 내용을 보여 주고 먼저 확인합니다.</item>
+        <item>AI 메뉴의 AI로 맞춤 설정에서 \"AI 버튼을 길게 누르면 번역\"처럼 말로 요청하면 AI가 버튼과 제스처 변경안을 만듭니다.\n\n바꾸기 전에 변경 내용을 먼저 보고 확인하며, 언제든 되돌릴 수 있습니다.</item>
+        <item>외부 도구(MCP)를 연결하면 읽고 있는 페이지를 PC의 메모에 저장하는 등의 작업을 할 수 있습니다.\n\n외부로 전송할 때는 매번 확인을 받습니다. 이 설정은 설정 → AI 및 도구에서 합니다.</item>
+        <item>나중에 읽기로 저장한 페이지를 휴대전화 안에서만 검색합니다. 인터넷으로는 아무것도 보내지 않습니다.\n\nAI 메뉴의 저장된 페이지 검색에서 여세요.</item>
+        <item>AI 설정이 꼬였나요? 설정 → AI 및 도구 → AI 설정 초기화로 되돌릴 수 있습니다.\n\n이 안내는 설정 → AI 및 도구 → AI 사용 방법에서 언제든 다시 열 수 있습니다.</item>
+    </string-array>
+</resources>

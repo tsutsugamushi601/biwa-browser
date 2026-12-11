@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Sayfa çevirme</string>
+    <string name="pref_page_turn_enable_summary">Sayfanın yan kenarından yana doğru kaydırmaya devam ederek sayfayı çevirin: geri gitmek için sağa (ilk sayfada bu işlem sekmeyi kapatır; son sekme ise ana sayfaya gider), ileri gitmek için sola kaydırın. Bu ayar açıkken hızlı kaydırma duraklatılır.</string>
+    <string name="pref_gesture_debug_overlay">Dokunma alanlarını göster (hata ayıklama)</string>
+    <string name="pref_gesture_debug_overlay_summary">Her hareketin nerede algılandığını ve son hareketin neden çalışıp çalışmadığını gösterir</string>
+    <string name="gesture_debug_qc">Hızlı kontrol</string>
+    <string name="gesture_debug_flick_edge">Hızlı kaydırma başlangıç alanı</string>
+    <string name="gesture_debug_flick_anywhere">Hızlı kaydırma: her yerden</string>
+    <string name="gesture_debug_flick_off">Hızlı kaydırma: kapalı</string>
+    <string name="gesture_debug_flick_paused">Hızlı kaydırma: duraklatıldı (sayfa çevirme açık)</string>
+    <string name="gesture_debug_page_turn_on">Sayfa çevirme: sayfa kenarını geçerek kaydırın (sağ = geri, sol = ileri)</string>
+    <string name="gesture_debug_flick_left">Sola hızlı kaydırma: çalıştı</string>
+    <string name="gesture_debug_flick_right">Sağa hızlı kaydırma: çalıştı</string>
+    <string name="gesture_debug_scrolled">Çalışmadı: sayfa yana doğru kaydırıldı</string>
+    <string name="gesture_debug_inner_scroll">Çalışmadı: sayfa içindeki bir öğe yana doğru hareket etti</string>
+    <string name="gesture_debug_vertical">Çalışmadı: yana göre dikey olarak daha fazla hareket edildi</string>
+    <string name="gesture_debug_too_slow">Çalışmadı: çok yavaş (%1$d / %2$d px/sn)</string>
+    <string name="gesture_debug_too_short">Çalışmadı: çok kısa (%1$d / %2$d px)</string>
+    <string name="gesture_debug_too_long">Çalışmadı: çok uzun sürdü (%1$d ms, sınır %2$d ms)</string>
+    <string name="gesture_debug_not_edge">Çalışmadı: yeşil alanda başlamadı</string>
+    <string name="gesture_debug_qc_edge">Çalışmadı: hızlı kontrolü açan ekran kenarından başladı</string>
+    <string name="gesture_debug_turn_back">Sayfa çevirme: geri</string>
+    <string name="gesture_debug_turn_close_tab">Sayfa çevirme: sekmeyi kapat</string>
+    <string name="gesture_debug_turn_no_back">Sayfa çevirme: geri dönülecek sayfa yok</string>
+    <string name="gesture_debug_turn_forward">Sayfa çevirme: ileri</string>
+    <string name="gesture_debug_turn_no_forward">Sayfa çevirme: ileri gidilecek sayfa yok</string>
+    <string name="gesture_debug_turn_short">Sayfa çevirme: iptal edildi (çizgiye kadar %1$d%%)</string>
+    <string name="gesture_debug_turn_not_started">Sayfa çevirme: başlamadı (sayfa hâlâ kaydırılabiliyordu veya kaydırmayı kendisi kullandı)</string>
+</resources>

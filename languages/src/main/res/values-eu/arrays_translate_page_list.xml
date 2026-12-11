@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="translate_language_list">
+        <item>Afrikaans</item>
+        <item>Albaniera</item>
+        <item>Arabiera</item>
+        <item>Azerbaijanera</item>
+        <item>Euskara</item>
+        <item>Bengalera</item>
+        <item>Bielorrusiera</item>
+        <item>Bulgariera</item>
+        <item>Katalana</item>
+        <item>Txinera sinplifikatua</item>
+        <item>Txinera tradizionala</item>
+        <item>Kroaziera</item>
+        <item>Txekiera</item>
+        <item>Daniera</item>
+        <item>Nederlandera</item>
+        <item>Ingelesa</item>
+        <item>Esperantoa</item>
+        <item>Estoniera</item>
+        <item>Filipinera</item>
+        <item>Finlandiera</item>
+        <item>Frantsesa</item>
+        <item>Galiziera</item>
+        <item>Georgiera</item>
+        <item>Alemana</item>
+        <item>Greziera</item>
+        <item>Gujaratera</item>
+        <item>Haitiko kreolera</item>
+        <item>Hebreera</item>
+        <item>Hindia</item>
+        <item>Hungariera</item>
+        <item>Islandiera</item>
+        <item>Indonesiera</item>
+        <item>Irlandera</item>
+        <item>Italiera</item>
+        <item>Japoniera</item>
+        <item>Kannada</item>
+        <item>Koreera</item>
+        <item>Latina</item>
+        <item>Letoniera</item>
+        <item>Lituaniera</item>
+        <item>Mazedoniera</item>
+        <item>Malaysiera</item>
+        <item>Maltera</item>
+        <item>Norvegiera</item>
+        <item>Persiera</item>
+        <item>Poloniera</item>
+        <item>Portugesa</item>
+        <item>Errumaniera</item>
+        <item>Errusiera</item>
+        <item>Serbiera</item>
+        <item>Eslovakiera</item>
+        <item>Esloveniera</item>
+        <item>Gaztelania</item>
+        <item>Swahilia</item>
+        <item>Suediera</item>
+        <item>Tamilera</item>
+        <item>Telugua</item>
+        <item>Thailandiera</item>
+        <item>Turkiera</item>
+        <item>Ukrainera</item>
+        <item>Urdua</item>
+        <item>Vietnamera</item>
+        <item>Galesa</item>
+        <item>Yiddisha</item>
+    </string-array>
+</resources>

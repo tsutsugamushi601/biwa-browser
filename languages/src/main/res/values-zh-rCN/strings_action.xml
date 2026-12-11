@@ -122,4 +122,7 @@
     <string name="action_reader_mode">阅读模式</string>
     <string name="action_read_it_later">稍后阅读</string>
     <string name="action_read_it_later_list">稍后阅读列表</string>
+    <string name="action_closed_tab_list">最近关闭的标签页</string>
+    <string name="action_all_rendering">渲染模式（所有标签页）</string>
+    <string name="action_unknown">未知操作：%1$s</string>
 </resources>

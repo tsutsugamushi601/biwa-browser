@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Cómo usar</string>
+    <string name="guide_title">Cómo usar y diseño de pantalla</string>
+    <string name="guide_summary">Ver la guía rápida o completa, o volver a elegir el diseño de pantalla</string>
+    <string name="welcome_title">Te damos la bienvenida a Biwa</string>
+    <string name="welcome_message">¿Quieres ver primero una guía rápida?\n\nLa guía rápida toma alrededor de un minuto y la completa unos tres. Después eliges un diseño de pantalla.\n\nPuedes abrirla más tarde desde el menú (Cómo usar) o Configuración → Cómo usar y diseño de pantalla.</string>
+    <string name="welcome_skip_tutorial">Omitir la guía</string>
+    <string name="tutorial_simple">Guía rápida</string>
+    <string name="tutorial_detailed">Guía completa</string>
+    <string name="tutorial_next">Siguiente</string>
+    <string name="tutorial_finish">Listo</string>
+    <string name="tutorial_close">Cerrar</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Elige el diseño de pantalla</string>
+    <string name="layout_current_mark"> (actual)</string>
+    <string name="layout_applied">Se cambió a \"%s\"</string>
+    <string name="layout_qc_name">Control rápido (recomendado)</string>
+    <string name="layout_qc_desc">Desliza un dedo desde el borde izquierdo o derecho para abrir dos anillos de acciones comunes. Pasa páginas para ir atrás y adelante. La barra inferior sigue funcionando.</string>
+    <string name="layout_simple_name">Supersimple</string>
+    <string name="layout_simple_desc">Solo toca botones. Sin pasar páginas ni gestos, así es menos probable cometer errores.</string>
+    <string name="layout_gesture_name">Gestos primero</string>
+    <string name="layout_gesture_desc">Pasa páginas para ir atrás y adelante, toca dos veces y desliza para saltar al inicio o final de la página o a la siguiente pestaña, desliza el botón de pestañas en la barra inferior en cuatro direcciones.</string>
+    <string name="layout_one_hand_name">Con una mano</string>
+    <string name="layout_one_hand_desc">Solo lo que alcanza una mano: la barra inferior y el control rápido en el borde de la pantalla.</string>
+    <string name="layout_ai_name">Poder de IA (experimental)</string>
+    <string name="layout_ai_desc">Usa IA para resumir, traducir y explicar páginas, o guardar en herramientas externas, desde botones y los anillos del borde. Las funciones de IA aún son experimentales. Al elegirlo se muestra cómo usar IA.</string>
+    <string name="ai_guide_item">Cómo usar IA</string>
+    <string name="ai_guide_item_summary">Experimental. Qué puede hacer IA, cómo conectarla y cómo te protege</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Te damos la bienvenida a Biwa</item>
+        <item>La barra de botones y el menú</item>
+        <item>Pasa páginas para ir atrás y adelante</item>
+        <item>Pestañas</item>
+        <item>Vuelve a ver esto cuando quieras</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa bloquea anuncios y rastreadores para que las páginas carguen ligeras y rápidas.\n\nEsta guía muestra solo lo que usas cada día.</item>
+        <item>Hay una barra de botones en la parte inferior de la pantalla (arriba en algunos diseños).\n\n• Toca el cuadro de dirección para buscar o escribir una dirección web\n• El menú ⋮ abre marcadores, historial, leer más tarde, configuración y más</item>
+        <item>Puedes pasar páginas como en un libro.\n\n• Desliza de izquierda a derecha para ir atrás\n• Desliza de derecha a izquierda para ir adelante\n\nIr atrás desde la primera página cierra la pestaña.</item>
+        <item>Mantén varias páginas abiertas como pestañas.\n\n• Toca el botón que muestra el número de pestañas para abrir la lista de pestañas\n• Toca una pestaña para cambiar, deslízala hacia un lado para cerrarla\n• Recupera una pestaña que cerraste por error desde Pestañas cerradas recientemente en el menú</item>
+        <item>Abre esta guía cuando quieras desde el menú (Cómo usar) o Configuración → Cómo usar y diseño de pantalla.\n\nTambién puedes elegir allí el diseño de pantalla (control rápido, supersimple, gestos primero y más) las veces que quieras.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Te damos la bienvenida a Biwa</item>
+        <item>La barra de botones y el menú</item>
+        <item>Pasa páginas para ir atrás y adelante</item>
+        <item>Control rápido</item>
+        <item>Gestos</item>
+        <item>Pestañas</item>
+        <item>Modo lectura y leer más tarde</item>
+        <item>Bloqueo de anuncios</item>
+        <item>Si algo sale mal</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa bloquea anuncios y rastreadores para que las páginas carguen ligeras y rápidas, y puedes adaptar los controles a tu gusto.\n\nEsta guía recorre cada función. Puedes cerrarla en cualquier momento.</item>
+        <item>Hay una barra de botones en la parte inferior de la pantalla (arriba en algunos diseños).\n\n• Toca el cuadro de dirección para buscar o escribir una dirección web\n• El menú ⋮ abre marcadores, historial, leer más tarde, configuración y más\n• Cambia lo que muestra el menú en Configuración → Configuración de operación</item>
+        <item>Puedes pasar páginas como en un libro.\n\n• Desliza de izquierda a derecha para ir atrás\n• Desliza de derecha a izquierda para ir adelante\n\nIr atrás desde la primera página cierra la pestaña.</item>
+        <item>En el diseño de control rápido, desliza un dedo desde el borde izquierdo o derecho para abrir un anillo de acciones. Mantén el dedo apoyado, muévelo hasta una acción y suelta para ejecutarla.\n\nOrden recomendado:\n• Anillo interior: inicio de página, buscar en la página, recargar, cerrar pestaña, final de página\n• Anillo exterior: lista de pestañas, modo lectura, compartir, reabrir pestaña cerrada, nueva pestaña\n\nAtrás y adelante no están en los anillos. Pasa la página en su lugar.\n\nSuelta sin elegir nada y no ocurrirá nada.</item>
+        <item>En el diseño de gestos primero controlas todo con movimientos de los dedos.\n\n• Toca la página dos veces rápido y desliza en el segundo toque: arriba para el inicio de la página, abajo para el final, izquierda o derecha para la siguiente pestaña\n• Desliza el botón de pestañas en la barra inferior: arriba para nueva pestaña, abajo para cerrar la pestaña, izquierda o derecha para la siguiente pestaña (mantén presionado para pestañas cerradas recientemente)\n\nCambia esto en Configuración → Configuración de operación.</item>
+        <item>Mantén varias páginas abiertas como pestañas.\n\n• Toca el botón que muestra el número de pestañas para abrir la lista de pestañas\n• Toca una pestaña para cambiar, deslízala hacia un lado para cerrarla\n• Recupera una pestaña que cerraste por error desde Pestañas cerradas recientemente en el menú</item>
+        <item>• El modo lectura muestra solo el texto del artículo en letra grande y fácil de leer\n• Leer más tarde guarda la página en el teléfono para que puedas leerla sin conexión\n\nAmbos están en el menú.</item>
+        <item>Los anuncios y rastreadores se bloquean desde el principio, así que las páginas son más ligeras y usan menos datos.\n\nSi un sitio se ve roto, puedes dejar de bloquear solo en ese sitio en Configuración → Configuración del navegador → Configuración de bloqueo de anuncios.</item>
+        <item>¿Te perdiste con los controles? Elige el diseño de nuevo en Cómo usar y diseño de pantalla para recuperar su forma original.\n\nAbre esta guía cuando quieras desde Cómo usar en el menú.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>Qué puede hacer IA (experimental)</item>
+        <item>El menú de IA</item>
+        <item>Dónde se conecta IA</item>
+        <item>Comprobaciones antes de enviar</item>
+        <item>Personalizar con IA</item>
+        <item>Herramientas externas</item>
+        <item>Buscar páginas guardadas</item>
+        <item>Si algo sale mal</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>IA puede resumir la página que estás leyendo, traducir texto extranjero o explicar frases difíciles.\n\nEl botón con una estrella en la barra inferior es el botón de IA. Los anillos del borde también incluyen acciones de IA.\n\nNota: Las funciones de IA aún son experimentales. Las respuestas de IA pueden estar equivocadas, así que comprueba lo importante en la página original. Su funcionamiento y aspecto pueden cambiar.</item>
+        <item>Toca el botón de IA para abrir el menú de IA.\n\n• Resumen: tres a cinco puntos clave de la página o del texto seleccionado\n• Explicar selección: qué significa una frase difícil\n• Traducir: traduce una página o texto extranjero\n• Comparar pestañas abiertas: una tabla con las diferencias entre páginas\n\nCada acción tiene un icono ligeramente distinto; la estrella en la esquina indica IA.</item>
+        <item>Para usar IA, elige dónde conectarte.\n\n• IA en la nube: usa tu propia clave API\n• Servidor en tu red doméstica: por ejemplo, IA ejecutándose en tu PC\n• Probar con el ejemplo: no envía nada a ninguna parte\n\nCámbialo más tarde en Configuración → IA y herramientas.</item>
+        <item>Solo se envía a IA el texto de la página que necesita la acción. Las claves se guardan cifradas en el teléfono.\n\nLas acciones importantes, como enviar varias pestañas o guardar en una herramienta externa, te muestran qué se enviará y preguntan primero.</item>
+        <item>En el menú de IA, Personalizar con IA te permite pedir con palabras, como \"traducir cuando mantenga presionado el botón de IA\", y IA redacta cambios para botones y gestos.\n\nPrimero ves y confirmas los cambios, y puedes deshacerlos en cualquier momento.</item>
+        <item>Conecta herramientas externas (MCP) para, por ejemplo, guardar la página que estás leyendo en notas de tu PC.\n\nCualquier envío al exterior pregunta cada vez. Configúralo en Configuración → IA y herramientas.</item>
+        <item>Busca en las páginas que guardaste con Leer más tarde, solo en el teléfono. No se envía nada a internet.\n\nÁbrelo desde Buscar páginas guardadas en el menú de IA.</item>
+        <item>¿Se desordenó la configuración de IA? Configuración → IA y herramientas → Restablecer configuración de IA la devuelve a su estado inicial.\n\nAbre esta guía cuando quieras desde Configuración → IA y herramientas → Cómo usar IA.</item>
+    </string-array>
+</resources>

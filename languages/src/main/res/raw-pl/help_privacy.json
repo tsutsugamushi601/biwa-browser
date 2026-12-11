@@ -1,0 +1,18 @@
+{
+  "title": "Ustawienia prywatności",
+  "private": "Tryb prywatny",
+  "private_info": "Możesz wyłączyć wszystkie ustawienia prywatności",
+  "cookie": "Akceptuj pliki Cookie",
+  "cookie_info": "Zezwalaj na używanie plików Cookie<br>Niektóre strony mogą nie wyświetlać się poprawnie bez włączenia tej opcji",
+  "third_cookie": "Akceptuj pliki Cookie innych firm",
+  "third_cookie_info": "Zezwalaj na używanie plików Cookie innych firm<br>Niektóre strony mogą nie wyświetlać się poprawnie bez włączenia tej opcji",
+  "database": "Włącz bazę danych",
+  "database_info": "Włącz interfejs API bazy danych HTML5<br>Niektóre strony mogą nie wyświetlać się poprawnie bez włączenia tej opcji",
+  "dom": "Włącz pamięć DOM",
+  "dom_info": "Włącz interfejs API pamięci DOM HTML5<br>Niektóre strony mogą nie wyświetlać się poprawnie bez włączenia tej opcji",
+  "geolocation": "Włącz geolokalizację",
+  "geolocation_info": "Włącz interfejs API lokalizacji HTML5",
+  "app_cache": "Włącz pamięć podręczną aplikacji",
+  "app_cache_info": "Włącz interfejs API pamięci podręcznej aplikacji HTML5",
+  "security_settings": "Ustawienia zabezpieczeń"
+}

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="translate_language_list">
+        <item>Африкаанс</item>
+        <item>Албанська</item>
+        <item>Арабська</item>
+        <item>Азербайджанська</item>
+        <item>Баскська</item>
+        <item>Бенгальська</item>
+        <item>Білоруська</item>
+        <item>Болгарська</item>
+        <item>Каталонська</item>
+        <item>Китайська (спрощена)</item>
+        <item>Китайська (традиційна)</item>
+        <item>Хорватська</item>
+        <item>Чеська</item>
+        <item>Данська</item>
+        <item>Нідерландська</item>
+        <item>Англійська</item>
+        <item>Есперанто</item>
+        <item>Естонська</item>
+        <item>Філіппінська</item>
+        <item>Фінська</item>
+        <item>Французька</item>
+        <item>Галісійська</item>
+        <item>Грузинська</item>
+        <item>Німецька</item>
+        <item>Грецька</item>
+        <item>Гуджараті</item>
+        <item>Гаїтянська креольська</item>
+        <item>Іврит</item>
+        <item>Гінді</item>
+        <item>Угорська</item>
+        <item>Ісландська</item>
+        <item>Індонезійська</item>
+        <item>Ірландська</item>
+        <item>Італійська</item>
+        <item>Японська</item>
+        <item>Каннада</item>
+        <item>Корейська</item>
+        <item>Латина</item>
+        <item>Латиська</item>
+        <item>Литовська</item>
+        <item>Македонська</item>
+        <item>Малайська</item>
+        <item>Мальтійська</item>
+        <item>Норвезька</item>
+        <item>Перська</item>
+        <item>Польська</item>
+        <item>Португальська</item>
+        <item>Румунська</item>
+        <item>Російська</item>
+        <item>Сербська</item>
+        <item>Словацька</item>
+        <item>Словенська</item>
+        <item>Іспанська</item>
+        <item>Суахілі</item>
+        <item>Шведська</item>
+        <item>Тамільська</item>
+        <item>Телугу</item>
+        <item>Тайська</item>
+        <item>Турецька</item>
+        <item>Українська</item>
+        <item>Урду</item>
+        <item>В\'єтнамська</item>
+        <item>Валлійська</item>
+        <item>Їдиш</item>
+    </string-array>
+</resources>

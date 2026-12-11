@@ -1,0 +1,12 @@
+{
+  "help": "Biwa Browser 設定說明",
+  "comment": "感謝您使用 Biwa Browser！<br>希望這份說明能對您有所幫助。<br><br>",
+  "browser": "瀏覽器設定",
+  "page": "頁面設定",
+  "privacy": "隱私權設定",
+  "ui": "介面設定",
+  "action": "操作設定",
+  "action_list": "動作清單",
+  "regex": "模式（萬用字元）規格說明",
+  "faq": "常見問題"
+}

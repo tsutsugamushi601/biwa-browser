@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Guide d\'utilisation</string>
+    <string name="guide_title">Guide d\'utilisation et disposition</string>
+    <string name="guide_summary">Voir le guide court ou complet, ou choisir à nouveau la disposition de l\'écran</string>
+    <string name="welcome_title">Bienvenue dans Biwa</string>
+    <string name="welcome_message">Souhaitez-vous d\'abord consulter un guide rapide ?\n\nLe guide court prend environ une minute, le guide complet environ trois. Vous choisirez ensuite la disposition de l\'écran.\n\nVous pourrez le rouvrir plus tard depuis le menu (Guide d\'utilisation) ou Paramètres → Guide d\'utilisation et disposition.</string>
+    <string name="welcome_skip_tutorial">Ignorer le guide</string>
+    <string name="tutorial_simple">Guide court</string>
+    <string name="tutorial_detailed">Guide complet</string>
+    <string name="tutorial_next">Suivant</string>
+    <string name="tutorial_finish">Terminer</string>
+    <string name="tutorial_close">Fermer</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Choisir la disposition de l\'écran</string>
+    <string name="layout_current_mark"> (actuelle)</string>
+    <string name="layout_applied">Basculé sur \"%s\"</string>
+    <string name="layout_qc_name">Contrôle rapide (recommandé)</string>
+    <string name="layout_qc_desc">Faites glisser un doigt depuis le bord gauche ou droit pour afficher deux anneaux d\'actions courantes. Tournez les pages pour reculer ou avancer. La barre du bas reste utilisable.</string>
+    <string name="layout_simple_name">Ultra simple</string>
+    <string name="layout_simple_desc">Appuyez simplement sur les boutons. Sans changement de page ni gestes, pour éviter toute erreur de manipulation.</string>
+    <string name="layout_gesture_name">Tout aux gestes</string>
+    <string name="layout_gesture_desc">Tournez les pages pour reculer ou avancer, appuyez deux fois puis glissez pour aller en haut, en bas ou à l\'onglet suivant, faites glisser le bouton d\'onglet de la barre du bas dans quatre directions.</string>
+    <string name="layout_one_hand_name">À une main</string>
+    <string name="layout_one_hand_desc">Uniquement ce qu\'une main peut atteindre : la barre du bas et le contrôle rapide sur le bord de l\'écran.</string>
+    <string name="layout_ai_name">Fonctions IA (expérimental)</string>
+    <string name="layout_ai_desc">Utilisez l\'IA pour résumer, traduire et expliquer des pages, ou enregistrer vers des outils externes, depuis les boutons et les anneaux latéraux. Les fonctions IA sont encore expérimentales. Ce choix affiche le guide d\'utilisation de l\'IA.</string>
+    <string name="ai_guide_item">Guide d\'utilisation de l\'IA</string>
+    <string name="ai_guide_item_summary">Expérimental. Ce que l\'IA peut faire, comment la connecter et comment elle protège vos données</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Bienvenue dans Biwa</item>
+        <item>La barre de boutons et le menu</item>
+        <item>Tourner les pages pour reculer et avancer</item>
+        <item>Onglets</item>
+        <item>Revoir ce guide à tout moment</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa bloque les publicités et les traqueurs pour que les pages se chargent vite et légèrement.\n\nCe guide ne présente que l\'essentiel du quotidien.</item>
+        <item>Une barre de boutons se trouve en bas de l\'écran (en haut selon la disposition).\n\n• Appuyez sur la barre d\'adresse pour rechercher ou saisir une adresse Web\n• Le menu ⋮ ouvre les favoris, l\'historique, À lire plus tard, les paramètres et plus encore</item>
+        <item>Vous pouvez tourner les pages comme un livre.\n\n• Balayez de gauche à droite pour revenir en arrière\n• Balayez de droite à gauche pour avancer\n\nRevenir en arrière depuis la première page ferme l\'onglet.</item>
+        <item>Gardez plusieurs pages ouvertes dans des onglets.\n\n• Appuyez sur le bouton indiquant le nombre d\'onglets pour ouvrir la liste\n• Appuyez sur un onglet pour l\'afficher, balayez-le pour le fermer\n• Rouvrez un onglet fermé par erreur depuis Onglets récemment fermés dans le menu</item>
+        <item>Ouvrez ce guide à tout moment depuis le menu (Guide d\'utilisation) ou Paramètres → Guide d\'utilisation et disposition.\n\nVous pouvez aussi y changer de disposition d\'écran (contrôle rapide, ultra simple, tout aux gestes, etc.) autant de fois que vous le souhaitez.</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Bienvenue dans Biwa</item>
+        <item>La barre de boutons et le menu</item>
+        <item>Tourner les pages pour reculer et avancer</item>
+        <item>Contrôle rapide</item>
+        <item>Gestes</item>
+        <item>Onglets</item>
+        <item>Mode lecture et À lire plus tard</item>
+        <item>Blocage des publicités</item>
+        <item>En cas de problème</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa bloque les publicités et les traqueurs pour que les pages se chargent vite et légèrement, et vous permet d\'adapter les commandes à vos habitudes.\n\nCe guide passe en revue toutes les fonctions. Vous pouvez le fermer à tout moment.</item>
+        <item>Une barre de boutons se trouve en bas de l\'écran (en haut selon la disposition).\n\n• Appuyez sur la barre d\'adresse pour rechercher ou saisir une adresse Web\n• Le menu ⋮ ouvre les favoris, l\'historique, À lire plus tard, les paramètres et plus encore\n• Modifiez le contenu du menu dans Paramètres → Paramètres des commandes</item>
+        <item>Vous pouvez tourner les pages comme un livre.\n\n• Balayez de gauche à droite pour revenir en arrière\n• Balayez de droite à gauche pour avancer\n\nRevenir en arrière depuis la première page ferme l\'onglet.</item>
+        <item>Avec la disposition Contrôle rapide, faites glisser un doigt depuis le bord gauche ou droit pour ouvrir un anneau d\'actions. Gardez le doigt posé, glissez jusqu\'à une action et relevez-le pour l\'exécuter.\n\nOrdre recommandé :\n• Anneau intérieur : haut de page, rechercher dans la page, actualiser, fermer l\'onglet, bas de page\n• Anneau extérieur : liste des onglets, mode lecture, partager, rouvrir l\'onglet fermé, nouvel onglet\n\nPrécédent et suivant ne sont pas dans les anneaux : tournez la page à la place.\n\nSi vous relevez le doigt sans rien choisir, rien ne se passe.</item>
+        <item>Avec la disposition Tout aux gestes, vous contrôlez le navigateur par des mouvements du doigt.\n\n• Appuyez deux fois rapidement sur la page et glissez au second appui : vers le haut pour le haut de page, vers le bas pour le bas de page, à gauche ou à droite pour l\'onglet suivant\n• Faites glisser le bouton d\'onglet de la barre du bas : vers le haut pour un nouvel onglet, vers le bas pour fermer l\'onglet, à gauche ou à droite pour l\'onglet suivant (appui long pour les onglets récemment fermés)\n\nModifiez ces gestes dans Paramètres → Paramètres des commandes.</item>
+        <item>Gardez plusieurs pages ouvertes dans des onglets.\n\n• Appuyez sur le bouton indiquant le nombre d\'onglets pour ouvrir la liste\n• Appuyez sur un onglet pour l\'afficher, balayez-le pour le fermer\n• Rouvrez un onglet fermé par erreur depuis Onglets récemment fermés dans le menu</item>
+        <item>• Le mode lecture n\'affiche que le texte de l\'article en grands caractères faciles à lire\n• À lire plus tard enregistre la page sur votre téléphone pour la consulter hors connexion\n\nLes deux sont accessibles depuis le menu.</item>
+        <item>Les publicités et les traqueurs sont bloqués d\'emblée : les pages sont plus légères et consomment moins de données.\n\nSi un site s\'affiche mal, vous pouvez désactiver le blocage pour ce site uniquement dans Paramètres → Paramètres du navigateur → Paramètres du bloqueur de publicités.</item>
+        <item>Vous êtes perdu dans les commandes ? Choisissez à nouveau la disposition dans Guide d\'utilisation et disposition pour retrouver sa configuration d\'origine.\n\nOuvrez ce guide à tout moment depuis Guide d\'utilisation dans le menu.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>Ce que l\'IA peut faire (expérimental)</item>
+        <item>Le menu IA</item>
+        <item>Où se connecte l\'IA</item>
+        <item>Vérifications avant l\'envoi</item>
+        <item>Personnaliser avec l\'IA</item>
+        <item>Outils externes</item>
+        <item>Rechercher dans les pages enregistrées</item>
+        <item>En cas de problème</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>L\'IA peut résumer la page que vous lisez, traduire un texte étranger ou expliquer des phrases difficiles.\n\nLe bouton avec une étoile dans la barre du bas est le bouton IA. Les anneaux latéraux contiennent aussi des actions IA.\n\nRemarque : les fonctions IA sont encore expérimentales. Les réponses de l\'IA peuvent contenir des erreurs ; vérifiez les points importants sur la page d\'origine. Le fonctionnement et l\'apparence peuvent évoluer.</item>
+        <item>Appuyez sur le bouton IA pour ouvrir le menu IA.\n\n• Résumé : trois à cinq points clés de la page ou du texte sélectionné\n• Expliquer la sélection : le sens d\'une phrase difficile\n• Traduire : traduire une page ou un texte en langue étrangère\n• Comparer les onglets ouverts : un tableau des différences entre les pages\n\nChaque action a une icône légèrement différente ; l\'étoile dans le coin indique l\'IA.</item>
+        <item>Pour utiliser l\'IA, choisissez où vous connecter.\n\n• IA dans le cloud : utilisez votre propre clé API\n• Serveur sur votre réseau domestique : par exemple une IA fonctionnant sur votre PC\n• Essayer avec l\'exemple : n\'envoie rien nulle part\n\nVous pourrez changer ce choix dans Paramètres → IA et outils.</item>
+        <item>Seul le texte de la page nécessaire à l\'action est envoyé à l\'IA. Les clés sont stockées de façon chiffrée sur le téléphone.\n\nLes actions importantes, comme l\'envoi de plusieurs onglets ou l\'enregistrement vers un outil externe, vous montrent d\'abord ce qui sera envoyé et demandent votre confirmation.</item>
+        <item>Dans le menu IA, Personnaliser avec l\'IA vous permet de formuler une demande, comme \"traduire lors d\'un appui long sur le bouton IA\", et l\'IA prépare des modifications des boutons et des gestes.\n\nVous vérifiez et confirmez les changements avant application, et vous pouvez les annuler à tout moment.</item>
+        <item>Connectez des outils externes (MCP) pour, par exemple, enregistrer la page que vous lisez dans des notes sur votre PC.\n\nTout envoi vers l\'extérieur demande votre confirmation à chaque fois. Configurez cela dans Paramètres → IA et outils.</item>
+        <item>Recherchez dans les pages enregistrées avec À lire plus tard, uniquement sur le téléphone. Rien n\'est envoyé sur Internet.\n\nOuvrez cette fonction depuis Rechercher dans les pages enregistrées dans le menu IA.</item>
+        <item>Les paramètres IA sont déréglés ? Paramètres → IA et outils → Réinitialiser les paramètres IA permet de tout remettre à zéro.\n\nOuvrez ce guide à tout moment depuis Paramètres → IA et outils → Guide d\'utilisation de l\'IA.</item>
+    </string-array>
+</resources>

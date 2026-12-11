@@ -1,0 +1,23 @@
+{
+  "title": "Настройки безопасности",
+  "content_access": "Разрешить доступ к содержимому",
+  "content_access_info": "Разрешает доступ к URL, начинающимся с content://",
+  "local_file": "Настройки доступа к локальным файлам",
+  "local_file_info_info": "Разрешает доступ к URL, начинающимся с file://",
+  "local_file_info_disable": "Отключить",
+  "local_file_info_disable_info": "Доступ полностью запрещён.",
+  "local_file_info_sandbox": "Включить в песочнице",
+  "local_file_info_sandbox_info": "Доступ разрешён только во внешнем хранилище и в /data/data/org.biwa.browser/app_public_html.",
+  "local_file_info_enable": "Включить",
+  "local_file_info_enable_info": "Разрешён доступ ко всем доступным путям.",
+  "insecure": "Настройки небезопасного содержимого HTTPS",
+  "insecure_info_info": "Разрешает загрузку скриптов, изображений и т. п. по http на страницах https.",
+  "insecure_info_never": "Никогда не разрешать",
+  "insecure_info_never_info": "Не загружается.",
+  "insecure_info_compatibility": "Совместимость",
+  "insecure_info_compatibility_info": "Решение принимается автоматически.<br>Поведение может меняться после обновлений WebView/Chrome.",
+  "insecure_info_allow": "Всегда разрешать",
+  "insecure_info_allow_info": "Загружается всё содержимое.",
+  "security_warn": "Показывать предупреждения безопасности",
+  "security_warn_info": "Выводит предупреждение при проблеме с SSL-сертификатом и спрашивает, продолжить ли загрузку.<br>Если параметр отключён, загрузка отменяется автоматически."
+}

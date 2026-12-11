@@ -86,4 +86,5 @@
 
     <string name="action_bottom_search_bar">Suchleiste unten anzeigen</string>
     <string name="show_toast">Toast Benachrichtungen anzeigen</string>
+    <string name="auto_close">Automatisch schließen</string>
 </resources>

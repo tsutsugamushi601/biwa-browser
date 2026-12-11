@@ -124,4 +124,5 @@
     <string name="action_reader_mode">リーダーモード</string>
     <string name="action_read_it_later">あとで読む</string>
     <string name="action_read_it_later_list">あとで読む一覧</string>
+    <string name="action_unknown">知らない操作です: %1$s</string>
 </resources>

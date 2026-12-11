@@ -123,4 +123,6 @@
     <string name="action_reader_mode">Okuyucu modu</string>
     <string name="action_read_it_later">Sonra oku</string>
     <string name="action_read_it_later_list">Sonra okuma listesi</string>
+    <string name="action_closed_tab_list">Son kapatılan sekmeler</string>
+    <string name="action_unknown">Bilinmeyen işlem: %1$s</string>
 </resources>

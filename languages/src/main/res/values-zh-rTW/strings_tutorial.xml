@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">使用指南</string>
+    <string name="guide_title">使用指南與畫面配置</string>
+    <string name="guide_summary">查看簡易或完整指南，或重新選擇畫面配置</string>
+    <string name="welcome_title">歡迎使用 Biwa</string>
+    <string name="welcome_message">要先看看使用指南嗎？\n\n簡易指南約需 1 分鐘，完整指南約需 3 分鐘，接著您可以選擇畫面配置。\n\n之後隨時都能從選單中的「使用指南」或「設定 → 使用指南與畫面配置」再次開啟。</string>
+    <string name="welcome_skip_tutorial">略過指南</string>
+    <string name="tutorial_simple">簡易指南</string>
+    <string name="tutorial_detailed">完整指南</string>
+    <string name="tutorial_next">下一步</string>
+    <string name="tutorial_finish">完成</string>
+    <string name="tutorial_close">關閉</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">選擇畫面配置</string>
+    <string name="layout_current_mark">（目前配置）</string>
+    <string name="layout_applied">已切換為「%s」</string>
+    <string name="layout_qc_name">快速控制（建議）</string>
+    <string name="layout_qc_desc">從螢幕左側或右側邊緣向內滑動，即可開啟兩圈常用操作。翻頁即可返回或前進，底部工具列也可繼續使用。</string>
+    <string name="layout_simple_name">極簡模式</string>
+    <string name="layout_simple_desc">只需點擊按鈕。不使用翻頁或手勢，最不易發生誤觸。</string>
+    <string name="layout_gesture_name">手勢優先</string>
+    <string name="layout_gesture_desc">翻頁即可返回或前進；點兩下並滑動可跳至頁面頂端、底端或切換相鄰分頁；也能向四個方向輕滑底部工具列的分頁按鈕。</string>
+    <string name="layout_one_hand_name">單手操作</string>
+    <string name="layout_one_hand_desc">僅保留單手可觸及的操作：底部工具列與螢幕邊緣的快速控制。</string>
+    <string name="layout_ai_name">AI 輔助（實驗性）</string>
+    <string name="layout_ai_desc">可透過按鈕與邊緣圓環使用 AI 整理網頁重點、翻譯、解說內容或儲存至外部工具。AI 功能目前仍處於實驗階段，選擇此配置將會顯示 AI 使用指南。</string>
+    <string name="ai_guide_item">AI 使用指南</string>
+    <string name="ai_guide_item_summary">實驗性功能。依序了解 AI 的功能、連線設定與安全機制</string>
+    <string-array name="tutorial_simple_titles">
+        <item>歡迎使用 Biwa</item>
+        <item>按鈕列與選單</item>
+        <item>翻頁即可返回與前進</item>
+        <item>分頁</item>
+        <item>隨時都能再次查看</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa 會封鎖廣告與追蹤器，讓網頁載入更輕快。\n\n本指南僅介紹日常最常用的操作。</item>
+        <item>畫面底部（部分配置為頂部）設有一排按鈕列。\n\n• 點擊網址列即可搜尋或輸入網址\n• 點擊「⋮」選單可開啟書籤、歷史紀錄、稍後閱讀與設定等功能</item>
+        <item>您可以像翻書一樣翻頁。\n\n• 由左向右滑動 → 返回上一頁\n• 由右向左滑動 → 前往下一頁\n\n在第一頁時繼續返回，將會關閉該分頁。</item>
+        <item>您可以將多個網頁以分頁形式同時開啟。\n\n• 點擊顯示分頁數量的按鈕即可開啟分頁清單\n• 點擊分頁即可切換，滑動即可關閉\n• 若不小心關閉分頁，可從選單的「最近關閉的分頁」還原</item>
+        <item>隨時都能從選單的「使用指南」或「設定 → 使用指南與畫面配置」再次開啟本指南。\n\n您也可以在該處隨時重新選擇畫面配置（快速控制、極簡模式、手勢優先等）。</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>歡迎使用 Biwa</item>
+        <item>按鈕列與選單</item>
+        <item>翻頁即可返回與前進</item>
+        <item>快速控制</item>
+        <item>手勢</item>
+        <item>分頁</item>
+        <item>閱讀模式與稍後閱讀</item>
+        <item>廣告封鎖</item>
+        <item>遇到問題時</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa 會封鎖廣告與追蹤器，讓網頁載入更輕快，您也可以依個人習慣調整操作方式。\n\n本指南會依序介紹各項功能，您隨時都能點擊「關閉」結束瀏覽。</item>
+        <item>畫面底部（部分配置為頂部）設有一排按鈕列。\n\n• 點擊網址列即可搜尋或輸入網址\n• 點擊「⋮」選單可開啟書籤、歷史紀錄、稍後閱讀與設定等功能\n• 可在「設定 → 操作設定」中自訂選單顯示的項目</item>
+        <item>您可以像翻書一樣翻頁。\n\n• 由左向右滑動 → 返回上一頁\n• 由右向左滑動 → 前往下一頁\n\n在第一頁時繼續返回，將會關閉該分頁。</item>
+        <item>在快速控制配置中，從螢幕左側或右側邊緣向內滑動，即可開啟操作圓環。手指不要離開螢幕，移動至想執行的操作後放開即可執行。\n\n建議排列順序：\n• 內圈：頁面頂端、在網頁中尋找、重新整理、關閉分頁、頁面底端\n• 外圈：分頁清單、閱讀模式、分享、重新開啟已關閉的分頁、新分頁\n\n返回與前進未放入圓環中，請直接透過翻頁操作。\n\n若未選擇任何項目直接放開手指，則不會執行任何動作。</item>
+        <item>在手勢優先配置中，您可以透過手指動作進行操作。\n\n• 快速連點頁面兩下，並在第二下直接向四方輕滑：向上移至頁面頂端，向下移至頁面底端，向左或向右切換至相鄰分頁\n• 輕滑底部工具列的分頁按鈕：向上開啟新分頁，向下關閉目前分頁，向左或向右切換至相鄰分頁（長按可開啟最近關閉的分頁）\n\n您可以在「設定 → 操作設定」中變更這些手勢配置。</item>
+        <item>您可以將多個網頁以分頁形式同時開啟。\n\n• 點擊顯示分頁數量的按鈕即可開啟分頁清單\n• 點擊分頁即可切換，滑動即可關閉\n• 若不小心關閉分頁，可從選單的「最近關閉的分頁」還原</item>
+        <item>• 閱讀模式：僅擷取文章內文，以較大字體呈現更舒適的閱讀版面\n• 稍後閱讀：將網頁儲存至手機中，離線時也能閱讀\n\n兩者皆可從選單中開啟使用。</item>
+        <item>廣告與追蹤器在預設情況下即會封鎖，不僅網頁更輕巧，也能節省行動數據用量。\n\n若遇到顯示異常的網站，可在「設定 → 瀏覽器設定 → 廣告封鎖設定」中針對該網站停用封鎖。</item>
+        <item>如果不小心弄亂了操作方式，只要在「使用指南與畫面配置」中重新選擇配置，即可恢復預設的操作介面。\n\n本指南隨時都能從選單的「使用指南」中再次開啟。</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>AI 的功能（實驗性）</item>
+        <item>AI 選單</item>
+        <item>AI 連線對象</item>
+        <item>傳送前確認</item>
+        <item>透過 AI 自訂</item>
+        <item>外部工具</item>
+        <item>搜尋已儲存的網頁</item>
+        <item>遇到問題時</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>AI 可以幫您整理正在閱讀的網頁重點、翻譯外語內容，或解說艱澀的句子。\n\n底部工具列中帶有星星圖示的按鈕即為 AI 按鈕，螢幕邊緣圓環中也包含 AI 操作。\n\n注意：AI 功能目前仍處於實驗階段。AI 的回答可能有誤，重要資訊請務必回到原網頁核對。實際功能與介面日後可能會有所調整。</item>
+        <item>點擊 AI 按鈕即可開啟 AI 選單。\n\n• 重點摘要：將網頁或選取文字整理為 3 至 5 個重點\n• 解說選取內容：說明艱澀句子的含義\n• 翻譯：翻譯外語網頁或選取文字\n• 比較已開啟的分頁：以表格整理各網頁的差異\n\n各項功能的圖示略有不同，角落的星星代表這是 AI 功能。</item>
+        <item>使用 AI 前，請先選擇要連線的對象。\n\n• 雲端 AI：輸入您自己的 API 金鑰使用\n• 家用網路伺服器：例如在您電腦上執行的 AI\n• 使用範例試用：不會將任何資料傳送到外部\n\n之後隨時可在「設定 → AI 與工具」中變更。</item>
+        <item>系統只會將該操作所需的網頁文字傳送給 AI，金鑰也會加密儲存在手機中。\n\n執行傳送多個分頁或儲存至外部工具等重要操作前，系統會先顯示即將傳送的內容並請您確認。</item>
+        <item>在 AI 選單的「透過 AI 自訂」中，您可以用自然語言提出需求，例如「長按 AI 按鈕時執行翻譯」，AI 便會草擬按鈕與手勢的變更方案。\n\n套用前會先讓您檢視並確認內容，之後也隨時可以復原。</item>
+        <item>連接外部工具（MCP）後，即可將正在閱讀的網頁儲存到電腦上的筆記等處。\n\n每次將資料傳送到外部時都會先詢問確認。相關設定請前往「設定 → AI 與工具」。</item>
+        <item>僅在手機本機搜尋您透過「稍後閱讀」儲存的網頁，不會將任何資料傳送到網路上。\n\n請從 AI 選單中的「搜尋已儲存的網頁」開啟。</item>
+        <item>若 AI 設定出現異常，可透過「設定 → AI 與工具 → 重設 AI 設定」恢復預設值。\n\n本指南隨時都能從「設定 → AI 與工具 → AI 使用指南」中再次開啟。</item>
+    </string-array>
+</resources>

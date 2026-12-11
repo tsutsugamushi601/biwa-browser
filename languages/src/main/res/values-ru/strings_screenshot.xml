@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">Формат изображения</string>
+    <string name="action_screenshot_format_png">PNG (чётче, больше размер файла)</string>
+    <string name="action_screenshot_format_jpeg">JPEG (меньше размер файла)</string>
+    <string name="action_screenshot_preview">Показывать предпросмотр для обрезки, сохранения и отправки</string>
+    <string name="screenshot_capturing">Создание снимка экрана…</string>
+    <string name="screenshot_saved">Сохранено в Pictures/BiwaBrowser</string>
+    <string name="screenshot_saved_parts">Сохранено как %d изобр. в Pictures/BiwaBrowser</string>
+    <string name="screenshot_open">Открыть</string>
+    <string name="screenshot_failed">Не удалось сделать снимок экрана</string>
+    <string name="screenshot_save_failed">Не удалось сохранить снимок экрана</string>
+    <string name="screenshot_truncated">Страница очень длинная, поэтому снята только верхняя часть</string>
+    <string name="screenshot_inner_scroll">Эта страница прокручивается внутри блока, поэтому снята только видимая часть</string>
+    <string name="screenshot_part">Изображение %1$d из %2$d</string>
+    <string name="screenshot_title">Снимок экрана</string>
+    <string name="screenshot_save">Сохранить</string>
+    <string name="screenshot_share">Поделиться</string>
+    <string name="screenshot_edit">Изменить</string>
+    <string name="screenshot_discard">Отменить</string>
+    <string name="screenshot_reset_crop">Сбросить</string>
+    <string name="screenshot_crop_hint">Перетащите верхнюю и нижнюю линии, чтобы выбрать область</string>
+    <string name="screenshot_no_editor">Нет приложения для редактирования изображений</string>
+    <string name="screenshot_working">Подготовка…</string>
+</resources>

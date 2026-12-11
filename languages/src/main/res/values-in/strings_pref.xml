@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_settings">Setelan</string>
+    <string name="pref_about">Tentang</string>
+    <string name="pref_ui_settings">Setelan tampilan</string>
+    <string name="pref_toolbar_settings">Setelan bilah alat</string>
+    <string name="pref_tab_bar">Bilah tab</string>
+    <string name="pref_url_bar">Bilah URL</string>
+    <string name="pref_progress_bar">Bilah kemajuan</string>
+    <string name="pref_tab_type">Jenis tab</string>
+    <string-array name="pref_tab_type_list">
+        <item>Dapat digulir</item>
+        <item>Penuh</item>
+    </string-array>
+    <string name="pref_page_settings">Setelan halaman</string>
+    <string name="pref_toolbar_location">Posisi (potret)</string>
+    <string name="pref_toolbar_location_landscape">Posisi (lanskap)</string>
+    <string name="pref_toolbar_location_priority">Prioritas posisi (potret)</string>
+    <string name="pref_toolbar_location_priority_landscape">Prioritas posisi (lanskap)</string>
+    <string name="pref_toolbar_location_undefine">Belum ditentukan</string>
+    <string name="pref_toolbar_location_top">Bilah atas</string>
+    <string name="pref_toolbar_location_top_always">Bilah atas (Selalu tampilkan)</string>
+    <string name="pref_toolbar_location_bottom">Bilah bawah</string>
+    <string name="pref_toolbar_location_bottom_overlay_always">Bilah hamparan bawah (Selalu tampilkan)</string>
+    <string name="pref_toolbar_location_bottom_always">Bilah bawah (Selalu tampilkan)</string>
+    <string name="pref_toolbar_location_web">Bilah web</string>
+    <string name="pref_toolbar_location_web_fix">Bilah web (tetap)</string>
+    <string name="pref_toolbar_location_left">Bilah kiri</string>
+    <string name="pref_toolbar_location_right">Bilah kanan</string>
+    <string name="pref_allow_content_access">Izinkan akses konten</string>
+    <string name="pref_default_encoding">Enkode teks default</string>
+    <string name="pref_text_encoding">Enkode teks</string>
+    <string name="pref_softbtn_settings">Setelan tombol bilah alat</string>
+    <string name="pref_btn_tab_left">Tombol kiri bilah tab</string>
+    <string name="pref_btn_tab_right">Tombol kanan bilah tab</string>
+    <string name="pref_btn_url_left">Tombol kiri bilah URL</string>
+    <string name="pref_btn_url_right">Tombol kanan bilah URL</string>
+    <string name="pref_btn_url_center">Tombol tengah bilah URL (kotak URL)</string>
+    <string name="pref_btn_action_press">Tekan</string>
+    <string name="pref_btn_action_lpress">Tekan lama</string>
+    <string name="pref_btn_action_up">Usap ke atas</string>
+    <string name="pref_btn_action_down">Usap ke bawah</string>
+    <string name="pref_btn_action_left">Usap ke kiri</string>
+    <string name="pref_btn_action_right">Usap ke kanan</string>
+    <string name="pref_toolbar_size">Ukuran bilah</string>
+    <string name="pref_toolbar_text_size">Ukuran teks</string>
+    <string name="pref_text_size">Ukuran teks</string>
+    <string name="pref_private_mode">Mode pribadi</string>
+    <string name="pref_javascript">Aktifkan JavaScript</string>
+    <string name="pref_web_db">Aktifkan basis data</string>
+    <string name="pref_web_dom_db">Aktifkan penyimpanan DOM</string>
+    <string name="pref_menu_settings">Setelan menu opsi</string>
+    <string name="pref_user_agent">UserAgent</string>
+    <string name="pref_sensitivity_distance">Sensitivitas (jarak)</string>
+    <string name="pref_browser_settings">Setelan browser</string>
+    <string name="pref_pattern_match">Pencocokan pola</string>
+    <string name="pref_home_page">Beranda</string>
+    <string name="pref_hardbtn_settings">Setelan tombol perangkat keras</string>
+    <string name="pref_btn_back_press">Tekan kembali</string>
+    <string name="pref_btn_back_lpress">Tekan lama kembali</string>
+    <string name="pref_btn_serach_press">Tekan cari</string>
+    <string name="pref_btn_volume_up">Volume naik</string>
+    <string name="pref_btn_volume_down">Volume turun</string>
+    <string name="pref_btn_volume_default_play">Ubah volume saat memutar video</string>
+    <string name="pref_btn_camera_press">Tekan kamera</string>
+    <string name="pref_btn_menu_press">Tekan menu</string>
+    <string name="pref_load_overview">Muat dengan mode ikhtisar</string>
+    <string name="pref_web_wideview">Gunakan viewport lebar</string>
+    <string name="pref_oritentation">Orientasi</string>
+    <string name="pref_web_customview_oritentation">Orientasi video layar penuh</string>
+    <string name="pref_oritentation_unspecified">Tidak ditentukan</string>
+    <string name="pref_oritentation_landscape">Lanskap</string>
+    <string name="pref_oritentation_portrait">Potret</string>
+    <string name="pref_oritentation_sensor">Sensor</string>
+    <string name="pref_oritentation_no_sensor">Tanpa sensor</string>
+    <string name="pref_oritentation_match_video">Sesuaikan dengan video</string>
+    <string name="pref_web_video_pip">Picture-in-picture untuk video layar penuh</string>
+    <string name="pref_web_video_pip_summary">Tetap memutar di jendela kecil saat Anda kembali ke beranda ketika menonton video layar penuh</string>
+    <string name="pref_web_video_gesture">Kontrol sentuh untuk video layar penuh</string>
+    <string name="pref_web_video_gesture_summary">Ketuk dua kali sisi kiri atau kanan untuk melompat 10 detik. Usap ke atas atau bawah di sisi kiri untuk kecerahan, dan di sisi kanan untuk volume</string>
+    <string name="pref_web_media_background">Tetap memutar saat aplikasi ditutup</string>
+    <string name="pref_web_media_background_summary">Tetap putar suara tab saat ini setelah Anda meninggalkan aplikasi, dengan kontrol di notifikasi</string>
+    <string name="pref_search_url">Setelan URL mesin telusur</string>
+    <string name="pref_search_url_error">%s tidak ditemukan</string>
+    <string name="pref_lpress_settings">Setelan tekan lama</string>
+    <string name="pref_lpress_link">Tautan</string>
+    <string name="pref_lpress_image">Gambar</string>
+    <string name="pref_lpress_linkimage">Tautan gambar</string>
+    <string name="pref_tab_size_x">Lebar tampilan tab</string>
+    <string name="pref_tab_font_size">Ukuran font tab</string>
+    <string name="pref_action_settings">Setelan tindakan</string>
+    <string name="pref_tab_action">Tindakan tab</string>
+    <string name="pref_show_zoom_button">Tampilkan tombol zoom</string>
+    <string name="pref_fullscreen">Layar penuh</string>
+    <string name="pref_keep_screen_on">Biarkan layar tetap menyala</string>
+    <string name="pref_accept_cookie">Terima cookie</string>
+    <string name="pref_accept_third_cookie">Terima cookie pihak ketiga</string>
+    <string name="pref_accept_cookie_private">Terima cookie dalam mode pribadi</string>
+    <string name="pref_web_cache">Mode cache</string>
+    <string-array name="pref_web_cache_list">
+        <item>Default</item>
+        <item>Tanpa cache</item>
+        <item>Utamakan muat cache</item>
+        <item>Hanya muat cache</item>
+    </string-array>
+    <string name="pref_web_popup">Aktifkan jendela pop-up</string>
+    <string name="pref_download_action">Tindakan unduhan</string>
+    <string name="pref_pdf_viewer">Buka PDF di Biwa</string>
+    <string name="pref_pdf_viewer_summary">Tampilkan tautan PDF dan PDF yang diunduh di penampil bawaan</string>
+    <string name="pref_video_player">Pemutar video bawaan</string>
+    <string name="pref_video_player_summary">Putar video yang diunduh di dalam aplikasi</string>
+    <string-array name="pref_download_action_list">
+        <item>Jangan lakukan apa pun</item>
+        <item>Otomatis</item>
+        <item>Selalu unduh</item>
+        <item>Selalu buka</item>
+        <item>Bagikan</item>
+        <item>Pilih</item>
+    </string-array>
+    <string name="pref_download_folder">Direktori unduhan</string>
+    <string name="pref_pause_web_background">Jeda web di latar belakang</string>
+    <string name="pref_pause_web_tab_change">Jeda web saat mengganti tab</string>
+    <string name="pref_btn_custom">Tombol bilah kustom</string>
+    <string name="pref_custom_bar">Bilah kustom</string>
+    <string name="pref_web_geolocation">Aktifkan geolokasi</string>
+    <string name="pref_privacy_settings">Setelan privasi</string>
+    <string name="pref_clear_browser_data">Hapus data</string>
+    <string name="pref_layout_algorithm">Algoritma tata letak</string>
+    <string-array name="pref_layout_algorithm_list">
+        <item>Normal</item>
+        <item>Ukuran teks otomatis</item>
+    </string-array>
+    <string name="pref_save_history">Simpan histori</string>
+    <string name="pref_newtab_settings">Setelan tab baru</string>
+    <string-array name="pref_newtab_list">
+        <item>Tab saat ini</item>
+        <item>Tab baru</item>
+        <item>Tab latar belakang</item>
+        <item>Tab baru di kanan</item>
+        <item>Tab latar belakang di kanan</item>
+    </string-array>
+    <string name="pref_newtab_link">Tautan</string>
+    <string name="pref_newtab_bookmark">Bookmark</string>
+    <string name="pref_newtab_history">Histori</string>
+    <string name="pref_newtab_blank">target=\"_blank\"</string>
+    <string name="pref_proxy_settings">Setelan proxy</string>
+    <string name="pref_ssl_error_alert">Tampilkan peringatan keamanan</string>
+    <string name="pref_gesture_settings">Setelan gestur</string>
+    <string name="pref_web_gesture_settings">Setelan gestur web</string>
+    <string name="pref_sub_gesture_settings">Setelan sub-gestur</string>
+    <string name="pref_gesture_enable">Aktifkan gestur</string>
+    <string name="pref_gesture_line">Tampilkan garis gestur</string>
+    <string name="pref_gesture_score">Sensitivitas gestur</string>
+    <string name="pref_lpress_others">Lainnya</string>
+    <string name="pref_clear_data_at_finish">Hapus data saat selesai</string>
+    <string name="pref_security_settings">Setelan keamanan</string>
+    <string name="pref_mixed_content">Setelan konten tidak aman di https</string>
+    <string-array name="pref_mixed_content_list">
+        <item>Jangan pernah izinkan (paling aman)</item>
+        <item>Kompatibilitas (default)</item>
+        <item>Selalu izinkan (tidak aman)</item>
+    </string-array>
+    <string name="pref_toolbar_visibility">Visibilitas</string>
+    <string-array name="pref_toolbar_visibility_list">
+        <item>Terlihat</item>
+        <item>Sembunyikan saat layar penuh</item>
+        <item>Sembunyikan setelah selesai memuat</item>
+        <item>Sembunyikan di layar potret</item>
+        <item>Sembunyikan di layar lanskap</item>
+        <item>Sembunyikan saat tata letak menyusut</item>
+    </string-array>
+    <string name="pref_web_swipe_settings">Setelan usap dua jari</string>
+    <string name="pref_web_swipe_enable">Aktifkan tindakan usap dua jari</string>
+    <string name="pref_flick_settings">Setelan jentik</string>
+    <string name="pref_flick_left">Tindakan jentik ke kiri</string>
+    <string name="pref_flick_right">Tindakan jentik ke kanan</string>
+    <string name="pref_flick_up">Tindakan jentik ke atas</string>
+    <string name="pref_flick_down">Tindakan jentik ke bawah</string>
+    <string name="pref_sensitivity_speed">Sensitivitas (kecepatan)</string>
+    <string name="pref_flick_enable">Aktifkan tindakan jentik</string>
+    <string name="pref_flick_disable_scrolling">Nonaktifkan jentik saat menggulir horizontal</string>
+    <string name="pref_qc_settings">Setelan kontrol cepat</string>
+    <string name="pref_qc_enable">Aktifkan kontrol cepat</string>
+    <string name="pref_qc_rad_start">Radius</string>
+    <string name="pref_qc_rad_inc">Penambahan radius</string>
+    <string name="pref_qc_slop">Sensitivitas</string>
+    <string name="pref_qc_r_pos">Posisi reaksi</string>
+    <string-array name="pref_qc_r_pos_list">
+        <item>Kiri dan Kanan</item>
+        <item>Kiri</item>
+        <item>Kanan</item>
+    </string-array>
+    <string name="pref_qc_level1">Level 1</string>
+    <string name="pref_qc_level2">Level 2</string>
+    <string name="pref_qc_level3">Level 3</string>
+    <string name="pref_overlay_bottom_alpha">Saluran alfa bilah bawah</string>
+    <string name="pref_save_last_tabs">Simpan tab saat keluar</string>
+    <string name="pref_save_pinned_tabs">Simpan tab yang disematkan saat keluar</string>
+    <string name="pref_save_closed_tab">Simpan tab yang ditutup</string>
+    <string name="pref_flick_edge">Deteksi tepi layar</string>
+    <string name="pref_import_export">Impor/Ekspor</string>
+    <string name="pref_import_bookmark">Pulihkan bookmark</string>
+    <string name="pref_export_bookmark">Cadangkan bookmark</string>
+    <string name="pref_import_html_bookmark">Impor bookmark HTML</string>
+    <string name="pref_export_html_bookmark">Ekspor bookmark HTML</string>
+    <string name="pref_export_html_bookmark_confirm">Yakin ingin mengekspor bookmark?</string>
+    <string name="pref_fast_back">Fastback</string>
+    <string name="pref_fast_back_cache_size">Ukuran cache Fastback</string>
+    <string name="pref_fast_back_cache_size_comment">0 = tak terbatas</string>
+    <string name="pref_userjs_settings">Setelan UserScript</string>
+    <string name="pref_userjs_enable">Aktifkan UserScript</string>
+    <string name="pref_userjs_manage">Kelola UserScript</string>
+    <string name="pref_rendering">Mode rendering</string>
+    <string name="pref_auto_tab_save_delay">Interval simpan otomatis (detik)</string>
+    <string name="pref_resblock_settings">Setelan pemblokiran sumber daya</string>
+    <string name="pref_resblock_enable">Aktifkan pemblokiran sumber daya</string>
+    <string name="pref_resblock_manage">Kelola pemblokiran sumber daya</string>
+    <string name="pref_minimum_font">Ukuran font minimum</string>
+    <string name="pref_app_settings">Setelan aplikasi</string>
+    <string name="pref_search_suggest">Jenis saran penelusuran</string>
+    <string-array name="pref_search_suggest_list">
+        <item>Jaringan</item>
+        <item>Kueri terbaru</item>
+        <item>Keduanya</item>
+        <item>Tidak ada</item>
+    </string-array>
+    <string name="pref_history_settings">Setelan riwayat</string>
+    <string name="pref_history_max_day">Lama penyimpanan riwayat (hari)</string>
+    <string name="pref_history_max_count">Jumlah maksimum riwayat</string>
+    <string name="open_source_license">Lisensi sumber terbuka</string>
+    <string name="pref_log">Log</string>
+    <string name="pref_detailed_log">Hasilkan log terperinci</string>
+    <string name="pref_delete_all_logs">Hapus semua log</string>
+    <string name="pref_delete_log_mes">Yakin ingin menghapus semua log?</string>
+    <string name="backup_settings">Cadangkan setelan</string>
+    <string name="restore_settings">Pulihkan setelan</string>
+    <string name="pref_backup_settings_confirm">Yakin ingin mencadangkan setelan?</string>
+    <string name="version">Versi</string>
+    <string name="build">Build</string>
+    <string name="build_time">Waktu build</string>
+    <string name="theme_setting">Setelan tema</string>
+    <string name="reflect_setting">Terapkan setelan sekarang</string>
+    <string name="reflect_setting_mes">Beberapa perubahan tidak akan berlaku hingga aplikasi dimulai ulang.</string>
+    <string name="pref_close_auto_select">Setelan penutupan tab otomatis</string>
+    <string name="pref_close_default">Default</string>
+    <string name="pref_close_intent">Dari Intent</string>
+    <string name="pref_close_window">Jendela baru (target=_blank)</string>
+    <string name="pref_pull_to_refresh">Tarik untuk memuat ulang</string>
+    <string name="pref_share_unkown_scheme">Bagikan skema tidak dikenal</string>
+    <string name="pref_share_unkown_scheme_summary">Buka skema URL tidak dikenal dengan aplikasi lain</string>
+    <string name="pref_speed_dial_setting">Setelan Speed Dial</string>
+    <string name="pref_edit_speeddial">Edit Speed Dial</string>
+    <string name="pref_speeddial_ui_settings">Setelan tampilan Speed Dial</string>
+    <string name="pref_speeddial_show_header">Tampilkan header</string>
+    <string name="pref_speeddial_show_search_bar">Tampilkan bilah telusur</string>
+    <string name="pref_speeddial_show_icon">Tampilkan ikon</string>
+    <string name="pref_speeddial_column">Jumlah kolom dalam mode potret</string>
+    <string name="pref_speeddial_column_landscape">Jumlah kolom dalam mode lanskap</string>
+    <string name="pref_speeddial_column_max_width">Lebar kolom maksimum</string>
+    <string name="pref_speeddial_dark_theme">Gunakan tema gelap</string>
+    <string name="pref_double_tap_flick_settings">Setelan ketuk ganda dan jentik</string>
+    <string name="pref_double_tap_flick_enable">Aktifkan ketuk ganda dan jentik</string>
+    <string name="pref_operation_settings">Setelan operasi</string>
+    <string name="open_bookmark_new_tab">Tindakan ikon bookmark</string>
+    <string name="open_bookmark_new_tab_info">Saat ikon situs diketuk, buka di tab lain</string>
+    <string name="open_bookmark_new_tab_action">Tindakan ikon</string>
+    <string name="save_bookmark_folder">Ingat lokasi folder bookmark</string>
+    <string name="pref_search_suggest_engine">Mesin saran penelusuran</string>
+    <string name="pref_number_of_tab_to_cache">Jumlah tab yang disimpan di cache</string>
+    <string name="pref_system_theme">Ikuti perangkat</string>
+    <string name="pref_dark_theme">Tema gelap</string>
+    <string name="pref_light_theme">Tema terang</string>
+    <string name="pref_web_theme_mode">Tema web</string>
+    <string name="pref_navigation_bar_color">Warna bilah navigasi</string>
+    <string name="pref_same_as_toolbar">Sama dengan warna bilah alat</string>
+    <string name="pref_same_as_status_bar">Sama dengan warna bilah status</string>
+    <string name="black">Hitam</string>
+    <string name="pref_force_dark_mode">Paksa mode gelap</string>
+    <string name="pref_force_web_dark_mode">Utamakan tema web daripada paksa mode gelap</string>
+    <string-array name="pref_rendering_list">
+        <item>Normal</item>
+        <item>Terbalik</item>
+        <item>Skala abu-abu</item>
+        <item>Skala abu-abu terbalik</item>
+        <item>Mode malam</item>
+    </string-array>
+    <string name="pref_night_mode_settings">Setelan mode malam</string>
+    <string name="pref_color_temperature">Suhu warna</string>
+    <string name="pref_warm_color">Warna hangat</string>
+    <string name="pref_cool_color">Warna sejuk</string>
+    <string name="pref_brightness">Kecerahan</string>
+    <string name="pref_dark">Gelap</string>
+    <string name="pref_bright">Terang</string>
+    <string name="pref_move_to_parent">Pindah ke tab induk saat tab ditutup</string>
+    <string name="pref_move_to_left_tab">Pindah ke tab kiri saat tab ditutup</string>
+    <string name="pref_multi_finger_gesture_settings">Setelan gestur multisentuh</string>
+    <string name="pref_multi_finger_gesture_enable">Aktifkan gestur multisentuh</string>
+    <string name="pref_multi_finger_gesture_name_enable">Tampilkan nama tindakan</string>
+    <string name="pref_number_of_fingers">Jumlah jari</string>
+    <string name="pref_sensitivity">Sensitivitas</string>
+    <string name="pref_help">Bantuan</string>
+    <string name="pref_block_images">Blokir gambar</string>
+    <string name="pref_ad_block">Setelan pemblokir iklan</string>
+    <string name="pref_ad_block_enable">Aktifkan pemblokir iklan</string>
+    <string name="pref_ad_block_black">Daftar blokir</string>
+    <string name="pref_ad_block_white">Daftar izinkan</string>
+    <string name="pref_ad_block_white_page">Daftar halaman diizinkan</string>
+    <string name="exclude_comment">Kecualikan baris komentar</string>
+    <string name="pref_edit">Edit</string>
+    <string name="pref_delete">Hapus</string>
+    <string name="pref_select_all">Pilih semua</string>
+    <string name="pref_ad_block_delete_confirm">Yakin ingin menghapus \"%1$s\"?</string>
+    <string name="pref_ad_block_delete_selected_confirm">Yakin ingin menghapus item yang dipilih?</string>
+    <string name="pref_export">Ekspor</string>
+    <string name="pref_exported">Ekspor selesai</string>
+    <string name="pref_delete_all">Hapus semua</string>
+    <string name="pref_delete_all_confirm">Yakin ingin menghapus semua item?</string>
+    <string name="pref_sort">Urutkan</string>
+    <string name="pref_sort_name">Menurut nama</string>
+    <string name="pref_sort_registration">Menurut urutan daftar</string>
+    <string name="pref_sort_name_reverse">Menurut nama (terbalik)</string>
+    <string name="pref_sort_registration_reverse">Menurut urutan daftar (terbalik)</string>
+    <string name="pref_show_divider">Tampilan pembatas</string>
+    <string-array name="pref_show_divider_list">
+        <item>Otomatis</item>
+        <item>Tampilkan</item>
+        <item>Sembunyikan</item>
+    </string-array>
+    <string name="pref_speed_dial">Speed Dial</string>
+    <string name="pref_restore_speed_dial">Pulihkan Speed Dial</string>
+    <string name="pref_backup_speed_dial">Cadangkan Speed Dial</string>
+    <string name="pref_backup_speed_dial_confirm">Yakin ingin mencadangkan Speed Dial?</string>
+    <string name="pref_snap_toolbar">Tempelkan bilah alat</string>
+    <string name="pref_toolbar_show_loading">Tampilkan bilah alat saat memuat</string>
+    <string name="pref_enable_safe_browsing">Aktifkan Penjelajahan Aman</string>
+    <string name="pref_always_show_url">Selalu tampilkan URL</string>
+    <string name="pref_show_favicon">Tampilkan favicon</string>
+    <string name="pref_save_tab_for_crash">Simpan tab lebih sering</string>
+    <string name="pref_touch_scrollbar">Setelan bilah gulir sentuh</string>
+    <string name="pref_display_position">Posisi tampilan</string>
+    <string name="pref_touch_scrollbar_do_not_move_toolbar">Jangan gerakkan bilah alat</string>
+    <string-array name="pref_touch_scrollbar_list">
+        <item>Sembunyikan</item>
+        <item>Kanan</item>
+        <item>Kiri</item>
+    </string-array>
+    <string name="pref_reader_settings">Setelan Mode Baca</string>
+    <string name="pref_reader_text_size">Ukuran teks</string>
+    <string name="pref_reader_text_font">Font isi</string>
+    <string name="pref_reader_theme">Tema Mode Baca</string>
+    <string name="pref_reader_theme_same_as">Sama dengan setelan aplikasi</string>
+    <string name="pref_font_size">Setelan ukuran font</string>
+    <string name="pref_font_menu">Menu opsi</string>
+    <string name="pref_font_history">Riwayat</string>
+    <string name="pref_font_bookmark">Bookmark</string>
+    <string name="pref_speeddial_item_text_size">Ukuran teks item</string>
+    <string-array name="pref_text_size_list">
+        <item>Default</item>
+        <item>Sangat kecil</item>
+        <item>Kecil</item>
+        <item>Sedang</item>
+        <item>Besar</item>
+        <item>Sangat besar</item>
+    </string-array>
+    <string name="pref_search_settings">Setelan penelusuran</string>
+    <string name="pref_search_url_settings">Setelan mesin telusur</string>
+    <string name="pref_search_url_show_icon">Tampilkan ikon alihkan di bilah telusur</string>
+    <string name="pref_search_url_save_switching">Simpan pengalihan mesin telusur</string>
+    <string name="pref_search_cat_search">Mesin telusur</string>
+    <string name="pref_search_cat_suggest">Saran penelusuran</string>
+    <string name="pref_fullscreen_mode">Mode layar penuh</string>
+    <string-array name="pref_fullscreen_mode_list">
+        <item>Sembunyikan bilah status</item>
+        <item>Sembunyikan bilah navigasi</item>
+        <item>Sembunyikan keduanya</item>
+    </string-array>
+    <string name="browser_settings">Setelan browser</string>
+    <string name="pref_basic_settings">Setelan dasar</string>
+    <string name="pref_white_url_box">Tampilkan kotak URL</string>
+    <string name="pref_enable_web_rtc">Aktifkan WebRTC</string>
+    <string name="pref_content_settings">Setelan situs</string>
+    <string name="pref_speeddial_layout">Tata letak</string>
+    <string-array name="pref_speeddial_layout_list">
+        <item>Ikon besar</item>
+        <item>Ikon kecil</item>
+    </string-array>
+    <string name="pref_privacy_policy">Kebijakan Privasi</string>
+    <string name="privacy_policy_text">Biwa Browser tidak mengumpulkan atau mengirim statistik penggunaan, laporan kerusakan, ID iklan, atau data pribadi lainnya. Riwayat, bookmark, sandi, dan setelan hanya disimpan di perangkat ini, dan hanya keluar jika Anda mengekspor atau membagikannya sendiri. Halaman yang Anda buka tentu saja diambil dari server masing-masing, sesuai kebijakan privasi situs tersebut.</string>
+    <string name="pref_google_signin_handoff">Buka login Google di browser lain</string>
+    <string name="pref_google_signin_handoff_summary">Google memblokir login di browser dalam aplikasi seperti ini, sehingga halaman login Google akan diteruskan ke browser lain (seperti Chrome).</string>
+    <string name="google_signin_handoff_toast">Login Google dibuka di browser lain. Google tidak mengizinkan login di sini.</string>
+    <string name="mining_protect">No Coin</string>
+    <string name="mining_protect_summary">Perlindungan penambangan mata uang kripto</string>
+    <string name="pref_fake_chrome">Samarkan sebagai Chrome</string>
+    <string name="pref_fake_chrome_summary">Samarkan User-Agent default sebagai Chrome</string>
+    <string name="pref_toolbar_small_icon">Tampilkan ikon tekan lama</string>
+    <string name="pref_show_icon">Tampilkan ikon</string>
+    <string name="pref_translation">Terjemahan</string>
+    <string name="pref_translators">Hazuki</string>
+    <string name="adblock_file_large_mes">Tidak dapat dipratinjau atau diedit karena ukuran file lebih dari 1MB.\nIngin mengimpor?</string>
+    <string name="pref_abp_filter">Filter pemblokir iklan</string>
+    <string name="pref_bookmark">Setelan bookmark</string>
+    <string name="pref_bookmark_overflow">Setelan menu opsi item</string>
+    <string name="pref_page_background_white">Jadikan latar belakang browser putih</string>
+    <string name="pref_page_background_white_info">Jika layar berkedip saat membuka tab baru atau beralih tab, nonaktifkan opsi ini.</string>
+    <string name="pref_abp_update_wifi_only">Perbarui filter otomatis hanya melalui Wi-Fi</string>
+    <string name="pref_ad_block_use_cosmetic_filtering">Sembunyikan ruang iklan</string>
+    <string name="pref_ad_block_use_cosmetic_filtering_summary">Sembunyikan juga bingkai kosong bekas iklan yang diblokir (filter penyembunyi elemen)</string>
+    <string name="pref_app_language">Bahasa</string>
+    <string name="pref_strip_tracking_params">Hapus parameter pelacakan</string>
+    <string name="pref_strip_tracking_params_summary">Saat membuka tautan, hapus bagian seperti utm_source dan fbclid yang memberi tahu situs dari mana Anda berasal</string>
+</resources>

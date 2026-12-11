@@ -18,4 +18,412 @@
 <resources>
 
     <string name="pref_translators">Anonymous</string>
+    <string name="pref_settings">Ustawienia</string>
+    <string name="pref_about">O aplikacji</string>
+    <string name="pref_ui_settings">Ustawienia interfejsu</string>
+    <string name="pref_toolbar_settings">Ustawienia paska narzędzi</string>
+    <string name="pref_tab_bar">Pasek kart</string>
+    <string name="pref_url_bar">Pasek adresu</string>
+    <string name="pref_progress_bar">Pasek postępu</string>
+    <string name="pref_tab_type">Typ kart</string>
+    <string-array name="pref_tab_type_list">
+        <item>Przewijany</item>
+        <item>Pełny</item>
+    </string-array>
+    <string name="pref_page_settings">Ustawienia strony</string>
+    <string name="pref_toolbar_location">Położenie (pionowo)</string>
+    <string name="pref_toolbar_location_landscape">Położenie (poziomo)</string>
+    <string name="pref_toolbar_location_priority">Priorytet położenia (pionowo)</string>
+    <string name="pref_toolbar_location_priority_landscape">Priorytet położenia (poziomo)</string>
+    <string name="pref_toolbar_location_undefine">Nieokreślone</string>
+    <string name="pref_toolbar_location_top">Pasek górny</string>
+    <string name="pref_toolbar_location_top_always">Pasek górny (zawsze widoczny)</string>
+    <string name="pref_toolbar_location_bottom">Pasek dolny</string>
+    <string name="pref_toolbar_location_bottom_overlay_always">Dolny pasek nakładki (zawsze widoczny)</string>
+    <string name="pref_toolbar_location_bottom_always">Pasek dolny (zawsze widoczny)</string>
+    <string name="pref_toolbar_location_web">Pasek strony</string>
+    <string name="pref_toolbar_location_web_fix">Pasek strony (stały)</string>
+    <string name="pref_toolbar_location_left">Pasek lewy</string>
+    <string name="pref_toolbar_location_right">Pasek prawy</string>
+    <string name="pref_allow_content_access">Zezwalaj na dostęp do treści (content)</string>
+    <string name="pref_default_encoding">Domyślne kodowanie tekstu</string>
+    <string name="pref_text_encoding">Kodowanie tekstu</string>
+    <string name="pref_softbtn_settings">Ustawienia przycisków paska narzędzi</string>
+    <string name="pref_btn_tab_left">Lewy przycisk paska kart</string>
+    <string name="pref_btn_tab_right">Prawy przycisk paska kart</string>
+    <string name="pref_btn_url_left">Lewy przycisk paska adresu</string>
+    <string name="pref_btn_url_right">Prawy przycisk paska adresu</string>
+    <string name="pref_btn_url_center">Środkowy przycisk paska adresu (pole URL)</string>
+    <string name="pref_btn_action_press">Naciśnięcie</string>
+    <string name="pref_btn_action_lpress">Długie naciśnięcie</string>
+    <string name="pref_btn_action_up">Przesunięcie w górę</string>
+    <string name="pref_btn_action_down">Przesunięcie w dół</string>
+    <string name="pref_btn_action_left">Przesunięcie w lewo</string>
+    <string name="pref_btn_action_right">Przesunięcie w prawo</string>
+    <string name="pref_toolbar_size">Rozmiar paska</string>
+    <string name="pref_toolbar_text_size">Rozmiar tekstu</string>
+    <string name="pref_text_size">Rozmiar tekstu</string>
+    <string name="pref_private_mode">Tryb prywatny</string>
+    <string name="pref_javascript">Włącz JavaScript</string>
+    <string name="pref_web_db">Włącz bazę danych</string>
+    <string name="pref_web_dom_db">Włącz pamięć DOM</string>
+    <string name="pref_menu_settings">Ustawienia menu opcji</string>
+    <string name="pref_user_agent">UserAgent</string>
+    <string name="pref_sensitivity_distance">Czułość (odległość)</string>
+    <string name="pref_browser_settings">Ustawienia przeglądarki</string>
+    <string name="pref_pattern_match">Dopasowanie wzorca</string>
+    <string name="pref_home_page">Strona główna</string>
+    <string name="pref_hardbtn_settings">Ustawienia przycisków sprzętowych</string>
+    <string name="pref_btn_back_press">Przycisk Wstecz</string>
+    <string name="pref_btn_back_lpress">Długie naciśnięcie Wstecz</string>
+    <string name="pref_btn_serach_press">Przycisk Szukaj</string>
+    <string name="pref_btn_volume_up">Zwiększenie głośności</string>
+    <string name="pref_btn_volume_down">Zmniejszenie głośności</string>
+    <string name="pref_btn_volume_default_play">Zmieniaj głośność podczas odtwarzania wideo</string>
+    <string name="pref_btn_camera_press">Przycisk Aparat</string>
+    <string name="pref_btn_menu_press">Przycisk Menu</string>
+    <string name="pref_load_overview">Wczytuj w trybie podglądu strony</string>
+    <string name="pref_web_wideview">Używaj szerokiego widoku</string>
+    <string name="pref_oritentation">Orientacja</string>
+    <string name="pref_web_customview_oritentation">Orientacja wideo na pełnym ekranie</string>
+    <string name="pref_oritentation_unspecified">Nieokreślona</string>
+    <string name="pref_oritentation_landscape">Pozioma</string>
+    <string name="pref_oritentation_portrait">Pionowa</string>
+    <string name="pref_oritentation_sensor">Czujnik</string>
+    <string name="pref_oritentation_no_sensor">Bez czujnika</string>
+    <string name="pref_oritentation_match_video">Dopasuj do wideo</string>
+    <string name="pref_web_video_pip">Obraz w obrazie dla wideo na pełnym ekranie</string>
+    <string name="pref_web_video_pip_summary">Odtwarzaj dalej w małym oknie po powrocie do ekranu głównego podczas oglądania wideo na pełnym ekranie</string>
+    <string name="pref_web_video_gesture">Sterowanie dotykiem dla wideo na pełnym ekranie</string>
+    <string name="pref_web_video_gesture_summary">Stuknij dwukrotnie lewą lub prawą stronę, aby przewinąć o 10 sekund. Przesuń w górę lub w dół po lewej stronie dla jasności, a po prawej dla głośności</string>
+    <string name="pref_web_media_background">Odtwarzaj dalej po zamknięciu aplikacji</string>
+    <string name="pref_web_media_background_summary">Utrzymuj dźwięk bieżącej karty po opuszczeniu aplikacji, ze sterowaniem w powiadomieniu</string>
+    <string name="pref_search_url">Ustawienia URL wyszukiwarki</string>
+    <string name="pref_search_url_error">Nie znaleziono %s</string>
+    <string name="pref_lpress_settings">Ustawienia długiego naciśnięcia</string>
+    <string name="pref_lpress_link">Link</string>
+    <string name="pref_lpress_image">Obraz</string>
+    <string name="pref_lpress_linkimage">Link z obrazem</string>
+    <string name="pref_tab_size_x">Szerokość karty</string>
+    <string name="pref_tab_font_size">Rozmiar czcionki karty</string>
+    <string name="pref_action_settings">Ustawienia akcji</string>
+    <string name="pref_tab_action">Akcja karty</string>
+    <string name="pref_show_zoom_button">Pokaż przyciski powiększenia</string>
+    <string name="pref_fullscreen">Pełny ekran</string>
+    <string name="pref_keep_screen_on">Nie wygaszaj ekranu</string>
+    <string name="pref_accept_cookie">Akceptuj pliki cookie</string>
+    <string name="pref_accept_third_cookie">Akceptuj pliki cookie innych firm</string>
+    <string name="pref_accept_cookie_private">Akceptuj pliki cookie w trybie prywatnym</string>
+    <string name="pref_web_cache">Tryb pamięci podręcznej</string>
+    <string-array name="pref_web_cache_list">
+        <item>Domyślny</item>
+        <item>Bez pamięci podręcznej</item>
+        <item>Najpierw pamięć podręczna</item>
+        <item>Tylko pamięć podręczna</item>
+    </string-array>
+    <string name="pref_web_popup">Zezwalaj na wyskakujące okna</string>
+    <string name="pref_download_action">Akcja pobierania</string>
+    <string name="pref_pdf_viewer">Otwieraj pliki PDF w Biwa</string>
+    <string name="pref_pdf_viewer_summary">Pokazuj linki do PDF i pobrane pliki PDF we wbudowanej przeglądarce</string>
+    <string name="pref_video_player">Wbudowany odtwarzacz wideo</string>
+    <string name="pref_video_player_summary">Odtwarzaj pobrane filmy w aplikacji</string>
+    <string-array name="pref_download_action_list">
+        <item>Nic nie rób</item>
+        <item>Automatycznie</item>
+        <item>Zawsze pobieraj</item>
+        <item>Zawsze otwieraj</item>
+        <item>Udostępnij</item>
+        <item>Wybierz</item>
+    </string-array>
+    <string name="pref_download_folder">Katalog pobierania</string>
+    <string name="pref_pause_web_background">Wstrzymuj strony w tle</string>
+    <string name="pref_pause_web_tab_change">Wstrzymuj stronę po zmianie karty</string>
+    <string name="pref_btn_custom">Przycisk paska niestandardowego</string>
+    <string name="pref_custom_bar">Pasek niestandardowy</string>
+    <string name="pref_web_geolocation">Włącz lokalizację</string>
+    <string name="pref_privacy_settings">Ustawienia prywatności</string>
+    <string name="pref_clear_browser_data">Wyczyść dane</string>
+    <string name="pref_layout_algorithm">Algorytm układu</string>
+    <string-array name="pref_layout_algorithm_list">
+        <item>Normalny</item>
+        <item>Automatyczny rozmiar tekstu</item>
+    </string-array>
+    <string name="pref_save_history">Zapisuj historię</string>
+    <string name="pref_newtab_settings">Ustawienia nowej karty</string>
+    <string-array name="pref_newtab_list">
+        <item>Bieżąca karta</item>
+        <item>Nowa karta</item>
+        <item>Karta w tle</item>
+        <item>Nowa karta po prawej</item>
+        <item>Karta w tle po prawej</item>
+    </string-array>
+    <string name="pref_newtab_link">Link</string>
+    <string name="pref_newtab_bookmark">Zakładka</string>
+    <string name="pref_newtab_history">Historia</string>
+    <string name="pref_newtab_blank">target=\"_blank\"</string>
+    <string name="pref_proxy_settings">Ustawienia proxy</string>
+    <string name="pref_ssl_error_alert">Pokazuj ostrzeżenia dotyczące bezpieczeństwa</string>
+    <string name="pref_gesture_settings">Ustawienia gestów</string>
+    <string name="pref_web_gesture_settings">Ustawienia gestów na stronie</string>
+    <string name="pref_sub_gesture_settings">Ustawienia gestów dodatkowych</string>
+    <string name="pref_gesture_enable">Włącz gesty</string>
+    <string name="pref_gesture_line">Pokazuj linię gestu</string>
+    <string name="pref_gesture_score">Czułość gestu</string>
+    <string name="pref_lpress_others">Inne</string>
+    <string name="pref_clear_data_at_finish">Wyczyść dane przy zamknięciu</string>
+    <string name="pref_security_settings">Ustawienia bezpieczeństwa</string>
+    <string name="pref_mixed_content">Ustawienia niezabezpieczonych treści na https</string>
+    <string-array name="pref_mixed_content_list">
+        <item>Nigdy nie zezwalaj (najbezpieczniejsze)</item>
+        <item>Zgodność (domyślnie)</item>
+        <item>Zawsze zezwalaj (niebezpieczne)</item>
+    </string-array>
+    <string name="pref_toolbar_visibility">Widoczność</string>
+    <string-array name="pref_toolbar_visibility_list">
+        <item>Widoczny</item>
+        <item>Ukryj na pełnym ekranie</item>
+        <item>Ukryj po zakończeniu wczytywania</item>
+        <item>Ukryj w orientacji pionowej</item>
+        <item>Ukryj w orientacji poziomej</item>
+        <item>Ukryj przy zwężaniu układu</item>
+    </string-array>
+    <string name="pref_web_swipe_settings">Ustawienia przesunięcia dwoma palcami</string>
+    <string name="pref_web_swipe_enable">Włącz akcję przesunięcia dwoma palcami</string>
+    <string name="pref_flick_settings">Ustawienia szybkiego przesunięcia</string>
+    <string name="pref_flick_left">Szybkie przesunięcie w lewo</string>
+    <string name="pref_flick_right">Szybkie przesunięcie w prawo</string>
+    <string name="pref_flick_up">Szybkie przesunięcie w górę</string>
+    <string name="pref_flick_down">Szybkie przesunięcie w dół</string>
+    <string name="pref_sensitivity_speed">Czułość (prędkość)</string>
+    <string name="pref_flick_enable">Włącz szybkie przesunięcie</string>
+    <string name="pref_flick_disable_scrolling">Wyłącz szybkie przesunięcie podczas przewijania w poziomie</string>
+    <string name="pref_qc_settings">Ustawienia szybkiego sterowania</string>
+    <string name="pref_qc_enable">Włącz szybkie sterowanie</string>
+    <string name="pref_qc_rad_start">Promień</string>
+    <string name="pref_qc_rad_inc">Przyrost promienia</string>
+    <string name="pref_qc_slop">Próg czułości</string>
+    <string name="pref_qc_r_pos">Miejsce reakcji</string>
+    <string-array name="pref_qc_r_pos_list">
+        <item>Lewo i prawo</item>
+        <item>Lewo</item>
+        <item>Prawo</item>
+    </string-array>
+    <string name="pref_qc_level1">Poziom 1</string>
+    <string name="pref_qc_level2">Poziom 2</string>
+    <string name="pref_qc_level3">Poziom 3</string>
+    <string name="pref_overlay_bottom_alpha">Przezroczystość dolnego paska</string>
+    <string name="pref_save_last_tabs">Zapisuj karty przy zamknięciu</string>
+    <string name="pref_save_pinned_tabs">Zapisuj przypięte karty przy zamknięciu</string>
+    <string name="pref_save_closed_tab">Zapisuj zamknięte karty</string>
+    <string name="pref_flick_edge">Sprawdzanie krawędzi</string>
+    <string name="pref_import_export">Import/Eksport</string>
+    <string name="pref_import_bookmark">Przywróć zakładki</string>
+    <string name="pref_export_bookmark">Kopia zapasowa zakładek</string>
+    <string name="pref_import_html_bookmark">Importuj zakładki HTML</string>
+    <string name="pref_export_html_bookmark">Eksportuj zakładki HTML</string>
+    <string name="pref_export_html_bookmark_confirm">Czy na pewno chcesz wyeksportować zakładki?</string>
+    <string name="pref_fast_back">Szybki powrót</string>
+    <string name="pref_fast_back_cache_size">Rozmiar pamięci podręcznej szybkiego powrotu</string>
+    <string name="pref_fast_back_cache_size_comment">0 = bez limitu</string>
+    <string name="pref_userjs_settings">Ustawienia UserScript</string>
+    <string name="pref_userjs_enable">Włącz UserScript</string>
+    <string name="pref_userjs_manage">Zarządzaj UserScript</string>
+    <string name="pref_rendering">Tryb renderowania</string>
+    <string name="pref_auto_tab_save_delay">Interwał autozapisu (sek.)</string>
+    <string name="pref_resblock_settings">Ustawienia blokowania zasobów</string>
+    <string name="pref_resblock_enable">Włącz blokowanie zasobów</string>
+    <string name="pref_resblock_manage">Zarządzaj blokowaniem zasobów</string>
+    <string name="pref_minimum_font">Minimalny rozmiar czcionki</string>
+    <string name="pref_app_settings">Ustawienia aplikacji</string>
+    <string name="pref_search_suggest">Typ podpowiedzi wyszukiwania</string>
+    <string-array name="pref_search_suggest_list">
+        <item>Sieć</item>
+        <item>Ostatnie zapytania</item>
+        <item>Oba</item>
+        <item>Brak</item>
+    </string-array>
+    <string name="pref_history_settings">Ustawienia historii</string>
+    <string name="pref_history_max_day">Okres przechowywania historii (dni)</string>
+    <string name="pref_history_max_count">Maksymalna liczba wpisów historii</string>
+    <string name="open_source_license">Licencje open source</string>
+    <string name="pref_log">Dziennik</string>
+    <string name="pref_detailed_log">Zapisuj szczegółowy dziennik</string>
+    <string name="pref_delete_all_logs">Usuń wszystkie dzienniki</string>
+    <string name="pref_delete_log_mes">Czy na pewno chcesz usunąć wszystkie dzienniki?</string>
+    <string name="backup_settings">Kopia zapasowa ustawień</string>
+    <string name="restore_settings">Przywróć ustawienia</string>
+    <string name="pref_backup_settings_confirm">Czy na pewno chcesz utworzyć kopię zapasową ustawień?</string>
+    <string name="version">Wersja</string>
+    <string name="build">Kompilacja</string>
+    <string name="build_time">Czas kompilacji</string>
+    <string name="theme_setting">Ustawienia motywu</string>
+    <string name="reflect_setting">Zastosuj ustawienia teraz</string>
+    <string name="reflect_setting_mes">Niektóre zmiany zaczną obowiązywać dopiero po ponownym uruchomieniu aplikacji.</string>
+    <string name="pref_close_auto_select">Ustawienia zamykania rozróżnianych kart</string>
+    <string name="pref_close_default">Domyślnie</string>
+    <string name="pref_close_intent">Z intencji (Intent)</string>
+    <string name="pref_close_window">Nowe okno (target=_blank)</string>
+    <string name="pref_pull_to_refresh">Pociągnij, aby odświeżyć</string>
+    <string name="pref_share_unkown_scheme">Udostępniaj nieznane schematy</string>
+    <string name="pref_share_unkown_scheme_summary">Otwieraj nieznany schemat URL w innej aplikacji</string>
+    <string name="pref_speed_dial_setting">Ustawienia szybkiego wybierania</string>
+    <string name="pref_edit_speeddial">Edytuj szybkie wybieranie</string>
+    <string name="pref_speeddial_ui_settings">Ustawienia wyglądu szybkiego wybierania</string>
+    <string name="pref_speeddial_show_header">Pokaż nagłówek</string>
+    <string name="pref_speeddial_show_search_bar">Pokaż pasek wyszukiwania</string>
+    <string name="pref_speeddial_show_icon">Pokaż ikonę</string>
+    <string name="pref_speeddial_column">Liczba kolumn w pionie</string>
+    <string name="pref_speeddial_column_landscape">Liczba kolumn w poziomie</string>
+    <string name="pref_speeddial_column_max_width">Maksymalna szerokość kolumny</string>
+    <string name="pref_speeddial_dark_theme">Użyj ciemnego motywu</string>
+    <string name="pref_double_tap_flick_settings">Ustawienia dwukrotnego stuknięcia z szybkim przesunięciem</string>
+    <string name="pref_double_tap_flick_enable">Włącz dwukrotne stuknięcie z szybkim przesunięciem</string>
+    <string name="pref_operation_settings">Ustawienia obsługi</string>
+    <string name="open_bookmark_new_tab">Akcja ikony zakładki</string>
+    <string name="open_bookmark_new_tab_info">Po stuknięciu ikony witryny otwórz w innej karcie</string>
+    <string name="open_bookmark_new_tab_action">Akcja ikony</string>
+    <string name="save_bookmark_folder">Zapamiętaj położenie folderu zakładek</string>
+    <string name="pref_search_suggest_engine">Wyszukiwarka podpowiedzi</string>
+    <string name="pref_number_of_tab_to_cache">Liczba kart w pamięci podręcznej</string>
+    <string name="pref_system_theme">Zgodnie z urządzeniem</string>
+    <string name="pref_dark_theme">Ciemny motyw</string>
+    <string name="pref_light_theme">Jasny motyw</string>
+    <string name="pref_web_theme_mode">Motyw stron</string>
+    <string name="pref_navigation_bar_color">Kolor paska nawigacji</string>
+    <string name="pref_same_as_toolbar">Taki sam jak pasek narzędzi</string>
+    <string name="pref_same_as_status_bar">Taki sam jak pasek stanu</string>
+    <string name="black">Czarny</string>
+    <string name="pref_force_dark_mode">Wymuś tryb ciemny</string>
+    <string name="pref_force_web_dark_mode">Preferuj motyw strony zamiast wymuszonego trybu ciemnego</string>
+    <string-array name="pref_rendering_list">
+        <item>Normalny</item>
+        <item>Odwrócenie</item>
+        <item>Skala szarości</item>
+        <item>Odwrócona skala szarości</item>
+        <item>Tryb nocny</item>
+    </string-array>
+    <string name="pref_night_mode_settings">Ustawienia trybu nocnego</string>
+    <string name="pref_color_temperature">Temperatura barwowa</string>
+    <string name="pref_warm_color">Ciepłe barwy</string>
+    <string name="pref_cool_color">Zimne barwy</string>
+    <string name="pref_brightness">Jasność</string>
+    <string name="pref_dark">Ciemno</string>
+    <string name="pref_bright">Jasno</string>
+    <string name="pref_move_to_parent">Przejdź do karty nadrzędnej po zamknięciu karty</string>
+    <string name="pref_move_to_left_tab">Przejdź do karty po lewej po zamknięciu karty</string>
+    <string name="pref_multi_finger_gesture_settings">Ustawienia gestów wielodotykowych</string>
+    <string name="pref_multi_finger_gesture_enable">Włącz gesty wielodotykowe</string>
+    <string name="pref_multi_finger_gesture_name_enable">Pokaż nazwę akcji</string>
+    <string name="pref_number_of_fingers">Liczba palców</string>
+    <string name="pref_sensitivity">Czułość</string>
+    <string name="pref_help">Pomoc</string>
+    <string name="pref_block_images">Blokuj obrazy</string>
+    <string name="pref_ad_block">Ustawienia blokowania reklam</string>
+    <string name="pref_ad_block_enable">Włącz blokowanie reklam</string>
+    <string name="pref_ad_block_black">Lista blokowanych</string>
+    <string name="pref_ad_block_white">Lista dozwolonych</string>
+    <string name="pref_ad_block_white_page">Lista dozwolonych stron</string>
+    <string name="exclude_comment">Wyklucz wiersze komentarzy</string>
+    <string name="pref_edit">Edytuj</string>
+    <string name="pref_delete">Usuń</string>
+    <string name="pref_select_all">Zaznacz wszystko</string>
+    <string name="pref_ad_block_delete_confirm">Czy na pewno chcesz usunąć \"%1$s\"?</string>
+    <string name="pref_ad_block_delete_selected_confirm">Czy na pewno chcesz usunąć zaznaczone elementy?</string>
+    <string name="pref_export">Eksportuj</string>
+    <string name="pref_exported">Eksport zakończony</string>
+    <string name="pref_delete_all">Usuń wszystko</string>
+    <string name="pref_delete_all_confirm">Czy na pewno chcesz usunąć wszystkie elementy?</string>
+    <string name="pref_sort">Sortuj</string>
+    <string name="pref_sort_name">Według nazwy</string>
+    <string name="pref_sort_registration">Według kolejności dodania</string>
+    <string name="pref_sort_name_reverse">Według nazwy (odwrotnie)</string>
+    <string name="pref_sort_registration_reverse">Według kolejności dodania (odwrotnie)</string>
+    <string name="pref_show_divider">Wyświetlanie separatorów</string>
+    <string-array name="pref_show_divider_list">
+        <item>Automatycznie</item>
+        <item>Pokaż</item>
+        <item>Ukryj</item>
+    </string-array>
+    <string name="pref_speed_dial">Szybkie wybieranie</string>
+    <string name="pref_restore_speed_dial">Przywróć szybkie wybieranie</string>
+    <string name="pref_backup_speed_dial">Kopia zapasowa szybkiego wybierania</string>
+    <string name="pref_backup_speed_dial_confirm">Czy na pewno chcesz utworzyć kopię zapasową szybkiego wybierania?</string>
+    <string name="pref_snap_toolbar">Przyciągnij pasek narzędzi</string>
+    <string name="pref_toolbar_show_loading">Pokaż pasek narzędzi podczas ładowania</string>
+    <string name="pref_enable_safe_browsing">Włącz bezpieczne przeglądanie</string>
+    <string name="pref_always_show_url">Zawsze pokazuj adres URL</string>
+    <string name="pref_show_favicon">Pokaż ikonę strony</string>
+    <string name="pref_save_tab_for_crash">Częstotliwość zapisywania kart</string>
+    <string name="pref_touch_scrollbar">Ustawienia dotykowego paska przewijania</string>
+    <string name="pref_display_position">Pozycja wyświetlania</string>
+    <string name="pref_touch_scrollbar_do_not_move_toolbar">Nie przesuwaj paska narzędzi</string>
+    <string-array name="pref_touch_scrollbar_list">
+        <item>Ukryj</item>
+        <item>Po prawej</item>
+        <item>Po lewej</item>
+    </string-array>
+    <string name="pref_reader_settings">Ustawienia trybu czytania</string>
+    <string name="pref_reader_text_size">Rozmiar tekstu</string>
+    <string name="pref_reader_text_font">Czcionka treści</string>
+    <string name="pref_reader_theme">Motyw trybu czytania</string>
+    <string name="pref_reader_theme_same_as">Tak jak ustawienia aplikacji</string>
+    <string name="pref_font_size">Ustawienia rozmiaru czcionki</string>
+    <string name="pref_font_menu">Menu opcji</string>
+    <string name="pref_font_history">Historia</string>
+    <string name="pref_font_bookmark">Zakładki</string>
+    <string name="pref_speeddial_item_text_size">Rozmiar tekstu elementu</string>
+    <string-array name="pref_text_size_list">
+        <item>Domyślny</item>
+        <item>Najmniejszy</item>
+        <item>Mały</item>
+        <item>Średni</item>
+        <item>Duży</item>
+        <item>Ogromny</item>
+    </string-array>
+    <string name="pref_search_settings">Ustawienia wyszukiwania</string>
+    <string name="pref_search_url_settings">Ustawienia wyszukiwarki</string>
+    <string name="pref_search_url_show_icon">Pokaż ikonę przełączania na pasku wyszukiwania</string>
+    <string name="pref_search_url_save_switching">Zapisuj przełączenie wyszukiwarki</string>
+    <string name="pref_search_cat_search">Wyszukiwarka</string>
+    <string name="pref_search_cat_suggest">Podpowiedzi wyszukiwania</string>
+    <string name="pref_fullscreen_mode">Tryb pełnoekranowy</string>
+    <string-array name="pref_fullscreen_mode_list">
+        <item>Ukryj pasek stanu</item>
+        <item>Ukryj pasek nawigacji</item>
+        <item>Ukryj oba</item>
+    </string-array>
+    <string name="browser_settings">Ustawienia przeglądarki</string>
+    <string name="pref_basic_settings">Ustawienia podstawowe</string>
+    <string name="pref_white_url_box">Pokaż pole adresu URL</string>
+    <string name="pref_enable_web_rtc">Włącz WebRTC</string>
+    <string name="pref_content_settings">Ustawienia witryn</string>
+    <string name="pref_speeddial_layout">Układ</string>
+    <string-array name="pref_speeddial_layout_list">
+        <item>Duże ikony</item>
+        <item>Małe ikony</item>
+    </string-array>
+    <string name="pref_privacy_policy">Polityka prywatności</string>
+    <string name="privacy_policy_text">Biwa Browser nie zbiera ani nie wysyła statystyk użycia, raportów o awariach, identyfikatorów reklamowych ani żadnych innych danych osobowych. Historia, zakładki, hasła i ustawienia są przechowywane wyłącznie na tym urządzeniu i opuszczają je tylko wtedy, gdy samodzielnie je wyeksportujesz lub udostępnisz. Otwierane strony są oczywiście pobierane z ich własnych serwerów, zgodnie z polityką prywatności tych witryn.</string>
+    <string name="pref_google_signin_handoff">Otwieraj logowanie Google w innej przeglądarce</string>
+    <string name="pref_google_signin_handoff_summary">Google blokuje logowanie w przeglądarkach wbudowanych w aplikacje, takich jak ta, dlatego strony logowania Google są przekazywane do innej przeglądarki (np. Chrome).</string>
+    <string name="google_signin_handoff_toast">Otwarto logowanie Google w innej przeglądarce. Google nie zezwala na logowanie tutaj.</string>
+    <string name="mining_protect">No Coin</string>
+    <string name="mining_protect_summary">Ochrona przed kopaniem kryptowalut</string>
+    <string name="pref_fake_chrome">Podszywanie się pod Chrome</string>
+    <string name="pref_fake_chrome_summary">Ustaw domyślny User-Agent jako Chrome</string>
+    <string name="pref_toolbar_small_icon">Pokaż ikonę długiego naciśnięcia</string>
+    <string name="pref_show_icon">Pokaż ikonę</string>
+    <string name="pref_translation">Tłumaczenie</string>
+    <string name="adblock_file_large_mes">Nie można wyświetlić podglądu ani edytować, ponieważ rozmiar pliku przekracza 1 MB.\nCzy chcesz zaimportować?</string>
+    <string name="pref_abp_filter">Filtry blokowania reklam</string>
+    <string name="pref_bookmark">Ustawienia zakładek</string>
+    <string name="pref_bookmark_overflow">Ustawienia menu opcji elementu</string>
+    <string name="pref_page_background_white">Ustaw białe tło przeglądarki</string>
+    <string name="pref_page_background_white_info">Jeśli podczas otwierania nowej karty lub przełączania kart występuje migotanie, wyłącz tę opcję.</string>
+    <string name="pref_abp_update_wifi_only">Aktualizuj filtry automatycznie tylko przez Wi-Fi</string>
+    <string name="pref_ad_block_use_cosmetic_filtering">Ukrywaj puste miejsca po reklamach</string>
+    <string name="pref_ad_block_use_cosmetic_filtering_summary">Ukrywaj także puste ramki pozostałe po zablokowanych reklamach (filtry ukrywania elementów)</string>
+    <string name="pref_app_language">Język</string>
+    <string name="pref_strip_tracking_params">Usuwaj parametry śledzące</string>
+    <string name="pref_strip_tracking_params_summary">Podczas otwierania linków usuwa z adresu URL fragmenty takie jak utm_source czy fbclid, które informują witryny, skąd trafiasz</string>
 </resources>

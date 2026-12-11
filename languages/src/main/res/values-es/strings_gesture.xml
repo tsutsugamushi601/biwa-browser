@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Pasar página</string>
+    <string name="pref_page_turn_enable_summary">En el borde lateral de una página, sigue deslizando hacia un lado para pasar de página: desliza a la derecha para volver (en la primera página, esto cierra la pestaña; la última pestaña va a la página de inicio) y a la izquierda para avanzar. El deslizamiento rápido se pausa mientras esto está activado.</string>
+    <string name="pref_gesture_debug_overlay">Mostrar áreas táctiles (depuración)</string>
+    <string name="pref_gesture_debug_overlay_summary">Muestra dónde se acepta cada gesto y por qué el último se ejecutó o no</string>
+    <string name="gesture_debug_qc">Control rápido</string>
+    <string name="gesture_debug_flick_edge">Área de inicio de deslizamiento rápido</string>
+    <string name="gesture_debug_flick_anywhere">Deslizamiento rápido: en cualquier parte</string>
+    <string name="gesture_debug_flick_off">Deslizamiento rápido: desactivado</string>
+    <string name="gesture_debug_flick_paused">Deslizamiento rápido: en pausa (pasar página está activado)</string>
+    <string name="gesture_debug_page_turn_on">Pasar página: desliza más allá del borde (derecha = atrás, izquierda = adelante)</string>
+    <string name="gesture_debug_flick_left">Deslizamiento rápido a la izquierda: ejecutado</string>
+    <string name="gesture_debug_flick_right">Deslizamiento rápido a la derecha: ejecutado</string>
+    <string name="gesture_debug_scrolled">No ejecutado: la página se desplazó lateralmente</string>
+    <string name="gesture_debug_inner_scroll">No ejecutado: algo dentro de la página se movió lateralmente</string>
+    <string name="gesture_debug_vertical">No ejecutado: se movió más arriba/abajo que hacia los lados</string>
+    <string name="gesture_debug_too_slow">No ejecutado: demasiado lento (%1$d de %2$d px/s)</string>
+    <string name="gesture_debug_too_short">No ejecutado: demasiado corto (%1$d de %2$d px)</string>
+    <string name="gesture_debug_too_long">No ejecutado: tardó demasiado (%1$d ms, límite %2$d ms)</string>
+    <string name="gesture_debug_not_edge">No ejecutado: no empezó en el área verde</string>
+    <string name="gesture_debug_qc_edge">No ejecutado: empezó en el borde de la pantalla, que abre el control rápido</string>
+    <string name="gesture_debug_turn_back">Pasar página: atrás</string>
+    <string name="gesture_debug_turn_close_tab">Pasar página: cerrar la pestaña</string>
+    <string name="gesture_debug_turn_no_back">Pasar página: no hay página a la que volver</string>
+    <string name="gesture_debug_turn_forward">Pasar página: adelante</string>
+    <string name="gesture_debug_turn_no_forward">Pasar página: no hay página a la que avanzar</string>
+    <string name="gesture_debug_turn_short">Pasar página: cancelado (%1$d%% del camino hasta la línea)</string>
+    <string name="gesture_debug_turn_not_started">Pasar página: no iniciado (la página aún podía desplazarse o usó el deslizamiento)</string>
+</resources>

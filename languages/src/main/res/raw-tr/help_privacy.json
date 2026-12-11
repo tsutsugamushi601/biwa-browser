@@ -1,0 +1,18 @@
+{
+  "title": "Gizlilik ayarları",
+  "private": "Özel mod",
+  "private_info": "Tüm gizlilik ayarlarını devre dışı bırakabilirsiniz",
+  "cookie": "Çereze izin ver",
+  "cookie_info": "Çerez kullanımına izin verir<br>Etkinleştirilmezse bazı sayfalar düzgün görüntülenemeyebilir",
+  "third_cookie": "Üçüncü taraf çerezlere izin ver",
+  "third_cookie_info": "Üçüncü taraf çerezlerin kullanımına izin verir<br>Etkinleştirilmezse bazı sayfalar düzgün görüntülenemeyebilir",
+  "database": "Veritabanını etkinleştir",
+  "database_info": "HTML5 veritabanı API'sini etkinleştirir<br>Etkinleştirilmezse bazı sayfalar düzgün görüntülenemeyebilir",
+  "dom": "DOM depolamayı etkinleştir",
+  "dom_info": "HTML5 DOM depolama API'sini etkinleştirir<br>Etkinleştirilmezse bazı sayfalar düzgün görüntülenemeyebilir",
+  "geolocation": "Coğrafi konumu etkinleştir",
+  "geolocation_info": "HTML5 konum bilgisi API'sini etkinleştirir",
+  "app_cache": "Uygulama önbelleğini etkinleştir",
+  "app_cache_info": "HTML5 uygulama önbelleği API'sini etkinleştirir",
+  "security_settings": "Güvenlik ayarları"
+}

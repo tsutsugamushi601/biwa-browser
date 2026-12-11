@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">Перелистывание страниц</string>
+    <string name="pref_page_turn_enable_summary">Проведите от бокового края страницы, чтобы перелистнуть: вправо — назад (на первой странице закрывает вкладку; последняя вкладка переходит на домашнюю страницу), влево — вперёд. Пока эта функция включена, смахивание приостановлено.</string>
+    <string name="pref_gesture_debug_overlay">Показать зоны касания (отладка)</string>
+    <string name="pref_gesture_debug_overlay_summary">Показывает, где распознаётся каждый жест и почему последний жест сработал или нет</string>
+    <string name="gesture_debug_qc">Быстрое управление</string>
+    <string name="gesture_debug_flick_edge">Зона начала смахивания</string>
+    <string name="gesture_debug_flick_anywhere">Смахивание: везде</string>
+    <string name="gesture_debug_flick_off">Смахивание: выкл.</string>
+    <string name="gesture_debug_flick_paused">Смахивание: пауза (включено перелистывание)</string>
+    <string name="gesture_debug_page_turn_on">Перелистывание: проведите за край страницы (вправо = назад, влево = вперёд)</string>
+    <string name="gesture_debug_flick_left">Смахивание влево: выполнено</string>
+    <string name="gesture_debug_flick_right">Смахивание вправо: выполнено</string>
+    <string name="gesture_debug_scrolled">Не сработало: страница прокрутилась в сторону</string>
+    <string name="gesture_debug_inner_scroll">Не сработало: элемент на странице сдвинулся в сторону</string>
+    <string name="gesture_debug_vertical">Не сработало: движение вверх/вниз больше, чем в сторону</string>
+    <string name="gesture_debug_too_slow">Не сработало: слишком медленно (%1$d из %2$d пикс./с)</string>
+    <string name="gesture_debug_too_short">Не сработало: слишком коротко (%1$d из %2$d пикс.)</string>
+    <string name="gesture_debug_too_long">Не сработало: слишком долго (%1$d мс, предел %2$d мс)</string>
+    <string name="gesture_debug_not_edge">Не сработало: начато не в зелёной зоне</string>
+    <string name="gesture_debug_qc_edge">Не сработало: начато у края экрана, что открывает быстрое управление</string>
+    <string name="gesture_debug_turn_back">Перелистывание: назад</string>
+    <string name="gesture_debug_turn_close_tab">Перелистывание: закрыть вкладку</string>
+    <string name="gesture_debug_turn_no_back">Перелистывание: нет предыдущей страницы</string>
+    <string name="gesture_debug_turn_forward">Перелистывание: вперёд</string>
+    <string name="gesture_debug_turn_no_forward">Перелистывание: нет следующей страницы</string>
+    <string name="gesture_debug_turn_short">Перелистывание: отменено (%1$d%% пути до линии)</string>
+    <string name="gesture_debug_turn_not_started">Перелистывание: не начато (страница ещё могла прокручиваться или сама использовала жест)</string>
+</resources>

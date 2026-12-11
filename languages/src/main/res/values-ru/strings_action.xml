@@ -122,4 +122,7 @@
     <string name="action_reader_mode">Режим чтения</string>
     <string name="action_read_it_later">Отложить</string>
     <string name="action_read_it_later_list">Список отложенного</string>
+    <string name="action_closed_tab_list">Недавно закрытые вкладки</string>
+    <string name="action_all_rendering">Режим отрисовки (все вкладки)</string>
+    <string name="action_unknown">Неизвестное действие: %1$s</string>
 </resources>

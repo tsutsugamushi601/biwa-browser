@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_tab_loop">Zapętlenie kart</string>
+    <string name="action_action_cant_back">Akcja, gdy brak historii</string>
+    <string name="action_finish_alert">Pokaż potwierdzenie</string>
+    <string name="action_finish_close_tab">Zamknij kartę przy zakończeniu</string>
+    <string name="action_action_cant_close_tab">Akcja dla ostatniej karty</string>
+    <string name="action_select_menu">Wybierz menu</string>
+    <string name="action_target_tab">Karta docelowa</string>
+    <string-array name="action_start_activity_template">
+        <item>Aplikacja</item>
+        <item>Skrót</item>
+        <item>Udostępnij stronę</item>
+        <item>Otwórz w innej aplikacji</item>
+    </string-array>
+    <string name="action_start_activity_edit_intent">Edytuj intent</string>
+    <string name="action_start_activity_edit_url">Edytuj URL zapytania</string>
+    <string name="action_screenshot_all">Zrób zrzut całej strony</string>
+    <string name="action_mousepointer_backfinish">Zakończ po naciśnięciu przycisku Wstecz</string>
+    <string name="action_translate_from">Z</string>
+    <string name="action_translate_to">Na</string>
+    <string name="action_translate_auto_select">Wybierz automatycznie</string>
+    <string name="action_translate_select_each">Wybieraj za każdym razem</string>
+    <string name="action_web_scroll_x_coordinate">Współrzędna X</string>
+    <string name="action_web_scroll_y_coordinate">Współrzędna Y</string>
+    <string name="action_web_scroll_x_y_zero">Błąd: X lub Y nie może wynosić 0</string>
+    <string-array name="action_web_scroll_type_list">
+        <item>Szybkie przewijanie</item>
+        <item>Przewijanie bezwładnościowe</item>
+    </string-array>
+    <string name="action_useragent_setting">Ustawienia UserAgent</string>
+    <string name="action_custom_setting">Ustawienia niestandardowej akcji</string>
+    <string name="action_start_activity_setting">Ustawienia aktywności</string>
+    <string name="action_web_encode_setting">Ustawienia kodowania tekstu</string>
+    <string name="action_vibration_setting">Czas trwania (ms)</string>
+    <string name="action_auto_scroll_speed">Prędkość automatycznego przewijania</string>
+    <string name="action_auto_scroll_speed_zero">Błąd: prędkość nie może wynosić 0</string>
+    <string-array name="action_tab_list_pref">
+        <item>Lista pionowa</item>
+        <item>Odwrócona lista pionowa</item>
+        <item>Lista pozioma</item>
+    </string-array>
+    <string-array name="action_tab_list_button">
+        <item>Prawo</item>
+        <item>Lewo</item>
+    </string-array>
+    <string-array name="action_tab_list_last_tab">
+        <item>Brak</item>
+        <item>Nowa karta</item>
+        <item>Zakończ</item>
+        <item>Zakończ z potwierdzeniem</item>
+    </string-array>
+    <string-array name="action_open_menu_list">
+        <item>Do lewej</item>
+        <item>Wyśrodkowane</item>
+        <item>Do prawej</item>
+    </string-array>
+    <string name="action_bottom_search_bar">Pokaż pasek wyszukiwania na dole</string>
+    <string name="show_toast">Pokaż dymek (toast)</string>
+    <string name="auto_close">Zamknij automatycznie</string>
+    <string name="action_tab_list_pref">Tryb listy kart</string>
+    <string name="action_tab_list_button">Położenie przycisku nowej karty</string>
+    <string name="action_tab_list_last_tab">Zachowanie po zamknięciu ostatniej karty</string>
+</resources>

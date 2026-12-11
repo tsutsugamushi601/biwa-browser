@@ -1,0 +1,18 @@
+{
+  "title": "Setelan privasi",
+  "private": "Mode pribadi",
+  "private_info": "Anda dapat menonaktifkan semua setelan privasi",
+  "cookie": "Terima cookie",
+  "cookie_info": "Izinkan penggunaan Cookie<br>Beberapa halaman tidak dapat ditampilkan dengan normal jika tidak diaktifkan",
+  "third_cookie": "Terima cookie pihak ketiga",
+  "third_cookie_info": "Izinkan penggunaan cookie pihak ketiga<br>Beberapa halaman tidak dapat ditampilkan dengan normal jika tidak diaktifkan",
+  "database": "Aktifkan basis data",
+  "database_info": "Aktifkan API basis data HTML5<br>Beberapa halaman tidak dapat ditampilkan dengan normal jika tidak diaktifkan",
+  "dom": "Aktifkan penyimpanan DOM",
+  "dom_info": "Aktifkan API penyimpanan DOM HTML5<br>Beberapa halaman tidak dapat ditampilkan dengan normal jika tidak diaktifkan",
+  "geolocation": "Aktifkan geolokasi",
+  "geolocation_info": "Aktifkan API informasi lokasi HTML5",
+  "app_cache": "Aktifkan cache aplikasi",
+  "app_cache_info": "Aktifkan API cache aplikasi HTML5",
+  "security_settings": "Setelan keamanan"
+}

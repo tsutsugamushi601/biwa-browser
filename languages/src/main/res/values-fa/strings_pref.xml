@@ -18,4 +18,412 @@
 <resources>
 
     <string name="pref_translators">david1720</string>
+    <string name="pref_settings">تنظیمات</string>
+    <string name="pref_about">درباره</string>
+    <string name="pref_ui_settings">تنظیمات رابط کاربری</string>
+    <string name="pref_toolbar_settings">تنظیمات نوار ابزار</string>
+    <string name="pref_tab_bar">نوار زبانه‌ها</string>
+    <string name="pref_url_bar">نوار نشانی (URL)</string>
+    <string name="pref_progress_bar">نوار پیشرفت</string>
+    <string name="pref_tab_type">نوع زبانه</string>
+    <string-array name="pref_tab_type_list">
+        <item>قابل اسکرول</item>
+        <item>کامل</item>
+    </string-array>
+    <string name="pref_page_settings">تنظیمات صفحه</string>
+    <string name="pref_toolbar_location">جایگاه (عمودی)</string>
+    <string name="pref_toolbar_location_landscape">جایگاه (افقی)</string>
+    <string name="pref_toolbar_location_priority">اولویت جایگاه (عمودی)</string>
+    <string name="pref_toolbar_location_priority_landscape">اولویت جایگاه (افقی)</string>
+    <string name="pref_toolbar_location_undefine">تعیین‌نشده</string>
+    <string name="pref_toolbar_location_top">نوار بالا</string>
+    <string name="pref_toolbar_location_top_always">نوار بالا (همیشه نمایش داده شود)</string>
+    <string name="pref_toolbar_location_bottom">نوار پایین</string>
+    <string name="pref_toolbar_location_bottom_overlay_always">نوار روی‌هم پایین (همیشه نمایش داده شود)</string>
+    <string name="pref_toolbar_location_bottom_always">نوار پایین (همیشه نمایش داده شود)</string>
+    <string name="pref_toolbar_location_web">نوار وب</string>
+    <string name="pref_toolbar_location_web_fix">نوار وب (ثابت)</string>
+    <string name="pref_toolbar_location_left">نوار چپ</string>
+    <string name="pref_toolbar_location_right">نوار راست</string>
+    <string name="pref_allow_content_access">اجازهٔ دسترسی به محتوا</string>
+    <string name="pref_default_encoding">کدگذاری پیش‌فرض متن</string>
+    <string name="pref_text_encoding">کدگذاری متن</string>
+    <string name="pref_softbtn_settings">تنظیمات دکمه‌های نوار ابزار</string>
+    <string name="pref_btn_tab_left">دکمهٔ چپ نوار زبانه‌ها</string>
+    <string name="pref_btn_tab_right">دکمهٔ راست نوار زبانه‌ها</string>
+    <string name="pref_btn_url_left">دکمهٔ چپ نوار URL</string>
+    <string name="pref_btn_url_right">دکمهٔ راست نوار URL</string>
+    <string name="pref_btn_url_center">دکمهٔ وسط نوار URL (کادر URL)</string>
+    <string name="pref_btn_action_press">فشردن</string>
+    <string name="pref_btn_action_lpress">فشار طولانی</string>
+    <string name="pref_btn_action_up">کشیدن به بالا</string>
+    <string name="pref_btn_action_down">کشیدن به پایین</string>
+    <string name="pref_btn_action_left">کشیدن به چپ</string>
+    <string name="pref_btn_action_right">کشیدن به راست</string>
+    <string name="pref_toolbar_size">اندازهٔ نوار</string>
+    <string name="pref_toolbar_text_size">اندازهٔ متن</string>
+    <string name="pref_text_size">اندازهٔ متن</string>
+    <string name="pref_private_mode">حالت خصوصی</string>
+    <string name="pref_javascript">فعال‌سازی JavaScript</string>
+    <string name="pref_web_db">فعال‌سازی پایگاه داده</string>
+    <string name="pref_web_dom_db">فعال‌سازی حافظهٔ DOM</string>
+    <string name="pref_menu_settings">تنظیمات منوی گزینه‌ها</string>
+    <string name="pref_user_agent">UserAgent</string>
+    <string name="pref_sensitivity_distance">حساسیت (فاصله)</string>
+    <string name="pref_browser_settings">تنظیمات مرورگر</string>
+    <string name="pref_pattern_match">تطبیق الگو</string>
+    <string name="pref_home_page">صفحهٔ خانه</string>
+    <string name="pref_hardbtn_settings">تنظیمات دکمه‌های سخت‌افزاری</string>
+    <string name="pref_btn_back_press">فشردن دکمهٔ بازگشت</string>
+    <string name="pref_btn_back_lpress">فشار طولانی دکمهٔ بازگشت</string>
+    <string name="pref_btn_serach_press">فشردن دکمهٔ جستجو</string>
+    <string name="pref_btn_volume_up">افزایش صدا</string>
+    <string name="pref_btn_volume_down">کاهش صدا</string>
+    <string name="pref_btn_volume_default_play">تغییر صدا هنگام پخش ویدیو</string>
+    <string name="pref_btn_camera_press">فشردن دکمهٔ دوربین</string>
+    <string name="pref_btn_menu_press">فشردن دکمهٔ منو</string>
+    <string name="pref_load_overview">بارگذاری در نمای کلی</string>
+    <string name="pref_web_wideview">استفاده از درگاه دید عریض</string>
+    <string name="pref_oritentation">جهت صفحه</string>
+    <string name="pref_web_customview_oritentation">جهت ویدیوی تمام‌صفحه</string>
+    <string name="pref_oritentation_unspecified">نامشخص</string>
+    <string name="pref_oritentation_landscape">افقی</string>
+    <string name="pref_oritentation_portrait">عمودی</string>
+    <string name="pref_oritentation_sensor">حسگر</string>
+    <string name="pref_oritentation_no_sensor">بدون حسگر</string>
+    <string name="pref_oritentation_match_video">مطابق با ویدیو</string>
+    <string name="pref_web_video_pip">تصویر در تصویر برای ویدیوی تمام‌صفحه</string>
+    <string name="pref_web_video_pip_summary">ادامهٔ پخش در پنجرهٔ کوچک هنگام رفتن به صفحهٔ خانه در حین تماشای ویدیوی تمام‌صفحه</string>
+    <string name="pref_web_video_gesture">کنترل‌های لمسی برای ویدیوی تمام‌صفحه</string>
+    <string name="pref_web_video_gesture_summary">برای جابه‌جایی 10 ثانیه روی سمت چپ یا راست دوبار بزنید. در سمت چپ برای روشنایی و در سمت راست برای صدا به بالا یا پایین بکشید</string>
+    <string name="pref_web_media_background">ادامهٔ پخش هنگام بسته شدن برنامه</string>
+    <string name="pref_web_media_background_summary">پخش صدای زبانهٔ فعلی را پس از خروج از برنامه با کنترل‌ها در اعلان ادامه دهید</string>
+    <string name="pref_search_url">تنظیمات URL موتور جستجو</string>
+    <string name="pref_search_url_error">%s پیدا نشد</string>
+    <string name="pref_lpress_settings">تنظیمات فشار طولانی</string>
+    <string name="pref_lpress_link">پیوند</string>
+    <string name="pref_lpress_image">تصویر</string>
+    <string name="pref_lpress_linkimage">پیوند تصویر</string>
+    <string name="pref_tab_size_x">عرض نمایش زبانه</string>
+    <string name="pref_tab_font_size">اندازهٔ قلم زبانه</string>
+    <string name="pref_action_settings">تنظیمات کنش</string>
+    <string name="pref_tab_action">کنش زبانه</string>
+    <string name="pref_show_zoom_button">نمایش دکمه‌های بزرگ‌نمایی</string>
+    <string name="pref_fullscreen">تمام‌صفحه</string>
+    <string name="pref_keep_screen_on">روشن نگه داشتن صفحه</string>
+    <string name="pref_accept_cookie">پذیرش کوکی</string>
+    <string name="pref_accept_third_cookie">پذیرش کوکی‌های شخص ثالث</string>
+    <string name="pref_accept_cookie_private">پذیرش کوکی در حالت خصوصی</string>
+    <string name="pref_web_cache">حالت حافظهٔ پنهان</string>
+    <string-array name="pref_web_cache_list">
+        <item>پیش‌فرض</item>
+        <item>بدون حافظهٔ پنهان</item>
+        <item>بارگذاری ترجیحی از حافظهٔ پنهان</item>
+        <item>بارگذاری فقط از حافظهٔ پنهان</item>
+    </string-array>
+    <string name="pref_web_popup">فعال‌سازی پنجرهٔ بازشو</string>
+    <string name="pref_download_action">کنش دانلود</string>
+    <string name="pref_pdf_viewer">باز کردن PDFها در Biwa</string>
+    <string name="pref_pdf_viewer_summary">نمایش پیوندهای PDF و PDFهای دانلودشده در نمایشگر داخلی</string>
+    <string name="pref_video_player">پخش‌کنندهٔ ویدیوی داخلی</string>
+    <string name="pref_video_player_summary">پخش ویدیوهای دانلودشده درون برنامه</string>
+    <string-array name="pref_download_action_list">
+        <item>هیچ کاری نکن</item>
+        <item>خودکار</item>
+        <item>همیشه دانلود کن</item>
+        <item>همیشه باز کن</item>
+        <item>اشتراک‌گذاری</item>
+        <item>انتخاب</item>
+    </string-array>
+    <string name="pref_download_folder">پوشهٔ دانلود</string>
+    <string name="pref_pause_web_background">مکث وب در پس‌زمینه</string>
+    <string name="pref_pause_web_tab_change">مکث وب هنگام تغییر زبانه</string>
+    <string name="pref_btn_custom">دکمهٔ نوار سفارشی</string>
+    <string name="pref_custom_bar">نوار سفارشی</string>
+    <string name="pref_web_geolocation">فعال‌سازی موقعیت مکانی</string>
+    <string name="pref_privacy_settings">تنظیمات حریم خصوصی</string>
+    <string name="pref_clear_browser_data">پاک کردن داده‌ها</string>
+    <string name="pref_layout_algorithm">الگوریتم چیدمان</string>
+    <string-array name="pref_layout_algorithm_list">
+        <item>عادی</item>
+        <item>تنظیم خودکار اندازهٔ متن</item>
+    </string-array>
+    <string name="pref_save_history">ذخیرهٔ تاریخچه</string>
+    <string name="pref_newtab_settings">تنظیمات زبانهٔ جدید</string>
+    <string-array name="pref_newtab_list">
+        <item>زبانهٔ فعلی</item>
+        <item>زبانهٔ جدید</item>
+        <item>زبانهٔ پس‌زمینه</item>
+        <item>زبانهٔ جدید در سمت راست</item>
+        <item>زبانهٔ پس‌زمینه در سمت راست</item>
+    </string-array>
+    <string name="pref_newtab_link">پیوند</string>
+    <string name="pref_newtab_bookmark">نشانک</string>
+    <string name="pref_newtab_history">تاریخچه</string>
+    <string name="pref_newtab_blank">target=\"_blank\"</string>
+    <string name="pref_proxy_settings">تنظیمات پراکسی</string>
+    <string name="pref_ssl_error_alert">نمایش هشدارهای امنیتی</string>
+    <string name="pref_gesture_settings">تنظیمات ژست</string>
+    <string name="pref_web_gesture_settings">تنظیمات ژست وب</string>
+    <string name="pref_sub_gesture_settings">تنظیمات ژست فرعی</string>
+    <string name="pref_gesture_enable">فعال‌سازی ژست</string>
+    <string name="pref_gesture_line">نمایش خط ژست</string>
+    <string name="pref_gesture_score">امتیاز ژست</string>
+    <string name="pref_lpress_others">سایر</string>
+    <string name="pref_clear_data_at_finish">پاک کردن داده‌ها هنگام خروج</string>
+    <string name="pref_security_settings">تنظیمات امنیت</string>
+    <string name="pref_mixed_content">تنظیمات محتوای ناامن در https</string>
+    <string-array name="pref_mixed_content_list">
+        <item>هرگز اجازه نده (ایمن‌ترین)</item>
+        <item>سازگاری (پیش‌فرض)</item>
+        <item>همیشه اجازه بده (ناامن)</item>
+    </string-array>
+    <string name="pref_toolbar_visibility">نمایانی</string>
+    <string-array name="pref_toolbar_visibility_list">
+        <item>نمایان</item>
+        <item>پنهان در حالت تمام‌صفحه</item>
+        <item>پنهان پس از پایان بارگذاری</item>
+        <item>پنهان در صفحهٔ عمودی</item>
+        <item>پنهان در صفحهٔ افقی</item>
+        <item>پنهان هنگام کوچک شدن چیدمان</item>
+    </string-array>
+    <string name="pref_web_swipe_settings">تنظیمات کشیدن دو انگشتی</string>
+    <string name="pref_web_swipe_enable">فعال‌سازی کنش کشیدن دو انگشتی</string>
+    <string name="pref_flick_settings">تنظیمات تندکشیدن</string>
+    <string name="pref_flick_left">کنش تندکشیدن به چپ</string>
+    <string name="pref_flick_right">کنش تندکشیدن به راست</string>
+    <string name="pref_flick_up">کنش تندکشیدن به بالا</string>
+    <string name="pref_flick_down">کنش تندکشیدن به پایین</string>
+    <string name="pref_sensitivity_speed">حساسیت (سرعت)</string>
+    <string name="pref_flick_enable">فعال‌سازی کنش تندکشیدن</string>
+    <string name="pref_flick_disable_scrolling">غیرفعال‌سازی تندکشیدن هنگام اسکرول افقی</string>
+    <string name="pref_qc_settings">تنظیمات کنترل سریع</string>
+    <string name="pref_qc_enable">فعال‌سازی کنترل سریع</string>
+    <string name="pref_qc_rad_start">شعاع</string>
+    <string name="pref_qc_rad_inc">افزایش شعاع</string>
+    <string name="pref_qc_slop">آستانهٔ حرکت</string>
+    <string name="pref_qc_r_pos">جایگاه واکنش</string>
+    <string-array name="pref_qc_r_pos_list">
+        <item>چپ و راست</item>
+        <item>چپ</item>
+        <item>راست</item>
+    </string-array>
+    <string name="pref_qc_level1">سطح 1</string>
+    <string name="pref_qc_level2">سطح 2</string>
+    <string name="pref_qc_level3">سطح 3</string>
+    <string name="pref_overlay_bottom_alpha">کانال آلفای نوار پایین</string>
+    <string name="pref_save_last_tabs">ذخیرهٔ زبانه‌ها هنگام خروج</string>
+    <string name="pref_save_pinned_tabs">ذخیرهٔ زبانه‌های سنجاق‌شده هنگام خروج</string>
+    <string name="pref_save_closed_tab">ذخیرهٔ زبانه‌های بسته‌شده</string>
+    <string name="pref_flick_edge">بررسی لبه</string>
+    <string name="pref_import_export">وارد کردن/خروجی گرفتن</string>
+    <string name="pref_import_bookmark">بازیابی نشانک‌ها</string>
+    <string name="pref_export_bookmark">پشتیبان‌گیری از نشانک‌ها</string>
+    <string name="pref_import_html_bookmark">وارد کردن نشانک‌های HTML</string>
+    <string name="pref_export_html_bookmark">خروجی گرفتن از نشانک‌های HTML</string>
+    <string name="pref_export_html_bookmark_confirm">آیا مطمئن هستید که می‌خواهید از نشانک‌ها خروجی بگیرید؟</string>
+    <string name="pref_fast_back">بازگشت سریع</string>
+    <string name="pref_fast_back_cache_size">اندازه حافظه پنهان بازگشت سریع</string>
+    <string name="pref_fast_back_cache_size_comment">0 = نامحدود</string>
+    <string name="pref_userjs_settings">تنظیمات UserScript</string>
+    <string name="pref_userjs_enable">فعال کردن UserScript</string>
+    <string name="pref_userjs_manage">مدیریت UserScript</string>
+    <string name="pref_rendering">حالت رندر</string>
+    <string name="pref_auto_tab_save_delay">فاصله ذخیره خودکار (ثانیه)</string>
+    <string name="pref_resblock_settings">تنظیمات مسدودسازی منابع</string>
+    <string name="pref_resblock_enable">فعال کردن مسدودسازی منابع</string>
+    <string name="pref_resblock_manage">مدیریت مسدودسازی منابع</string>
+    <string name="pref_minimum_font">حداقل اندازه قلم</string>
+    <string name="pref_app_settings">تنظیمات برنامه</string>
+    <string name="pref_search_suggest">نوع پیشنهاد جستجو</string>
+    <string-array name="pref_search_suggest_list">
+        <item>شبکه</item>
+        <item>جستجوهای اخیر</item>
+        <item>هر دو</item>
+        <item>هیچ‌کدام</item>
+    </string-array>
+    <string name="pref_history_settings">تنظیمات تاریخچه</string>
+    <string name="pref_history_max_day">مدت نگهداری تاریخچه (روز)</string>
+    <string name="pref_history_max_count">حداکثر تعداد تاریخچه</string>
+    <string name="open_source_license">مجوز متن‌باز</string>
+    <string name="pref_log">گزارش عملکرد</string>
+    <string name="pref_detailed_log">ثبت گزارش دقیق</string>
+    <string name="pref_delete_all_logs">حذف همه گزارش‌ها</string>
+    <string name="pref_delete_log_mes">آیا مطمئن هستید که می‌خواهید همه گزارش‌ها را حذف کنید؟</string>
+    <string name="backup_settings">پشتیبان‌گیری از تنظیمات</string>
+    <string name="restore_settings">بازیابی تنظیمات</string>
+    <string name="pref_backup_settings_confirm">آیا مطمئن هستید که می‌خواهید از تنظیمات پشتیبان بگیرید؟</string>
+    <string name="version">نسخه</string>
+    <string name="build">ساخت</string>
+    <string name="build_time">زمان ساخت</string>
+    <string name="theme_setting">تنظیمات پوسته</string>
+    <string name="reflect_setting">اعمال فوری تنظیمات</string>
+    <string name="reflect_setting_mes">برخی تغییرات تا زمانی که برنامه را دوباره راه‌اندازی نکنید اعمال نمی‌شوند.</string>
+    <string name="pref_close_auto_select">تنظیمات بستن خودکار زبانه</string>
+    <string name="pref_close_default">پیش‌فرض</string>
+    <string name="pref_close_intent">از Intent</string>
+    <string name="pref_close_window">پنجره جدید (target=_blank)</string>
+    <string name="pref_pull_to_refresh">کشیدن برای تازه‌سازی</string>
+    <string name="pref_share_unkown_scheme">اشتراک‌گذاری طرحواره ناشناخته</string>
+    <string name="pref_share_unkown_scheme_summary">باز کردن طرحواره URL ناشناخته با برنامه دیگر</string>
+    <string name="pref_speed_dial_setting">تنظیمات دسترسی سریع</string>
+    <string name="pref_edit_speeddial">ویرایش دسترسی سریع</string>
+    <string name="pref_speeddial_ui_settings">تنظیمات ظاهر دسترسی سریع</string>
+    <string name="pref_speeddial_show_header">نمایش سرصفحه</string>
+    <string name="pref_speeddial_show_search_bar">نمایش نوار جستجو</string>
+    <string name="pref_speeddial_show_icon">نمایش نماد</string>
+    <string name="pref_speeddial_column">تعداد ستون‌ها در حالت عمودی</string>
+    <string name="pref_speeddial_column_landscape">تعداد ستون‌ها در حالت افقی</string>
+    <string name="pref_speeddial_column_max_width">حداکثر عرض ستون</string>
+    <string name="pref_speeddial_dark_theme">استفاده از پوسته تیره</string>
+    <string name="pref_double_tap_flick_settings">تنظیمات دو بار ضربه با کشیدن</string>
+    <string name="pref_double_tap_flick_enable">فعال کردن دو بار ضربه با کشیدن</string>
+    <string name="pref_operation_settings">تنظیمات عملکرد</string>
+    <string name="open_bookmark_new_tab">عملکرد نماد نشانک</string>
+    <string name="open_bookmark_new_tab_info">هنگام ضربه زدن روی نماد سایت، در زبانه دیگری باز شود</string>
+    <string name="open_bookmark_new_tab_action">عملکرد نماد</string>
+    <string name="save_bookmark_folder">به خاطر سپردن محل پوشه نشانک</string>
+    <string name="pref_search_suggest_engine">موتور پیشنهاد جستجو</string>
+    <string name="pref_number_of_tab_to_cache">تعداد زبانه‌ها در حافظه پنهان</string>
+    <string name="pref_system_theme">پیروی از دستگاه</string>
+    <string name="pref_dark_theme">پوسته تیره</string>
+    <string name="pref_light_theme">پوسته روشن</string>
+    <string name="pref_web_theme_mode">پوسته وب</string>
+    <string name="pref_navigation_bar_color">رنگ نوار پیمایش</string>
+    <string name="pref_same_as_toolbar">هم‌رنگ با نوار ابزار</string>
+    <string name="pref_same_as_status_bar">هم‌رنگ با نوار وضعیت</string>
+    <string name="black">سیاه</string>
+    <string name="pref_force_dark_mode">حالت تیره اجباری</string>
+    <string name="pref_force_web_dark_mode">اولویت پوسته وب بر حالت تیره اجباری</string>
+    <string-array name="pref_rendering_list">
+        <item>عادی</item>
+        <item>معکوس</item>
+        <item>سیاه و سفید</item>
+        <item>سیاه و سفید معکوس</item>
+        <item>حالت شب</item>
+    </string-array>
+    <string name="pref_night_mode_settings">تنظیمات حالت شب</string>
+    <string name="pref_color_temperature">دمای رنگ</string>
+    <string name="pref_warm_color">رنگ گرم</string>
+    <string name="pref_cool_color">رنگ سرد</string>
+    <string name="pref_brightness">روشنایی</string>
+    <string name="pref_dark">تیره</string>
+    <string name="pref_bright">روشن</string>
+    <string name="pref_move_to_parent">رفتن به زبانه والد هنگام بستن زبانه</string>
+    <string name="pref_move_to_left_tab">رفتن به زبانه سمت چپ هنگام بستن زبانه</string>
+    <string name="pref_multi_finger_gesture_settings">تنظیمات ژست‌های چندلمسی</string>
+    <string name="pref_multi_finger_gesture_enable">فعال کردن ژست‌های چندلمسی</string>
+    <string name="pref_multi_finger_gesture_name_enable">نمایش نام عملکرد</string>
+    <string name="pref_number_of_fingers">تعداد انگشتان</string>
+    <string name="pref_sensitivity">حساسیت</string>
+    <string name="pref_help">راهنما</string>
+    <string name="pref_block_images">مسدود کردن تصاویر</string>
+    <string name="pref_ad_block">تنظیمات مسدودسازی تبلیغات</string>
+    <string name="pref_ad_block_enable">فعال کردن مسدودسازی تبلیغات</string>
+    <string name="pref_ad_block_black">فهرست مسدودها</string>
+    <string name="pref_ad_block_white">فهرست مجازها</string>
+    <string name="pref_ad_block_white_page">فهرست صفحات مجاز</string>
+    <string name="exclude_comment">حذف خطوط توضیح</string>
+    <string name="pref_edit">ویرایش</string>
+    <string name="pref_delete">حذف</string>
+    <string name="pref_select_all">انتخاب همه</string>
+    <string name="pref_ad_block_delete_confirm">آیا مطمئن هستید که می‌خواهید \"%1$s\" را حذف کنید؟</string>
+    <string name="pref_ad_block_delete_selected_confirm">آیا مطمئن هستید که می‌خواهید موارد انتخاب‌شده را حذف کنید؟</string>
+    <string name="pref_export">خروجی گرفتن</string>
+    <string name="pref_exported">خروجی با موفقیت انجام شد</string>
+    <string name="pref_delete_all">حذف همه</string>
+    <string name="pref_delete_all_confirm">آیا مطمئن هستید که می‌خواهید همه موارد را حذف کنید؟</string>
+    <string name="pref_sort">مرتب‌سازی</string>
+    <string name="pref_sort_name">بر اساس نام</string>
+    <string name="pref_sort_registration">بر اساس زمان ثبت</string>
+    <string name="pref_sort_name_reverse">بر اساس نام (معکوس)</string>
+    <string name="pref_sort_registration_reverse">بر اساس زمان ثبت (معکوس)</string>
+    <string name="pref_show_divider">نمایش جداکننده‌ها</string>
+    <string-array name="pref_show_divider_list">
+        <item>خودکار</item>
+        <item>نمایش</item>
+        <item>پنهان</item>
+    </string-array>
+    <string name="pref_speed_dial">دسترسی سریع</string>
+    <string name="pref_restore_speed_dial">بازیابی دسترسی سریع</string>
+    <string name="pref_backup_speed_dial">پشتیبان‌گیری از دسترسی سریع</string>
+    <string name="pref_backup_speed_dial_confirm">آیا مطمئن هستید که می‌خواهید از دسترسی سریع پشتیبان بگیرید؟</string>
+    <string name="pref_snap_toolbar">چسباندن نوار ابزار</string>
+    <string name="pref_toolbar_show_loading">نمایش نوار ابزار هنگام بارگذاری</string>
+    <string name="pref_enable_safe_browsing">فعال کردن مرور امن</string>
+    <string name="pref_always_show_url">نمایش همیشگی URL</string>
+    <string name="pref_show_favicon">نمایش نماد سایت</string>
+    <string name="pref_save_tab_for_crash">ذخیره مکرر زبانه‌ها</string>
+    <string name="pref_touch_scrollbar">تنظیمات نوار پیمایش لمسی</string>
+    <string name="pref_display_position">موقعیت نمایش</string>
+    <string name="pref_touch_scrollbar_do_not_move_toolbar">نوار ابزار را جابه‌جا نکن</string>
+    <string-array name="pref_touch_scrollbar_list">
+        <item>پنهان</item>
+        <item>راست</item>
+        <item>چپ</item>
+    </string-array>
+    <string name="pref_reader_settings">تنظیمات حالت مطالعه</string>
+    <string name="pref_reader_text_size">اندازه متن</string>
+    <string name="pref_reader_text_font">قلم متن</string>
+    <string name="pref_reader_theme">پوسته حالت مطالعه</string>
+    <string name="pref_reader_theme_same_as">مطابق با تنظیمات برنامه</string>
+    <string name="pref_font_size">تنظیمات اندازه قلم</string>
+    <string name="pref_font_menu">منوی گزینه‌ها</string>
+    <string name="pref_font_history">تاریخچه</string>
+    <string name="pref_font_bookmark">نشانک</string>
+    <string name="pref_speeddial_item_text_size">اندازه متن مورد</string>
+    <string-array name="pref_text_size_list">
+        <item>پیش‌فرض</item>
+        <item>بسیار کوچک</item>
+        <item>کوچک</item>
+        <item>متوسط</item>
+        <item>بزرگ</item>
+        <item>بسیار بزرگ</item>
+    </string-array>
+    <string name="pref_search_settings">تنظیمات جستجو</string>
+    <string name="pref_search_url_settings">تنظیمات موتور جستجو</string>
+    <string name="pref_search_url_show_icon">نمایش نماد تغییر در نوار جستجو</string>
+    <string name="pref_search_url_save_switching">ذخیره تغییر موتور جستجو</string>
+    <string name="pref_search_cat_search">موتور جستجو</string>
+    <string name="pref_search_cat_suggest">پیشنهاد جستجو</string>
+    <string name="pref_fullscreen_mode">حالت تمام‌صفحه</string>
+    <string-array name="pref_fullscreen_mode_list">
+        <item>پنهان کردن نوار وضعیت</item>
+        <item>پنهان کردن نوار پیمایش</item>
+        <item>پنهان کردن هر دو</item>
+    </string-array>
+    <string name="browser_settings">تنظیمات مرورگر</string>
+    <string name="pref_basic_settings">تنظیمات پایه</string>
+    <string name="pref_white_url_box">نمایش کادر URL</string>
+    <string name="pref_enable_web_rtc">فعال کردن WebRTC</string>
+    <string name="pref_content_settings">تنظیمات محتوای وب‌سایت</string>
+    <string name="pref_speeddial_layout">چیدمان</string>
+    <string-array name="pref_speeddial_layout_list">
+        <item>نماد بزرگ</item>
+        <item>نماد کوچک</item>
+    </string-array>
+    <string name="pref_privacy_policy">سیاست حفظ حریم خصوصی</string>
+    <string name="privacy_policy_text">Biwa Browser آمار استفاده، گزارش‌های خرابی، شناسه‌های تبلیغاتی یا هیچ داده شخصی دیگری را جمع‌آوری یا ارسال نمی‌کند. تاریخچه، نشانک‌ها، گذرواژه‌ها و تنظیمات فقط در همین دستگاه ذخیره می‌شوند و تنها زمانی که خودتان آن‌ها را خروجی بگیرید یا به اشتراک بگذارید از دستگاه خارج می‌شوند. صفحاتی که باز می‌کنید، طبیعتاً از سرورهای خودشان و طبق سیاست حفظ حریم خصوصی همان سایت‌ها دریافت می‌شوند.</string>
+    <string name="pref_google_signin_handoff">باز کردن ورود به حساب Google در مرورگر دیگر</string>
+    <string name="pref_google_signin_handoff_summary">Google ورود به حساب را در مرورگرهای درون‌برنامه‌ای مانند این مرورگر مسدود می‌کند؛ بنابراین صفحات ورود Google به مرورگر دیگری (مانند Chrome) سپرده می‌شوند.</string>
+    <string name="google_signin_handoff_toast">ورود به Google در مرورگر دیگری باز شد. Google اجازه ورود در اینجا را نمی‌دهد.</string>
+    <string name="mining_protect">No Coin</string>
+    <string name="mining_protect_summary">محافظت در برابر استخراج رمزارز</string>
+    <string name="pref_fake_chrome">جعل هویت به عنوان Chrome</string>
+    <string name="pref_fake_chrome_summary">جعل UserAgent پیش‌فرض به عنوان Chrome</string>
+    <string name="pref_toolbar_small_icon">نمایش نماد هنگام فشار طولانی</string>
+    <string name="pref_show_icon">نمایش نماد</string>
+    <string name="pref_translation">ترجمه</string>
+    <string name="adblock_file_large_mes">از آنجا که حجم فایل بیشتر از 1MB است، پیش‌نمایش یا ویرایش آن ممکن نیست.\nآیا می‌خواهید وارد شود؟</string>
+    <string name="pref_abp_filter">فیلترهای مسدودسازی تبلیغات</string>
+    <string name="pref_bookmark">تنظیمات نشانک</string>
+    <string name="pref_bookmark_overflow">تنظیمات منوی گزینه‌های مورد</string>
+    <string name="pref_page_background_white">سفید کردن پس‌زمینه مرورگر</string>
+    <string name="pref_page_background_white_info">اگر هنگام باز کردن زبانه جدید یا جابه‌جایی بین زبانه‌ها صفحه چشمک می‌زند، آن را غیرفعال کنید.</string>
+    <string name="pref_abp_update_wifi_only">به‌روزرسانی خودکار فیلترها فقط از طریق Wi-Fi</string>
+    <string name="pref_ad_block_use_cosmetic_filtering">پنهان کردن جایگاه تبلیغات</string>
+    <string name="pref_ad_block_use_cosmetic_filtering_summary">قاب‌های خالی باقی‌مانده از تبلیغات مسدودشده را نیز پنهان می‌کند (فیلترهای پنهان‌سازی عناصر)</string>
+    <string name="pref_app_language">زبان</string>
+    <string name="pref_strip_tracking_params">حذف پارامترهای ردیابی</string>
+    <string name="pref_strip_tracking_params_summary">هنگام باز کردن پیوندها، بخش‌هایی مانند utm_source و fbclid را که به سایت‌ها نشان می‌دهند از کجا آمده‌اید حذف می‌کند</string>
 </resources>

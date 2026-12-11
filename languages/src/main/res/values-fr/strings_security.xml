@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="external_app_title">Ouvrir dans une autre application ?</string>
+    <string name="external_app_message">Cette page souhaite ouvrir une autre application.\n\n%1$s\n\nNe continuez que si vous faites confiance à cette page.</string>
+    <string name="external_app_open">Ouvrir</string>
+    <string name="download_dangerous_title">Ce fichier peut endommager votre appareil</string>
+    <string name="download_dangerous_message">%1$s est une application ou un programme. Les applications issues de sites Web peuvent voler des données ou prendre le contrôle du téléphone.\n\nNe le téléchargez que si vous faites confiance à sa provenance.</string>
+    <string name="download_dangerous_continue">Télécharger quand même</string>
+    <string name="https_only_title">Cette connexion n\'est pas chiffrée</string>
+    <string name="https_only_message">%1$s ne semble pas prendre en charge une connexion chiffrée (https). En http, d\'autres personnes sur le réseau peuvent lire ou modifier ce que vous consultez et envoyez.</string>
+    <string name="https_only_open_http">Ouvrir en http</string>
+    <string name="https_only_back">Retour</string>
+    <string name="pref_https_first">Essayer https d\'abord</string>
+    <string name="pref_https_first_summary">Ouvre les pages http en https lorsque le site le prend en charge. Sinon, la page s\'ouvre en http.</string>
+    <string name="pref_https_only">https uniquement (strict)</string>
+    <string name="pref_https_only_summary">Demander confirmation avant d\'ouvrir une page qui ne fonctionne qu\'en http.</string>
+    <string name="pref_security_recommended">Utiliser les paramètres de sécurité recommandés</string>
+    <string name="pref_security_recommended_summary">Bloque les cookies tiers, les fenêtres pop-up automatiques et les éléments non sécurisés des pages sécurisées, et active https d\'abord, les avertissements et la navigation sécurisée.</string>
+    <string name="pref_security_recommended_confirm">Appliquer les valeurs recommandées à ces paramètres ?</string>
+    <string name="security_recommended_done">Paramètres de sécurité recommandés appliqués</string>
+    <string name="ad_block_blocked_dangerous">Cette page figure sur une liste de sites qui diffusent des logiciels malveillants ou volent des informations. N\'y saisissez pas de mots de passe et n\'y téléchargez aucun fichier.</string>
+</resources>

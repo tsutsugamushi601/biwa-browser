@@ -223,4 +223,232 @@
     <string name="pref_speeddial_show_header">Erakutsi goiburua</string>
 
     <string name="pref_translators">osoitz</string>
+    <string name="pref_oritentation_match_video">Bat etorri bideoarekin</string>
+    <string name="pref_web_video_pip">Irudia irudian pantaila osoko bideoetarako</string>
+    <string name="pref_web_video_pip_summary">Jarraitu leiho txiki batean erreproduzitzen pantaila osoko bideo bat ikustean hasierara zoazenean</string>
+    <string name="pref_web_video_gesture">Pantaila osoko bideoetarako ukipen-kontrolak</string>
+    <string name="pref_web_video_gesture_summary">Sakatu birritan ezkerreko edo eskuineko aldean 10 segundo saltatzeko. Pasatu hatza gora edo behera ezkerrean distirarako, eskuinean bolumenerako</string>
+    <string name="pref_web_media_background">Jarraitu erreproduzitzen aplikazioa ixtean</string>
+    <string name="pref_web_media_background_summary">Mantendu uneko fitxako soinua aplikaziotik irten ondoren ere, jakinarazpenean kontrolak dituela</string>
+    <string name="pref_pdf_viewer">Ireki PDFak Biwa-n</string>
+    <string name="pref_pdf_viewer_summary">Erakutsi PDF estekak eta deskargatutako PDFak barneratutako ikustailean</string>
+    <string name="pref_video_player">Barneratutako bideo-erreproduzitzailea</string>
+    <string name="pref_video_player_summary">Erreproduzitu deskargatutako bideoak aplikazioaren barruan</string>
+    <string name="pref_web_swipe_settings">Bi hatzeko irristatzearen ezarpenak</string>
+    <string name="pref_web_swipe_enable">Gaitu bi hatzeko irristatze-ekintza</string>
+    <string name="pref_flick_settings">Irristatze azkarraren ezarpenak</string>
+    <string name="pref_flick_left">Ezkerrera irristatze azkarraren ekintza</string>
+    <string name="pref_flick_right">Eskuinera irristatze azkarraren ekintza</string>
+    <string name="pref_flick_up">Gora irristatze azkarraren ekintza</string>
+    <string name="pref_flick_down">Behera irristatze azkarraren ekintza</string>
+    <string name="pref_sensitivity_speed">Sentikortasuna (abiadura)</string>
+    <string name="pref_flick_enable">Gaitu irristatze azkarra</string>
+    <string name="pref_flick_disable_scrolling">Desgaitu irristatze azkarra korritze horizontalean</string>
+    <string name="pref_qc_settings">Kontrol azkarraren ezarpenak</string>
+    <string name="pref_qc_enable">Gaitu kontrol azkarra</string>
+    <string name="pref_qc_rad_inc">Erradioaren gehikuntza</string>
+    <string name="pref_qc_slop">Sentikortasuna</string>
+    <string name="pref_qc_r_pos">Erreakzio-posizioa</string>
+    <string name="pref_qc_level1">1. maila</string>
+    <string name="pref_qc_level2">2. maila</string>
+    <string name="pref_qc_level3">3. maila</string>
+    <string name="pref_overlay_bottom_alpha">Beheko barraren alfa kanala</string>
+    <string name="pref_save_last_tabs">Gorde fitxak irtetean</string>
+    <string name="pref_save_pinned_tabs">Gorde ainguratutako fitxak irtetean</string>
+    <string name="pref_save_closed_tab">Gorde itxitako fitxak</string>
+    <string name="pref_flick_edge">Ertzaren egiaztapena</string>
+    <string name="pref_import_export">Inportatu/Esportatu</string>
+    <string name="pref_import_bookmark">Berreskuratu gogokoak</string>
+    <string name="pref_export_html_bookmark">Esportatu HTML gogokoak</string>
+    <string name="pref_export_html_bookmark_confirm">Ziur zaude gogokoak esportatu nahi dituzula?</string>
+    <string name="pref_fast_back">Atzera azkarra</string>
+    <string name="pref_fast_back_cache_size">Atzera azkarraren cache tamaina</string>
+    <string name="pref_userjs_settings">UserScript ezarpenak</string>
+    <string name="pref_userjs_enable">Gaitu UserScript</string>
+    <string name="pref_userjs_manage">Kudeatu UserScript</string>
+    <string name="pref_rendering">Errendatze modua</string>
+    <string name="pref_auto_tab_save_delay">Gordetze automatikoaren tartea (seg.)</string>
+    <string name="pref_resblock_settings">Baliabide-etenaren ezarpenak</string>
+    <string name="pref_resblock_enable">Gaitu baliabide-etena</string>
+    <string name="pref_resblock_manage">Kudeatu baliabide-etena</string>
+    <string name="pref_minimum_font">Gutxieneko letra-tamaina</string>
+    <string name="pref_app_settings">Aplikazioaren ezarpenak</string>
+    <string name="pref_search_suggest">Bilaketa-iradokizun mota</string>
+    <string name="pref_history_max_day">Historiala gordetzeko epea (egunak)</string>
+    <string name="pref_history_max_count">Historialaren gehieneko kopurua</string>
+    <string name="open_source_license">Kode irekiko lizentzia</string>
+    <string name="pref_log">Egunkaria</string>
+    <string name="pref_detailed_log">Atera egunkari xehatua</string>
+    <string name="pref_delete_all_logs">Ezabatu egunkari guztiak</string>
+    <string name="pref_delete_log_mes">Ziur zaude egunkari guztiak ezabatu nahi dituzula?</string>
+    <string name="backup_settings">Ezarpenen babes-kopia</string>
+    <string name="restore_settings">Leheneratu ezarpenak</string>
+    <string name="pref_backup_settings_confirm">Ziur zaude ezarpenen babes-kopia egin nahi duzula?</string>
+    <string name="theme_setting">Gaiaren ezarpenak</string>
+    <string name="reflect_setting">Aplikatu ezarpenak orain</string>
+    <string name="reflect_setting_mes">Aldaketa batzuek ez dute eraginik izango aplikazioa berrabiarazi arte.</string>
+    <string name="pref_close_auto_select">Fitxa bereizien amaiera-ezarpenak</string>
+    <string name="pref_close_intent">Intent-etik</string>
+    <string name="pref_pull_to_refresh">Tiratu freskatzeko</string>
+    <string name="pref_share_unkown_scheme">Partekatu eskema ezezaguna</string>
+    <string name="pref_share_unkown_scheme_summary">Ireki URL eskema ezezagun bat beste aplikazio batekin</string>
+    <string name="pref_speed_dial_setting">Markatze bizkorraren ezarpenak</string>
+    <string name="pref_edit_speeddial">Editatu markatze bizkorra</string>
+    <string name="pref_speeddial_ui_settings">Markatze bizkorraren interfaze-ezarpenak</string>
+    <string name="pref_speeddial_show_search_bar">Erakutsi bilaketa-barra</string>
+    <string name="pref_speeddial_show_icon">Erakutsi ikonoa</string>
+    <string name="pref_speeddial_column">Zutabe kopurua modu bertikalean</string>
+    <string name="pref_speeddial_column_landscape">Zutabe kopurua modu horizontalean</string>
+    <string name="pref_speeddial_column_max_width">Zutabearen gehieneko zabalera</string>
+    <string name="pref_speeddial_dark_theme">Erabili gai iluna</string>
+    <string name="pref_double_tap_flick_settings">Sakatu birritan eta irristatu azkar ezarpenak</string>
+    <string name="pref_double_tap_flick_enable">Gaitu sakatu birritan eta irristatu azkar</string>
+    <string name="pref_operation_settings">Eragiketa-ezarpenak</string>
+    <string name="open_bookmark_new_tab">Gogokoen ikonoaren ekintza</string>
+    <string name="open_bookmark_new_tab_info">Gunearen ikonoa sakatzean, ireki beste fitxa batean</string>
+    <string name="open_bookmark_new_tab_action">Ikonoaren ekintza</string>
+    <string name="save_bookmark_folder">Gogoratu gogokoen karpetaren kokapena</string>
+    <string name="pref_search_suggest_engine">Bilaketa-iradokizunen motorra</string>
+    <string name="pref_number_of_tab_to_cache">Cachean gordetzeko fitxa kopurua</string>
+    <string name="pref_system_theme">Jarraitu gailuari</string>
+    <string name="pref_dark_theme">Gai iluna</string>
+    <string name="pref_light_theme">Gai argia</string>
+    <string name="pref_web_theme_mode">Web gaia</string>
+    <string name="pref_navigation_bar_color">Nabigazio-barraren kolorea</string>
+    <string name="pref_same_as_toolbar">Tresna-barraren kolore bera</string>
+    <string name="pref_same_as_status_bar">Egoera-barraren kolore bera</string>
+    <string name="black">Beltza</string>
+    <string name="pref_force_dark_mode">Behartu modu iluna</string>
+    <string name="pref_force_web_dark_mode">Hobetsi web gaia modu ilun behartuaren gainetik</string>
+    <string-array name="pref_rendering_list">
+        <item>Arrunta</item>
+        <item>Alderantzikatua</item>
+        <item>Gris-eskala</item>
+        <item>Gris-eskala alderantzikatua</item>
+        <item>Gau modua</item>
+    </string-array>
+    <string name="pref_night_mode_settings">Gau moduaren ezarpenak</string>
+    <string name="pref_color_temperature">Kolore-tenperatura</string>
+    <string name="pref_warm_color">Kolore beroa</string>
+    <string name="pref_cool_color">Kolore hotza</string>
+    <string name="pref_brightness">Distira</string>
+    <string name="pref_dark">Iluna</string>
+    <string name="pref_bright">Argia</string>
+    <string name="pref_move_to_parent">Joan guraso-fitxara fitxa ixtean</string>
+    <string name="pref_move_to_left_tab">Joan ezkerreko fitxara fitxa ixtean</string>
+    <string name="pref_multi_finger_gesture_settings">Ukipen anitzeko keinuen ezarpenak</string>
+    <string name="pref_multi_finger_gesture_enable">Gaitu ukipen anitzeko keinua</string>
+    <string name="pref_multi_finger_gesture_name_enable">Erakutsi ekintzaren izena</string>
+    <string name="pref_number_of_fingers">Hatz kopurua</string>
+    <string name="pref_sensitivity">Sentikortasuna</string>
+    <string name="pref_help">Laguntza</string>
+    <string name="pref_block_images">Blokeatu irudiak</string>
+    <string name="pref_ad_block">Iragarki-blokeatzailearen ezarpenak</string>
+    <string name="pref_ad_block_enable">Gaitu iragarki-blokeatzailea</string>
+    <string name="pref_ad_block_black">Blokeo-zerrenda</string>
+    <string name="pref_ad_block_white">Baimen-zerrenda</string>
+    <string name="pref_ad_block_white_page">Baimendutako orrien zerrenda</string>
+    <string name="exclude_comment">Baztertu iruzkin-lerroak</string>
+    <string name="pref_edit">Editatu</string>
+    <string name="pref_delete">Ezabatu</string>
+    <string name="pref_select_all">Hautatu denak</string>
+    <string name="pref_ad_block_delete_confirm">Ziur zaude \"%1$s\" ezabatu nahi duzula?</string>
+    <string name="pref_ad_block_delete_selected_confirm">Ziur zaude hautatutako elementuak ezabatu nahi dituzula?</string>
+    <string name="pref_export">Esportatu</string>
+    <string name="pref_exported">Esportazioa osatuta</string>
+    <string name="pref_delete_all">Ezabatu denak</string>
+    <string name="pref_delete_all_confirm">Ziur zaude elementu guztiak ezabatu nahi dituzula?</string>
+    <string name="pref_sort">Ordenatu</string>
+    <string name="pref_sort_name">Izenaren arabera</string>
+    <string name="pref_sort_registration">Erregistroaren arabera</string>
+    <string name="pref_sort_name_reverse">Izenaren arabera (alderantziz)</string>
+    <string name="pref_sort_registration_reverse">Erregistroaren arabera (alderantziz)</string>
+    <string name="pref_show_divider">Bereizleen bistaratzea</string>
+    <string-array name="pref_show_divider_list">
+        <item>Automatikoa</item>
+        <item>Erakutsi</item>
+        <item>Ezkutatu</item>
+    </string-array>
+    <string name="pref_speed_dial">Markatze bizkorra</string>
+    <string name="pref_restore_speed_dial">Leheneratu markatze bizkorra</string>
+    <string name="pref_backup_speed_dial">Markatze bizkorraren babes-kopia</string>
+    <string name="pref_backup_speed_dial_confirm">Ziur zaude markatze bizkorraren babes-kopia egin nahi duzula?</string>
+    <string name="pref_snap_toolbar">Doitu tresna-barra</string>
+    <string name="pref_toolbar_show_loading">Erakutsi tresna-barra kargatzean</string>
+    <string name="pref_enable_safe_browsing">Gaitu nabigazio segurua</string>
+    <string name="pref_always_show_url">Erakutsi beti URLa</string>
+    <string name="pref_show_favicon">Erakutsi ikono gogokoa</string>
+    <string name="pref_save_tab_for_crash">Fitxak gordetzeko maiztasuna</string>
+    <string name="pref_touch_scrollbar">Ukipenezko korritze-barraren ezarpenak</string>
+    <string name="pref_display_position">Bistaratze-posizioa</string>
+    <string name="pref_touch_scrollbar_do_not_move_toolbar">Ez mugitu tresna-barra</string>
+    <string-array name="pref_touch_scrollbar_list">
+        <item>Ezkutatu</item>
+        <item>Eskuina</item>
+        <item>Ezkerra</item>
+    </string-array>
+    <string name="pref_reader_settings">Irakurlearen ezarpenak</string>
+    <string name="pref_reader_text_size">Testuaren tamaina</string>
+    <string name="pref_reader_text_font">Gorputzaren letra-tipoa</string>
+    <string name="pref_reader_theme">Irakurlearen gaia</string>
+    <string name="pref_reader_theme_same_as">Aplikazioaren ezarpenen berdina</string>
+    <string name="pref_font_size">Letra-tamainaren ezarpenak</string>
+    <string name="pref_font_menu">Aukeren menua</string>
+    <string name="pref_font_history">Historiala</string>
+    <string name="pref_font_bookmark">Gogokoa</string>
+    <string name="pref_speeddial_item_text_size">Elementuaren testu-tamaina</string>
+    <string-array name="pref_text_size_list">
+        <item>Lehenetsia</item>
+        <item>Oso txikia</item>
+        <item>Txikia</item>
+        <item>Ertaina</item>
+        <item>Handia</item>
+        <item>Oso handia</item>
+    </string-array>
+    <string name="pref_search_settings">Bilaketa-ezarpenak</string>
+    <string name="pref_search_url_settings">Bilaketa-motorraren ezarpenak</string>
+    <string name="pref_search_url_show_icon">Erakutsi aldatzeko ikonoa bilaketa-barran</string>
+    <string name="pref_search_url_save_switching">Gorde bilaketa-motorraren aldaketa</string>
+    <string name="pref_search_cat_search">Bilaketa-motorra</string>
+    <string name="pref_search_cat_suggest">Bilaketa-iradokizunak</string>
+    <string name="pref_fullscreen_mode">Pantaila osoko modua</string>
+    <string-array name="pref_fullscreen_mode_list">
+        <item>Ezkutatu egoera-barra</item>
+        <item>Ezkutatu nabigazio-barra</item>
+        <item>Ezkutatu biak</item>
+    </string-array>
+    <string name="browser_settings">Nabigatzailearen ezarpenak</string>
+    <string name="pref_basic_settings">Oinarrizko ezarpenak</string>
+    <string name="pref_white_url_box">Erakutsi URL kutxa</string>
+    <string name="pref_enable_web_rtc">Gaitu WebRTC</string>
+    <string name="pref_content_settings">Webguneen eduki-ezarpenak</string>
+    <string name="pref_speeddial_layout">Diseinua</string>
+    <string-array name="pref_speeddial_layout_list">
+        <item>Ikono handia</item>
+        <item>Ikono txikia</item>
+    </string-array>
+    <string name="pref_privacy_policy">Pribatutasun-politika</string>
+    <string name="privacy_policy_text">Biwa Browser-ek ez du erabilera-estatistikarik, hutsegite-txostenik, publizitate-IDrik edo bestelako datu pertsonalik biltzen edo bidaltzen. Historiala, gogokoak, pasahitzak eta ezarpenak gailu honetan bertan gordetzen dira soilik, eta zuk zeuk esportatu edo partekatzen dituzunean bakarrik ateratzen dira handik. Irekitzen dituzun orriak, jakina, beren zerbitzarietatik eskuratzen dira, webgune horien pribatutasun-politiken pean.</string>
+    <string name="pref_google_signin_handoff">Ireki Google-ko saio-hasiera beste nabigatzaile batean</string>
+    <string name="pref_google_signin_handoff_summary">Google-k blokeatu egiten du horrelako aplikazio barruko nabigatzaileetan saioa hastea; beraz, Google-n saioa hasteko orriak beste nabigatzaile batera (adibidez, Chrome-ra) pasatzen dira.</string>
+    <string name="google_signin_handoff_toast">Google-ko saio-hasiera beste nabigatzaile batean ireki da. Google-k ez du uzten hemen saioa hasten.</string>
+    <string name="mining_protect">No Coin</string>
+    <string name="mining_protect_summary">Kriptomoneta-meatzaritzaren aurkako babesa</string>
+    <string name="pref_fake_chrome">Chrome gisa mozorrotua</string>
+    <string name="pref_fake_chrome_summary">Erabili Chrome gisa mozorrotutako User-Agent lehenetsia</string>
+    <string name="pref_toolbar_small_icon">Erakutsi luze sakatutako ikonoa</string>
+    <string name="pref_show_icon">Erakutsi ikonoa</string>
+    <string name="pref_translation">Itzulpena</string>
+    <string name="adblock_file_large_mes">Ezin da aurreikusi edo editatu fitxategiaren tamaina 1 MB baino handiagoa delako.\nInportatu nahi duzu?</string>
+    <string name="pref_abp_filter">Iragarkiak blokeatzeko iragazkiak</string>
+    <string name="pref_bookmark">Gogokoen ezarpenak</string>
+    <string name="pref_bookmark_overflow">Elementuen aukera-menuaren ezarpenak</string>
+    <string name="pref_page_background_white">Jarri nabigatzailearen atzeko planoa zuria</string>
+    <string name="pref_page_background_white_info">Fitxa berri bat irekitzean edo fitxatik fitxara aldatzean keinuka ari bada, desgaitu hau.</string>
+    <string name="pref_abp_update_wifi_only">Eguneratu iragazkiak automatikoki Wi-Fi bidez soilik</string>
+    <string name="pref_ad_block_use_cosmetic_filtering">Ezkutatu iragarkien hutsuneak</string>
+    <string name="pref_ad_block_use_cosmetic_filtering_summary">Ezkutatu blokeatutako iragarkiek uzten dituzten marko hutsak ere (elementuak ezkutatzeko iragazkiak)</string>
+    <string name="pref_app_language">Hizkuntza</string>
+    <string name="pref_strip_tracking_params">Kendu jarraipen-parametroak</string>
+    <string name="pref_strip_tracking_params_summary">Loturak irekitzean, kendu utm_source eta fbclid bezalako zatiak (webguneei nondik zatozen esaten dietenak)</string>
 </resources>

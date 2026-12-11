@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pref_page_turn_enable">페이지 넘기기</string>
+    <string name="pref_page_turn_enable_summary">페이지 양쪽 끝에서 바깥쪽으로 계속 밀면 페이지를 넘깁니다. 오른쪽으로 밀면 뒤로 이동하고(첫 페이지에서는 탭을 닫고, 마지막 탭이면 홈 화면으로 이동), 왼쪽으로 밀면 앞으로 이동합니다. 이 기능이 켜져 있는 동안 플릭은 일시 중지됩니다.</string>
+    <string name="pref_gesture_debug_overlay">터치 영역 표시 (디버그)</string>
+    <string name="pref_gesture_debug_overlay_summary">각 제스처가 인식되는 영역과 마지막 동작이 실행되었거나 실행되지 않은 이유를 화면에 표시합니다</string>
+    <string name="gesture_debug_qc">퀵 컨트롤</string>
+    <string name="gesture_debug_flick_edge">플릭 시작 영역</string>
+    <string name="gesture_debug_flick_anywhere">플릭: 화면 어디서나</string>
+    <string name="gesture_debug_flick_off">플릭: 꺼짐</string>
+    <string name="gesture_debug_flick_paused">플릭: 일시 중지됨 (페이지 넘기기 켜짐)</string>
+    <string name="gesture_debug_page_turn_on">페이지 넘기기: 페이지 끝을 넘어 밀기 (오른쪽 = 뒤로, 왼쪽 = 앞으로)</string>
+    <string name="gesture_debug_flick_left">왼쪽 플릭: 실행</string>
+    <string name="gesture_debug_flick_right">오른쪽 플릭: 실행</string>
+    <string name="gesture_debug_scrolled">실행 안 됨: 페이지가 가로로 스크롤됨</string>
+    <string name="gesture_debug_inner_scroll">실행 안 됨: 페이지 내부 요소가 가로로 움직임</string>
+    <string name="gesture_debug_vertical">실행 안 됨: 가로보다 세로로 더 많이 움직임</string>
+    <string name="gesture_debug_too_slow">실행 안 됨: 속도가 너무 느림 (%1$d / 필요 %2$d px/s)</string>
+    <string name="gesture_debug_too_short">실행 안 됨: 거리가 너무 짧음 (%1$d / 필요 %2$d px)</string>
+    <string name="gesture_debug_too_long">실행 안 됨: 시간이 너무 오래 걸림 (%1$d ms / 제한 %2$d ms)</string>
+    <string name="gesture_debug_not_edge">실행 안 됨: 초록색 영역에서 시작하지 않음</string>
+    <string name="gesture_debug_qc_edge">실행 안 됨: 화면 가장자리에서 시작해 퀵 컨트롤이 열림</string>
+    <string name="gesture_debug_turn_back">페이지 넘기기: 뒤로</string>
+    <string name="gesture_debug_turn_close_tab">페이지 넘기기: 탭 닫기</string>
+    <string name="gesture_debug_turn_no_back">페이지 넘기기: 뒤로 갈 페이지가 없습니다</string>
+    <string name="gesture_debug_turn_forward">페이지 넘기기: 앞으로</string>
+    <string name="gesture_debug_turn_no_forward">페이지 넘기기: 앞으로 갈 페이지가 없습니다</string>
+    <string name="gesture_debug_turn_short">페이지 넘기기: 취소됨 (기준선까지 %1$d%%)</string>
+    <string name="gesture_debug_turn_not_started">페이지 넘기기: 시작되지 않음 (페이지가 아직 가로로 스크롤 가능하거나 페이지 자체가 밀기 동작을 사용함)</string>
+</resources>

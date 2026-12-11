@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">Görüntü biçimi</string>
+    <string name="action_screenshot_format_png">PNG (keskin, daha büyük dosya)</string>
+    <string name="action_screenshot_format_jpeg">JPEG (daha küçük dosya)</string>
+    <string name="action_screenshot_preview">Kırpmak, kaydetmek veya paylaşmak için önizleme göster</string>
+    <string name="screenshot_capturing">Ekran görüntüsü alınıyor…</string>
+    <string name="screenshot_saved">Pictures/BiwaBrowser klasörüne kaydedildi</string>
+    <string name="screenshot_saved_parts">Pictures/BiwaBrowser klasörüne %d görüntü olarak kaydedildi</string>
+    <string name="screenshot_open">Aç</string>
+    <string name="screenshot_failed">Ekran görüntüsü alınamadı</string>
+    <string name="screenshot_save_failed">Ekran görüntüsü kaydedilemedi</string>
+    <string name="screenshot_truncated">Sayfa çok uzun olduğu için yalnızca üst kısmı alındı</string>
+    <string name="screenshot_inner_scroll">Bu sayfa bir kutu içinde kaydırıldığı için yalnızca görünen kısmı alındı</string>
+    <string name="screenshot_part">Görüntü %1$d / %2$d</string>
+    <string name="screenshot_title">Ekran görüntüsü</string>
+    <string name="screenshot_save">Kaydet</string>
+    <string name="screenshot_share">Paylaş</string>
+    <string name="screenshot_edit">Düzenle</string>
+    <string name="screenshot_discard">Vazgeç</string>
+    <string name="screenshot_reset_crop">Sıfırla</string>
+    <string name="screenshot_crop_hint">Tutulacak alanı seçmek için üst ve alt çizgileri sürükleyin</string>
+    <string name="screenshot_no_editor">Görüntüleri düzenleyebilen bir uygulama yok</string>
+    <string name="screenshot_working">Hazırlanıyor…</string>
+</resources>

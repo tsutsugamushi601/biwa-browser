@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">Format gambar</string>
+    <string name="action_screenshot_format_png">PNG (tajam, file lebih besar)</string>
+    <string name="action_screenshot_format_jpeg">JPEG (file lebih kecil)</string>
+    <string name="action_screenshot_preview">Tampilkan pratinjau untuk memotong, menyimpan, atau membagikan</string>
+    <string name="screenshot_capturing">Mengambil tangkapan layar…</string>
+    <string name="screenshot_saved">Disimpan ke Pictures/BiwaBrowser</string>
+    <string name="screenshot_saved_parts">Disimpan sebagai %d gambar di Pictures/BiwaBrowser</string>
+    <string name="screenshot_open">Buka</string>
+    <string name="screenshot_failed">Tidak dapat mengambil tangkapan layar</string>
+    <string name="screenshot_save_failed">Tidak dapat menyimpan tangkapan layar</string>
+    <string name="screenshot_truncated">Halaman sangat panjang, jadi hanya bagian atas yang diambil</string>
+    <string name="screenshot_inner_scroll">Halaman ini menggulir di dalam kotak, jadi hanya bagian yang terlihat yang diambil</string>
+    <string name="screenshot_part">Gambar %1$d dari %2$d</string>
+    <string name="screenshot_title">Tangkapan layar</string>
+    <string name="screenshot_save">Simpan</string>
+    <string name="screenshot_share">Bagikan</string>
+    <string name="screenshot_edit">Edit</string>
+    <string name="screenshot_discard">Buang</string>
+    <string name="screenshot_reset_crop">Reset</string>
+    <string name="screenshot_crop_hint">Seret garis atas dan bawah untuk memilih bagian yang disimpan</string>
+    <string name="screenshot_no_editor">Tidak ada aplikasi yang dapat mengedit gambar</string>
+    <string name="screenshot_working">Menyiapkan…</string>
+</resources>

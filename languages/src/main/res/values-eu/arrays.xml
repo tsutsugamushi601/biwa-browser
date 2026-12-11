@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="resblock_res_type_list">
+        <item>Kate hutsa</item>
+        <item>PNG irudi hutsa</item>
+    </string-array>
+    <string-array name="edit_user_agent">
+        <item>Editatu</item>
+        <item>Ezabatu</item>
+    </string-array>
+    <string-array name="new_speed_dial_mode">
+        <item>Sarrera zuzena</item>
+        <item>Gogokoak</item>
+        <item>Historiala</item>
+        <item>Aplikazioen zerrenda</item>
+        <item>Lasterbideen zerrenda</item>
+    </string-array>
+    <string-array name="add_bookmark_option">
+        <item>Gehitu gogokoa</item>
+        <item>Ezabatu gogokoa</item>
+    </string-array>
+</resources>

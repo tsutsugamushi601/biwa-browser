@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_screenshot_format">Képformátum</string>
+    <string name="action_screenshot_format_png">PNG (élesebb kép, nagyobb fájl)</string>
+    <string name="action_screenshot_format_jpeg">JPEG (kisebb fájl)</string>
+    <string name="action_screenshot_preview">Előnézet megjelenítése vágáshoz, mentéshez vagy megosztáshoz</string>
+    <string name="screenshot_capturing">Képernyőkép készítése…</string>
+    <string name="screenshot_saved">Mentve ide: Pictures/BiwaBrowser</string>
+    <string name="screenshot_saved_parts">Mentve %d képként ide: Pictures/BiwaBrowser</string>
+    <string name="screenshot_open">Megnyitás</string>
+    <string name="screenshot_failed">Nem sikerült elkészíteni a képernyőképet</string>
+    <string name="screenshot_save_failed">Nem sikerült menteni a képernyőképet</string>
+    <string name="screenshot_truncated">Az oldal nagyon hosszú, ezért csak a felső része került a képre</string>
+    <string name="screenshot_inner_scroll">Ez az oldal egy belső keretben görgethető, ezért csak a látható rész került a képre</string>
+    <string name="screenshot_part">%1$d. kép / %2$d</string>
+    <string name="screenshot_title">Képernyőkép</string>
+    <string name="screenshot_save">Mentés</string>
+    <string name="screenshot_share">Megosztás</string>
+    <string name="screenshot_edit">Szerkesztés</string>
+    <string name="screenshot_discard">Elvetés</string>
+    <string name="screenshot_reset_crop">Visszaállítás</string>
+    <string name="screenshot_crop_hint">Húzd a felső és az alsó vonalat a megtartani kívánt rész kijelöléséhez</string>
+    <string name="screenshot_no_editor">Nincs képszerkesztésre alkalmas alkalmazás</string>
+    <string name="screenshot_working">Előkészítés…</string>
+</resources>

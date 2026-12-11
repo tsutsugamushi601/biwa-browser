@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="translate_language_list">
+        <item>Afrikaanca</item>
+        <item>Arnavutça</item>
+        <item>Arapça</item>
+        <item>Azerice</item>
+        <item>Baskça</item>
+        <item>Bengalce</item>
+        <item>Belarusça</item>
+        <item>Bulgarca</item>
+        <item>Katalanca</item>
+        <item>Basitleştirilmiş Çince</item>
+        <item>Geleneksel Çince</item>
+        <item>Hırvatça</item>
+        <item>Çekçe</item>
+        <item>Danca</item>
+        <item>Felemenkçe</item>
+        <item>İngilizce</item>
+        <item>Esperanto</item>
+        <item>Estonca</item>
+        <item>Filipince</item>
+        <item>Fince</item>
+        <item>Fransızca</item>
+        <item>Galiçyaca</item>
+        <item>Gürcüce</item>
+        <item>Almanca</item>
+        <item>Yunanca</item>
+        <item>Guceratça</item>
+        <item>Haiti Kreyolu</item>
+        <item>İbranice</item>
+        <item>Hintçe</item>
+        <item>Macarca</item>
+        <item>İzlandaca</item>
+        <item>Endonezce</item>
+        <item>İrlandaca</item>
+        <item>İtalyanca</item>
+        <item>Japonca</item>
+        <item>Kannadaca</item>
+        <item>Korece</item>
+        <item>Latince</item>
+        <item>Letonca</item>
+        <item>Litvanca</item>
+        <item>Makedonca</item>
+        <item>Malayca</item>
+        <item>Maltaca</item>
+        <item>Norveççe</item>
+        <item>Farsça</item>
+        <item>Lehçe</item>
+        <item>Portekizce</item>
+        <item>Rumence</item>
+        <item>Rusça</item>
+        <item>Sırpça</item>
+        <item>Slovakça</item>
+        <item>Slovence</item>
+        <item>İspanyolca</item>
+        <item>Svahili</item>
+        <item>İsveççe</item>
+        <item>Tamilce</item>
+        <item>Teluguca</item>
+        <item>Tayca</item>
+        <item>Türkçe</item>
+        <item>Ukraynaca</item>
+        <item>Urduca</item>
+        <item>Vietnamca</item>
+        <item>Galce</item>
+        <item>Yidiş</item>
+    </string-array>
+</resources>

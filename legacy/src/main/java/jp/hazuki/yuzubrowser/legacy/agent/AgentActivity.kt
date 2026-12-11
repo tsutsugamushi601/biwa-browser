@@ -387,7 +387,7 @@ class AgentActivity : ThemeActivity() {
     private fun renderStatus(step: String?) {
         statusView.text = buildString {
             append(pinnedLine)
-            if (step != null) append("　").append(step)
+            if (step != null) append("  ").append(step)
             sampleNote?.let { append('\n').append(it) }
         }
     }
@@ -402,8 +402,8 @@ class AgentActivity : ThemeActivity() {
     private fun showStep(s: AgentStepResult) {
         if (s.stepIndex > 0u) renderStatus(getString(R.string.agent_step_status, s.stepIndex.toInt(), s.maxSteps.toInt()))
         when (s.status) {
-            "execute" -> log("${s.stepIndex}. ${s.description}" + if (s.approvedRisk != null) "（確認済み）" else "")
-            "blocked" -> log("${s.stepIndex}. ⛔ ${s.description.ifEmpty { "—" }}：${s.message}")
+            "execute" -> log("${s.stepIndex}. " + if (s.approvedRisk != null) getString(R.string.agent_step_confirmed, s.description) else s.description)
+            "blocked" -> log("${s.stepIndex}. ⛔ ${s.description.ifEmpty { "—" }}: ${s.message}")
             "finished" -> log("✔ ${s.message.lines().first().take(80)}")
             else -> log("■ ${s.message}")
         }
@@ -423,16 +423,16 @@ class AgentActivity : ThemeActivity() {
                 // Rust でも確かめているが、ここでも Web 以外は開かない
                 if (!isWeb(url)) return false to getString(R.string.agent_only_web)
                 web.loadUrl(url)
-                true to "開きました"
+                true to getString(R.string.agent_res_opened)
             }
             "back" -> if (web.canGoBack()) {
                 web.goBack()
-                true to "戻りました"
+                true to getString(R.string.agent_res_went_back)
             } else {
-                false to "戻れるページがありません"
+                false to getString(R.string.agent_res_no_back)
             }
             "call_tool" -> callTool(s.toolName.orEmpty(), s.toolArgsJson ?: "{}")
-            else -> false to "知らない操作です"
+            else -> false to getString(R.string.agent_res_unknown_op)
         }
     }
 
@@ -440,24 +440,48 @@ class AgentActivity : ThemeActivity() {
         val args = try {
             JSONObject(argsJson)
         } catch (e: JSONException) {
-            return false to "引数が読めません"
+            return false to getString(R.string.agent_res_bad_args)
         }
         val started = command(JSONObject().put("op", "tool").put("name", name).put("args", args))?.let(::parse)
             ?: return false to getString(R.string.agent_unreadable_page)
         val token = started.optString("token")
-        if (token.isEmpty()) return started.optBoolean("ok") to started.optString("msg")
+        if (token.isEmpty()) return started.optBoolean("ok") to resultText(started)
         // ページの機能は Promise で返るので、終わるまで少しずつ見に行く
         repeat(TOOL_POLLS) {
             delay(300)
             val r = command(JSONObject().put("op", "tool_result").put("token", token))?.let(::parse)
-            if (r != null && !r.optBoolean("pending")) return r.optBoolean("ok") to r.optString("msg").ifEmpty { "完了しました" }
+            if (r != null && !r.optBoolean("pending")) return r.optBoolean("ok") to resultText(r).ifEmpty { getString(R.string.agent_res_done) }
         }
-        return false to "ページの機能から返事がありませんでした"
+        return false to getString(R.string.agent_res_tool_no_reply)
     }
 
     private suspend fun js(cmd: JSONObject): Pair<Boolean, String> {
         val r = command(cmd)?.let(::parse) ?: return false to getString(R.string.agent_unreadable_page)
-        return r.optBoolean("ok") to r.optString("msg")
+        return r.optBoolean("ok") to resultText(r)
+    }
+
+    /**
+     * agent.js・webmcp_shim.js の返事を、端末の言語の文にする。
+     * 返事は決まった記号（code）と差し込む値（arg）。ページの機能が返した文（msg）はそのまま使う。
+     */
+    private fun resultText(r: JSONObject): String {
+        val arg = r.optString("arg")
+        return when (r.optString("code")) {
+            "scrolled" -> getString(R.string.agent_res_scrolled)
+            "form_sent" -> getString(R.string.agent_res_form_sent, arg)
+            "no_tools" -> getString(R.string.agent_res_no_tools)
+            "tool_missing" -> getString(R.string.agent_res_tool_missing, arg)
+            "element_missing" -> getString(R.string.agent_res_element_missing, arg)
+            "clicked" -> getString(R.string.agent_res_clicked)
+            "typed" -> getString(R.string.agent_res_typed)
+            "typed_enter" -> getString(R.string.agent_res_typed_enter)
+            "not_select" -> getString(R.string.agent_res_not_select)
+            "option_missing" -> getString(R.string.agent_res_option_missing, arg)
+            "selected" -> getString(R.string.agent_res_selected, arg)
+            "unknown_op" -> getString(R.string.agent_res_unknown_op)
+            "page_error" -> getString(R.string.agent_res_page_error, arg)
+            else -> r.optString("msg")
+        }
     }
 
     private fun parse(json: String): JSONObject? = try {

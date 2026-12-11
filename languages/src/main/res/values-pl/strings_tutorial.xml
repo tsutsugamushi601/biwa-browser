@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_guide">Jak używać</string>
+    <string name="guide_title">Jak używać i układ ekranu</string>
+    <string name="guide_summary">Zobacz krótki lub pełny przewodnik albo wybierz układ ekranu ponownie</string>
+    <string name="welcome_title">Witamy w Biwa</string>
+    <string name="welcome_message">Chcesz najpierw zobaczyć krótki przewodnik?\n\nKrótki przewodnik zajmuje około minuty, a pełny około trzech. Potem wybierzesz układ ekranu.\n\nMożesz go otworzyć później w menu (Jak używać) lub w Ustawienia → Jak używać i układ ekranu.</string>
+    <string name="welcome_skip_tutorial">Pomiń przewodnik</string>
+    <string name="tutorial_simple">Krótki przewodnik</string>
+    <string name="tutorial_detailed">Pełny przewodnik</string>
+    <string name="tutorial_next">Dalej</string>
+    <string name="tutorial_finish">Gotowe</string>
+    <string name="tutorial_close">Zamknij</string>
+    <string name="tutorial_page">%1$d / %2$d</string>
+    <string name="layout_choose_title">Wybierz układ ekranu</string>
+    <string name="layout_current_mark"> (obecny)</string>
+    <string name="layout_applied">Przełączono na \"%s\"</string>
+    <string name="layout_qc_name">Szybkie sterowanie (zalecane)</string>
+    <string name="layout_qc_desc">Przesuń palec od lewej lub prawej krawędzi ekranu, aby otworzyć dwa pierścienie częstych akcji. Przewracaj strony, aby cofać i przechodzić dalej. Dolny pasek nadal działa.</string>
+    <string name="layout_simple_name">Super prosty</string>
+    <string name="layout_simple_desc">Tylko naciskanie przycisków. Bez przewracania stron i gestów, więc najtrudniej o przypadkowe dotknięcie.</string>
+    <string name="layout_gesture_name">Głównie gesty</string>
+    <string name="layout_gesture_desc">Przewracaj strony, aby cofać i przechodzić dalej, stuknij dwukrotnie i muśnij, aby skoczyć na górę lub dół strony albo do sąsiedniej karty, oraz muśnij przycisk kart na dolnym pasku w czterech kierunkach.</string>
+    <string name="layout_one_hand_name">Obsługa jedną ręką</string>
+    <string name="layout_one_hand_desc">Tylko to, do czego sięgnie jedna ręka: dolny pasek i szybkie sterowanie na krawędzi ekranu.</string>
+    <string name="layout_ai_name">Funkcje AI (eksperymentalne)</string>
+    <string name="layout_ai_desc">Używaj AI do podsumowywania, tłumaczenia i wyjaśniania stron lub zapisywania w zewnętrznych narzędziach za pomocą przycisków i pierścieni na krawędzi. Funkcje AI są wciąż eksperymentalne. Wybór tego układu uruchamia przewodnik po AI.</string>
+    <string name="ai_guide_item">Jak używać AI</string>
+    <string name="ai_guide_item_summary">Funkcja eksperymentalna. Co potrafi AI, jak je połączyć i jak dba o bezpieczeństwo</string>
+    <string-array name="tutorial_simple_titles">
+        <item>Witamy w Biwa</item>
+        <item>Pasek przycisków i menu</item>
+        <item>Przewracaj strony, aby cofać i iść dalej</item>
+        <item>Karty</item>
+        <item>Wróć do tego w każdej chwili</item>
+    </string-array>
+    <string-array name="tutorial_simple_bodies">
+        <item>Biwa blokuje reklamy i elementy śledzące, dzięki czemu strony ładują się lekko i szybko.\n\nTen przewodnik pokazuje tylko to, czego używasz na co dzień.</item>
+        <item>Na dole ekranu (w niektórych układach na górze) znajduje się pasek z przyciskami.\n\n• Stuknij pole adresu, aby wyszukać lub wpisać adres strony\n• Menu ⋮ otwiera zakładki, historię, listę do przeczytania później, ustawienia i inne opcje</item>
+        <item>Możesz przewracać strony jak kartki w książce.\n\n• Przesuń od lewej do prawej, aby wrócić\n• Przesuń od prawej do lewej, aby przejść dalej\n\nCofnięcie z pierwszej strony zamyka kartę.</item>
+        <item>Trzymaj kilka stron otwartych jednocześnie jako karty.\n\n• Stuknij przycisk z liczbą kart, aby otworzyć listę kart\n• Stuknij kartę, aby się przełączyć, lub przesuń ją w bok, aby zamknąć\n• Przypadkowo zamkniętą kartę przywrócisz z opcji Ostatnio zamknięte karty w menu</item>
+        <item>Otwórz ten przewodnik w dowolnym momencie z menu (Jak używać) lub w Ustawienia → Jak używać i układ ekranu.\n\nMożesz tam też dowolnie często zmieniać układ ekranu (szybkie sterowanie, super prosty, głównie gesty i inne).</item>
+    </string-array>
+    <string-array name="tutorial_detailed_titles">
+        <item>Witamy w Biwa</item>
+        <item>Pasek przycisków i menu</item>
+        <item>Przewracaj strony, aby cofać i iść dalej</item>
+        <item>Szybkie sterowanie</item>
+        <item>Gesty</item>
+        <item>Karty</item>
+        <item>Tryb czytania i do przeczytania później</item>
+        <item>Blokowanie reklam</item>
+        <item>Gdy coś pójdzie nie tak</item>
+    </string-array>
+    <string-array name="tutorial_detailed_bodies">
+        <item>Biwa blokuje reklamy i elementy śledzące, dzięki czemu strony działają lekko i szybko, a sterowanie możesz dopasować do siebie.\n\nTen przewodnik omawia wszystkie funkcje. Możesz go zamknąć w dowolnej chwili.</item>
+        <item>Na dole ekranu (w niektórych układach na górze) znajduje się pasek z przyciskami.\n\n• Stuknij pole adresu, aby wyszukać lub wpisać adres strony\n• Menu ⋮ otwiera zakładki, historię, listę do przeczytania później, ustawienia i inne opcje\n• Zawartość menu zmienisz w Ustawienia → Ustawienia obsługi</item>
+        <item>Możesz przewracać strony jak kartki w książce.\n\n• Przesuń od lewej do prawej, aby wrócić\n• Przesuń od prawej do lewej, aby przejść dalej\n\nCofnięcie z pierwszej strony zamyka kartę.</item>
+        <item>W układzie szybkiego sterowania przesuń palec od lewej lub prawej krawędzi, aby otworzyć pierścień akcji. Nie odrywaj palca, przesuń go na wybraną akcję i puść, aby ją uruchomić.\n\nZalecana kolejność:\n• Pierścień wewnętrzny: góra strony, znajdź na stronie, odśwież, zamknij kartę, dół strony\n• Pierścień zewnętrzny: lista kart, tryb czytania, udostępnij, przywróć zamkniętą kartę, nowa karta\n\nCofania i przechodzenia dalej nie ma w pierścieniach. Zamiast tego przewracaj stronę.\n\nJeśli puścisz palec bez wybrania niczego, nic się nie stanie.</item>
+        <item>W układzie głównie gesty sterujesz przeglądarką za pomocą ruchów palca.\n\n• Stuknij stronę szybko dwa razy i muśnij przy drugim stuknięciu: w górę – góra strony, w dół – dół strony, w lewo lub prawo – sąsiednia karta\n• Muśnij przycisk kart na dolnym pasku: w górę – nowa karta, w dół – zamknij kartę, w lewo lub prawo – sąsiednia karta (przytrzymaj, aby zobaczyć ostatnio zamknięte karty)\n\nZmienisz te ustawienia w Ustawienia → Ustawienia obsługi.</item>
+        <item>Trzymaj kilka stron otwartych jednocześnie jako karty.\n\n• Stuknij przycisk z liczbą kart, aby otworzyć listę kart\n• Stuknij kartę, aby się przełączyć, lub przesuń ją w bok, aby zamknąć\n• Przypadkowo zamkniętą kartę przywrócisz z opcji Ostatnio zamknięte karty w menu</item>
+        <item>• Tryb czytania pokazuje sam tekst artykułu dużą, czytelną czcionką\n• Przeczytaj później zapisuje stronę w telefonie, aby można było ją czytać offline\n\nObie funkcje znajdziesz w menu.</item>
+        <item>Reklamy i elementy śledzące są blokowane od samego początku, więc strony działają lżej i zużywają mniej danych.\n\nJeśli jakaś strona wyświetla się niepoprawnie, możesz wyłączyć blokowanie tylko dla niej w Ustawienia → Ustawienia przeglądarki → Ustawienia blokowania reklam.</item>
+        <item>Pogubiłeś się w sterowaniu? Wybierz układ ponownie w Jak używać i układ ekranu, aby przywrócić jego pierwotny wygląd.\n\nTen przewodnik otworzysz w każdej chwili z opcji Jak używać w menu.</item>
+    </string-array>
+    <string-array name="tutorial_ai_titles">
+        <item>Co potrafi AI (eksperymentalne)</item>
+        <item>Menu AI</item>
+        <item>Gdzie łączy się AI</item>
+        <item>Sprawdzenie przed wysłaniem</item>
+        <item>Dostosuj za pomocą AI</item>
+        <item>Zewnętrzne narzędzia</item>
+        <item>Szukaj w zapisanych stronach</item>
+        <item>Gdy coś pójdzie nie tak</item>
+    </string-array>
+    <string-array name="tutorial_ai_bodies">
+        <item>AI może podsumować czytaną stronę, przetłumaczyć obcojęzyczny tekst lub wyjaśnić trudne zdania.\n\nPrzycisk z gwiazdką na dolnym pasku to przycisk AI. Pierścienie na krawędzi również zawierają akcje AI.\n\nUwaga: funkcje AI są wciąż eksperymentalne. Odpowiedzi AI mogą być błędne, więc ważne informacje sprawdzaj na oryginalnej stronie. Sposób działania i wygląd mogą się jeszcze zmienić.</item>
+        <item>Stuknij przycisk AI, aby otworzyć menu AI.\n\n• Podsumowanie: trzy do pięciu kluczowych punktów ze strony lub zaznaczonego tekstu\n• Wyjaśnij zaznaczenie: co oznacza trudne zdanie\n• Przetłumacz: przetłumacz obcojęzyczną stronę lub tekst\n• Porównaj otwarte karty: tabela różnic między stronami\n\nKażda akcja ma nieco inną ikonę; gwiazdka w rogu oznacza AI.</item>
+        <item>Aby korzystać z AI, wybierz miejsce połączenia.\n\n• AI w chmurze: użyj własnego klucza API\n• Serwer w sieci domowej: na przykład AI działające na Twoim komputerze\n• Wypróbuj na przykładzie: nic nigdzie nie wysyła\n\nZmienisz to później w Ustawienia → AI i narzędzia.</item>
+        <item>Do AI wysyłany jest wyłącznie tekst strony potrzebny do danej akcji. Klucze są przechowywane w telefonie w formie zaszyfrowanej.\n\nWażne akcje, takie jak wysyłanie kilku kart czy zapisywanie w zewnętrznym narzędziu, najpierw pokazują, co zostanie wysłane, i proszą o potwierdzenie.</item>
+        <item>W menu AI opcja Dostosuj za pomocą AI pozwala poprosić słowami, np. \"tłumacz po przytrzymaniu przycisku AI\", a AI przygotuje projekt zmian przycisków i gestów.\n\nNajpierw widzisz i potwierdzasz zmiany, a w dowolnej chwili możesz je cofnąć.</item>
+        <item>Połącz zewnętrzne narzędzia (MCP), aby np. zapisywać czytaną stronę w notatkach na komputerze.\n\nKażde wysłanie danych na zewnątrz wymaga potwierdzenia. Skonfiguruj to w Ustawienia → AI i narzędzia.</item>
+        <item>Przeszukuj strony zapisane funkcją Przeczytaj później wyłącznie na telefonie. Nic nie jest wysyłane do internetu.\n\nOtwórz tę funkcję z opcji Szukaj w zapisanych stronach w menu AI.</item>
+        <item>Ustawienia AI się pomieszały? Ustawienia → AI i narzędzia → Resetuj ustawienia AI przywróci je do stanu początkowego.\n\nTen przewodnik otworzysz w dowolnej chwili w Ustawienia → AI i narzędzia → Jak używać AI.</item>
+    </string-array>
+</resources>

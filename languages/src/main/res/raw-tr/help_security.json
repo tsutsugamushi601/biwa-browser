@@ -1,0 +1,23 @@
+{
+  "title": "Güvenlik ayarları",
+  "content_access": "İçeriğe erişime izin ver",
+  "content_access_info": "content:// ile başlayan URL'lere erişime izin verir",
+  "local_file": "Yerel dosya erişim ayarları",
+  "local_file_info_info": "file:// ile başlayan URL'lere erişime izin verir",
+  "local_file_info_disable": "Devre dışı",
+  "local_file_info_disable_info": "Erişim tamamen yasaklanır.",
+  "local_file_info_sandbox": "Korumalı alanda etkinleştir",
+  "local_file_info_sandbox_info": "Yalnızca harici depolamada ve /data/data/org.biwa.browser/app_public_html içinde erişime izin verir.",
+  "local_file_info_enable": "Etkin",
+  "local_file_info_enable_info": "Erişilebilir tüm yollara erişime izin verir.",
+  "insecure": "Https'de güvensiz içerik ayarları",
+  "insecure_info_info": "https sayfasında http üzerindeki betiklerin ve resimlerin vb. yüklenmesine izin verir",
+  "insecure_info_never": "Asla izin verme",
+  "insecure_info_never_info": "Yüklenmez",
+  "insecure_info_compatibility": "Uyumluluk",
+  "insecure_info_compatibility_info": "Yüklenip yüklenmeyeceğine otomatik karar verir<br>Bu karar WebView/Chrome güncellemesine göre değişebilir",
+  "insecure_info_allow": "Her zaman izin ver",
+  "insecure_info_allow_info": "Tüm içerikleri yükler",
+  "security_warn": "Güvenlik uyarılarını göster",
+  "security_warn_info": "SSL sertifikasında bir sorun varsa uyarı gösterir ve yüklemeye devam edilip edilmeyeceğini sorar.<br>Devre dışıysa yükleme otomatik olarak iptal edilir."
+}

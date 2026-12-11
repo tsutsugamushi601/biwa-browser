@@ -1,0 +1,23 @@
+{
+  "title": "Segurtasun-ezarpenak",
+  "content_access": "Baimendu edukirako sarbidea",
+  "content_access_info": "Baimendu content:// bidez hasten diren URLetarako sarbidea",
+  "local_file": "Fitxategi lokalerako sarbide-ezarpenak",
+  "local_file_info_info": "Baimendu file:// bidez hasten diren URLetarako sarbidea",
+  "local_file_info_disable": "Desgaitu",
+  "local_file_info_disable_info": "Sarbidea erabat debekatuta dago.",
+  "local_file_info_sandbox": "Gaitu sandboxean",
+  "local_file_info_sandbox_info": "Baimendu sarbidea kanpoko biltegiratzean eta /data/data/org.biwa.browser/app_public_html kokalekuan soilik.",
+  "local_file_info_enable": "Gaitu",
+  "local_file_info_enable_info": "Baimendu sarbidea eskuragarri dauden bide-izen guztietara.",
+  "insecure": "Eduki ez-seguruaren ezarpenak https-an",
+  "insecure_info_info": "https orri batean http bidezko scriptak, irudiak eta abar kargatzea baimentzen du",
+  "insecure_info_never": "Ez baimendu inoiz",
+  "insecure_info_never_info": "Ez du kargatzen",
+  "insecure_info_compatibility": "Bateragarritasuna",
+  "insecure_info_compatibility_info": "Erabaki automatikoki kargatu ala ez<br>Baliteke irizpidea aldatzea WebView/Chrome eguneratzearen arabera",
+  "insecure_info_allow": "Baimendu beti",
+  "insecure_info_allow_info": "Kargatu eduki guztiak",
+  "security_warn": "Erakutsi segurtasun-abisuak",
+  "security_warn_info": "Bistaratu abisu bat SSL ziurtagiriarekin arazoren bat badago eta berretsi kargatzen jarraitu ala ez.<br>Baliogabea bada, kargatzea automatikoki bertan behera uzten da."
+}

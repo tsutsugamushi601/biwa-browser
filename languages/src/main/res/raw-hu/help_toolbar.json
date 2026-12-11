@@ -1,0 +1,18 @@
+{
+  "title": "Eszköztár beállításai",
+  "snap": "Eszköztár illesztése",
+  "snap_info": "A görgetés végén, ha az eszköztár csak részben látható, a legközelebbi szélhez ugrik és görgetődik.<br>Például, ha az eszköztár alsó 25%-a látszik csak, akkor teljesen eltűnik a képernyőről. Ellenkező esetben, ha az alsó 75%-a látható, akkor teljesen megjelenik.",
+  "alpha_bottom": "Alsó eszköztár átlátszósága",
+  "alpha_bottom_info": "Az átlátszóságot 0 és 255 között állíthatod be",
+  "common": "Általános sávbeállítások",
+  "common_info_positioning": "Elhelyezési prioritás",
+  "common_info_positioning_info": "Minél kisebb a szám, annál magasabb a prioritás",
+  "common_info_size": "Méret",
+  "common_info_size_info": "Függőleges méret",
+  "specific": "Lapsor-specifikus beállítások",
+  "specific_info_type": "Lap típusa",
+  "specific_info_scrollable": "Görgethető",
+  "specific_info_full": "Teljes",
+  "specific_info_tab_size": "Lap mérete",
+  "specific_info_tab_width": "Lap szélessége"
+}

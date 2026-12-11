@@ -1,0 +1,18 @@
+{
+  "title": "Configurações de barra de ferramentas",
+  "snap": "Barra de ferramentas de pressão",
+  "snap_info": "Ao terminar de rolar a página, se a barra de ferramentas estiver apenas parcialmente visível, a rolagem continuará automaticamente até a borda mais próxima para abri-la ou fechá-la.<br>Por exemplo, se apenas 25% da parte inferior da barra de ferramentas estiver visível, ela será recolhida completamente para fora da tela. Por outro lado, se 75% da parte inferior estiver visível, ela será exibida por completo.",
+  "alpha_bottom": "Canal alfa da barra inferior",
+  "alpha_bottom_info": "Você pode definir a transparência de 0 a 255",
+  "common": "Configurações comuns da barra",
+  "common_info_positioning": "Prioridade de posicionamento",
+  "common_info_positioning_info": "Quanto menor o número, maior a prioridade",
+  "common_info_size": "Tamanho",
+  "common_info_size_info": "Tamanho vertical",
+  "specific": "Configurações específicas da barra da guia",
+  "specific_info_type": "Tipo de guia",
+  "specific_info_scrollable": "Rolável",
+  "specific_info_full": "Completa",
+  "specific_info_tab_size": "Tamanho da guia",
+  "specific_info_tab_width": "Largura da guia"
+}

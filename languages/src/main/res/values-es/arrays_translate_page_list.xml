@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="translate_language_list">
+        <item>Afrikáans</item>
+        <item>Albanés</item>
+        <item>Árabe</item>
+        <item>Azerbaiyano</item>
+        <item>Euskera</item>
+        <item>Bengalí</item>
+        <item>Bielorruso</item>
+        <item>Búlgaro</item>
+        <item>Catalán</item>
+        <item>Chino simplificado</item>
+        <item>Chino tradicional</item>
+        <item>Croata</item>
+        <item>Checo</item>
+        <item>Danés</item>
+        <item>Neerlandés</item>
+        <item>Inglés</item>
+        <item>Esperanto</item>
+        <item>Estonio</item>
+        <item>Filipino</item>
+        <item>Finés</item>
+        <item>Francés</item>
+        <item>Gallego</item>
+        <item>Georgiano</item>
+        <item>Alemán</item>
+        <item>Griego</item>
+        <item>Guyaratí</item>
+        <item>Criollo haitiano</item>
+        <item>Hebreo</item>
+        <item>Hindi</item>
+        <item>Húngaro</item>
+        <item>Islandés</item>
+        <item>Indonesio</item>
+        <item>Irlandés</item>
+        <item>Italiano</item>
+        <item>Japonés</item>
+        <item>Canarés</item>
+        <item>Coreano</item>
+        <item>Latín</item>
+        <item>Letón</item>
+        <item>Lituano</item>
+        <item>Macedonio</item>
+        <item>Malayo</item>
+        <item>Maltés</item>
+        <item>Noruego</item>
+        <item>Persa</item>
+        <item>Polaco</item>
+        <item>Portugués</item>
+        <item>Rumano</item>
+        <item>Ruso</item>
+        <item>Serbio</item>
+        <item>Eslovaco</item>
+        <item>Esloveno</item>
+        <item>Español</item>
+        <item>Suajili</item>
+        <item>Sueco</item>
+        <item>Tamil</item>
+        <item>Telugu</item>
+        <item>Tailandés</item>
+        <item>Turco</item>
+        <item>Ucraniano</item>
+        <item>Urdu</item>
+        <item>Vietnamita</item>
+        <item>Galés</item>
+        <item>Yidis</item>
+    </string-array>
+</resources>

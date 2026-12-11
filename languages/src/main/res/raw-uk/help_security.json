@@ -1,0 +1,23 @@
+{
+  "title": "Параметри захисту",
+  "content_access": "Дозволити доступ до контенту",
+  "content_access_info": "Дозволити доступ до URL, що починаються з content://",
+  "local_file": "Доступ до локальних файлів",
+  "local_file_info_info": "Дозволити доступ до URL, що починаються з file://",
+  "local_file_info_disable": "Вимкнути",
+  "local_file_info_disable_info": "Доступ повністю заборонено.",
+  "local_file_info_sandbox": "Увімкнути в пісочниці",
+  "local_file_info_sandbox_info": "Дозволити доступ лише в межах зовнішнього сховища та /data/data/org.biwa.browser/app_public_html.",
+  "local_file_info_enable": "Увімкнути",
+  "local_file_info_enable_info": "Дозволити доступ до всіх доступних шляхів.",
+  "insecure": "Налаштування незабезпеченого вмісту на https",
+  "insecure_info_info": "Дозволяє завантажувати скрипти, зображення тощо з http на https-сторінках",
+  "insecure_info_never": "Ніколи не дозволяти",
+  "insecure_info_never_info": "Не завантажувати",
+  "insecure_info_compatibility": "Сумісність",
+  "insecure_info_compatibility_info": "Визначати автоматично, чи завантажувати<br>Рішення може змінюватися залежно від оновлень WebView/Chrome",
+  "insecure_info_allow": "Завжди дозволяти",
+  "insecure_info_allow_info": "Завантажувати весь вміст",
+  "security_warn": "Показувати попередження безпеки",
+  "security_warn_info": "Показувати попередження, якщо є проблема із сертифікатом SSL, і запитувати, чи продовжувати завантаження.<br>Якщо вимкнено, завантаження скасовується автоматично."
+}
