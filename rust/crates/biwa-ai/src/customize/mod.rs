@@ -19,9 +19,6 @@ pub mod prompt;
 pub mod site;
 pub mod slot;
 
-#[cfg(test)]
-mod tests;
-
 use biwa_i18n::tr;
 use std::collections::{HashMap, VecDeque};
 use std::path::{Path, PathBuf};

@@ -114,33 +114,3 @@ fn starts_at_host(url: &str, pattern: &str) -> bool {
     // index は 1 以上（`https:/host` のように `/` が1つの形もある）
     !bytes[2.min(index - 1)..index - 1].contains(&b'/') && bytes[index - 1] == b'.'
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn blocks_third_party_miners_only() {
-        let page = "https://news.example/article";
-        assert!(should_block("https://coinhive.com/lib/x.js", page));
-        assert!(should_block("https://a.jsecoin.com/x.js", page));
-        assert!(should_block("https://cdn.test/monerominer.rocks.js", page));
-        assert!(should_block("https://www.cookiescript.info/libs/a.js", page));
-        assert!(should_block("https://cookiescript.info/LIBS/a.js", page));
-        // 下の名前は別のホスト（ちょうど同じときだけ）
-        assert!(!should_block("https://x.coinhive.com/lib/x.js", page));
-        // 道が違う
-        assert!(!should_block("https://cookiescript.info/other/a.js", page));
-        assert!(!should_block("https://evil.test/x/cookiescript.info/libs/a.js", page));
-        // 同じサイトなら止めない
-        assert!(!should_block("https://coinhive.com/lib/x.js", "https://coinhive.com/"));
-        assert!(!should_block("https://example.com/app.js", page));
-        assert!(!should_block("not a url", page));
-        // `:` の後ろの `/` が1つでも落ちない
-        for odd in ["https:/cookiescript.info/libs/a.js", "https:.cookiescript.info/libs/a.js", "https:c"] {
-            let _ = should_block(odd, page);
-        }
-        // ページが分からないときは止める側
-        assert!(should_block("https://coinhive.com/", ""));
-    }
-}

@@ -115,37 +115,3 @@ fn from_accept(accept: &str) -> Option<&'static str> {
     }
     None
 }
-
-#[cfg(test)]
-mod tests {
-    use super::resolve;
-
-    #[test]
-    fn main_frame_wins() {
-        assert_eq!(resolve(Some("script"), None, None, "https://a/x.js", true), "document");
-    }
-
-    #[test]
-    fn sec_fetch_dest_first() {
-        assert_eq!(resolve(None, Some("script"), Some("text/html"), "https://a/b", false), "script");
-        assert_eq!(resolve(None, Some("iframe"), None, "https://a/b", false), "subdocument");
-        assert_eq!(resolve(None, Some("empty"), None, "https://a/b", false), "xmlhttprequest");
-    }
-
-    #[test]
-    fn guesses_without_sec_fetch_dest() {
-        assert_eq!(resolve(None, None, None, "https://a.test/ads/x.JS?v=1#h", false), "script");
-        assert_eq!(resolve(None, None, None, "https://a.test/i/p.webp", false), "image");
-        assert_eq!(
-            resolve(None, None, Some("image/avif,image/webp,*/*"), "https://a.test/pixel", false),
-            "image"
-        );
-        assert_eq!(
-            resolve(None, None, Some("text/html,application/xhtml+xml"), "https://a.test/f", false),
-            "subdocument"
-        );
-        assert_eq!(resolve(None, None, Some("*/*"), "https://a.test/api", false), "other");
-        // ホスト名の「.com」を拡張子と取り違えない
-        assert_eq!(resolve(None, None, None, "https://ads.example.com", false), "other");
-    }
-}

@@ -50,13 +50,6 @@ object Versions {
     const val okio = "3.18.2"
     const val kotlin = "2.4.21"  // Hilt 2.61 が読める Kotlin メタデータは 2.4 まで
     const val kotlin_coroutines = "1.11.0"
-    const val junit = "4.13.2"
-    const val assertk = "0.28.1"
-    const val espresso = "3.7.0"
-    const val testCore = "1.7.0"
-    const val runner = "1.3.0"  // androidx.test.ext:junit
-    const val testRunner = "1.7.0"
-    const val mockito = "5.25.0"
     const val webkit = "1.18.0"
     const val media3 = "1.11.1"
     const val work = "2.12.0"
@@ -103,44 +96,23 @@ object Libs {
     const val kotlin_coroutines_android = "org.jetbrains.kotlinx:kotlinx-coroutines-android:${Versions.kotlin_coroutines}"
 
 
-    //Test
-    const val junit = "junit:junit:${Versions.junit}"
-    const val espressoCore = "androidx.test.espresso:espresso-core:${Versions.espresso}"
-    const val androidTestCore = "androidx.test:core:${Versions.testCore}"
-    const val androidRunner = "androidx.test.ext:junit:${Versions.runner}"
-    const val androidTestRunner = "androidx.test:runner:${Versions.testRunner}"
-    const val assertk = "com.willowtreeapps.assertk:assertk-jvm:${Versions.assertk}"
-    const val mockito = "org.mockito:mockito-core:${Versions.mockito}"
 
     //Other
     const val okhttp = "com.squareup.okhttp3:okhttp:${Versions.okhttp}"
-    const val mockwebserver = "com.squareup.okhttp3:mockwebserver:${Versions.okhttp}"
     // Rust コアとの「まとまったデータ」の受け渡し（rust の flatbuffers・flatc と同じ版。作ったコードは core-rust の org.biwa.core.fb）
     const val flatbuffers = "com.google.flatbuffers:flatbuffers-java:${Versions.flatbuffers}"
     const val tink = "com.google.crypto.tink:tink-android:${Versions.tink}"
     const val datastorePreferences = "androidx.datastore:datastore-preferences:${Versions.datastore}"
 }
 
-/** 速さの測定と起動の下ごしらえ（:benchmark）用 */
+/** 起動の下ごしらえ（Baseline Profile）用 */
 object Bench {
-    const val macro = "androidx.benchmark:benchmark-macro-junit4:${Versions.benchmark}"
     const val profileinstaller = "androidx.profileinstaller:profileinstaller:${Versions.profileinstaller}"
-    const val extJunit = "androidx.test.ext:junit:1.3.0"
-    const val uiautomator = "androidx.test.uiautomator:uiautomator:2.3.0"
-}
-
-/** 実機テスト（app/src/androidTest/java/org/biwa/devicetest）用 */
-object DeviceTest {
-    const val runner = "androidx.test:runner:1.6.2"
-    const val rules = "androidx.test:rules:1.6.1"
-    const val core = "androidx.test:core:1.6.1"
-    const val extJunit = "androidx.test.ext:junit:1.2.1"
-    const val uiautomator = "androidx.test.uiautomator:uiautomator:2.3.0"
 }
 
 object BuildPlugins {
     const val kotlin_plugin = "org.jetbrains.kotlin:kotlin-gradle-plugin:${Versions.kotlin}"
-    // 起動の下ごしらえ（Baseline Profile・Startup Profile）を :benchmark で作って app に入れる
+    // 起動の下ごしらえ（Baseline Profile・Startup Profile）を app に入れる
     const val baselineprofile_plugin = "androidx.benchmark:benchmark-baseline-profile-gradle-plugin:${Versions.benchmark}"
 }
 

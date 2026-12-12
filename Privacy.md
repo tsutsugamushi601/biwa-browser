@@ -3,7 +3,7 @@
 ## 集めないもの
 
 Biwa Browser の開発者は、利用者の情報・使い方・クラッシュの記録を集めない。
-解析・クラッシュ報告・広告の部品（Firebase・Google Analytics・Crashlytics・Google Play 開発者サービスなど）は入っておらず、CI で毎回それを確かめている。
+解析・クラッシュ報告・広告の部品（Firebase・Google Analytics・Crashlytics・Google Play 開発者サービスなど）は入っていない。
 
 ## 端末の外へ送るもの
 

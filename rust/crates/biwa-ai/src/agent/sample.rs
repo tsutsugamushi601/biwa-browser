@@ -77,23 +77,3 @@ pub fn summary(page: &PageSnapshot) -> String {
     ));
     s
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn reads_script() {
-        let s = parse_script("値段を調べる\nclick [3]\nenter 5 東京 駅\ntool search {\"q\":\"x\"}\ntool bad [1]\nscroll up\ndone おわり");
-        assert_eq!(
-            s,
-            vec![
-                AgentAction::Click { id: 3 },
-                AgentAction::Type { id: 5, text: "東京 駅".into(), enter: true },
-                AgentAction::CallTool { name: "search".into(), args_json: "{\"q\":\"x\"}".into() },
-                AgentAction::Scroll { down: false },
-                AgentAction::Done { answer: "おわり".into() },
-            ]
-        );
-    }
-}

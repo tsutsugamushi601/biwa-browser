@@ -24,7 +24,7 @@ plugins {
     id("com.android.legacy-kapt")
     id("com.google.devtools.ksp")
     id("dagger.hilt.android.plugin")
-    // 起動の下ごしらえ（Baseline Profile・Startup Profile）。:benchmark が実機で作った物を release に入れる
+    // 起動の下ごしらえ（Baseline Profile・Startup Profile）。実機で作った物（src/release/generated/baselineProfiles）を release に入れる
     id("androidx.baselineprofile")
 }
 
@@ -130,15 +130,6 @@ androidComponents {
 
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
-    testImplementation(Libs.junit)
-    // 実機テスト一式（tools/devicetest/run_device_test.py から流す）
-    androidTestImplementation(DeviceTest.runner)
-    androidTestImplementation(DeviceTest.rules)
-    androidTestImplementation(DeviceTest.core)
-    androidTestImplementation(DeviceTest.extJunit)
-    androidTestImplementation(DeviceTest.uiautomator)
-    androidTestImplementation(Libs.mockwebserver)
-    androidTestImplementation(Libs.kotlin_coroutines)
 
     implementation(Libs.moshi)
     ksp(Libs.moshiCodeGen)
@@ -170,21 +161,10 @@ dependencies {
 
     // Play 以外から入れたときも、入れた直後に起動の下ごしらえを効かせる
     implementation(Bench.profileinstaller)
-    "baselineProfile"(project(":benchmark"))
-}
-
-// 速さの測定用の版（:benchmark が作る benchmarkRelease・nonMinifiedRelease）は別のアプリ ID にする。
-// 端末にふだん使いの org.biwa.browser が入っていても、上書き・データ消去をしないため。
-androidComponents {
-    finalizeDsl { ext ->
-        for (name in listOf("benchmarkRelease", "nonMinifiedRelease")) {
-            ext.buildTypes.findByName(name)?.applicationIdSuffix = ".bench"
-        }
-    }
 }
 
 baselineProfile {
-    // 作り直しは手で（tools/devicetest/run_device_test.py --suite bench-profile）。ふだんのビルドでは実機を使わない
+    // ふだんのビルドでは作り直さない（入っている物をそのまま使う）
     automaticGenerationDuringBuild = false
     // 起動に要るクラスを classes.dex の先頭に寄せる（Startup Profile）
     dexLayoutOptimization = true

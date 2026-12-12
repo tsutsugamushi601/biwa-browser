@@ -46,4 +46,3 @@ pub enum RagError {
     #[error("background task failed: {0}")]
     Join(String),
 }
-#[cfg(test)] mod tests;

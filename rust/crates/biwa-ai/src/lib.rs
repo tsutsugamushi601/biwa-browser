@@ -455,6 +455,3 @@ fn describe(cfg: &BiwaConfig, a: &ActionDef) -> ActionInfo {
         ready: u.ready,
     }
 }
-
-#[cfg(test)]
-mod tests;

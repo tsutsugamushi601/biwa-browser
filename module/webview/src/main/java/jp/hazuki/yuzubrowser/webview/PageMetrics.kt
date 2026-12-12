@@ -33,7 +33,7 @@ import jp.hazuki.yuzubrowser.core.probe.BiwaProbe
  * - FCP（最初に何かが描かれるまで）と LCP（一番大きな部分が描かれるまで）を、WebView が数えた
  *   ミリ秒のまま BiwaProbe に入れる（`page.fcp` / `page.lcp`。実機テストの報告に出る）。
  * - Perfetto には「読み込み開始 → FCP」「読み込み開始 → LCP」の区間（`page.toFcp` / `page.toLcp`）を出す。
- *   起動の速さを測るモジュール（:benchmark）がこの区間の長さを読む。
+ *   起動の速さの測定でこの区間の長さを読む。
  * WebViewClient.onPageStarted は応答が来てから遅れて届くので、こちらの方が正しい。
  * - 「読み込み開始 → load」（`page.toLoad`・`page.load`）も出す。FCP の知らせは WebView の版によっては
  *   androidx 側に届かない（WebView 160 は古い名前の入口へ送り、androidx 1.18 はそれを捨てる）ため、確実に届く方も測る。

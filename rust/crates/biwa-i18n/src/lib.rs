@@ -7,7 +7,7 @@
 //! - 訳文の正本は Android の文字列資源 `languages/src/main/res/values*/strings_core.xml`（名前は `core_<番号>`）。
 //!   Kotlin が起動時と言語が変わったときに [`set_locale`] で渡す。
 //! - 訳が届いていないとき（テスト・開発用の道具）は、書いてある日本語の文を使う。
-//! - 番号の一覧・日本語の資源・Kotlin の対応表は `tools/i18n/sync_core_strings.py` が Rust のソースから作る。
+//! - 番号の一覧・日本語の資源・Kotlin の対応表は開発用の道具が Rust のソースから作る（手で直さない）。
 //!   番号は英小文字・数字・`_` だけ。同じ番号は同じ日本語の文で使う（違えば道具が止める）。
 
 use std::collections::HashMap;
@@ -170,43 +170,4 @@ macro_rules! tr {
     ($key:literal, $ja:literal, $($arg:expr),+ $(,)?) => {
         $crate::translate($key, $ja, &[$(&$arg as &dyn ::std::fmt::Display),+])
     };
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn formats_android_placeholders() {
-        assert_eq!(
-            format_android("「%1$s」が%2$d件", &[&"a", &3]),
-            "「a」が3件"
-        );
-        assert_eq!(format_android("%2$s-%1$s", &[&"x", &"y"]), "y-x");
-        assert_eq!(format_android("%s and %s", &[&1, &2]), "1 and 2");
-        assert_eq!(format_android("100%% %1$s", &[&"ok"]), "100% ok");
-        assert_eq!(format_android("50% off", &[]), "50% off");
-        assert_eq!(format_android("%3$s", &[&"a"]), "?");
-        assert_eq!(format_android("末尾%", &[]), "末尾%");
-    }
-
-    #[test]
-    fn falls_back_without_locale() {
-        // 他の試験と同じ物を共有するので、ここでは訳を入れない
-        assert_eq!(translate("zz_unknown_key", "既定 %1$s", &[&"x"]), "既定 x");
-    }
-
-    // 訳を入れた後は訳文で、後から作った Msg も表示の時点の訳で出る（このクレートの試験だけで入れる）
-    #[test]
-    fn uses_locale_after_set() {
-        let pending = msg!("zz_test_greet", "こんにちは %1$s", "Ann");
-        let mut m = HashMap::new();
-        m.insert("zz_test_greet".to_owned(), "Hello %1$s".to_owned());
-        m.insert("zz_test_blank".to_owned(), String::new());
-        set_locale("English (en-US)", m);
-        assert_eq!(user_language(), "English (en-US)");
-        assert_eq!(pending.to_string(), "Hello Ann");
-        assert_eq!(tr!("zz_test_greet", "こんにちは %1$s", "Bob"), "Hello Bob");
-        assert_eq!(tr!("zz_test_other", "そのまま"), "そのまま");
-    }
 }

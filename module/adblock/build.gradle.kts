@@ -35,10 +35,6 @@ android {
         minSdk = Build.min_sdk_version
     }
 
-    testOptions {
-        unitTests.isReturnDefaultValues = true
-    }
-
     buildFeatures {
         dataBinding = true
     }

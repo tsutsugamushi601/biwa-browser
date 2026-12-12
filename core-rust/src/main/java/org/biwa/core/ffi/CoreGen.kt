@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-// gen_core_bridge.py が作る（手で直さない）。Rust の BiwaRustCore を呼ぶ Kotlin の入口と、受け渡しの型。
+// 開発用の道具が作る（手で直さない）。Rust の BiwaRustCore を呼ぶ Kotlin の入口と、受け渡しの型。
 // 手書きの部分（呼び出しの取り消し・コールバック）は CoreRuntime.kt。
 @file:Suppress("unused", "RedundantVisibilityModifier")
 

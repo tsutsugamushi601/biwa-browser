@@ -19,7 +19,7 @@
 // ビルドの流れ:
 //   cargoNdkBuild : cargo-ndk で各 CPU 向けの libbiwa_core.so を作る（16 KB 整列は rust/.cargo/config.toml）
 // Kotlin との受け渡しは手書きの JNI（JNI_OnLoad で RegisterNatives）と FlatBuffers。
-// 決まった形の部分は rust/crates/biwa-ffi/tools/gen_core_bridge.py と gen_flatbuffers.ps1 で作り、作った物もリポジトリに入れる。
+// 決まった形の部分は開発用の道具で作り、作った物もリポジトリに入れる。
 // 必要な道具: rustup の Android ターゲット 3つ、cargo-ndk（cargo install cargo-ndk）
 
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
@@ -41,7 +41,6 @@ android {
 
     defaultConfig {
         minSdk = Build.min_sdk_version
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles("consumer-rules.pro")
     }
 
@@ -61,7 +60,7 @@ val cargoExe: String = run {
 }
 val rustRoot: Directory = rootProject.layout.projectDirectory.dir("rust")
 val rustSources: FileTree = rustRoot.asFileTree.matching {
-    include("Cargo.toml", "Cargo.lock", ".cargo/config.toml", "crates/**", "tools/**")
+    include("Cargo.toml", "Cargo.lock", ".cargo/config.toml", "crates/**")
     exclude("**/target/**")
 }
 
@@ -134,7 +133,4 @@ dependencies {
     implementation(Libs.datastorePreferences)
     addProvider("implementation", rustlsPlatformVerifierVersion.map { "org.rustls:rustls-platform-verifier:$it" })
 
-    androidTestImplementation(Libs.androidRunner)
-    androidTestImplementation(Libs.androidTestRunner)
-    androidTestImplementation(Libs.androidTestCore)
 }

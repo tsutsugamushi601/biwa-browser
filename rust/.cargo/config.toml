@@ -9,7 +9,6 @@
 #   .so が小さくなり、読み込み（dlopen）の書き換えも速くなる。
 # - 中身が同じ関数を1つにまとめる（--icf=all。arm64 で約 0.6 MB 減。--icf=safe は Rust では効かなかった）。
 #   Rust は関数の番地が別々であることを約束しないので、Rust の部分はこれで正しい。
-# 余計な物が出ていないかは tools/check_symbols.py が確かめる（実機テストの組み立ての後にも流れる）。
 [target.aarch64-linux-android]
 rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384", "-C", "link-arg=-Wl,--build-id=sha1", "-C", "link-arg=-Wl,--pack-dyn-relocs=android", "-C", "link-arg=-Wl,--icf=all"]
 [target.x86_64-linux-android]

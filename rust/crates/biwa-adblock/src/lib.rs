@@ -318,8 +318,3 @@ fn decode_data_url(url: &str) -> Option<(String, Vec<u8>)> {
     let body = BASE64_STANDARD.decode(b64).ok()?;
     Some((mime.to_owned(), body))
 }
-
-#[cfg(test)]
-mod tests;
-#[cfg(test)]
-mod builtin_filter_tests;

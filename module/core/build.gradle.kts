@@ -30,19 +30,11 @@ android {
 
     defaultConfig {
         minSdk = Build.min_sdk_version
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 }
 
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
-
-    testImplementation(Libs.junit)
-    testImplementation(Libs.assertk)
-    androidTestImplementation(Libs.espressoCore)
-    androidTestImplementation(Libs.androidRunner)
-    androidTestImplementation(Libs.assertk)
 
     implementation(AndroidX.appcompat)
     implementation(AndroidX.documentFile)

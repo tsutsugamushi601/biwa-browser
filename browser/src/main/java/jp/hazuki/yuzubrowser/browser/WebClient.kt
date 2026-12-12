@@ -641,7 +641,7 @@ class WebClient(
         }
 
         override fun shouldInterceptRequest(web: CustomWebView, request: WebResourceRequest): WebResourceResponse? {
-            // span は記録を止めているときも、Perfetto で記録中なら区間だけ出す（:benchmark が読む）
+            // span は記録を止めているときも、Perfetto で記録中なら区間だけ出す（速さの測定で読む）
             return BiwaProbe.span("net.intercept") { interceptRequest(web, request) }
         }
 

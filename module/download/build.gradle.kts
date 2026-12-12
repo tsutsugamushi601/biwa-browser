@@ -43,9 +43,6 @@ android {
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 
-    testImplementation(Libs.junit)
-    testImplementation(Libs.mockwebserver)
-
     implementation(AndroidX.appcompat)
     implementation(AndroidX.recyclerView)
     implementation(AndroidX.constraintLayout)

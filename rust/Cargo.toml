@@ -10,7 +10,6 @@ members = [
     "crates/biwa-ai",
     "crates/biwa-url",
     "crates/biwa-i18n",
-    "tools/biwa-devtools",
 ]
 
 [workspace.package]
@@ -53,7 +52,7 @@ jni = "0.22"
 #   ここで削ると、落ちたときの場所の復元（Play Console・simpleperf）に要る情報が消える。
 # - opt-level: 資料は「"s" と "z" を実測で比べて決める」。2026-12-11 の実機（perf を各5回の中央値）で "s" は
 #   通信1件の判定が速い（net.adblock p95 1.42→0.76 ms・net.intercept p95 2.59→2.03 ms）。大きさは削った後で
-#   arm64 11.9→13.2 MB・armeabi-v7a 8.2→9.1 MB（+11%）。速さを取って "s" にする（予算は check_symbols.py）。
+#   arm64 11.9→13.2 MB・armeabi-v7a 8.2→9.1 MB（+11%）。速さを取って "s" にする。
 [profile.release]
 opt-level = "s"
 lto = "fat"

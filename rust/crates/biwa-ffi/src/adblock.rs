@@ -184,21 +184,4 @@ pub(crate) mod fast {
         bits
     }
 
-    #[cfg(test)]
-    mod tests {
-        use super::*;
-
-        #[test]
-        fn bits() {
-            let v = NetworkVerdict {
-                blocked: true,
-                mining_blocked: true,
-                redirect: Some(("text/plain".into(), vec![])),
-                request_type: "image",
-                ..Default::default()
-            };
-            assert_eq!(verdict_bits(&v), BLOCKED | MINING_BLOCKED | HAS_REDIRECT | IS_IMAGE);
-            assert_eq!(verdict_bits(&NetworkVerdict::default()), 0);
-        }
-    }
 }

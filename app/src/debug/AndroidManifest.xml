@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- デバッグ版だけに入る。PC（tools/devicetest）から記録係を動かす・書き出すための受け口 -->
+<!-- デバッグ版だけに入る。PC から記録係を動かす・書き出すための受け口 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <application>

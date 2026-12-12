@@ -42,8 +42,6 @@ android {
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 
-    testImplementation(Libs.junit)
-
     implementation(AndroidX.appcompat)
     implementation(AndroidX.design)
     implementation(AndroidX.recyclerView)

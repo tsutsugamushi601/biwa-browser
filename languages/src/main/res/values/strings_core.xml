@@ -15,7 +15,7 @@
   ~ limitations under the License.
   -->
 
-<!-- Rust コア（biwa-i18n の tr!）の文言。tools/i18n/sync_core_strings.py が番号をそろえる。 -->
+<!-- Rust コア（biwa-i18n の tr!）の文言。番号は開発用の道具がそろえる。 -->
 <resources>
     <string name="core_ai_agent_already_done">This agent has already finished</string>
     <string name="core_ai_agent_busy">The agent is still deciding its next step</string>

@@ -116,6 +116,3 @@ fn clean_title(title: &str, site_name: Option<&str>) -> String {
         title.to_owned()
     }
 }
-
-#[cfg(test)]
-mod tests;

@@ -33,7 +33,7 @@ import java.util.Collections
 
 /**
  * Rust コアと秘密の保管庫が端末で動くかを確かめる自己診断。
- * 設定の「Debug mode」と、計器テスト（androidTest）から使う。結果は logcat（タグ BiwaSelfCheck）にも出す。
+ * 設定の「Debug mode」から使う。結果は logcat（タグ BiwaSelfCheck）にも出す。
  */
 object CoreSelfCheck {
     private const val TAG = "BiwaSelfCheck"

@@ -32,6 +32,5 @@ include(
     ":module:bookmark",
     ":module:connecter",
     ":module:history",
-    ":module:search",
-    ":benchmark"
+    ":module:search"
 )

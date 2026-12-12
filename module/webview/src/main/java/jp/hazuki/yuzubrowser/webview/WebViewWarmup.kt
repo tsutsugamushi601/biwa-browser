@@ -83,7 +83,7 @@ object WebViewWarmup {
 
     private fun report(phase: Int, wallMs: Long, result: WebViewStartUpResult) {
         val blocking = runCatching { result.uiThreadBlockingStartUpLocations }.getOrNull().orEmpty()
-        // 1行目は機械が読む形（run_device_test.py の measure_startup）
+        // 1行目は機械が読む形（起動の速さの測定で読む）
         Log.i(TAG, "phase=$phase wall=${wallMs}ms ui=${result.totalTimeInUiThreadMillis}ms " +
             "maxTask=${result.maxTimePerTaskInUiThreadMillis}ms blocking=${blocking.size}")
         blocking.forEachIndexed { i, loc ->
