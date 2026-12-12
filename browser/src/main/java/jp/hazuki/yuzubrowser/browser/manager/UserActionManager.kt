@@ -22,6 +22,8 @@ import android.content.Intent
 import android.gesture.Gesture
 import android.gesture.GestureOverlayView
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.provider.ContactsContract
 import android.view.ContextMenu
 import android.view.MotionEvent
@@ -51,6 +53,7 @@ import jp.hazuki.yuzubrowser.webview.CustomOnCreateContextMenuListener
 import jp.hazuki.yuzubrowser.webview.CustomWebView
 import java.io.UnsupportedEncodingException
 import java.net.URLEncoder
+import kotlin.math.abs
 
 class UserActionManager(private val context: Context, private val browser: BrowserController, private val controller: ActionController, iconManager: ActionIconManager) : MultiFingerGestureDetector.OnMultiFingerGestureListener, GestureOverlayView.OnGestureListener, GestureOverlayView.OnGesturePerformedListener {
 
@@ -63,6 +66,10 @@ class UserActionManager(private val context: Context, private val browser: Brows
     private var mWebGestureManager: GestureManager? = null
     /** いまのダブルタップの2回目の指が触れた時刻。この指の動きは Web ジェスチャーに渡さない */
     private var doubleTapDownTime = -1L
+    /** 一筆書きを始めた所（画面の座標）と、そのときのページの横の位置 */
+    private var strokeStartRawX = 0f
+    private var strokeStartRawY = 0f
+    private var strokeStartScrollX = 0
     private var multiFingerGestureManager: MultiFingerGestureManager? = null
     private var multiFingerGestureDetector: MultiFingerGestureDetector? = null
 
@@ -301,6 +308,9 @@ class UserActionManager(private val context: Context, private val browser: Brows
     override fun onGestureStarted(overlay: GestureOverlayView, event: MotionEvent) {
         if (browser.toolbarManager.isContainsWebToolbar(event))
             overlay.cancelGesture()
+        strokeStartRawX = event.rawX
+        strokeStartRawY = event.rawY
+        strokeStartScrollX = browser.currentTabData?.mWebView?.webScrollX ?: 0
     }
 
     override fun onGestureCancelled(overlay: GestureOverlayView?, event: MotionEvent?) {}
@@ -315,11 +325,67 @@ class UserActionManager(private val context: Context, private val browser: Brows
     }
 
     override fun onGesturePerformed(overlay: GestureOverlayView?, gesture: Gesture?) {
-        val recognized = mWebGestureManager!!.recognize(gesture)
-        BiwaProbe.event(if (recognized != null) "gesture" else "gesture_rejected", "stroke")
-        recognized?.let {
-            controller.run(it)
+        val recognized = mWebGestureManager?.recognize(gesture)
+        if (recognized == null) {
+            BiwaProbe.event("gesture_rejected", "stroke")
+            return
         }
+        val web = browser.currentTabData?.mWebView
+        if (web == null) {
+            BiwaProbe.event("gesture", "stroke")
+            controller.run(recognized)
+            return
+        }
+        // 一筆書きの線は、ページを横に動かしたときの指の動きと同じ形になる（とくに ← → の横線）。
+        // ページそのものが大きく横に動いた（拡大中・横に広いページを動かした）ときは、一筆書きとして扱わない。
+        // 画面より数 px だけ広いページは多いので、描いた線の横幅の 1/3 に届かない小さなずれは気にしない
+        val pageMoved = abs(web.webScrollX - strokeStartScrollX)
+        // Gesture.boundingBox は高さ 0 のまっすぐな横線を足し忘れて幅 0 になるので、線ごとの箱から測る
+        val strokes = gesture?.strokes.orEmpty()
+        val strokeWidth = if (strokes.isEmpty()) 0f
+            else strokes.maxOf { it.boundingBox.right } - strokes.minOf { it.boundingBox.left }
+        if (pageMoved > 0 && pageMoved * 3 >= strokeWidth) {
+            BiwaProbe.event("gesture_rejected", "stroke: ページが横に動いた ${pageMoved}px / 線の幅 ${strokeWidth.toInt()}px")
+            return
+        }
+        // 指を置いた所が、横に動く欄・地図・動画・スライダーなど、自分で指の動きを使う部品なら扱わない。
+        // ページに聞いて答えを待つ（返事が来ないときは、少し待ってから動かす）
+        val tab = browser.currentTabData
+        if (web.view.width <= 0 || !web.view.isAttachedToWindow) {
+            BiwaProbe.event("gesture", "stroke")
+            controller.run(recognized)
+            return
+        }
+        val loc = IntArray(2)
+        web.view.getLocationOnScreen(loc)
+        val x = strokeStartRawX - loc[0]
+        val y = strokeStartRawY - loc[1]
+        var settled = false
+        // 画面から外れた View の postDelayed は、つけ直すまで止まってしまうので、画面の処理の Handler で待つ
+        val handler = Handler(Looper.getMainLooper())
+        val run = Runnable {
+            if (settled) return@Runnable
+            settled = true
+            handler.removeCallbacksAndMessages(null)
+            // 待つ間に別のタブへ移った・タブを閉じたときは、ほかのタブで動かさない
+            if (browser.currentTabData !== tab) {
+                BiwaProbe.event("gesture_rejected", "stroke: 待つ間にタブが変わった")
+                return@Runnable
+            }
+            BiwaProbe.event("gesture", "stroke")
+            controller.run(recognized)
+        }
+        web.evaluateJavascript("($TOUCH_OWNER_JS)($x,$y,${web.view.width})") { result ->
+            if (settled) return@evaluateJavascript
+            if (result == "1") {
+                settled = true
+                handler.removeCallbacksAndMessages(null)
+                BiwaProbe.event("gesture_rejected", "stroke: 横に動く部品の上")
+            } else {
+                run.run()
+            }
+        }
+        handler.postDelayed(run, 300)
     }
 
     override fun onGesturePerformed(info: MultiFingerGestureInfo): Boolean {
@@ -682,5 +748,20 @@ class UserActionManager(private val context: Context, private val browser: Brows
 
         /** 横の余りが WebView に届くのを待つ時間（指を離した後） */
         const val FLICK_CONFIRM_DELAY = 100L
+
+        /**
+         * (x, y, 幅) は WebView の中の点（px）と WebView の幅。その点の部品か、その親のどれかが
+         * 指の横の動きを自分で使うなら 1 を返す:
+         * 横にスクロールできる欄・touch-action で横の動きを取る部品（カルーセルの部品の多くがそうする）・
+         * スライダー・canvas・iframe（地図や動画の埋め込み）・video。
+         */
+        const val TOUCH_OWNER_JS = "function(x,y,w){var v=window.visualViewport,s=(v?v.width:innerWidth)/w;" +
+            "var e=document.elementFromPoint(x*s+(v?v.offsetLeft:0),y*s+(v?v.offsetTop:0));" +
+            "for(;e&&e.nodeType===1;e=e.parentElement){var c=getComputedStyle(e),t=c.touchAction||'';" +
+            "if(t.indexOf('none')>=0||(t.indexOf('pan-y')>=0&&t.indexOf('pan-x')<0))return 1;" +
+            "if(/^(CANVAS|IFRAME|EMBED|OBJECT|VIDEO)$/.test(e.tagName))return 1;" +
+            "if(e.tagName==='INPUT'&&e.type==='range')return 1;" +
+            "var o=c.overflowX;if((o==='auto'||o==='scroll')&&e.scrollWidth>e.clientWidth+1)return 1;}" +
+            "return 0;}"
     }
 }

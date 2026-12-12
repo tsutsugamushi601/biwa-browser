@@ -86,7 +86,7 @@ abstract class GestureManager protected constructor(context: Context, id: Int) {
 
     /** [gesture] と見分けがつかない（判定の点数が基準を超える）登録を消す */
     fun removeSimilar(gesture: Gesture): Boolean {
-        val similar = mLibrary.recognize(gesture).filter { it.score > gestureScore }
+        val similar = GestureMatcher.recognize(mLibrary, gesture).filter { it.score > gestureScore }
         if (similar.isEmpty()) return true
         for (prediction in similar) {
             mLibrary.removeEntry(prediction.name)
@@ -108,7 +108,7 @@ abstract class GestureManager protected constructor(context: Context, id: Int) {
     }
 
     fun recognize(gesture: Gesture?): Action? {
-        val list = mLibrary.recognize(gesture)
+        val list = GestureMatcher.recognize(mLibrary, gesture)
         if (list.isNotEmpty()) {
             val prediction = list[0]
             if (prediction.score > gestureScore) {
@@ -119,7 +119,7 @@ abstract class GestureManager protected constructor(context: Context, id: Int) {
     }
 
     fun exists(gesture: Gesture?): Boolean {
-        val list = mLibrary.recognize(gesture)
+        val list = GestureMatcher.recognize(mLibrary, gesture)
         if (list.isNotEmpty()) {
             val prediction = list[0]
             return prediction.score > gestureScore
@@ -128,7 +128,7 @@ abstract class GestureManager protected constructor(context: Context, id: Int) {
     }
 
     fun getScore(gesture: Gesture?): GestureScore? {
-        val list = mLibrary.recognize(gesture)
+        val list = GestureMatcher.recognize(mLibrary, gesture)
         if (list.isNotEmpty()) {
             val prediction = list[0]
             return GestureScore(prediction.score, mDatabase[prediction.name.toLong(10)])
