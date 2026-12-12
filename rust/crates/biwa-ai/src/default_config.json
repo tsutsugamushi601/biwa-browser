@@ -21,7 +21,7 @@
     },
     "gesture_focus": {
       "name": "ジェスチャー重視",
-      "description": "ページを本のようにめくって戻る・進む、ダブルタップしてはじいてタブを切り替える、下のバーのタブボタンを上下左右にはじく。指の動きで操作する",
+      "description": "画面に一筆書きして戻る・進む・タブを閉じる、ダブルタップしてはじいてタブを切り替える、下のバーのタブボタンを上下左右にはじく。ページめくりは一筆書きと取り合うので使わない",
       "ui_mode": "full_custom",
       "enabled_action_ids": ["builtin_back", "builtin_forward", "builtin_reload", "builtin_home", "builtin_new_tab", "builtin_close_tab", "builtin_tab_list", "builtin_scroll_top", "builtin_scroll_bottom", "builtin_find", "builtin_share", "builtin_bookmarks", "builtin_history", "builtin_reader_mode", "builtin_read_later", "builtin_read_later_list", "builtin_local_search", "builtin_menu", "builtin_settings"],
       "gesture_sensitivity": 1.0,

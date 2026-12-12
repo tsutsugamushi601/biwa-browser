@@ -30,6 +30,7 @@ import jp.hazuki.yuzubrowser.legacy.R
 import jp.hazuki.yuzubrowser.legacy.action.SingleAction
 import jp.hazuki.yuzubrowser.legacy.action.manager.DoubleTapFlickActionManager
 import jp.hazuki.yuzubrowser.legacy.action.manager.ToolbarActionManager
+import jp.hazuki.yuzubrowser.legacy.gesture.DefaultWebGestures
 import jp.hazuki.yuzubrowser.ui.settings.AppPrefs
 import org.biwa.core.BiwaCore
 import org.biwa.core.ffi.AiConfigSummary
@@ -40,8 +41,10 @@ import org.json.JSONObject
  * 画面の「構成」。初回の案内のあとと、設定の「使い方の案内と画面の構成」から選ぶ。
  *
  * 1つの構成 = AI の設定のプリセット1つ（使うアクション・クイックコントロールの入り切り・下のバー・AI ボタンの動き）
- * ＋ ここで決める Yuzu 側の細かい設定（ページめくり・ダブルタップしてはじく・タブボタンのはじく操作・輪の大きさ）。
- * 選び直すと、その構成の形に戻す（クイックコントロール・ダブルタップしてはじくの中身もおすすめに戻す）。
+ * ＋ ここで決める Yuzu 側の細かい設定（ページめくり・Web ジェスチャー・ダブルタップしてはじく・タブボタンのはじく操作・輪の大きさ）。
+ * 選び直すと、その構成の形に戻す（クイックコントロール・ダブルタップしてはじく・Web ジェスチャーの中身もおすすめに戻す）。
+ *
+ * ページめくりと Web ジェスチャー（一筆書き）は、どちらも横になぞる動きを使うので取り合う。両方を入れる構成は作らない。
  *
  * AI を使うのは「AI 活用（実験的）」だけ。ほかの構成は組み込みの操作だけで組み、AI ボタンも置かない。
  */
@@ -56,6 +59,8 @@ object LayoutPresets {
         val quickControl: List<List<String>>? = null,
         /** ページを本のようにめくって戻る・進む。null なら触らない。 */
         val pageTurn: Boolean? = null,
+        /** Web ジェスチャー（画面に一筆書き）。true ならおすすめの形も入れ直す。null なら触らない。 */
+        val webGesture: Boolean? = null,
         /** ダブルタップしてはじく。null なら触らない。 */
         val doubleTapFlick: Boolean? = null,
         /** 下のバーのタブボタンを上下左右にはじく操作。true で入れる、false で外す、null なら触らない。 */
@@ -91,11 +96,12 @@ object LayoutPresets {
     )
 
     val ALL = listOf(
-        Layout("qc_standard", R.string.layout_qc_name, R.string.layout_qc_desc, quickControl = RECOMMENDED_QC, pageTurn = true, doubleTapFlick = false, tabButtonGestures = false),
-        Layout("super_simple", R.string.layout_simple_name, R.string.layout_simple_desc, pageTurn = false, doubleTapFlick = false, tabButtonGestures = false),
-        Layout("gesture_focus", R.string.layout_gesture_name, R.string.layout_gesture_desc, pageTurn = true, doubleTapFlick = true, tabButtonGestures = true),
-        Layout("one_hand_browse", R.string.layout_one_hand_name, R.string.layout_one_hand_desc, quickControl = ONE_HAND_QC, pageTurn = true, doubleTapFlick = false, tabButtonGestures = false),
-        Layout("ai_power", R.string.layout_ai_name, R.string.layout_ai_desc, quickControl = AI_QC, pageTurn = true, ai = true),
+        Layout("qc_standard", R.string.layout_qc_name, R.string.layout_qc_desc, quickControl = RECOMMENDED_QC, pageTurn = true, webGesture = false, doubleTapFlick = false, tabButtonGestures = false),
+        Layout("super_simple", R.string.layout_simple_name, R.string.layout_simple_desc, pageTurn = false, webGesture = false, doubleTapFlick = false, tabButtonGestures = false),
+        // 戻る・進むはめくりの代わりに一筆書き（← →）で。めくりは一筆書きと取り合うので切る
+        Layout("gesture_focus", R.string.layout_gesture_name, R.string.layout_gesture_desc, pageTurn = false, webGesture = true, doubleTapFlick = true, tabButtonGestures = true),
+        Layout("one_hand_browse", R.string.layout_one_hand_name, R.string.layout_one_hand_desc, quickControl = ONE_HAND_QC, pageTurn = true, webGesture = false, doubleTapFlick = false, tabButtonGestures = false),
+        Layout("ai_power", R.string.layout_ai_name, R.string.layout_ai_desc, quickControl = AI_QC, pageTurn = true, webGesture = false, ai = true),
     )
 
     /** クイックコントロールの輪の大きさ（dp）。開発版で使い心地を確かめた値。 */
@@ -203,11 +209,14 @@ object LayoutPresets {
             AppPrefs.qc_rad_inc.set(QC_RADIUS_INC)
         }
         l.pageTurn?.let { AppPrefs.page_turn_enable.set(it) }
+        l.webGesture?.let { AppPrefs.gesture_enable_web.set(it) }
         l.doubleTapFlick?.let { AppPrefs.double_tap_flick_enable.set(it) }
         AppPrefs.commit(
             activity,
-            AppPrefs.qc_rad_start, AppPrefs.qc_rad_inc, AppPrefs.page_turn_enable, AppPrefs.double_tap_flick_enable,
+            AppPrefs.qc_rad_start, AppPrefs.qc_rad_inc, AppPrefs.page_turn_enable, AppPrefs.gesture_enable_web,
+            AppPrefs.double_tap_flick_enable,
         )
+        if (l.webGesture == true) DefaultWebGestures.install(activity)
         if (l.doubleTapFlick == true) setDoubleTapFlick(activity)
         l.tabButtonGestures?.let { setTabButtonGestures(activity, it) }
     }

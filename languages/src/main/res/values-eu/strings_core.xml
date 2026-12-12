@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">Modeloen zerrenda</string>
     <string name="core_ai_preset_desc_ai_power">(Esperimentala) AA ekintza, kanpoko tresna eta prozesu-kate guztiak botoietan eta keinuetan</string>
     <string name="core_ai_preset_desc_full_custom">3 zutabeko kontrol azkarra, botoien irristatzeak, ekintza eta prozesu-kate guztiak</string>
-    <string name="core_ai_preset_desc_gesture_focus">Pasatu orriak liburu bat bezala atzera eta aurrera joateko, sakatu birritan eta irristatu fitxak aldatzeko, irristatu beheko barrako fitxa-botoia edozein norabidetan. Erabili hatzen mugimenduekin</string>
+    <string name="core_ai_preset_desc_gesture_focus">Marraztu trazuak orrian atzera, aurrera joateko edo fitxak ixteko, sakatu birritan eta irristatu fitxak aldatzeko, irristatu beheko barrako fitxa-botoia edozein norabidetan. Orriak pasatzea ez da erabiltzen, marraztutako keinuekin talka egiten duelako</string>
     <string name="core_ai_preset_desc_one_hand">Esku bakarrarekin hel zaitezkeen ekintzak soilik, beheko barra eta pantailaren ertzeko kontrol azkarra erabiliz</string>
     <string name="core_ai_preset_desc_qc_standard">Irristatu pantailaren ertzetik barrura ekintza arruntak bi zutabeko eraztun batean erakusteko. Pasatu orriak atzera eta aurrera joateko. AArik gabe</string>
     <string name="core_ai_preset_desc_research">Laburpenak, fitxen alderaketa eta gordetako orrietan erlazionatutako oharrak aurkitzea</string>

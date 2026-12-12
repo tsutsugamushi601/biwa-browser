@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">모델 목록</string>
     <string name="core_ai_preset_desc_ai_power">(실험적) 모든 AI 액션, 외부 도구, 파이프라인을 버튼과 제스처로 사용</string>
     <string name="core_ai_preset_desc_full_custom">3열 퀵 컨트롤, 버튼 튕기기, 모든 액션과 파이프라인 사용</string>
-    <string name="core_ai_preset_desc_gesture_focus">책장을 넘기듯 뒤로·앞으로 이동, 두 번 탭하고 튕겨서 탭 전환, 하단 바의 탭 버튼을 사방으로 튕기기. 손가락 움직임으로 조작합니다</string>
+    <string name="core_ai_preset_desc_gesture_focus">페이지에 선을 그려 뒤로·앞으로 이동·탭 닫기, 두 번 탭하고 튕겨서 탭 전환, 하단 바의 탭 버튼을 사방으로 튕기기. 그리는 제스처와 겹치므로 페이지 넘기기는 쓰지 않습니다</string>
     <string name="core_ai_preset_desc_one_hand">하단 바와 화면 가장자리의 퀵 컨트롤로 한 손이 닿는 동작만 사용</string>
     <string name="core_ai_preset_desc_qc_standard">화면 가장자리에서 밀어 자주 쓰는 동작을 2열 원형으로 표시합니다. 페이지 넘기기로 뒤로·앞으로 이동합니다. AI는 사용하지 않습니다</string>
     <string name="core_ai_preset_desc_research">요약, 탭 비교, 저장된 페이지에서 관련 메모 찾기</string>

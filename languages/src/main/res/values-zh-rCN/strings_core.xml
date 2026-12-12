@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">模型列表</string>
     <string name="core_ai_preset_desc_ai_power">（实验性）所有 AI 操作、外部工具和流水线均可用于按钮和手势</string>
     <string name="core_ai_preset_desc_full_custom">3 列快捷控制、按钮轻扫、全部操作与流水线</string>
-    <string name="core_ai_preset_desc_gesture_focus">像翻书一样翻页实现后退与前进，双击并轻扫切换标签页，向任意方向轻扫底部栏的标签页按钮。通过手指动作进行操控</string>
+    <string name="core_ai_preset_desc_gesture_focus">在页面上画线实现后退、前进与关闭标签页，双击并轻扫切换标签页，向任意方向轻扫底部栏的标签页按钮。翻页会与画出的手势冲突，因此不使用</string>
     <string name="core_ai_preset_desc_one_hand">通过底部栏和屏幕边缘的快捷控制，仅保留单手可触及的操作</string>
     <string name="core_ai_preset_desc_qc_standard">从屏幕边缘向内滑动即可在两列圆环中显示常用操作。翻页实现后退与前进。不使用 AI</string>
     <string name="core_ai_preset_desc_research">摘要、标签页比较，以及在已保存页面中查找相关笔记</string>

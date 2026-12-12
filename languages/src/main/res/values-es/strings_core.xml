@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">Lista de modelos</string>
     <string name="core_ai_preset_desc_ai_power">(Experimental) Todas las acciones de IA, herramientas externas y secuencias en botones y gestos</string>
     <string name="core_ai_preset_desc_full_custom">Control rápido de 3 columnas, deslizamientos de botón, todas las acciones y secuencias</string>
-    <string name="core_ai_preset_desc_gesture_focus">Pasa páginas como un libro para ir atrás y adelante, toca dos veces y desliza para cambiar de pestaña, desliza el botón de pestañas en la barra inferior en cualquier dirección. Opera con movimientos de los dedos</string>
+    <string name="core_ai_preset_desc_gesture_focus">Dibuja trazos en la página para ir atrás, adelante o cerrar pestañas, toca dos veces y desliza para cambiar de pestaña, desliza el botón de pestañas en la barra inferior en cualquier dirección. Sin pasar páginas, porque choca con los gestos dibujados</string>
     <string name="core_ai_preset_desc_one_hand">Solo acciones a las que llegas con una mano, usando la barra inferior y el control rápido en el borde de la pantalla</string>
     <string name="core_ai_preset_desc_qc_standard">Desliza desde el borde de la pantalla para mostrar acciones comunes en un anillo de dos columnas. Pasa páginas para ir atrás y adelante. Sin IA</string>
     <string name="core_ai_preset_desc_research">Resúmenes, comparación de pestañas y búsqueda de notas relacionadas en páginas guardadas</string>

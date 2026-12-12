@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">Modellliste</string>
     <string name="core_ai_preset_desc_ai_power">(Experimentell) Alle KI-Aktionen, externen Tools und Pipelines auf Schaltflächen und Gesten</string>
     <string name="core_ai_preset_desc_full_custom">3-spaltige Schnellsteuerung, Schaltflächen-Wischgesten, alle Aktionen und Pipelines</string>
-    <string name="core_ai_preset_desc_gesture_focus">Seiten wie ein Buch umblättern für Zurück/Vor, doppeltippen und wischen zum Tab-Wechsel, Tab-Schaltfläche in der unteren Leiste in jede Richtung wischen. Mit Fingerbewegungen bedienen</string>
+    <string name="core_ai_preset_desc_gesture_focus">Striche auf die Seite zeichnen für Zurück/Vor/Tab schließen, doppeltippen und wischen zum Tab-Wechsel, Tab-Schaltfläche in der unteren Leiste in jede Richtung wischen. Kein Umblättern, da es mit gezeichneten Gesten kollidiert</string>
     <string name="core_ai_preset_desc_one_hand">Nur Aktionen in Reichweite einer Hand über die untere Leiste und die Schnellsteuerung am Bildschirmrand</string>
     <string name="core_ai_preset_desc_qc_standard">Vom Bildschirmrand nach innen wischen, um häufige Aktionen in einem zweispaltigen Ring anzuzeigen. Seiten umblättern für Zurück/Vor. Keine KI</string>
     <string name="core_ai_preset_desc_research">Zusammenfassungen, Tab-Vergleich und Finden verwandter Notizen in gespeicherten Seiten</string>

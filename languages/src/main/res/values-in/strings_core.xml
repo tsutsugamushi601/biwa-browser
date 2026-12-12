@@ -142,7 +142,7 @@
     <string name="core_ai_label_model_list">Daftar model</string>
     <string name="core_ai_preset_desc_ai_power">(Eksperimental) Semua tindakan AI, alat eksternal, dan pipeline pada tombol dan gestur</string>
     <string name="core_ai_preset_desc_full_custom">Kontrol cepat 3 kolom, jentikan tombol, semua tindakan dan pipeline</string>
-    <string name="core_ai_preset_desc_gesture_focus">Balik halaman seperti buku untuk kembali dan maju, ketuk dua kali lalu jentik untuk beralih tab, jentik tombol tab di bilah bawah ke segala arah. Operasikan dengan gerakan jari</string>
+    <string name="core_ai_preset_desc_gesture_focus">Gambar goresan di halaman untuk kembali, maju, atau menutup tab, ketuk dua kali lalu jentik untuk beralih tab, jentik tombol tab di bilah bawah ke segala arah. Tanpa membalik halaman karena bentrok dengan gestur yang digambar</string>
     <string name="core_ai_preset_desc_one_hand">Hanya tindakan yang terjangkau dengan satu tangan, menggunakan bilah bawah dan kontrol cepat di tepi layar</string>
     <string name="core_ai_preset_desc_qc_standard">Geser dari tepi layar untuk menampilkan tindakan umum dalam cincin dua kolom. Balik halaman untuk kembali dan maju. Tanpa AI</string>
     <string name="core_ai_preset_desc_research">Ringkasan, perbandingan tab, dan pencarian catatan terkait di halaman tersimpan</string>
