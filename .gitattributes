@@ -1,0 +1,8 @@
+# GitHub の言語の割合（Languages）から、外から入れた部品と機械が作ったファイルを外す。
+# アプリの組み立てや動きには関係しない。
+
+# PDF を表示する部品 pdf.js（Mozilla 製。JavaScript・翻訳ファイル Fluent・CSS）
+module/download/src/main/assets/pdfjs/** linguist-vendored
+
+# Rust と Kotlin の受け渡し用の型（FlatBuffers の道具が自動で作る Java）
+core-rust/src/main/java/org/biwa/core/fb/** linguist-generated
