@@ -7,16 +7,35 @@ Android 向けの、軽くて、とことん自分好みにできる Web ブラ�
 
 **使い方の説明書：[日本語](docs/manual_ja.md) ／ [English](docs/manual_en.md)**
 
-## できること
+## おすすめポイント
 
-- **広告と追跡を止める**：Brave と同じ広告ブロックの仕組みで、広告の通信を止め、空いた枠も隠します。マイニングのスクリプトや、アドレスに付く追跡用の付け足しも外します。
-- **選ぶだけで始められる**：「クイックコントロール（おすすめ）」「超シンプル」「ジェスチャー重視」「片手で閲覧」「AI 活用（実験的）」の 5 つの画面の構成から選べます。迷ったら選び直すだけで元に戻ります。
-- **自由に組み替えられる**：140 種類を超える操作を、ツールバーのボタン（1 つに 6 通り）、画面の端から出る扇形のメニュー、一筆書きのジェスチャー、端末のボタンなどに割り当てられます。
-- **読む・残す**：本文だけを見せるリーダー、電波がなくても読める「あとで読む」、アプリの中で開く PDF、ページ全体のスクリーンショットが使えます。
-- **端末の中で探す**：「あとで読む」で保存したページを、通信せずに言葉で探せます。
-- **安全に使う**：HTTPS を先に試す、危ないサイトとファイルの警告、ほかのアプリを勝手に開かせない、といった守りが最初から有効です。
-- **AI と外部ツール（実験的）**：自分で選んだ AI（クラウドのサービスや自宅の PC のサーバー）で、要約・翻訳・タブの比較ができます。MCP の外部ツールとの連携もできます。設定しなければ、AI のために通信することはありません。
-- **18 言語**：画面とアプリの中のヘルプは 18 の言語で使えます。
+### 1. 入れたその日から、広告のない画面
+設定は要りません。Brave と同じ広告ブロックの仕組み（adblock-rust）が最初から動き、広告と追跡の通信を止めます。
+止めたあとに残る空いた枠も隠し、あとから足される広告も見張ります。AdGuard 日本語フィルタに対応し、広告を無理に入れ直す仕組み（Ad-Shield）や「広告ブロックを切って」の覆い、勝手に仮想通貨を掘るスクリプトにも手を打っています。
+
+### 2. 迷わず始めて、とことん自分好みに
+最初は 5 つの画面の構成（「クイックコントロール（おすすめ）」「超シンプル」「ジェスチャー重視」「片手で閲覧」「AI 活用（実験的）」）から選ぶだけ。合わなければ選び直せば元に戻ります。
+慣れてきたら、Yuzu Browser 譲りの自由さが待っています。140 種類を超える操作を、ツールバーのボタン（1 つに 6 通り）、画面の端から出る扇形のメニュー、一筆書きのジェスチャー、端末のボタンに割り当てられます。
+
+### 3. あなたのことは何も集めない
+利用状況を集める部品・クラッシュ報告・広告の部品（Firebase、Google Analytics、Crashlytics、Google Play 開発者サービスなど）は一切入っていません。
+ページを見ること以外で外へ通信するのは、利用者が使うと決めた機能だけです。AI の API キーなどは、端末から取り出せない鍵で暗号化して保管します。
+
+### 4. 守りは最初から有効
+HTTPS を先に試す、危ないサイトの警告、ページがほかのアプリを勝手に開くのを止める、`.apk` などの危ないファイルを保存する前の警告。どれも、はじめから有効です。
+プライベートモードの間は、画面の撮影や「最近使ったアプリ」の一覧にも映りません。
+
+### 5. 読んだページが、自分だけの資料になる
+本文だけを見せるリーダー、電波がなくても読める「あとで読む」、アプリの中で開く PDF、ページ全体のスクリーンショット。
+「あとで読む」で保存したページは、通信せずに端末の中で言葉で探せます。日本語の 2〜3 文字の言葉でも見つかります。
+
+### 6. AI は、使いたい人だけ、自分で選んだ先へ
+要約・翻訳・タブの比較などを、自分で選んだ AI（クラウドのサービスや自宅の PC のサーバー）で使えます（実験的）。設定しなければ、AI のために通信することはありません。
+「AI ボタンを長押ししたら翻訳」のように言葉で頼むと、ボタンの配置などの案を AI が作ります。反映は承認したあとだけで、20 回までさかのぼって元に戻せます。MCP の外部ツールにもつなげます。
+
+### 7. 軽くて、乗り換えも簡単
+ページの表示には Android の WebView を使うので、配る版の APK は約 33 MB です。画面とヘルプは 18 言語に対応しています。
+Yuzu Browser のテーマ・設定のバックアップ・スピードダイヤルをそのまま読み込めて、同じ端末に並べて入れることもできます。
 
 ## 対応している環境
 
@@ -26,7 +45,10 @@ Android 向けの、軽くて、とことん自分好みにできる Web ブラ�
 
 ## 入れ方
 
-今は、配布用の APK を用意していません。自分で組み立てて入れてください（下の「組み立て方」）。
+1. [リリースのページ](https://github.com/tsutsugamushi601/biwa-browser/releases/latest) から `BiwaBrowser-<版>-release.apk` をスマホに落とします。
+2. ファイルを開き、「この提供元のアプリを許可」と聞かれたら許可して入れます。
+
+自分で組み立てて入れることもできます（下の「組み立て方」）。
 
 ## プライバシー
 
@@ -103,10 +125,11 @@ GPL・LGPL・AGPL の部品は使っていません。Rust の部品のライセ
 
 Biwa Browser is a light, highly customizable web browser for Android 8.0 and later, forked from [Yuzu Browser](https://github.com/hazuki0x0/YuzuBrowser) (Apache-2.0).
 
-- Ads and trackers are blocked out of the box (adblock-rust, the engine Brave uses).
-- Pick one of five layouts to start, then remap 140+ actions to toolbar buttons, edge menus (Quick Control), gestures and hardware keys.
+- **No ads from day one.** Ads and trackers are blocked out of the box with adblock-rust, the engine Brave uses. Empty ad slots are hidden, and ad reinsertion (Ad-Shield), anti-adblock walls and coin miners are handled too.
+- **Easy to start, endless to customize.** Pick one of five layouts to start, then remap 140+ actions to toolbar buttons (six per button), edge menus (Quick Control), gestures and hardware keys.
+- **Secure by default.** HTTPS-first, Safe Browsing, blocking of unwanted app launches and warnings for risky downloads are all on from the start.
 - Reader mode, offline "Read later", built-in PDF viewer, full-page screenshots and on-device search of saved pages.
 - Optional, experimental AI features (summary, translation, tab comparison, MCP tools) that only talk to the endpoint you configure.
 - No analytics, crash reporting or ad SDKs. The UI and in-app help are translated into 18 languages.
 
-There is no prebuilt APK yet. Build it with `./gradlew :app:assembleDebug` (JDK 21, Android SDK 36, NDK 29.0.14206865, Rust with the three Android targets, and cargo-ndk). User manual: [docs/manual_en.md](docs/manual_en.md).
+Download the APK from [Releases](https://github.com/tsutsugamushi601/biwa-browser/releases/latest), or build it yourself with `./gradlew :app:assembleDebug` (JDK 21, Android SDK 36, NDK 29.0.14206865, Rust with the three Android targets, and cargo-ndk). User manual: [docs/manual_en.md](docs/manual_en.md).
