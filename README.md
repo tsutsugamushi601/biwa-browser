@@ -5,7 +5,7 @@ Android 向けの、軽くて、とことん自分好みにできる Web ブラ�
 
 オープンソースのブラウザ [Yuzu Browser](https://github.com/hazuki0x0/YuzuBrowser)（Apache-2.0）を引き継いで、今の Android に合わせて作り直しました。
 
-**使い方の説明書：[docs/manual_ja.md](docs/manual_ja.md)**
+**使い方の説明書：[日本語](docs/manual_ja.md) ／ [English](docs/manual_en.md)**
 
 ## できること
 
@@ -109,4 +109,4 @@ Biwa Browser is a light, highly customizable web browser for Android 8.0 and lat
 - Optional, experimental AI features (summary, translation, tab comparison, MCP tools) that only talk to the endpoint you configure.
 - No analytics, crash reporting or ad SDKs. The UI and in-app help are translated into 18 languages.
 
-There is no prebuilt APK yet. Build it with `./gradlew :app:assembleDebug` (JDK 21, Android SDK 36, NDK 29.0.14206865, Rust with the three Android targets, and cargo-ndk). The user manual is in Japanese: [docs/manual_ja.md](docs/manual_ja.md).
+There is no prebuilt APK yet. Build it with `./gradlew :app:assembleDebug` (JDK 21, Android SDK 36, NDK 29.0.14206865, Rust with the three Android targets, and cargo-ndk). User manual: [docs/manual_en.md](docs/manual_en.md).
