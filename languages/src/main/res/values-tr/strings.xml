@@ -115,6 +115,7 @@
     <string name="clear_favicon">Favicon önbelleğini temizle</string>
     <string name="close_all_tabs">Tüm sekmeleri kapat</string>
     <string name="search">Ara</string>
+    <string name="selection_menu_search">Biwa ile ara</string>
     <string name="previous">Önceki</string>
     <string name="next">Sonraki</string>
     <string name="title">Başlık</string>

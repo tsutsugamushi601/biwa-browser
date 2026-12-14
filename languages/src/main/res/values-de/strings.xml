@@ -114,6 +114,7 @@
     <string name="clear_favicon">Zwischenspeicher Seiten-Logos (FavIcons) löschen</string>
     <string name="close_all_tabs">Alle Reiter schließen</string>
     <string name="search">Suchen</string>
+    <string name="selection_menu_search">Mit Biwa suchen</string>
     <string name="previous">Vorherige</string>
     <string name="next">Nächste</string>
     <string name="title">Titel</string>

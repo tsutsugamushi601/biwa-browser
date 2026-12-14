@@ -24,7 +24,8 @@ interface WebViewFindDialog {
 
     val isVisible: Boolean
 
-    fun show(web: CustomWebView, autoClose: Boolean)
+    /** [query] があれば、それを入れて探し始める（文字を選んだメニューから）。 */
+    fun show(web: CustomWebView, autoClose: Boolean, query: String = "")
 
     fun hide()
 }

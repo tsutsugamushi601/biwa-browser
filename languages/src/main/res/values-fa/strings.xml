@@ -106,6 +106,7 @@
     <string name="clear_favicon">پاک کردن حافظه پنهان فاوآیکون</string>
     <string name="close_all_tabs">بستن همه برگه‌ها</string>
     <string name="search">جستجو</string>
+    <string name="selection_menu_search">جستجو با Biwa</string>
     <string name="previous">قبلی</string>
     <string name="next">بعدی</string>
     <string name="title">عنوان</string>

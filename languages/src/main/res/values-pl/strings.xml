@@ -108,6 +108,7 @@
     <string name="clear_favicon">Wyczyść pamięć podręczną ikon witryn</string>
     <string name="close_all_tabs">Zamknij wszystkie karty</string>
     <string name="search">Szukaj</string>
+    <string name="selection_menu_search">Szukaj w Biwa</string>
     <string name="previous">Poprzednia</string>
     <string name="next">Następna</string>
     <string name="title">Tytuł</string>

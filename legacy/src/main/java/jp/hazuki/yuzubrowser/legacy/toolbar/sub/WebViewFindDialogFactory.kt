@@ -57,7 +57,23 @@ object WebViewFindDialogFactory {
             howMatchTextView.text = "${if (numberOfMatches > 0) activeMatchOrdinal + 1 else 0}/$numberOfMatches"
         }
 
-        override fun show(web: CustomWebView, autoClose: Boolean) {
+        init {
+            // 入れた文字で探す。開くたびに足すと、同じ検索が何回も走るので一度だけ
+            findEditText.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+
+                override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                    mCurrentWeb?.run {
+                        clearMatches()
+                        findAllAsync(s.toString())
+                    }
+                }
+
+                override fun afterTextChanged(s: Editable) {}
+            })
+        }
+
+        override fun show(web: CustomWebView, autoClose: Boolean, query: String) {
             isAutoClose = autoClose
             mCurrentWeb = web
             web.setFindListener(findListener)
@@ -96,24 +112,15 @@ object WebViewFindDialogFactory {
             containerView.visibility = View.VISIBLE
             findEditText.run {
                 requestFocus()
-                postDelayed({
-                    dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_DOWN, 0f, 0f, 0))
-                    dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, 0f, 0f, 0))
-                }, 100)
-                setText("")
-
-                addTextChangedListener(object : TextWatcher {
-                    override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
-
-                    override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
-                        mCurrentWeb?.run {
-                            clearMatches()
-                            findAllAsync(s.toString())
-                        }
-                    }
-
-                    override fun afterTextChanged(s: Editable) {}
-                })
+                if (query.isEmpty()) {
+                    // 何も入っていないときだけキーボードを出す（選んだ語で探すときは要らない）
+                    postDelayed({
+                        dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_DOWN, 0f, 0f, 0))
+                        dispatchTouchEvent(MotionEvent.obtain(SystemClock.uptimeMillis(), SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, 0f, 0f, 0))
+                    }, 100)
+                }
+                setText(query)
+                setSelection(query.length)
             }
 
             buttonLeft.setOnClickListener {

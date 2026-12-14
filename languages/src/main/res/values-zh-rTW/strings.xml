@@ -105,6 +105,7 @@
     <string name="clear_favicon">清除網站圖示快取</string>
     <string name="close_all_tabs">關閉所有分頁</string>
     <string name="search">搜尋</string>
+    <string name="selection_menu_search">用 Biwa 搜尋</string>
     <string name="previous">上一個</string>
     <string name="next">下一個</string>
     <string name="title">標題</string>

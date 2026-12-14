@@ -114,6 +114,7 @@
     <string name="clear_favicon">Limpar cache de ícone favorito</string>
     <string name="close_all_tabs">Fechar todas guias</string>
     <string name="search">Pesquisar</string>
+    <string name="selection_menu_search">Pesquisar com o Biwa</string>
     <string name="previous">Anterior</string>
     <string name="next">Próxima</string>
     <string name="title">Título</string>
