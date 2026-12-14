@@ -9,6 +9,8 @@ Biwa Browser の版を出すときの手順と、リリースの説明に毎回�
 - `version_name`：`1.1.0` のような版
 - `version_code`：版を数字にした物（`1.1.0` なら `1_001_000`）。前より大きくないと上書きで入りません
 
+Rust の部品の版（`rust/Cargo.toml` の `[workspace.package]` の `version`）も同じ版にそろえ、`cargo check` で `rust/Cargo.lock` も更新します。
+
 ## 2. 公開の検査を通す
 
 `main` に入れたら、[Verify の CI](../.github/workflows/verify.yml) が全部通っているのを確かめます。テスト・16 KB 整列・記号・自由でない部品・APK に入る部品の既知の弱点を調べます。

@@ -163,7 +163,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-adblock"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "adblock",
  "arc-swap",
@@ -182,7 +182,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-ai"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "biwa-content",
  "biwa-i18n",
@@ -204,7 +204,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-content"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "base64",
  "dom_query",
@@ -217,7 +217,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-ffi"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "biwa-adblock",
  "biwa-ai",
@@ -238,11 +238,11 @@ dependencies = [
 
 [[package]]
 name = "biwa-i18n"
-version = "1.0.0"
+version = "1.1.0"
 
 [[package]]
 name = "biwa-net"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "reqwest",
  "rustls",
@@ -253,7 +253,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-rag"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "biwa-i18n",
  "biwa-net",
@@ -269,7 +269,7 @@ dependencies = [
 
 [[package]]
 name = "biwa-url"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "biwa-i18n",
  "fancy-regex",
