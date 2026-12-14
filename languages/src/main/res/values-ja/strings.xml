@@ -120,6 +120,7 @@
     <string name="clear_favicon">ファビコンキャッシュの削除</string>
     <string name="close_all_tabs">タブをすべて閉じる</string>
     <string name="search">検索</string>
+    <string name="selection_menu_search">Biwa で検索</string>
     <string name="previous">前</string>
     <string name="next">次</string>
     <string name="title">タイトル</string>

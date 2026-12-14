@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ページの文字を選んだときの浮くメニューに足す項目（browser の SelectionMenuItems） -->
+<!-- Copyright (C) 2026 Biwa Browser contributors. SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <item name="selection_menu_search" type="id" />
+    <item name="selection_menu_find" type="id" />
+    <item name="selection_menu_ai_1" type="id" />
+    <item name="selection_menu_ai_2" type="id" />
+    <item name="selection_menu_ai_3" type="id" />
+</resources>

@@ -136,6 +136,8 @@ interface BrowserController : BrowserInfo {
     var isEnableFindOnPage: Boolean
     val isFindOnPageAutoClose: Boolean
     fun setEnableFindOnPage(enable: Boolean, autoClose: Boolean)
+    /** ページ内検索を開き、[query] で探す（文字を選んだメニューから）。 */
+    fun showFindOnPage(query: String)
     var isEnableFlick: Boolean
     override var isEnableUserScript: Boolean
     override var isEnableQuickControl: Boolean

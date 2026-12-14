@@ -220,6 +220,7 @@ The gear icon next to an action lets you fine-tune it (for example, whether to c
 | Save page | Save the current page as `.mhtml` or `.html` | Action **Save page** |
 | Print / save as PDF | Send the page to Android's print screen, to print or save as a PDF | Action **Print** |
 | Find on page | Search for words on the page and jump between matches | Action **Find on page** |
+| From selected text | Long-press text on the page to select it. The menu that appears adds **Search with Biwa** (opens your search engine in a new tab) and **Find on page** (searches for the selected words). If an AI endpoint is set up, up to three AI actions that use the selection appear too | Long-press text on the page |
 | Translate page | Show the page translated by Google Translate (the AI translation action works too) | Action **Translate page** |
 | Change how the browser identifies itself | Choose what browser the site sees (phone, PC and so on), also per tab | Action **UserAgent settings** / Settings → Page settings |
 | Text size and colors | Text zoom (1–300%), minimum font size, text encoding, dark pages, inverted, grayscale or night colors | Various actions / Settings → Page settings, UI settings |
@@ -349,6 +350,7 @@ Go to Settings → AI and tools → **AI connection** → **Add a connection**, 
 | Save to external tool | Sends the page content to an external tool (MCP) to save it |
 | Summarize and save externally | Summarizes first, then saves the result to an external tool |
 
+Actions that use the selection, such as **Explain selection** and **Translate**, can also be started from the menu that appears when you select text on the page (only when an endpoint is set up and the action is in Actions to use).
 Results appear as a card floating over the page, a sheet from the bottom, or a short message. Text appears while it is being written, and you can stop or copy it.
 Choose which actions appear in menus and buttons in Settings → AI and tools → **Actions to use**.
 

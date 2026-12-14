@@ -20,6 +20,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import android.util.AttributeSet
+import android.view.ActionMode
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
@@ -296,6 +297,13 @@ internal class NormalWebView @JvmOverloads constructor(
     }
 
     @SuppressLint("ClickableViewAccessibility")
+    /** 文字を選んだときの浮くメニューに、画面（ブラウザ）の項目を足す。 */
+    override fun startActionMode(callback: ActionMode.Callback?, type: Int): ActionMode? {
+        val extender = if (callback != null && type == ActionMode.TYPE_FLOATING) context.findSelectionMenuExtender() else null
+        val wrapped = if (callback != null && extender != null) SelectionActionModeCallback(callback, this, extender) else callback
+        return super.startActionMode(wrapped, type)
+    }
+
     override fun onTouchEvent(ev: MotionEvent?): Boolean {
         if (ev?.actionMasked == MotionEvent.ACTION_DOWN) {
             horizontalOverScrollEdge = 0

@@ -106,6 +106,7 @@
     <string name="clear_favicon">Garbitu favicon cachea</string>
     <string name="close_all_tabs">Itxi fitxa guztiak</string>
     <string name="search">Bilatu</string>
+    <string name="selection_menu_search">Bilatu Biwarekin</string>
     <string name="previous">Aurrekoa</string>
     <string name="next">Hurrengoa</string>
     <string name="title">Izenburua</string>

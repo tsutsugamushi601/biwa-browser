@@ -114,6 +114,7 @@
     <string name="clear_favicon">Очистити кеш піктограм</string>
     <string name="close_all_tabs">Закрити всі вкладки</string>
     <string name="search">Пошук</string>
+    <string name="selection_menu_search">Шукати в Biwa</string>
     <string name="previous">Попередній</string>
     <string name="next">Наступний</string>
     <string name="title">Назва</string>

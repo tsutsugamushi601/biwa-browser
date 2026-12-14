@@ -115,6 +115,7 @@
     <string name="clear_favicon">Favicon gyorsítótár törlése</string>
     <string name="close_all_tabs">Összes lap bezárása</string>
     <string name="search">Keresés</string>
+    <string name="selection_menu_search">Keresés a Biwával</string>
     <string name="previous">Előző</string>
     <string name="next">Következő</string>
     <string name="title">Cím</string>

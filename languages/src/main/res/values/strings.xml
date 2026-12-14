@@ -123,6 +123,7 @@
     <string name="clear_favicon">Clear favicon cache</string>
     <string name="close_all_tabs">Close all tabs</string>
     <string name="search">Search</string>
+    <string name="selection_menu_search">Search with Biwa</string>
     <string name="previous">Previous</string>
     <string name="next">Next</string>
     <string name="title">Title</string>

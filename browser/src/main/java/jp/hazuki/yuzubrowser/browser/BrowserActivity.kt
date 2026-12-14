@@ -123,6 +123,7 @@ import jp.hazuki.yuzubrowser.ui.utils.*
 import jp.hazuki.yuzubrowser.ui.widget.PointerView
 import jp.hazuki.yuzubrowser.webview.CustomWebHistoryItem
 import jp.hazuki.yuzubrowser.webview.CustomWebView
+import jp.hazuki.yuzubrowser.webview.SelectionMenuExtender
 import jp.hazuki.yuzubrowser.webview.WebViewFactory
 import jp.hazuki.yuzubrowser.webview.WebViewType
 import jp.hazuki.yuzubrowser.webview.Speculation
@@ -139,7 +140,7 @@ import javax.inject.Inject
 import kotlin.random.Random
 
 @AndroidEntryPoint
-class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDialog.OnFinishDialogCallBack, AddAdBlockDialog.OnAdBlockListUpdateListener, WebRtcRequest, SaveWebArchiveDialog.OnSaveWebViewListener, WebViewProvider {
+class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDialog.OnFinishDialogCallBack, AddAdBlockDialog.OnAdBlockListUpdateListener, WebRtcRequest, SaveWebArchiveDialog.OnSaveWebViewListener, WebViewProvider, SelectionMenuExtender.Provider {
 
     private lateinit var asyncPermissions: AsyncPermissions
     private val handler = Handler(Looper.getMainLooper())
@@ -2158,6 +2159,15 @@ class BrowserActivity : BrowserBaseActivity(), BrowserController, FinishAlertDia
             findOnPage!!.hide()
         }
     }
+
+    override fun showFindOnPage(query: String) {
+        val web = tabManagerIn.currentTabData?.mWebView ?: return
+        val dialog = findOnPage ?: WebViewFindDialogFactory.createInstance(this, toolbar.findOnPage).also { findOnPage = it }
+        dialog.show(web, true, query)
+    }
+
+    /** 文字を選んだときの浮くメニューに足す項目（検索・ページ内検索・AI）。 */
+    override val selectionMenuExtender: SelectionMenuExtender by lazy { SelectionMenuItems(this) }
 
     override var isEnableFlick: Boolean
         get() = AppPrefs.flick_enable.get()

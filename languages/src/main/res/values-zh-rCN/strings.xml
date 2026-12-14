@@ -115,6 +115,7 @@
     <string name="clear_favicon">清除网站图标缓存</string>
     <string name="close_all_tabs">关闭所有标签页</string>
     <string name="search">搜索</string>
+    <string name="selection_menu_search">用 Biwa 搜索</string>
     <string name="previous">上一个</string>
     <string name="next">下一个</string>
     <string name="title">标题</string>

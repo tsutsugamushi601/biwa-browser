@@ -125,26 +125,38 @@ jobs:
         run: |
           ./gradlew --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > deps-release.txt
           cargo run -q --locked --manifest-path devtools/checks/Cargo.toml --bin scan-nonfree -- --deps deps-release.txt app/build/outputs/apk/debug/*.apk
-      # Android 側の部品（Java・Kotlin のライブラリ）の既知の弱点を OSV のデータベースで調べる。
-      # 部品の一覧は、この場で Gradle に書き出させた検証用の記録（verification-metadata.xml）から読む。
-      - name: 部品の既知の弱点（OSV-Scanner）
-        # 結果を見て直すまでは、見つかっても全体を失敗にしない（結果は android-reports に残る）
-        continue-on-error: true
+      # 部品の既知の弱点を OSV のデータベースで調べる。
+      - name: OSV-Scanner を入れる
         env:
           OSV_VERSION: "2.7.1"
         run: |
-          ./gradlew --no-daemon -q --write-verification-metadata sha256 :app:dependencies --configuration releaseRuntimeClasspath > /dev/null
           base="https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}"
           curl -fsSL -o osv-scanner "$base/osv-scanner_linux_amd64"
           curl -fsSL -o osv-sums "$base/osv-scanner_SHA256SUMS"
           grep " osv-scanner_linux_amd64$" osv-sums | sed 's/osv-scanner_linux_amd64$/osv-scanner/' | sha256sum -c -
           chmod +x osv-scanner
-          ./osv-scanner scan source --format table --output osv-report.txt -L gradle/verification-metadata.xml -L rust/Cargo.lock || { cat osv-report.txt; exit 1; }
+      # APK に入る部品（releaseRuntimeClasspath）と Rust の部品。見つかったら失敗にする。
+      # 直った版がまだ無いなど、調べて問題ないと分かった物だけ devtools/checks/osv-scanner.toml で外す。
+      - name: APK に入る部品の既知の弱点（OSV-Scanner）
+        run: |
+          python3 -I devtools/checks/gradle_lockfile.py deps-release.txt > gradle.lockfile
+          ./osv-scanner scan source --config devtools/checks/osv-scanner.toml --format table --output-file osv-report.txt \
+            -L gradle.lockfile -L rust/Cargo.lock || { cat osv-report.txt; exit 1; }
           cat osv-report.txt
+      # 組み立ての道具（Gradle のプラグインなど。APK には入らない）も含めた全部。記録だけで、失敗にはしない。
+      - name: 組み立ての道具も含めた既知の弱点（記録のみ）
+        continue-on-error: true
+        run: |
+          ./gradlew --no-daemon -q --write-verification-metadata sha256 :app:dependencies --configuration releaseRuntimeClasspath > /dev/null
+          ./osv-scanner scan source --config devtools/checks/osv-scanner.toml --format table --output-file osv-build-tools.txt \
+            -L gradle/verification-metadata.xml || true
+          cat osv-build-tools.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: android-reports
           path: |
             deps-release.txt
+            gradle.lockfile
             osv-report.txt
+            osv-build-tools.txt

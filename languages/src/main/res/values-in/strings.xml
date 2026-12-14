@@ -105,6 +105,7 @@
     <string name="clear_favicon">Hapus cache favicon</string>
     <string name="close_all_tabs">Tutup semua tab</string>
     <string name="search">Cari</string>
+    <string name="selection_menu_search">Cari dengan Biwa</string>
     <string name="previous">Sebelumnya</string>
     <string name="next">Berikutnya</string>
     <string name="title">Judul</string>

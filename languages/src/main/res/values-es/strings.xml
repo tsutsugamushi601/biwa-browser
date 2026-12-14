@@ -106,6 +106,7 @@
     <string name="clear_favicon">Borrar caché de favicons</string>
     <string name="close_all_tabs">Cerrar todas las pestañas</string>
     <string name="search">Buscar</string>
+    <string name="selection_menu_search">Buscar con Biwa</string>
     <string name="previous">Anterior</string>
     <string name="next">Siguiente</string>
     <string name="title">Título</string>

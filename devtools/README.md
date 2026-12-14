@@ -12,6 +12,7 @@
 | Rust の部分が外に見せる記号は `JNI_OnLoad` だけ | `checks/check_symbols.py` | `libbiwa_core.so` の記号、削った後の大きさの予算、硬さ（Full RELRO・動かせないスタック・RWX の区画が無い） |
 | GPL・LGPL・AGPL の部品を使っていない | `rust` フォルダの `cargo deny check` と `cargo about` | ライセンス・既知の脆弱性・取得元。ライセンスの一覧（`THIRD_PARTY_RUST.html`）を作る |
 | 広告ブロック・通信先の守り・AI の安全検査などが決めたとおりに動く | `rust` フォルダの `cargo test` | 部品ごとのテスト。SSRF の守り（biwa-net）、追跡用の付け足しの除去と国際化ドメインの表示（biwa-url）、Spotlighting・AI カスタマイズの機械検査・外部ツールの定義のすり替え検知（biwa-ai）、本文の取り出し（biwa-content）、端末内検索（biwa-rag）など |
+| 既知の弱点のある部品を APK に入れていない | OSV-Scanner と `checks/gradle_lockfile.py` | APK に入る Java・Kotlin の部品（`releaseRuntimeClasspath`）と Rust の部品（`Cargo.lock`）を OSV のデータベースで調べる。見つかったら CI は失敗。調べて当たらないと分かった物だけ、理由を書いて `checks/osv-scanner.toml` で外す。組み立ての道具（APK に入らない）の結果は、記録として別に残す |
 | 橋渡しのコードと文言の対応表が、元の定義とずれていない | `codegen` と `i18n` の道具 | 作り直して、リポジトリに入っている物と同じになるか |
 
 ## 使い方
@@ -34,6 +35,16 @@ python3 -I devtools/checks/check_symbols.py core-rust/build/rust/jniLibs/*/libbi
 cargo run --manifest-path devtools/checks/Cargo.toml --bin scan-nonfree -- --deps deps-release.txt app/build/outputs/apk/debug/*.apk
 ```
 
+部品の既知の弱点は、[OSV-Scanner](https://github.com/google/osv-scanner) を入れてから調べます。
+
+```bash
+python3 -I devtools/checks/gradle_lockfile.py deps-release.txt > gradle.lockfile
+```
+
+```bash
+osv-scanner scan source --config devtools/checks/osv-scanner.toml -L gradle.lockfile -L rust/Cargo.lock
+```
+
 Rust のテストと監査は `rust` フォルダで流します。
 
 ```bash
@@ -46,9 +57,14 @@ cd rust && cargo test --workspace --locked && cargo clippy --workspace --all-tar
 
 | フォルダ | 中身 |
 |---|---|
-| `checks` | `check-16kb`・`scan-nonfree`（Rust。`rust` のワークスペースとは別）と `check_symbols.py` |
+| `checks` | `check-16kb`・`scan-nonfree`（Rust。`rust` のワークスペースとは別）、`check_symbols.py`、OSV-Scanner に渡す部品の一覧を作る `gradle_lockfile.py` と、その設定 `osv-scanner.toml` |
 | `codegen` | Kotlin と Rust の橋渡しのコードを作る道具。JNI の関数か `rust/crates/biwa-ffi/schema/biwa.fbs` を変えたら、`gen_flatbuffers.ps1`（flatc 25.2.10 が要る。場所は `FLATC` で教える）、`gen_core_bridge.py` の順に流し、作られたコードも一緒に入れる |
 | `i18n` | 文言の道具。Rust の `tr!` を足したり変えたりしたら `sync_core_strings.py` を流す。訳の抜けの書き出しと取り込みは `extract_missing.py`・`merge_translations.py`・`help_i18n.py` |
+
+## 部品の更新とリリース
+
+- **部品の更新：** [Dependabot](../.github/dependabot.yml) が月に1回、Rust・検査の道具・Gradle・GitHub Actions の部品の更新をまとめて PR にします。弱点の直った版は、月を待たずに届きます。Verify の CI が通ってから取り込みます。
+- **リリース：** 手順と、リリースの説明に毎回書くこと（組み立てに使った NDK と Rust の版、APK と署名の証明書の SHA-256、Verify の CI の結果）は [RELEASING.md](RELEASING.md) にあります。
 
 ## 公開していない検査
 

@@ -114,6 +114,7 @@
     <string name="clear_favicon">Очистить кеш значков</string>
     <string name="close_all_tabs">Закрыть все вкладки</string>
     <string name="search">Поиск</string>
+    <string name="selection_menu_search">Искать в Biwa</string>
     <string name="previous">Предыдущий</string>
     <string name="next">Следующий</string>
     <string name="title">Название</string>

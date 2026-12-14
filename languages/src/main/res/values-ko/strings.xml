@@ -105,6 +105,7 @@
     <string name="clear_favicon">파비콘 캐시 삭제</string>
     <string name="close_all_tabs">모든 탭 닫기</string>
     <string name="search">검색</string>
+    <string name="selection_menu_search">Biwa로 검색</string>
     <string name="previous">이전</string>
     <string name="next">다음</string>
     <string name="title">제목</string>

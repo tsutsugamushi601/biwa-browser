@@ -114,6 +114,7 @@
     <string name="clear_favicon">Cancella la cache dei favicon</string>
     <string name="close_all_tabs">Chiudi tutte le schede</string>
     <string name="search">Ricerca</string>
+    <string name="selection_menu_search">Cerca con Biwa</string>
     <string name="previous">Precedente</string>
     <string name="next">Seguente</string>
     <string name="title">Titolo</string>

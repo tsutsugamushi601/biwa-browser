@@ -76,8 +76,11 @@ class AiRunner private constructor(private val controller: BrowserController) {
     /** 続けて質問するときの元の作業。 */
     private var conversationTaskId: String? = null
 
-    /** `actionId` を `target` のタブで動かす。 */
-    fun run(actionId: String, target: Int) {
+    /**
+     * `actionId` を `target` のタブで動かす。
+     * [selection] を渡すと、ページから読み直さずにそれを選んだ文字として使う（文字を選んだメニューから）。
+     */
+    fun run(actionId: String, target: Int, selection: String? = null) {
         val info = try {
             core.aiActionInfo(actionId)
         } catch (e: Exception) {
@@ -103,7 +106,7 @@ class AiRunner private constructor(private val controller: BrowserController) {
             }
         }
         val id = newTaskId()
-        job = activity.lifecycleScope.launch { execute(info, tab, id) }
+        job = activity.lifecycleScope.launch { execute(info, tab, id, selection) }
     }
 
     private fun openPanel(info: AiActionInfo): AiResultPanel {
@@ -135,11 +138,11 @@ class AiRunner private constructor(private val controller: BrowserController) {
         return (hostBottom - top).coerceAtLeast(0)
     }
 
-    private suspend fun execute(info: AiActionInfo, tab: MainTabData, id: String) {
+    private suspend fun execute(info: AiActionInfo, tab: MainTabData, id: String, givenSelection: String?) {
         val core = core
         try {
             val web = tab.mWebView
-            val selection = if (info.usesSelection) web.awaitSelection() else null
+            val selection = if (info.usesSelection) givenSelection ?: web.awaitSelection() else null
             val page = if (info.usesPage) extractMarkdown(web, tab.url ?: "", PAGE_MAX_CHARS) else ""
             val tabs = if (info.tabsMax > 0u) collectTabs(info.tabsMax.toInt()) else emptyList()
             val secrets = loadSecrets(activity, core.aiRequiredSecretRefs(info.id))
