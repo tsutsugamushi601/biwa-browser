@@ -256,3 +256,122 @@ pub fn upgrade_legacy_prompts(cfg: &mut BiwaConfig) -> usize {
     }
     n
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn has_japanese(s: &str) -> bool {
+        s.chars()
+            .any(|c| matches!(c, '\u{3040}'..='\u{30ff}' | '\u{4e00}'..='\u{9fff}'))
+    }
+
+    // 訳が無いとき（日本語の画面）に見せる文が、default_config.json の既定と食い違っていない
+    #[test]
+    fn fallbacks_match_default_config() {
+        let b = builtin();
+        for a in &b.actions {
+            if let Some(t) = action_label(&a.id) {
+                assert_eq!(t, a.label, "label of {}", a.id);
+            }
+            if let Some(t) = confirm_message(&a.id) {
+                assert_eq!(
+                    Some(t.as_str()),
+                    a.guardrail.confirm_message.as_deref(),
+                    "confirm of {}",
+                    a.id
+                );
+            }
+            if let Some(t) = success_text(&a.id) {
+                assert_eq!(
+                    Some(t.as_str()),
+                    a.output.success_text.as_deref(),
+                    "success of {}",
+                    a.id
+                );
+            }
+        }
+        for (id, p) in &b.presets {
+            assert_eq!(
+                preset_name(id).as_deref(),
+                Some(p.name.as_str()),
+                "preset name {id}"
+            );
+            assert_eq!(
+                preset_description(id).as_deref(),
+                Some(p.description.as_str()),
+                "preset desc {id}"
+            );
+        }
+        for (id, p) in &b.profiles.llm {
+            assert_eq!(llm_name(id), p.name.clone(), "llm name {id}");
+        }
+        for (id, s) in &b.profiles.mcp_servers {
+            assert_eq!(mcp_name(id), s.name.clone(), "mcp name {id}");
+        }
+    }
+
+    // 既定の指示文は英語で、答える言語は端末の言語（{{user.language}}）
+    #[test]
+    fn default_prompts_use_user_language() {
+        let mut n = 0;
+        for a in &builtin().actions {
+            let ActionSpec::AiPrompt { prompt, .. } = &a.spec else {
+                continue;
+            };
+            assert!(
+                prompt.system.contains("{{user.language}}"),
+                "{} system",
+                a.id
+            );
+            assert!(!has_japanese(&prompt.system), "{} system", a.id);
+            assert!(!has_japanese(&prompt.user), "{} user", a.id);
+            n += 1;
+        }
+        assert_eq!(n, LEGACY_PROMPTS.len());
+    }
+
+    // 利用者が変えた名前はそのまま
+    #[test]
+    fn edited_label_is_kept() {
+        let mut a = builtin().action("ai_translate").unwrap().clone();
+        assert_eq!(a.display_label(), "日本語に訳す");
+        a.label = "英訳".into();
+        assert_eq!(a.display_label(), "英訳");
+    }
+
+    // 旧既定の日本語の指示文だけが今の既定に入れ替わる
+    #[test]
+    fn upgrades_only_untouched_legacy_prompts() {
+        let mut cfg = BiwaConfig::builtin_default();
+        for a in &mut cfg.actions {
+            let ActionSpec::AiPrompt { prompt, .. } = &mut a.spec else {
+                continue;
+            };
+            let (_, sys, user) = LEGACY_PROMPTS
+                .iter()
+                .find(|(id, _, _)| *id == a.id)
+                .unwrap();
+            prompt.system = (*sys).into();
+            prompt.user = if a.id == "ai_translate" {
+                "自分で書いた文".into()
+            } else {
+                (*user).into()
+            };
+        }
+        assert_eq!(upgrade_legacy_prompts(&mut cfg), LEGACY_PROMPTS.len() - 1);
+        for a in &cfg.actions {
+            let ActionSpec::AiPrompt { prompt, .. } = &a.spec else {
+                continue;
+            };
+            if a.id == "ai_translate" {
+                assert_eq!(prompt.user, "自分で書いた文");
+                assert!(has_japanese(&prompt.system));
+            } else {
+                assert!(prompt.system.contains("{{user.language}}"), "{}", a.id);
+            }
+        }
+        // 2回目は何もしない
+        assert_eq!(upgrade_legacy_prompts(&mut cfg), 0);
+    }
+}

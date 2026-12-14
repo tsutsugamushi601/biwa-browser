@@ -1,0 +1,23 @@
+# Biwa Browser の検査の道具。アプリには入らない（rust/ のワークスペースとは別にしてある）。
+#   check-16kb   … .so と APK が 16 KB ページの端末で読めるか
+#   scan-nonfree … 自由でない部品（Firebase・Google Play 開発者サービスなど）が入っていないか
+[package]
+name = "biwa-checks"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "check-16kb"
+path = "src/bin/check_16kb.rs"
+
+[[bin]]
+name = "scan-nonfree"
+path = "src/bin/scan_nonfree.rs"
+
+[dependencies]
+zip = { version = "9", default-features = false, features = ["deflate"] }
+regex = "1"

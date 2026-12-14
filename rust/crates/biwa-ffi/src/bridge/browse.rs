@@ -380,3 +380,49 @@ fn decode_bookmarks(data: &[u8]) -> Res<Vec<BookmarkNode>> {
         })
         .unwrap_or_default())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn bookmarks_round_trip_through_flatbuffers() {
+        let nodes = vec![
+            BookmarkNode { parent: None, title: "F".into(), url: None, add_date: 1, icon: None },
+            BookmarkNode {
+                parent: Some(0),
+                title: "A&B".into(),
+                url: Some("https://a.test/".into()),
+                add_date: 2,
+                icon: Some(vec![1, 2, 3]),
+            },
+        ];
+        let back = decode_bookmarks(&encode_bookmarks(&nodes)).unwrap();
+        assert_eq!(back.len(), 2);
+        assert_eq!(back[0].parent, None);
+        assert_eq!(back[0].url, None);
+        assert_eq!(back[1].parent, Some(0));
+        assert_eq!(back[1].title, "A&B");
+        assert_eq!(back[1].icon.as_deref(), Some(&[1u8, 2, 3][..]));
+    }
+
+    #[test]
+    fn script_header_encodes_lists_and_run_at() {
+        let h = UserScriptHeader::parse(
+            "// ==UserScript==\n// @name N\n// @include *://example.com/*\n// @run-at document-start\n// ==/UserScript==\n",
+        );
+        let data = encode_header(&h);
+        let r = flatbuffers::root::<fb::UserScriptHeader>(&data).unwrap();
+        assert_eq!(r.name(), Some("N"));
+        assert_eq!(r.version(), None);
+        assert_eq!(r.run_at(), fb::RunAt::Start);
+        assert_eq!(r.include().unwrap().len(), 1);
+    }
+
+    #[test]
+    fn string_list_round_trips() {
+        let data = string_list(&["a", "", "日本語"]);
+        assert_eq!(read_string_list(&data).unwrap(), vec!["a", "", "日本語"]);
+        assert!(read_string_list(&[]).unwrap().is_empty());
+    }
+}

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 
-//! 開発用の道具が作る（手で直さない）。BiwaRustCore の JNI の関数と、受け渡しの型の FlatBuffers 変換。
+//! devtools/codegen/gen_core_bridge.py が作る（手で直さない）。BiwaRustCore の JNI の関数と、受け渡しの型の FlatBuffers 変換。
 //! 手書きの部分（呼び出しの取り消し・コールバック・作る/捨てる）は core.rs。
 
 use flatbuffers::{FlatBufferBuilder, WIPOffset};

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Rust で SQLite の全文検索を使う - 技術メモ</title>
+</head>
+<body>
+<div id="nav"><a href="/">ホーム</a> | <a href="/tags">タグ一覧</a> | <a href="/about">このブログについて</a></div>
+<div id="content">
+<div class="post">
+<h1>Rust で SQLite の全文検索を使う</h1>
+<p>SQLite には FTS5 という全文検索の仕組みがある。日本語は単語の区切りがないため、標準の unicode61 では検索しにくい。そこで <code>trigram</code> トークナイザーを使うと、3文字ずつに区切って索引を作れる。</p>
+<h2>テーブルを作る</h2>
+<p>次のように仮想テーブルを作る。<code>content=</code> を使うと本文を二重に持たずに済む。</p>
+<pre><code class="language-sql">CREATE VIRTUAL TABLE chunks_fts USING fts5(
+    text,
+    content='chunks',
+    content_rowid='id',
+    tokenize='trigram'
+);</code></pre>
+<h2>検索する</h2>
+<p>検索語はダブルクォートで囲む。囲まないと <code>e-mail</code> のようなハイフン入りの語が演算子として解釈され、エラーになることがある。</p>
+<pre><code class="language-rust">let mut stmt = conn.prepare(
+    "SELECT rowid, bm25(chunks_fts) FROM chunks_fts WHERE chunks_fts MATCH ?1",
+)?;
+let rows = stmt.query_map([quoted], |r| Ok((r.get::&lt;_, i64&gt;(0)?, r.get::&lt;_, f64&gt;(1)?)))?;</code></pre>
+<p>2文字以下の語は trigram では引けないので、<code>LIKE</code> で探すなどの工夫が要る。</p>
+<ol>
+  <li>3文字以上: MATCH を使う</li>
+  <li>2文字以下: LIKE で探す</li>
+</ol>
+<p>以上、簡単なメモでした。</p>
+</div>
+</div>
+<div id="comments"><h3>コメント (0)</h3><form><textarea></textarea><button>送信</button></form></div>
+</body>
+</html>

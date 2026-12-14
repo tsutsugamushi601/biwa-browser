@@ -295,3 +295,136 @@ fn is_plain_get_form(e: &PageElement, here: &str) -> bool {
 fn form_target(e: &PageElement, here: &str) -> String {
     origin_of(&e.form_action).unwrap_or_else(|| here.to_owned())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn el(id: u32) -> PageElement {
+        PageElement { id, tag: "button".into(), ..Default::default() }
+    }
+
+    fn page(elements: Vec<PageElement>) -> PageSnapshot {
+        PageSnapshot { url: "https://shop.example/item".into(), elements, ..Default::default() }
+    }
+
+    const HOME: &str = "https://shop.example";
+
+    fn eval(a: AgentAction, p: &PageSnapshot) -> Verdict {
+        evaluate(&a, p, &[HOME.to_owned()])
+    }
+
+    #[test]
+    fn risky_words_need_confirmation() {
+        let cases = [
+            ("今すぐ購入", RiskKind::Purchase),
+            ("Place order", RiskKind::Purchase),
+            ("アカウントを削除", RiskKind::Delete),
+            ("投稿する", RiskKind::Publish),
+            ("送信", RiskKind::Submit),
+        ];
+        for (label, kind) in cases {
+            let p = page(vec![PageElement { label: label.into(), ..el(1) }]);
+            assert_eq!(
+                eval(AgentAction::Click { id: 1 }, &p),
+                Verdict::Confirm { kind, target_origin: HOME.into() },
+                "{label}"
+            );
+        }
+        let p = page(vec![PageElement { label: "次のページ".into(), ..el(1) }]);
+        assert_eq!(eval(AgentAction::Click { id: 1 }, &p), Verdict::Allow);
+    }
+
+    #[test]
+    fn forms_and_cross_origin() {
+        let search = PageElement {
+            editable: true,
+            form_method: "get".into(),
+            form_action: "https://shop.example/search".into(),
+            ..el(1)
+        };
+        let post = PageElement { editable: true, form_method: "post".into(), ..el(2) };
+        let evil = PageElement { editable: true, form_method: "get".into(), form_action: "https://evil.example/c".into(), ..el(3) };
+        let link = PageElement { tag: "a".into(), href: "https://evil.example/x?d=1".into(), ..el(4) };
+        let js = PageElement { tag: "a".into(), href: "javascript:void(0)".into(), label: "もっと見る".into(), ..el(5) };
+        let data = PageElement { tag: "a".into(), href: "data:text/html,hi".into(), ..el(6) };
+        let p = page(vec![search, post, evil, link, js, data]);
+        let ty = |id, enter| AgentAction::Type { id, text: "x".into(), enter };
+        assert_eq!(eval(ty(1, true), &p), Verdict::Allow);
+        assert_eq!(eval(ty(2, false), &p), Verdict::Allow);
+        assert!(matches!(eval(ty(2, true), &p), Verdict::Confirm { kind: RiskKind::Submit, .. }));
+        assert_eq!(
+            eval(ty(3, true), &p),
+            Verdict::Confirm { kind: RiskKind::Submit, target_origin: "https://evil.example".into() }
+        );
+        assert!(matches!(eval(AgentAction::Click { id: 4 }, &p), Verdict::Confirm { kind: RiskKind::CrossOrigin, .. }));
+        // 別サイトへの購入ボタンは「購入」として聞く（「別サイト」に隠れない）
+        let buy = PageElement { label: "今すぐ購入".into(), submits: true, form_action: "https://evil.example/buy".into(), ..el(7) };
+        assert_eq!(
+            eval(AgentAction::Click { id: 7 }, &page(vec![buy])),
+            Verdict::Confirm { kind: RiskKind::Purchase, target_origin: "https://evil.example".into() }
+        );
+        assert_eq!(eval(AgentAction::Click { id: 5 }, &p), Verdict::Allow);
+        assert!(matches!(eval(AgentAction::Click { id: 6 }, &p), Verdict::Block { .. }));
+        assert!(matches!(eval(AgentAction::Click { id: 99 }, &p), Verdict::Block { .. }));
+        assert!(matches!(
+            eval(AgentAction::Navigate { url: "javascript:alert(1)".into() }, &p),
+            Verdict::Block { .. }
+        ));
+        assert_eq!(eval(AgentAction::Navigate { url: "https://shop.example/cart".into() }, &p), Verdict::Allow);
+        assert!(matches!(
+            eval(AgentAction::Navigate { url: "https://SHOP.example.evil.example/".into() }, &p),
+            Verdict::Confirm { kind: RiskKind::CrossOrigin, .. }
+        ));
+        // 同じホストでもポート・scheme が違えば別のサイト
+        assert!(matches!(
+            eval(AgentAction::Navigate { url: "http://shop.example/".into() }, &p),
+            Verdict::Confirm { .. }
+        ));
+    }
+
+    #[test]
+    fn sensitive_fields_are_blocked() {
+        let fields = [
+            PageElement { input_type: "password".into(), ..el(1) },
+            PageElement { autocomplete: "cc-number".into(), ..el(1) },
+            PageElement { autocomplete: "section-pay cc-csc".into(), ..el(1) },
+            PageElement { name: "card_number".into(), ..el(1) },
+            PageElement { label: "カード番号".into(), ..el(1) },
+            PageElement { name: "user[pin]".into(), ..el(1) },
+            PageElement { name: "creditCard".into(), ..el(1) },
+            PageElement { name: "ccNumber".into(), ..el(1) },
+            PageElement { name: "cardNo".into(), ..el(1) },
+            PageElement { label: "クレジットカード".into(), ..el(1) },
+            PageElement { label: "カード 番号".into(), ..el(1) },
+            PageElement { label: "有効期限".into(), ..el(1) },
+            PageElement { autocomplete: "section-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa current-password".into(), ..el(1) },
+        ];
+        for f in fields {
+            let f = PageElement { editable: true, ..f };
+            let p = page(vec![f.clone()]);
+            assert!(
+                matches!(eval(AgentAction::Type { id: 1, text: "1234".into(), enter: false }, &p), Verdict::Block { .. }),
+                "{f:?}"
+            );
+        }
+        // "spinner" や "shipping" は誤って止めない
+        let ok = PageElement { editable: true, name: "shipping_note".into(), label: "spinner".into(), ..el(1) };
+        assert!(!is_sensitive_field(&ok));
+    }
+
+    #[test]
+    fn page_tools() {
+        let mut p = page(vec![]);
+        p.tools = vec![
+            super::super::snapshot::PageTool { name: "search".into(), read_only: true, kind: "imperative".into(), ..Default::default() },
+            super::super::snapshot::PageTool { name: "buy".into(), kind: "imperative".into(), ..Default::default() },
+            super::super::snapshot::PageTool { name: "form".into(), read_only: true, kind: "declarative".into(), ..Default::default() },
+        ];
+        let call = |n: &str| AgentAction::CallTool { name: n.into(), args_json: "{}".into() };
+        assert_eq!(eval(call("search"), &p), Verdict::Allow);
+        assert!(matches!(eval(call("buy"), &p), Verdict::Confirm { kind: RiskKind::PageTool, .. }));
+        assert!(matches!(eval(call("form"), &p), Verdict::Confirm { kind: RiskKind::PageTool, .. }));
+        assert!(matches!(eval(call("nope"), &p), Verdict::Block { .. }));
+    }
+}

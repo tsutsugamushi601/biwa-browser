@@ -154,3 +154,65 @@ fn forbidden(host: &str) -> Box<dyn std::error::Error + Send + Sync> {
         format!("{host} は特別な番地（メタデータなど）を指しているのでつなぎません"),
     ))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn u(s: &str) -> reqwest::Url {
+        reqwest::Url::parse(s).unwrap()
+    }
+
+    #[test]
+    fn classifies_addresses() {
+        assert_eq!(classify_host("169.254.169.254"), HostClass::Forbidden);
+        assert_eq!(classify_host("[fd00:ec2::254]"), HostClass::Forbidden);
+        assert_eq!(classify_host("0.0.0.0"), HostClass::Forbidden);
+        assert_eq!(classify_host("[fe80::1]"), HostClass::Forbidden);
+        assert_eq!(classify_host("metadata.google.internal"), HostClass::Forbidden);
+        assert_eq!(classify_host("[::ffff:169.254.169.254]"), HostClass::Forbidden);
+        assert_eq!(classify_host("127.0.0.1"), HostClass::Local);
+        assert_eq!(classify_host("192.168.1.10"), HostClass::Local);
+        assert_eq!(classify_host("10.0.0.5"), HostClass::Local);
+        assert_eq!(classify_host("[::1]"), HostClass::Local);
+        assert_eq!(classify_host("nas.local"), HostClass::Local);
+        assert_eq!(classify_host("localhost."), HostClass::Local);
+        assert_eq!(classify_host("api.openai.com"), HostClass::Public);
+        assert_eq!(classify_host("8.8.8.8"), HostClass::Public);
+    }
+
+    #[test]
+    fn decimal_and_odd_ip_forms_are_normalized_by_url() {
+        // URL の読み取りで 10 進や 16 進の IPv4 も普通の形に直るので、すり抜けない
+        assert_eq!(classify_url(&u("http://2852039166/")), HostClass::Forbidden);
+        assert_eq!(classify_url(&u("http://0xA9FEA9FE/")), HostClass::Forbidden);
+        assert_eq!(classify_url(&u("http://0177.0.0.1/")), HostClass::Local);
+    }
+
+    #[test]
+    fn redirects() {
+        assert!(redirect_problem(&u("https://evil.example/"), &u("http://192.168.1.1/admin")).is_some());
+        assert!(redirect_problem(&u("https://evil.example/"), &u("http://localhost:8080/")).is_some());
+        assert!(redirect_problem(&u("https://a.example/"), &u("http://169.254.169.254/")).is_some());
+        assert!(redirect_problem(&u("http://192.168.1.2/"), &u("http://192.168.1.2/v1")).is_none());
+        assert!(redirect_problem(&u("https://a.example/"), &u("https://b.example/")).is_none());
+        assert!(redirect_problem(&u("http://nas.local/"), &u("http://169.254.169.254/")).is_some());
+    }
+
+    #[test]
+    fn redirect_to_public_name_that_points_inside_is_refused() {
+        // localhost は名前で Local と分かるが、ここでは「公開の名前のふり」を試すため、名前を引いた結果で見る経路を直接確かめる
+        assert!(redirect_resolves_inside(&u("https://evil.example/"), &u("http://localhost/")).is_none(), "名前で分かる物は redirect_problem の役目");
+        assert!(redirect_resolves_inside(&u("http://192.168.1.2/"), &u("http://example.invalid/")).is_none());
+    }
+
+    #[tokio::test]
+    async fn resolver_refuses_metadata_names() {
+        use reqwest::dns::Resolve;
+        let name: reqwest::dns::Name = "metadata.google.internal".parse().unwrap();
+        assert!(GuardedResolver.resolve(name).await.is_err());
+        let name: reqwest::dns::Name = "localhost".parse().unwrap();
+        let addrs: Vec<_> = GuardedResolver.resolve(name).await.expect("localhost").collect();
+        assert!(!addrs.is_empty());
+    }
+}

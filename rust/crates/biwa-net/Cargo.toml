@@ -13,3 +13,6 @@ serde_json = "1"
 thiserror.workspace = true
 # 名前解決を別のスレッドで行う（guard.rs）
 tokio.workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

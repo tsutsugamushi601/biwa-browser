@@ -18,8 +18,19 @@
 ```
 
 ```bash
-cd rust && cargo clippy --workspace --all-targets -- -D warnings && cargo deny check
+cd rust && cargo test --workspace --locked && cargo clippy --workspace --all-targets --locked -- -D warnings && cargo deny check
 ```
+
+プルリクエストを出すと、[Verify の CI](.github/workflows/verify.yml) が同じ検査に加えて、16 KB 整列・外に見せる記号・自由でない部品・作ってあるコードのずれを確かめます。
+それぞれの道具の使い方は [devtools/README.md](devtools/README.md) にあります。
+
+- JNI の関数か `rust/crates/biwa-ffi/schema/biwa.fbs` を変えたら、`devtools/codegen` の道具でコードを作り直し、作られたコードも一緒に入れる。
+- Rust の画面の文言（`tr!`）を足したり変えたりしたら、`python3 -I devtools/i18n/sync_core_strings.py` を流す。
+
+## テスト
+
+- テストには作ったデータだけを使う。アドレスは `example.com`・`*.example`・`*.test`・`*.invalid` のような例のための名前にし、実際のサイトのアドレス・人の名前・メールアドレス・端末の機種名・手元のフォルダの場所は書かない（くわしくは [devtools/README.md](devtools/README.md) の「テストを書くときの決まり」）。
+- 実機や実際のサイトが要る試験は、このリポジトリに入れない。
 
 ## コミット
 

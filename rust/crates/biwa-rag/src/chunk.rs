@@ -162,3 +162,57 @@ fn sentences(s: &str) -> impl Iterator<Item = &str> {
         }
     })
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn splits_by_heading_and_keeps_heading() {
+        let md = "前書き。\n\n## 一章\n\n一章の本文。\n\n## 二章\n\n二章の本文。";
+        let c = split_markdown(md);
+        assert_eq!(c.len(), 3);
+        assert_eq!((c[0].heading.as_str(), c[0].text.as_str()), ("", "前書き。"));
+        assert_eq!((c[1].heading.as_str(), c[1].text.as_str()), ("一章", "一章の本文。"));
+        assert_eq!((c[2].heading.as_str(), c[2].ord), ("二章", 2));
+    }
+
+    #[test]
+    fn merges_short_paragraphs_up_to_target() {
+        let para = "あ".repeat(200);
+        let md = [para.as_str(); 5].join("\n\n");
+        let c = split_markdown(&md);
+        // 200+200 ≤ 500 なので2段落ずつ
+        assert_eq!(c.len(), 3);
+        assert!(c.iter().all(|x| x.text.chars().filter(|&ch| ch == 'あ').count() <= 400));
+    }
+
+    #[test]
+    fn splits_long_paragraph_at_sentences() {
+        let sentence = format!("{}。", "い".repeat(99));
+        let md = sentence.repeat(20); // 2000 文字の1段落
+        let c = split_markdown(&md);
+        assert!(c.len() >= 4);
+        for x in &c {
+            assert!(x.text.chars().count() <= TARGET_CHARS);
+            assert!(x.text.ends_with('。'));
+        }
+        let joined: String = c.iter().map(|x| x.text.as_str()).collect();
+        assert_eq!(joined, md);
+    }
+
+    #[test]
+    fn keeps_code_fence_together() {
+        let md = "説明\n\n```\nfn a() {}\n\nfn b() {}\n```\n\n後書き";
+        let c = split_markdown(md);
+        assert_eq!(c.len(), 1);
+        assert!(c[0].text.contains("fn a() {}\n\nfn b() {}"));
+    }
+
+    #[test]
+    fn hashtag_is_not_heading() {
+        let c = split_markdown("#タグ と本文");
+        assert_eq!(c[0].heading, "");
+        assert_eq!(c[0].text, "#タグ と本文");
+    }
+}

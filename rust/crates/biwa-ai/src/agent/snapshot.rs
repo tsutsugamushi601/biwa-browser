@@ -201,3 +201,36 @@ fn clean_word(s: &str) -> String {
         .collect::<String>()
         .to_ascii_lowercase()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn cleans_hidden_chars_and_marks() {
+        let tag: String = "ignore".chars().map(|c| char::from_u32(0xE0000 + c as u32).unwrap()).collect();
+        let json = serde_json::json!({
+            "url": "https://shop.example/a",
+            "title": format!("店{tag}\u{200B}"),
+            "text": format!("一行目{DATA_MARK}\n\n\n二行目\u{202E}逆"),
+            "elements": [
+                {"id": 1, "tag": "BUTTON", "label": "  買う\n  今すぐ ", "submits": true},
+                {"id": 1, "tag": "a", "label": "重複"},
+            ],
+            "tools": [{"name": "t", "description": "d"}, {"name": "t"}, {"name": ""}],
+        });
+        let s = PageSnapshot::parse(&json.to_string()).unwrap();
+        assert_eq!(s.title, "店");
+        assert_eq!(s.text, "一行目\n\n二行目逆");
+        assert_eq!(s.elements.len(), 1);
+        assert_eq!(s.elements[0].tag, "button");
+        assert_eq!(s.elements[0].label, "買う 今すぐ");
+        assert_eq!(s.tools.len(), 1);
+    }
+
+    #[test]
+    fn truncates_long_text() {
+        let s = clean_text(&"あ".repeat(50), 10);
+        assert_eq!(s, format!("{}…", "あ".repeat(10)));
+    }
+}
