@@ -58,3 +58,53 @@ pub fn strip_tracking_params(url: &str) -> Option<String> {
     out.push_str(hash);
     Some(out)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn removes_known_trackers_only() {
+        assert_eq!(
+            strip_tracking_params("https://example.com/a?id=3&utm_source=x&utm_medium=y&fbclid=abc").as_deref(),
+            Some("https://example.com/a?id=3")
+        );
+        assert_eq!(
+            strip_tracking_params("https://example.com/?gclid=1").as_deref(),
+            Some("https://example.com/")
+        );
+        // ページの中の位置と、残す引数の書き方はそのまま
+        assert_eq!(
+            strip_tracking_params("https://example.com/s?q=%E7%90%B5%E7%90%B6&utm_campaign=z#top").as_deref(),
+            Some("https://example.com/s?q=%E7%90%B5%E7%90%B6#top")
+        );
+    }
+
+    #[test]
+    fn leaves_other_urls_alone() {
+        assert_eq!(strip_tracking_params("https://example.com/a?id=3&page=2"), None);
+        assert_eq!(strip_tracking_params("https://example.com/a"), None);
+        // utm だけ・似た名前は外さない
+        assert_eq!(strip_tracking_params("https://example.com/a?utm=1&utm_=2&my_fbclid=3"), None);
+        // # の後ろにある ? は引数ではない
+        assert_eq!(strip_tracking_params("https://example.com/a#x?utm_source=1"), None);
+        // http(s) 以外は触らない
+        assert_eq!(strip_tracking_params("javascript:alert('?utm_source=1')"), None);
+        assert_eq!(strip_tracking_params("biwa://home?utm_source=1"), None);
+    }
+
+    #[test]
+    fn case_of_scheme_does_not_matter() {
+        assert_eq!(
+            strip_tracking_params("HTTPS://example.com/?a=1&utm_term=k").as_deref(),
+            Some("HTTPS://example.com/?a=1")
+        );
+    }
+
+    #[test]
+    fn short_or_non_ascii_heads_do_not_panic() {
+        assert_eq!(strip_tracking_params("http://日本.jp/?utm_source=1").as_deref(), Some("http://日本.jp/"));
+        assert_eq!(strip_tracking_params("http:"), None);
+        assert_eq!(strip_tracking_params("あいうえ"), None);
+    }
+}

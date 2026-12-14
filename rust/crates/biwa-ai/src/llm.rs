@@ -406,3 +406,65 @@ async fn sample_reply(
     }
     Ok(text)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn model_lists() {
+        let gemini = serde_json::json!({"models": [
+            {"name": "models/gemini-3.5-flash-lite", "supportedGenerationMethods": ["generateContent", "countTokens"]},
+            {"name": "models/gemini-embedding-2", "supportedGenerationMethods": ["embedContent"]},
+            {"name": "models/gemini-3.8-flash-tts", "supportedGenerationMethods": ["generateContent"]},
+            {"name": "models/gemini-4-hydrogen", "supportedGenerationMethods": ["generateContent"]},
+        ]});
+        assert_eq!(model_names(Provider::Gemini, &gemini), ["gemini-4-hydrogen", "gemini-3.5-flash-lite"]);
+
+        let openai = serde_json::json!({"data": [
+            {"id": "gpt-5.5"}, {"id": "text-embedding-3-small"}, {"id": "gpt-5.6-sol"}, {"id": "gpt-5.5"},
+        ]});
+        assert_eq!(model_names(Provider::Openai, &openai), ["gpt-5.6-sol", "gpt-5.5"]);
+
+        // Anthropic は返ってきた順（新しい順）のまま
+        let anthropic = serde_json::json!({"data": [{"id": "claude-sonnet-5-5"}, {"id": "claude-opus-5-5"}]});
+        assert_eq!(model_names(Provider::Anthropic, &anthropic), ["claude-sonnet-5-5", "claude-opus-5-5"]);
+
+        let ollama = serde_json::json!({"models": [{"name": "llama3.2:latest"}, {"name": "nomic-embed-text:latest"}]});
+        assert_eq!(model_names(Provider::Ollama, &ollama), ["llama3.2:latest"]);
+
+        assert!(model_names(Provider::Gemini, &serde_json::json!({})).is_empty());
+    }
+
+    #[test]
+    fn bases() {
+        assert_eq!(base_url("https://a/v1"), "https://a/v1/");
+        assert_eq!(base_url("https://a/v1/"), "https://a/v1/");
+        assert_eq!(ollama_base("http://192.168.1.5:11434"), "http://192.168.1.5:11434/");
+        assert_eq!(ollama_base("http://h:11434/api/"), "http://h:11434/");
+        assert_eq!(ollama_base("http://h:11434/v1"), "http://h:11434/");
+    }
+
+    #[test]
+    fn service_reasons() {
+        // genai の文の形（Gemini の 404）
+        let gemini = "HTTP error\nStatus: 404 Not Found Not Found\nBody: {\n  \"error\": {\n    \"code\": 404,\n    \
+            \"message\": \"This model models/x is no longer available. Please use models/y.\",\n    \"status\": \"NOT_FOUND\"\n  }\n}\n";
+        assert_eq!(
+            service_reason(gemini, None).as_deref(),
+            Some("This model models/x is no longer available. Please use models/y.")
+        );
+        // Ollama は error が文字列
+        assert_eq!(service_reason("Status: 404 Body: {\"error\":\"model 'q' not found\"}", None).as_deref(), Some("model 'q' not found"));
+        // 鍵が書かれていたら伏せる
+        let leaked = "Body: {\"error\":{\"message\":\"bad key sk-secret-123456\"}}";
+        assert_eq!(service_reason(leaked, Some("sk-secret-123456")).as_deref(), Some("bad key （APIキー）"));
+        // JSON が無い・読めない
+        assert_eq!(service_reason("Status: 500 oops", None), None);
+        assert_eq!(service_reason("Body: {not json}", None), None);
+        assert_eq!(service_reason("Body: {\"error\":{\"code\":1}}", None), None);
+        // 長すぎる文は切る
+        let long = format!("Body: {{\"error\":{{\"message\":\"{}\"}}}}", "a".repeat(500));
+        assert_eq!(service_reason(&long, None).unwrap().chars().count(), 301);
+    }
+}

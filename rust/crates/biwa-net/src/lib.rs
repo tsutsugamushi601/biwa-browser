@@ -268,3 +268,44 @@ fn error_chain(err: &(dyn std::error::Error + 'static)) -> String {
     }
     parts.join(": ")
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn builds_client() {
+        HttpClient::new().expect("client");
+    }
+
+    #[tokio::test]
+    async fn rejects_non_http_scheme() {
+        let c = HttpClient::new().unwrap();
+        assert!(matches!(
+            c.probe("file:///etc/passwd").await,
+            Err(NetError::InvalidUrl(_))
+        ));
+        assert!(matches!(
+            c.probe("not a url").await,
+            Err(NetError::InvalidUrl(_))
+        ));
+    }
+
+    /// 実際に外へつなぐ確認。`cargo test -- --ignored` のときだけ動く。
+    #[tokio::test]
+    #[ignore]
+    async fn probes_https() {
+        let c = HttpClient::new().unwrap();
+        let r = c.probe("https://www.rust-lang.org/").await.expect("probe");
+        assert_eq!(r.status, 200);
+        assert!(r.body_bytes > 0);
+    }
+
+    #[tokio::test]
+    #[ignore]
+    async fn rejects_bad_certificate() {
+        let c = HttpClient::new().unwrap();
+        let r = c.probe("https://expired.badssl.com/").await;
+        assert!(matches!(r, Err(NetError::Tls(_))), "{r:?}");
+    }
+}

@@ -18,7 +18,7 @@ package org.biwa.core
 
 import jp.hazuki.yuzubrowser.languages.R
 
-/** 開発用の道具が作る（手で直さない）。Rust コアの文言の番号 → 文字列資源。 */
+/** devtools/i18n/sync_core_strings.py が作る（手で直さない）。Rust コアの文言の番号 → 文字列資源。 */
 internal object CoreMessages {
     val IDS: List<Pair<String, Int>> = listOf(
         "ai_agent_already_done" to R.string.core_ai_agent_already_done,

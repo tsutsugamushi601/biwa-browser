@@ -980,3 +980,6 @@ async fn index_doc(
         embedding_notice: r.embedding_error.map(content::notice),
     })
 }
+
+#[cfg(test)]
+mod tests;

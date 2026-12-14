@@ -655,3 +655,6 @@ impl AiEngine {
         before != m.len()
     }
 }
+
+#[cfg(test)]
+mod tests;

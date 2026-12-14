@@ -166,3 +166,46 @@ impl Drop for PendingGuard<'_> {
         self.approvals.pending.lock().unwrap_or_else(|p| p.into_inner()).remove(self.id);
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn req() -> ApprovalRequest {
+        ApprovalRequest {
+            request_id: String::new(),
+            action_id: "a".into(),
+            title: "t".into(),
+            message: "m".into(),
+            target: "x".into(),
+            details: String::new(),
+            risk: Risk::ReadOnly,
+        }
+    }
+
+    fn pending_len(a: &Approvals) -> usize {
+        a.pending.lock().unwrap().len()
+    }
+
+    #[tokio::test]
+    async fn unreachable_screen_cancels_at_once_and_leaves_nothing() {
+        let a = Approvals::open(std::env::temp_dir().join("biwa-ai-approval-test-none.json"));
+        let r = a.ask("k1", req(), &CancellationToken::new(), |_| false).await;
+        assert!(matches!(r, Err(AiError::Cancelled)));
+        assert_eq!(pending_len(&a), 0);
+    }
+
+    #[tokio::test]
+    async fn dropped_wait_leaves_nothing() {
+        let a = Approvals::open(std::env::temp_dir().join("biwa-ai-approval-test-drop.json"));
+        let cancel = CancellationToken::new();
+        {
+            let fut = a.ask("k2", req(), &cancel, |_| true);
+            // 一度だけ進めて（確認を出して待ちに入る）、そのまま捨てる
+            let mut fut = Box::pin(fut);
+            assert!(futures_util::poll!(&mut fut).is_pending());
+            assert_eq!(pending_len(&a), 1);
+        }
+        assert_eq!(pending_len(&a), 0);
+    }
+}

@@ -113,3 +113,51 @@ pub fn wildcard_to_regex(item: &str) -> String {
     }
     out
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn m(p: &str, url: &str) -> bool {
+        UrlPattern::new(p).unwrap().unwrap().is_match(url)
+    }
+
+    #[test]
+    fn wildcards() {
+        assert_eq!(wildcard_to_regex("a.b*c?d+e#"), "a\\.b.*c.d.+e[0-9]");
+        assert_eq!(wildcard_to_regex("a\\*b"), "a\\*b");
+        assert_eq!(wildcard_to_regex("a\\.b"), "a\\\\\\.b");
+        assert_eq!(wildcard_to_regex("(x)[y]{z}^$|"), "\\(x\\)\\[y\\]\\{z\\}\\^\\$\\|");
+    }
+
+    #[test]
+    fn yuzu_compatible_regex() {
+        assert_eq!(to_regex(""), None);
+        assert_eq!(to_regex("[a+b]").as_deref(), Some("a+b"));
+        assert_eq!(to_regex("example.com/*").as_deref(), Some("^[A-Za-z0-9_]+://example\\.com/.*"));
+        assert_eq!(to_regex("http*://x.test/").as_deref(), Some("^https?://x\\.test/"));
+        assert_eq!(to_regex("*.x.test/").as_deref(), Some("^[A-Za-z0-9_]+://[^./\\n]*.x\\.test/"));
+        assert_eq!(to_regex("https://*.x.test/").as_deref(), Some("^https://[^./\\n]*\\.x\\.test/"));
+    }
+
+    #[test]
+    fn matching() {
+        assert!(m("example.com/*", "https://example.com/a"));
+        assert!(m("example.com/*", "http://example.com/"));
+        assert!(!m("example.com/*", "https://www.example.com/"));
+        assert!(m("*.example.com/", "https://www.example.com/"));
+        assert!(!m("*.example.com/", "https://a.b.example.com/"));
+        assert!(m("https://*.example.com/*", "https://m.example.com/x"));
+        assert!(!m("https://*.example.com/*", "https://evil.test/.example.com/"));
+        assert!(m("http*://x.test/", "http://x.test/"));
+        assert!(m("http*://x.test/", "https://x.test/"));
+        assert!(m("x.test/page#", "https://x.test/page7"));
+        assert!(!m("x.test/page#", "https://x.test/pageA"));
+        assert!(m("[\\.pdf$]", "https://x.test/a.pdf"));
+        // 先読み（Java の正規表現の書き方）も読める
+        assert!(m("[^https://(?!ads\\.)[a-z]+\\.test/]", "https://www.test/"));
+        assert!(!m("[^https://(?!ads\\.)[a-z]+\\.test/]", "https://ads.test/"));
+        assert!(UrlPattern::new("[(]").is_err());
+        assert!(UrlPattern::new("").unwrap().is_none());
+    }
+}

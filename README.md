@@ -182,6 +182,9 @@ Windows では `gradlew` の代わりに `gradlew.bat` を使います。
 | `core-rust` | Rust の部分を組み立てて、アプリから呼ぶための部品 |
 | `rust` | 広告ブロック・本文の取り出し・端末内の検索・AI 連携などをまとめた Rust のライブラリ |
 | `pc-tools` | PC で動かす付属のツール |
+| `devtools` | アプリには入らない、開発と検査の道具（16 KB 整列・自由でない部品・外に見せる記号の検査、コードを作る道具）。くわしくは [devtools/README.md](devtools/README.md) |
+
+テストと検査は、変更のたびに [Verify の CI](.github/workflows/verify.yml) が流します。結果は GitHub の Actions の画面で、だれでも見られます。
 
 ## ライセンス
 
@@ -216,4 +219,4 @@ Biwa Browser is a light, highly customizable web browser for Android 8.0 and lat
 
 Under the hood, pages are rendered by the system WebView, while ad blocking (adblock-rust), content extraction (lol_html, dom_smoothie), on-device hybrid search (SQLite FTS5 trigram + sqlite-vec, merged with RRF), AI/MCP (genai, rmcp) and networking (reqwest, rustls with aws-lc-rs) live in a single Rust library, `libbiwa_core.so`. Kotlin talks to it through hand-written JNI, passing bulk data as FlatBuffers; the per-request ad-block check returns a bit field in about 25 µs. See the Japanese section "作り" above for details.
 
-Download the APK from [Releases](https://github.com/tsutsugamushi601/biwa-browser/releases/latest), or build it yourself with `./gradlew :app:assembleDebug` (JDK 21, Android SDK 36, NDK 29.0.14206865, Rust with the three Android targets, and cargo-ndk). User manual: [docs/manual_en.md](docs/manual_en.md).
+Download the APK from [Releases](https://github.com/tsutsugamushi601/biwa-browser/releases/latest), or build it yourself with `./gradlew :app:assembleDebug` (JDK 21, Android SDK 36, NDK 29.0.14206865, Rust with the three Android targets, and cargo-ndk). User manual: [docs/manual_en.md](docs/manual_en.md). Tests and release checks (16 KB alignment, no non-free components, exported symbols, license audit) run in the public [Verify workflow](.github/workflows/verify.yml); see [devtools/README.md](devtools/README.md) (in Japanese).

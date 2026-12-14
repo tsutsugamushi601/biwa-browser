@@ -210,3 +210,66 @@ fn replace_tld(p: String) -> String {
     }
     format!("{}{base}(.[a-z]{{1,6}}){{1,3}}{}", &p[..sep + 3], &p[host_end..])
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const SCRIPT: &str = "// ==UserScript==\n\
+        // @name        Test  \n\
+        // @version 1.0\n\
+        // @include     http://example.com/*\n\
+        // @include     *://*.example.tld/*\n\
+        // @exclude     *://example.com/login*\n\
+        // @match       *://*.match.test/a/*\n\
+        // @run-at      document-start\n\
+        // @unwrap\n\
+        // @bogus x\n\
+        // ==/UserScript==\n\
+        alert(1);";
+
+    #[test]
+    fn parses_header() {
+        let h = UserScriptHeader::parse(SCRIPT);
+        assert_eq!(h.name.as_deref(), Some("Test  "));
+        assert_eq!(h.version.as_deref(), Some("1.0"));
+        assert_eq!(h.run_at, RunAt::Start);
+        assert!(h.unwrap);
+        assert_eq!(h.include.len(), 3);
+        assert_eq!(h.exclude.len(), 1);
+        assert_eq!(h.include[0], "^http://example\\.com/.*?");
+        assert_eq!(h.include[2], "^https?://[^./\\n]*\\.match\\.test/a/.*");
+        assert_eq!(h.warnings.len(), 1);
+    }
+
+    #[test]
+    fn matches_pages() {
+        let h = UserScriptHeader::parse(SCRIPT);
+        assert!(h.matches("http://example.com/top"));
+        assert!(!h.matches("http://example.com/login?x"));
+        assert!(h.matches("https://www.example.co.jp/"));
+        assert!(h.matches("https://www.example.com/x"));
+        assert!(h.matches("https://m.match.test/a/b"));
+        assert!(!h.matches("https://m.match.test/b/"));
+        assert!(!h.matches("https://other.test/"));
+    }
+
+    #[test]
+    fn missing_header_matches_nothing() {
+        let h = UserScriptHeader::parse("alert(1)");
+        assert!(h.name.is_none());
+        assert!(!h.matches("https://example.com/"));
+        let h = UserScriptHeader::parse("  //  ==userscript==  \n// @include *\n");
+        assert_eq!(h.include.len(), 1);
+        assert!(h.matches("https://any.test/"));
+        assert_eq!(h.warnings.len(), 1);
+    }
+
+    #[test]
+    fn tld() {
+        assert_eq!(replace_tld("^https?://www\\.google\\.tld/.*".into()), "^https?://www\\.google(.[a-z]{1,6}){1,3}/.*");
+        assert_eq!(replace_tld("^x\\.tld".into()), "^x\\.tld");
+        let h = UserScriptHeader::parse("// ==UserScript==\n// @include example.tld/*\n// ==/UserScript==");
+        assert!(h.matches("https://example.co.jp/a"));
+    }
+}

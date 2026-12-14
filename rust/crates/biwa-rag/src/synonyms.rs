@@ -112,3 +112,56 @@ pub fn format_text(groups: &[Vec<String>]) -> String {
     }
     s
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_separators_comments_and_errors() {
+        let r = parse_text(
+            "# メモ\nびわ湖, 琵琶湖\n\nスマホ、スマートフォン　携帯\nひとつだけ\nA = B = A\n",
+        );
+        assert_eq!(
+            r.groups,
+            vec![
+                vec!["びわ湖".to_owned(), "琵琶湖".to_owned()],
+                vec![
+                    "スマホ".to_owned(),
+                    "スマートフォン".to_owned(),
+                    "携帯".to_owned()
+                ],
+                vec!["A".to_owned(), "B".to_owned()],
+            ]
+        );
+        assert_eq!(r.skipped.len(), 1);
+        assert_eq!(r.skipped[0].0, 5);
+    }
+
+    #[test]
+    fn limits() {
+        let long = "あ".repeat(MAX_TERM_CHARS + 1);
+        let r = parse_text(&format!("{long}, い"));
+        assert!(r.groups.is_empty());
+        assert!(r.skipped[0].1.contains("長すぎます"));
+
+        let many = (0..=MAX_TERMS_PER_GROUP)
+            .map(|i| format!("w{i}"))
+            .collect::<Vec<_>>()
+            .join(",");
+        assert!(parse_text(&many).groups.is_empty());
+
+        let lines = (0..MAX_GROUPS + 3)
+            .map(|i| format!("a{i}, b{i}\n"))
+            .collect::<String>();
+        let r = parse_text(&lines);
+        assert_eq!(r.groups.len(), MAX_GROUPS);
+        assert_eq!(r.skipped.len(), 3);
+    }
+
+    #[test]
+    fn format_round_trips() {
+        let g = default_groups();
+        assert_eq!(parse_text(&format_text(&g)).groups, g);
+    }
+}

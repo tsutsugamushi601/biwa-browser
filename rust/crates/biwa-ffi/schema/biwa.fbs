@@ -3,7 +3,7 @@
 //
 // Kotlin と Rust のあいだで「まとまったデータ」を1回で受け渡す形（FlatBuffers）。
 // 1つずつ JNI で渡すと往復が増えるので、一覧・入れ子の物はこの形にして byte[] で渡す。
-// 変えたら開発用の道具でコードを作り直し、作られた Rust と Java のコードも一緒に入れる。
+// 変えたら devtools/codegen/gen_flatbuffers.ps1 と gen_core_bridge.py でコードを作り直し、作られた Rust と Java のコードも一緒に入れる。
 // 足すときは末尾に足す（途中に挟むと古いコードと番号がずれる）。
 
 namespace fb;
@@ -46,7 +46,7 @@ table BookmarkList {
   items:[Bookmark];
 }
 
-// ---- core: 開発用の道具が作る（ここから下は手で直さない）----
+// ---- core: devtools/codegen/gen_core_bridge.py が作る（ここから下は手で直さない）----
 
 /// 名前と値の組（文字→文字の対応表の1件）。
 table TextPair {

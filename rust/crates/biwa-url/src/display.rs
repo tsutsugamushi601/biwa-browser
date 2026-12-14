@@ -247,3 +247,51 @@ fn decode_part(s: &str) -> String {
         _ => s.to_owned(),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn decodes_for_display() {
+        assert_eq!(
+            display_url("https://xn--wgv71a119e.jp/%E6%A4%9C%E7%B4%A2?q=%E3%81%82#%E7%AB%A0"),
+            "https://日本語.jp/検索?q=あ#章"
+        );
+        assert_eq!(display_url("https://u%40:p@x.test:8080/a%20b"), "https://u%40:p@x.test:8080/a b");
+        assert_eq!(display_url("https://trusted.test%2F@evil.test/"), "https://trusted.test%2F@evil.test/");
+        assert_eq!(display_url("mailto:a%40b.test"), "mailto:a@b.test");
+        assert_eq!(display_url("https://x.test/#"), "https://x.test/");
+        // 正しくない UTF-8・制御文字・向きを変える文字は戻さない
+        assert_eq!(display_url("https://x.test/%FF"), "https://x.test/%FF");
+        assert_eq!(display_url("https://x.test/a%0Ab"), "https://x.test/a%0Ab");
+        assert_eq!(display_url("https://x.test/%E2%80%AEfdp.exe"), "https://x.test/%E2%80%AEfdp.exe");
+        assert_eq!(display_url("about:blank"), "about:blank");
+        assert_eq!(display_url("file:///sdcard/a%20b.html"), "file:///sdcard/a b.html");
+        assert_eq!(display_host("file:///sdcard/a.html"), None);
+    }
+
+    #[test]
+    fn keeps_spoofing_hosts_as_punycode() {
+        // аррӏе.com（キリル文字だけでラテン文字に見える）
+        assert_eq!(display_host("https://xn--80ak6aa92e.com/"), Some("xn--80ak6aa92e.com".to_owned()));
+        // pаypal.com（ラテン文字とキリル文字の混在）
+        assert_eq!(display_host("https://xn--pypal-4ve.com/"), Some("xn--pypal-4ve.com".to_owned()));
+        // ロシアのドメイン（.рф）ならキリル文字だけの名前は読める字に
+        assert_eq!(display_host("https://xn--80ak6aa92e.xn--p1ai/"), Some("аррӏе.рф".to_owned()));
+        assert_eq!(display_host("https://xn--wgv71a119e.jp/"), Some("日本語.jp".to_owned()));
+        assert_eq!(display_host("https://example.com:8080/"), Some("example.com".to_owned()));
+        assert_eq!(display_host("about:blank"), None);
+        // `\` は区切り（WebView は evil.test へつなぐ）
+        assert_eq!(display_host("https://evil.test\\@trusted.test/"), Some("evil.test".to_owned()));
+        assert_eq!(display_host("https:\\\\evil.test/"), Some("evil.test".to_owned()));
+    }
+
+    #[test]
+    fn encodes_for_saving() {
+        assert_eq!(to_ascii_url("https://日本語.jp/パス?q=1"), "https://xn--wgv71a119e.jp/パス?q=1");
+        assert_eq!(to_ascii_url("https://u@日本語.jp:8080/"), "https://u@xn--wgv71a119e.jp:8080/");
+        assert_eq!(to_ascii_url("https://example.com/"), "https://example.com/");
+        assert_eq!(to_ascii_url("javascript:alert(1)"), "javascript:alert(1)");
+    }
+}

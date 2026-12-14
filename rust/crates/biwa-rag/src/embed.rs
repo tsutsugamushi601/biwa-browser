@@ -165,3 +165,52 @@ pub fn normalize_l2(v: &mut [f32]) -> Result<(), RagError> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn url_forms() {
+        let mut c = EmbeddingConfig {
+            endpoint: "http://10.0.2.2:11434/v1/".into(),
+            model: "m".into(),
+            dimensions: 4,
+            api_key: None,
+            query_prefix: String::new(),
+            document_prefix: String::new(),
+        };
+        assert_eq!(c.url(), "http://10.0.2.2:11434/v1/embeddings");
+        c.endpoint = "https://x.example/v1/embeddings".into();
+        assert_eq!(c.url(), "https://x.example/v1/embeddings");
+        assert_eq!(c.model_key(), "m@4");
+        c.document_prefix = "title: none | text: ".into();
+        let k = c.model_key();
+        assert!(k.starts_with("m#") && k.ends_with("@4"), "{k}");
+    }
+
+    #[test]
+    fn parse_and_reorder() {
+        let resp = json!({"data": [
+            {"index": 1, "embedding": [0.0, 2.0]},
+            {"index": 0, "embedding": [3.0, 4.0]}
+        ]});
+        let v = parse_response(&resp, 2).unwrap();
+        assert_eq!(v, vec![vec![3.0, 4.0], vec![0.0, 2.0]]);
+        assert!(parse_response(&resp, 3).is_err());
+        assert!(parse_response(&json!({"error": "x"}), 1).is_err());
+        // 番号の重なり・範囲外は受け付けない
+        let dup = json!({"data": [{"index": 0, "embedding": [1.0]}, {"index": 0, "embedding": [2.0]}]});
+        assert!(parse_response(&dup, 2).is_err());
+        let out = json!({"data": [{"index": 5, "embedding": [1.0]}]});
+        assert!(parse_response(&out, 1).is_err());
+    }
+
+    #[test]
+    fn matryoshka_truncate_and_normalize() {
+        let v = fit_dimensions(vec![3.0, 4.0, 100.0], 2).unwrap();
+        assert!((v[0] - 0.6).abs() < 1e-6 && (v[1] - 0.8).abs() < 1e-6);
+        assert!(fit_dimensions(vec![1.0], 2).is_err());
+        assert!(fit_dimensions(vec![0.0, 0.0], 2).is_err());
+    }
+}

@@ -104,3 +104,47 @@ fn contains_word(text: &str, word: &str) -> bool {
     text.match_indices(word)
         .any(|(i, _)| !text[..i].chars().next_back().is_some_and(|c| c.is_ascii_alphabetic()))
 }
+
+#[cfg(test)]
+mod tests {
+    use super::is_anti_adblock_wall;
+
+    #[test]
+    fn walls() {
+        for t in [
+            "当サイトでの広告表示の許可をお願いします\n当サイトは広告収入により運営されています。広告ブロックの解除にご協力いただけますと幸いです。",
+            "広告ブロッカーを検出しました。無効にしてからページを再読み込みしてください。",
+            "アドブロックをオフにしてください",
+            "広告 ブロック 機能を 停止 して ご覧ください",
+            "ＡｄＢｌｏｃｋを無効にしてください",
+            "We've detected that you're using an ad blocker. Please disable it to continue.",
+            "Please whitelist our site in your AdBlock settings",
+            "Ad-Blocker Detected! Please turn off your ad-blocker.",
+            "It looks like you’re using uBlock Origin. Please pause it on this site.",
+        ] {
+            assert!(is_anti_adblock_wall(t), "should be a wall: {t}");
+        }
+    }
+
+    #[test]
+    fn not_walls() {
+        for t in [
+            "当サイトはCookieを使用しています。同意する",
+            "パーソナライズされた広告を許可しますか？ 同意する / 管理する",
+            "メールマガジンに登録して最新情報を受け取りましょう",
+            "おすすめの広告ブロックアプリ3選",
+            "There is a roadblock ahead. Please turn off the engine.",
+            "Subscribe to continue reading. Already a subscriber? Sign in",
+            "",
+        ] {
+            assert!(!is_anti_adblock_wall(t), "should not be a wall: {t}");
+        }
+    }
+
+    #[test]
+    fn long_text_is_content() {
+        let mut t = "広告ブロックを無効にしてください。".to_owned();
+        t.push_str(&"本文".repeat(3000));
+        assert!(!is_anti_adblock_wall(&t));
+    }
+}

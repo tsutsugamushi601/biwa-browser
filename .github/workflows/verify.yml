@@ -1,0 +1,150 @@
+# Biwa Browser の公開の検査。だれでも結果（ログ）を見られる。
+# - rust:      Rust のテスト・clippy（警告なし）・cargo deny（ライセンス・脆弱性・取得元）・cargo-about（ライセンス一覧）
+# - generated: 作ってある橋渡しのコード（JNI・Kotlin）と文言の対応表が、元の定義とずれていないか
+# - android:   APK を作り、16 KB 整列・外に見せる記号（JNI_OnLoad だけ）と硬さ・自由でない部品が無いことを確かめる
+# どれか1つでも落ちたら全体が失敗する。v で始まるタグを付けたときにも流れるので、
+# リリースの版がこの検査に通ったことはタグの記録から確かめられる。
+# 実機のテストと、実際のサイトを使う試験は公開していない（devtools/README.md を参照）。
+name: Verify
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  # buildSrc の Build.ndk_version とそろえる（r28 以上。16 KB 整列が既定）
+  NDK_VERSION: "29.0.14206865"
+
+jobs:
+  rust:
+    name: Rust（テスト・監査・ライセンス）
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            rust
+            devtools/checks
+      - name: cargo test
+        run: cargo test --workspace --locked
+      - name: cargo clippy（警告なし）
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: 検査の道具のテストと clippy
+        working-directory: devtools/checks
+        run: |
+          cargo test --locked
+          cargo clippy --all-targets --locked -- -D warnings
+      - name: cargo deny check（ライセンス・脆弱性・取得元）
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          manifest-path: rust/Cargo.toml
+          command: check
+      - name: cargo-about（ライセンス一覧・MPL のソースの案内）
+        run: |
+          cargo install --locked cargo-about@0.9.3 --features cli
+          cargo about generate --locked --workspace --fail about.hbs -o THIRD_PARTY_RUST.html
+          grep -q "Rust の部品のライセンス" THIRD_PARTY_RUST.html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: third-party-licenses
+          path: rust/THIRD_PARTY_RUST.html
+
+  generated:
+    name: 作ってあるコードのずれ
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: JNI と Kotlin の橋渡しのコード（gen_core_bridge.py）
+        run: |
+          python3 -I devtools/codegen/gen_core_bridge.py
+          git diff --exit-code -- rust/crates/biwa-ffi core-rust/src/main/java
+      - name: Rust の文言の番号と文字列資源（sync_core_strings.py）
+        run: python3 -I devtools/i18n/sync_core_strings.py --check
+
+  android:
+    name: Android（APK・16 KB 整列・記号・自由でない部品）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # 大きな .so を組むとディスクが足りなくなるので、使わない道具を消して空きを作る
+      # （Android SDK は /usr/local/lib/android にあり、ここでは消さない）
+      - name: ディスクの空きを作る
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      # Android SDK は ubuntu-latest に最初から入っている物（cmdline-tools latest）を使う
+      - name: NDK を入れる
+        run: |
+          sdkm="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkm" --licenses > /dev/null || true
+          "$sdkm" --install "ndk;${NDK_VERSION}" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+          major=$(echo "$NDK_VERSION" | cut -d. -f1)
+          if [ "$major" -lt 28 ]; then echo "NDK r28 以上が要ります（今は $NDK_VERSION）"; exit 1; fi
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            rust
+            devtools/checks
+      - name: cargo-ndk を入れる
+        run: cargo install --locked cargo-ndk
+      - uses: gradle/actions/setup-gradle@v6
+      - name: APK を作る（Rust の部分ごと）
+        run: ./gradlew --no-daemon :app:assembleDebug :core-rust:assembleRelease
+      - name: 16 KB 整列の検査（check-16kb）
+        run: cargo run -q --locked --manifest-path devtools/checks/Cargo.toml --bin check-16kb -- core-rust/build/rust/jniLibs app/build/outputs/apk/debug
+      - name: 外に見せる記号（JNI_OnLoad だけ）・大きさの予算・硬さの検査（check_symbols.py）
+        run: python3 -I devtools/checks/check_symbols.py core-rust/build/rust/jniLibs/*/libbiwa_core.so
+      - name: 自由でない部品の検査（scan-nonfree）
+        run: |
+          ./gradlew --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > deps-release.txt
+          cargo run -q --locked --manifest-path devtools/checks/Cargo.toml --bin scan-nonfree -- --deps deps-release.txt app/build/outputs/apk/debug/*.apk
+      # Android 側の部品（Java・Kotlin のライブラリ）の既知の弱点を OSV のデータベースで調べる。
+      # 部品の一覧は、この場で Gradle に書き出させた検証用の記録（verification-metadata.xml）から読む。
+      - name: 部品の既知の弱点（OSV-Scanner）
+        # 結果を見て直すまでは、見つかっても全体を失敗にしない（結果は android-reports に残る）
+        continue-on-error: true
+        env:
+          OSV_VERSION: "2.7.1"
+        run: |
+          ./gradlew --no-daemon -q --write-verification-metadata sha256 :app:dependencies --configuration releaseRuntimeClasspath > /dev/null
+          base="https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}"
+          curl -fsSL -o osv-scanner "$base/osv-scanner_linux_amd64"
+          curl -fsSL -o osv-sums "$base/osv-scanner_SHA256SUMS"
+          grep " osv-scanner_linux_amd64$" osv-sums | sed 's/osv-scanner_linux_amd64$/osv-scanner/' | sha256sum -c -
+          chmod +x osv-scanner
+          ./osv-scanner scan source --format table --output osv-report.txt -L gradle/verification-metadata.xml -L rust/Cargo.lock || { cat osv-report.txt; exit 1; }
+          cat osv-report.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-reports
+          path: |
+            deps-release.txt
+            osv-report.txt
