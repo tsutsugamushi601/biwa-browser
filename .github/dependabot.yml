@@ -1,0 +1,43 @@
+# 部品の更新を月に1回まとめて知らせる（v1.1 の計画の P2）。
+# 弱点の直った版は、月を待たずに GitHub の Dependabot security updates でも届く。
+# 届いた PR は Verify の CI（テスト・16 KB 整列・記号・自由でない部品・OSV）が通ってから取り込む。
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /rust
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      rust:
+        update-types: [minor, patch]
+
+  - package-ecosystem: cargo
+    directory: /devtools/checks
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    groups:
+      checks:
+        update-types: [minor, patch]
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      androidx:
+        patterns: ["androidx.*"]
+        update-types: [minor, patch]
+      others:
+        exclude-patterns: ["androidx.*"]
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

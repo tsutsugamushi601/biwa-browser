@@ -1,0 +1,8 @@
+# OSV-Scanner の設定（.github/workflows/verify.yml の「APK に入る部品の既知の弱点」）。
+# ここで外すのは、調べて Biwa には当たらないと分かった物だけ。理由を必ず書く。
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+# chrono の「保守されていない」というお知らせ（弱点ではない）。chrono は serde_with の
+# 使わない機能が持つ部品で、Cargo.lock には載るが組み立てには入らない（cargo tree -i chrono が空）。
+reason = "chrono is unmaintained (informational) and is not compiled: it is an unused optional dependency of serde_with"

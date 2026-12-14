@@ -52,6 +52,8 @@ object Versions {
     const val kotlin_coroutines = "1.11.0"
     const val webkit = "1.18.0"
     const val media3 = "1.11.1"
+    // media3 が連れてくる guava（33.3.1）には既知の弱点があるので、直った版に上げる（app の constraints）
+    const val guava = "33.8.0-android"
     const val work = "2.12.0"
     const val browser = "1.10.0"
     const val flatbuffers = "25.2.10"
@@ -62,6 +64,7 @@ object Versions {
 }
 
 object AndroidX {
+    const val guava = "com.google.guava:guava:${Versions.guava}"
     const val media3Exoplayer = "androidx.media3:media3-exoplayer:${Versions.media3}"
     const val media3Ui = "androidx.media3:media3-ui:${Versions.media3}"
     const val workRuntime = "androidx.work:work-runtime-ktx:${Versions.work}"

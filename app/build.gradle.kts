@@ -161,6 +161,12 @@ dependencies {
 
     // Play 以外から入れたときも、入れた直後に起動の下ごしらえを効かせる
     implementation(Bench.profileinstaller)
+
+    constraints {
+        implementation(AndroidX.guava) {
+            because("media3 が連れてくる 33.3.1 には既知の弱点（GHSA-xxph-c9ww-hj94 など）がある")
+        }
+    }
 }
 
 baselineProfile {
