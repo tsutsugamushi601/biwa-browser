@@ -27,8 +27,8 @@ object Build {
 // Biwa Browser の版。version_code = 主 * 1_000_000 + 副 * 1_000 + 修正（Yuzu 6.0.2 の 410021 より必ず大きい）。
 // Rust コアの版（rust/Cargo.toml の workspace.package.version）も同じにそろえる。
 object AppVersions {
-    const val version_name = "1.0.0"
-    const val version_code = 1_000_000
+    const val version_name = "1.1.0"
+    const val version_code = 1_001_000
 }
 
 object Versions {
