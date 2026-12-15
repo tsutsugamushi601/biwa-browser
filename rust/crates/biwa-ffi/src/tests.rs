@@ -74,10 +74,13 @@ impl NativeLogSink for LogRef {
 
 /// テストは並んで走るので、コアごとに別のフォルダを使う。同じフォルダだと、別のテストのコアと
 /// 同じ SQLite や組んだ広告ブロックの保存ファイルを同時に開き、まれに InternalError で落ちる。
+/// ログの受け口はプロセスで 1 つなので、作っている間に別のテストが差し替えないよう、作るのは 1 つずつにする。
 fn core(log: Arc<Recorder>) -> Arc<BiwaRustCore> {
     static NEXT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    static CREATING: Mutex<()> = Mutex::new(());
     let n = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let dir = std::env::temp_dir().join(format!("biwa-core-test-{}-{n}", std::process::id()));
+    let _one_at_a_time = CREATING.lock().unwrap_or_else(|e| e.into_inner());
     BiwaRustCore::new(
         dir.join("data").display().to_string(),
         dir.join("cache").display().to_string(),
@@ -102,8 +105,7 @@ fn init_creates_dirs_and_forwards_logs() {
     assert!(std::path::Path::new(&c.data_dir()).is_dir());
     assert!(std::path::Path::new(&c.cache_dir()).is_dir());
     assert_eq!(c.version(), env!("CARGO_PKG_VERSION"));
-    // 同じプロセスの別テストが受け口を差し替えることがあるので、自分の受け口に届いたかだけ見る
-    let _c2 = core(log.clone());
+    // 「ready」はコアを作る間に出るので、作り終えた時点で自分の受け口に届いている
     assert!(
         log.events
             .lock()
