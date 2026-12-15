@@ -34,7 +34,7 @@ jobs:
       run:
         working-directory: rust
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
@@ -71,7 +71,7 @@ jobs:
     name: 作ってあるコードのずれ
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: JNI と Kotlin の橋渡しのコード（gen_core_bridge.py）
         run: |
           python3 -I devtools/codegen/gen_core_bridge.py
@@ -83,7 +83,7 @@ jobs:
     name: Android（APK・16 KB 整列・記号・自由でない部品）
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # 大きな .so を組むとディスクが足りなくなるので、使わない道具を消して空きを作る
       # （Android SDK は /usr/local/lib/android にあり、ここでは消さない）
       - name: ディスクの空きを作る
