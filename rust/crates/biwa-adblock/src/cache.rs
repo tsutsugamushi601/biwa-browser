@@ -17,7 +17,7 @@ const MAGIC: &[u8; 8] = b"BIWAADB\0";
 /// ここの形か、エンジンの作り方（置き換え部品など）を変えたら上げる。
 const FORMAT_VERSION: u32 = 1;
 /// adblock-rust の版。上げたら作り直させる（Cargo.toml と揃える。tests で確かめている）。
-pub(crate) const ADBLOCK_VERSION: &str = "0.13.6";
+pub(crate) const ADBLOCK_VERSION: &str = "0.13.7";
 const HEADER_LEN: usize = 8 + 4 + 8 + 8;
 
 /// 64 ビットの FNV-1a（版をまたいでも同じ値になる、簡単なハッシュ）。
