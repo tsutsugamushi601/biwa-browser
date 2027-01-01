@@ -27,7 +27,7 @@ buildscript {
         // kapt（データバインディングの注釈処理）は AGP 9 では別配布の com.android.legacy-kapt
         classpath("com.android.tools.build:gradle-kotlin:9.5.3")
         // Hilt・Room・Moshi のコード生成は KSP（kapt はデータバインディング専用に残す）
-        classpath("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.15")
+        classpath("com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.16")
         classpath(BuildPlugins.kotlin_plugin)
         classpath(BuildPlugins.baselineprofile_plugin)
         classpath(Dagger.hiltPlugin)
