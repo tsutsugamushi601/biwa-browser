@@ -42,7 +42,7 @@ fancy-regex = "0.21"
 url = "2.5"
 # Kotlin との「まとまったデータ」の受け渡し。adblock-rust と同じ版（2つ入らないように）。
 # Java の flatbuffers-java は 25.2.10 が最新なので、コードは flatc 25.2.10 で作る（データの形は同じ）。
-flatbuffers = "25.12.19"
+flatbuffers = "26.12.11"
 jni = "0.22"
 
 # 配る .so の設定（設計資料「Kotlin・Rust 高効率連携」「WebView・Kotlin・Rust 高速化」2026-12 に合わせた）
